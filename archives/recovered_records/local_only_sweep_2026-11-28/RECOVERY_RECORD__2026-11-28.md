@@ -12,14 +12,14 @@ Archive only. Nothing here is canon, active station state or runtime input, and 
 
 | Batch | Original path (under the local `Aurora_ORIONCORE_Directory_Main`) | Archive path | Landed | Already in history | Excluded |
 |---|---|---|---|---|---|
-| B6 | `projects/GUMAS_SIM_2.0/` | `archives/recovered_prototypes/gumas_sim_2_0/` | 159 | 82 | — |
+| B6 | `projects/GUMAS_SIM_2.0/` | `archives/recovered_prototypes/gumas_sim_2_0/` | 158 | 82 | 1 |
 | B11 | `intake/Threadcore Library/`, `projects/Aurora_New_9_22/{threadcore_opt,THREADCORE_v3.6_macrodrift_plus}/` | `archives/recovered_prototypes/threadcore_library/` | 69 | 0 | — |
 | B12 | `projects/Aurora_Project_Cloudhub_Deploy/` | `archives/recovered_prototypes/cloudhub_deploy/` | 64 | 1 | 1 |
 | B13 | `projects/GUI_Cloudhub/T1_Symbolic_Continuum_Export_20250409_FULLSCAN_LOCKED/`, `index.html`, `security_suite_v2.json` | `archives/recovered_prototypes/gui_cloudhub_2025-04/` | 10 | 0 | 2 |
 | B14 | `projects/Auora2.5_DEV/` | `archives/recovered_prototypes/aurora_2_5_dev/` | 8 | 1 | 3 |
 | B15 | `projects/Perplexity_Research/GUMAS-Staff-Rosters.md` | `archives/recovered_records/gumas_staff_rosters_perplexity/` | 1 | 0 | — |
 | B17 | `recovery/` (documents, landing kit, lineage, manifests) | `archives/recovered_records/gumas_recovery_2026-08/` | 29 | 19 | — |
-| B18 | `GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/archive/run_seed42_turn201_20260320/`, `hourly_retrospectives/archive/2026-03/` | `archives/historical_simulation_outputs/run_seed42_turn201_20260320/` | 330 | 0 | — |
+| B18 | `GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/archive/run_seed42_turn201_20260320/`, `hourly_retrospectives/archive/2026-03/` | `archives/historical_simulation_outputs/run_seed42_turn201_20260320/` | 329 | 0 | 1 |
 
 [PATH_MAP.tsv](PATH_MAP.tsv) lists every file with its original path, archive path and status (`landed`, `already_in_history` or `excluded`).
 
@@ -45,6 +45,7 @@ The local `.codex_skill_edits/` folder can be deleted.
   - Both `Aurora_Master_Knowledge_Core_v2.2.6b*.md` files (B13, 7 MB each). They are raw conversation dumps with personal content.
   - `comprehensive-context-index.md` (B12), which is personal and unrelated to Aurora.
   - Two personal notes and a support-planning CSV (B14).
+- **Over the 1 MB CI limit, kept local:** `GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/archive/run_seed42_turn201_20260320/advanced_event_ledger.ndjson` (5.4 MB) and `projects/GUMAS_SIM_2.0/02_DEVELOPMENT/Project_Main/Project_Files_GUMAS2_0/Arch_Infographic.png` (6.2 MB). `ci.yml` rejects any tracked file over 1 MB.
 - **Not touched:** recovery codes, API-key-bearing exports, student records and the raw session archives. None of them were in the batches.
 
 ## Redactions
