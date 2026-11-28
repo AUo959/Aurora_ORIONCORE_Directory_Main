@@ -10,3 +10,6 @@ exclude_paths:
   - 'docs/analysis/*reconstruction*.json'
   - 'docs/analysis/*reconstruction*.md'
   - 'reports/simulation/**'
+  # Byte-preserved recovered records, pinned by MANIFEST_SHA256.txt. Fixing a
+  # lint finding would break the hash pin, so they are not analyzed.
+  - 'archives/recovered_records/**'
