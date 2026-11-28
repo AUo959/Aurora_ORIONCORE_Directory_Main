@@ -1,0 +1,41 @@
+{
+  "rules": [
+    "If the same docid appears in multiple versions, the highest semantic version is SSOT unless authority indicates otherwise (e.g., primary > draft).",
+    "Exact duplicates (same SHA-256) are treated as aliases; canonical filename is the one without '(1)' when available.",
+    "Implementation SSOT and Design SSOT may differ: code bundle can remain SSOT for runtime while newer docs are treated as forward-looking specs."
+  ],
+  "decisions": [
+    {
+      "domain": "L2 Engine Implementation",
+      "ssot_doc": "01_INPUTS/ORION__L2_GUMAS_ENGINE__SOURCE_BUNDLE__v1.1__NAMING_INTEGRATED__2026-02-09.md",
+      "rationale": "Authority=primary and contains full embedded source code.",
+      "superseded_by": null
+    },
+    {
+      "domain": "L2 Engine Integrated Spec (Naming/Places/Language)",
+      "ssot_bundle": "02_EXTRACTED/orion_l2_language_engine_integration_pack_v1_3_0_2026_02_09_1/ORION__L2_GUMAS_ENGINE__SOURCE_BUNDLE__v1.3__LANGUAGE_ENGINE_INTEGRATED__2026-02-09.md",
+      "rationale": "Newest integrated contract bundle for naming/place/language hooks (authority=draft).",
+      "action": "Use as design target; reconcile into v1.1 code bundle when implementing."
+    },
+    {
+      "domain": "Distribution / Export Pack",
+      "ssot_zip": "01_INPUTS/ZIPWIZ__GUMAS_OPTIMAL_EXPORT_PACK__v1.3.1__2026-02-09__r1.zip",
+      "rationale": "Contains the integrated pack plus additional governance + code stubs and manifests."
+    },
+    {
+      "domain": "Language Engine Pack",
+      "status": "duplicate_subset",
+      "canonical": "01_INPUTS/ORION_L2_LANGUAGE_ENGINE_INTEGRATION_PACK__v1.3.0__2026-02-09.zip",
+      "alias": "01_INPUTS/ORION_L2_LANGUAGE_ENGINE_INTEGRATION_PACK__v1.3.0__2026-02-09 (1).zip",
+      "rationale": "Identical SHA-256; keep only one as canonical."
+    },
+    {
+      "domain": "New Modules (this pass)",
+      "modules": [
+        "03_NORMALIZED/ORION__L2_CONVREG__ORION.L2.CONVREG.0001__v1.0.0__2026-02-09.md",
+        "03_NORMALIZED/ORION__L2_RESEARCH_PROCGEN__ORION.L2.RESEARCH.PROCGEN.0001__v0.1.0__2026-02-09.md"
+      ],
+      "rationale": "Converted ad-hoc research notes into ORION-module-compatible markdown with YAML frontmatter."
+    }
+  ]
+}

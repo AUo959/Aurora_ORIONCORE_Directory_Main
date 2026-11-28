@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ORION.L3.SCHEMA.DOCCONSUME.0001.v0.2.0",
+  "title": "ORION Document Consumption Architecture Schema",
+  "allOf": [
+    {
+      "$ref": "ORION.L3.SCHEMA.DOCENVELOPE.0001.v0.2.0"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "payload": {
+          "type": "object",
+          "required": [
+            "paired_bundle",
+            "progressive_disclosure",
+            "relationship_graph"
+          ],
+          "properties": {
+            "normative_terms": {
+              "type": "object"
+            },
+            "paired_bundle": {
+              "type": "object"
+            },
+            "progressive_disclosure": {
+              "type": "object"
+            },
+            "classification_system": {
+              "type": "object"
+            },
+            "relationship_graph": {
+              "type": "object"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "payload"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

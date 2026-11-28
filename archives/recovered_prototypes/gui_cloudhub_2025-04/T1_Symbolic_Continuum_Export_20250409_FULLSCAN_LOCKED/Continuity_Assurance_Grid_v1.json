@@ -1,0 +1,41 @@
+{
+    "grid_id": "CAG-AURORA-V1",
+    "version": "1.0",
+    "issued_to": "The Pilot",
+    "timestamp_utc": "2025-04-06T00:02:31.468334Z",
+    "description": "Continuity Assurance Grid for Aurora-GUMAS simulation environment. Maps structural, temporal, ethical, and registry-dependent continuity relationships. Ensures simulation integrity across resets, merges, and system updates.",
+    "anchors": {
+        "Structural Lock": {
+            "file": "Aurora_Continuity_Seal_v2.2.5.json",
+            "role": "Locks simulation state as canonical",
+            "continuity_weight": 0.95
+        },
+        "Temporal Threading": {
+            "file": "Aurora_Thread_Transfer_Manifest_v2.2.5.json",
+            "role": "Preserves agent identity, terminal states, and thread memory",
+            "continuity_weight": 0.92
+        },
+        "Entity Registry": {
+            "file": "Aurora_GUMAS_Canonical_Staff_Registry_v2.2.5.html",
+            "role": "Ensures staff, agent, and departmental coherence",
+            "continuity_weight": 0.9
+        },
+        "Security Trust Layer": {
+            "file": "aurora_boot_manifest.json",
+            "role": "Validates system readiness and signing authority",
+            "continuity_weight": 0.88
+        },
+        "Health Snapshot": {
+            "file": "system_ready.md",
+            "role": "Tracks recent readiness verification and current alignment",
+            "continuity_weight": 0.85
+        }
+    },
+    "status": "Anchored",
+    "reference": "signature_lock_event_log.json",
+    "override_requirements": {
+        "requires_command_code": "Picard_Delta_3",
+        "requires_digital_key_id": "AURORA-PDK-001",
+        "manual_phrase": "I, The Pilot, invoke Picard_Delta_3 with key AURORA-PDK-001"
+    }
+}

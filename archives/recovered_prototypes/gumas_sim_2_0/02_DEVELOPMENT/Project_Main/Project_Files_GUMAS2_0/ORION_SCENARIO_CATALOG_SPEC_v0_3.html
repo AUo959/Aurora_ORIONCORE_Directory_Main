@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ORION Scenario Catalog Specification — v0.3</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; line-height: 1.45; margin: 2rem auto; padding: 0 1rem; max-width: 900px; }
+    h1, h2, h3 { line-height: 1.15; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    pre { padding: 1rem; border: 1px solid rgba(127,127,127,.35); border-radius: 12px; overflow-x: auto; }
+    .meta { padding: 1rem; border: 1px solid rgba(127,127,127,.35); border-radius: 12px; }
+    .small { font-size: 0.95rem; opacity: 0.9; }
+    ul { margin-top: 0.25rem; }
+    hr { border: none; border-top: 1px solid rgba(127,127,127,.35); margin: 2rem 0; }
+    .footer { margin-top: 2.5rem; font-size: 0.95rem; opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <h1>ORION Scenario Catalog Specification — v0.3</h1>
+
+  <div class="meta">
+    <div><strong>Doc ID:</strong> ORION.L3.SCN.CATALOG.SPEC.0001</div>
+    <div><strong>Type:</strong> specification</div>
+    <div><strong>Layer:</strong> L3 (Layer 3)</div>
+    <div><strong>Anchors:</strong> EOS_SEED_ORION</div>
+    <div><strong>Ethics:</strong> Picard_Delta_3</div>
+    <div class="small"><strong>Intent:</strong> Define a context-agnostic “scenario card” format that can be dropped into most worlds without breaking meaning.</div>
+  </div>
+
+  <hr />
+
+  <h2>1. Design constraints (hard requirements)</h2>
+  <ul>
+    <li><strong>Context-agnostic:</strong> No proper nouns. No setting-specific institutions. No single-genre assumptions.</li>
+    <li><strong>High reusability:</strong> A card should remain meaningful if re-skinned as feudal / modern / sci-fi / magical / bureaucratic.</li>
+    <li><strong>Conflict-first:</strong> Each card encodes a stable conflict pattern, not a plot summary.</li>
+    <li><strong>Parameterizable:</strong> Variation is achieved via “knobs,” not by rewriting the pattern.</li>
+    <li><strong>Ethics-ready:</strong> Each card includes an ethical hook and multi-outcome end states.</li>
+  </ul>
+
+  <h2>2. Naming and versioning</h2>
+  <ul>
+    <li><strong>ID format:</strong> <code>SCN-####</code> (zero-padded). IDs are stable once assigned.</li>
+    <li><strong>Handle:</strong> short, memorable label (2–5 words). Setting-neutral.</li>
+    <li><strong>Version:</strong> Semantic Versioning (SemVer) (major.minor.patch). Increment:
+      <ul>
+        <li><strong>major</strong> when the meaning of fields changes,</li>
+        <li><strong>minor</strong> when new optional fields are added,</li>
+        <li><strong>patch</strong> for wording clarity without meaning change.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2>3. Scenario Card (required fields)</h2>
+  <p>Use this as the canonical template.</p>
+
+  <pre><code>ID: SCN-0000
+Handle: &lt;short label&gt;
+Version: 0.0.0
+
+Core pattern: &lt;one-sentence conflict pattern&gt;
+
+Roles (slots):
+  - &lt;function role 1&gt;
+  - &lt;function role 2&gt;
+  - &lt;function role 3&gt;
+  - (optional) &lt;function role 4&gt;
+  - (optional) &lt;function role 5&gt;
+
+Objective: &lt;broad definition of success&gt;
+Opposition: &lt;broad definition of what blocks success&gt;
+
+Pressure: &lt;choose 1–2: clock | scarcity | exposure | jurisdiction | attrition | reputation | cascade | uncertainty&gt;
+
+Knobs:
+  - Power distribution: &lt;rare | uneven | common&gt;
+  - Institution strength: &lt;weak | moderate | totalizing&gt;
+  - Transparency: &lt;hidden | mixed | public&gt;
+  - Mobility: &lt;trapped | constrained | fluid&gt;
+  - Dominant solver: &lt;tech | craft | ability | bureaucracy | wealth | violence&gt;
+  - Scarcity: &lt;abundant | strained | desperate&gt;
+  - Norm enforcement: &lt;loose | strong | taboo&gt;
+
+Ethical hook: &lt;the choice that creates moral cost&gt;
+
+End states:
+  - &lt;outcome A&gt;
+  - &lt;outcome B&gt;
+  - &lt;outcome C&gt;
+  - (optional) &lt;outcome D&gt;
+  - (optional) &lt;outcome E&gt;
+
+Tags: [&lt;1–3 tags from the controlled vocabulary&gt;]
+Notes: &lt;optional: usage tips, common reskins, cautions&gt;</code></pre>
+
+  <h2>4. Controlled tag vocabulary</h2>
+  <p>Pick 1–3 tags per card to keep search friction low.</p>
+  <pre><code>Access, Legitimacy, Scarcity, Secrecy, Diffusion, Diplomacy,
+Identity, Justice, Stability, Survival, Truth, Power</code></pre>
+
+  <h2>5. Fusion (card composition rule)</h2>
+  <p>Fusion generates a new card from two existing ones without adding lore.</p>
+  <ul>
+    <li><strong>Spine:</strong> provides objective + timeline (the “what we’re doing”).</li>
+    <li><strong>Poison:</strong> provides complication + ethical hook (the “why this hurts”).</li>
+    <li><strong>Result:</strong> keep the spine’s structure; inject the poison’s ethical pressure and at least one end state.</li>
+  </ul>
+
+  <h3>5.1 Fusion provenance block (recommended)</h3>
+  <pre><code>Fusion:
+  From: [SCN-0000, SCN-0000]
+  Spine: SCN-0000
+  Poison: SCN-0000
+  Injection:
+    - &lt;what changed in Opposition/Pressure/Ethical hook/End states&gt;</code></pre>
+
+  <h2>6. Minimal reskin grammar (optional helper)</h2>
+  <p>This is a compact mapping rule that keeps cards portable across genres.</p>
+  <pre><code>Role reskin examples:
+  Gatekeeper → tower captain | firewall | customs desk | council clerk
+  Asset → queen | witness | dataset | artifact | prototype
+  Pursuer → rival team | audit unit | bounty hunters | incident response
+
+Domain reskin examples:
+  Controlled space → fortress | server enclave | restricted district | quarantined zone
+  Legitimacy → divine right | legal mandate | algorithmic certification | social trust</code></pre>
+
+  <hr />
+
+  <div class="footer">
+    <div><strong>Built for consistency, clarity, and care.</strong></div>
+    <div class="small">This spec is optimized for reuse: keep cards short, keep roles functional, and push variation into knobs and fusion.</div>
+  </div>
+</body>
+</html>

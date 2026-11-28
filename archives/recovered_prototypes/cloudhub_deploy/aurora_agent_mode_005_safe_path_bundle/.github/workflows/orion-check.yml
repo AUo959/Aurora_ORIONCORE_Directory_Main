@@ -1,0 +1,78 @@
+name: ORION Check (005 Safe Path)
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+jobs:
+  orion-check:
+    runs-on: ubuntu-latest
+    env:
+      AURORA_MCP_URL: ${{ secrets.AURORA_MCP_URL }}
+      ORION_JWT: ${{ secrets.ORION_JWT }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run ORION validation and drift checks
+        id: orion
+        run: |
+          set -e
+          # Validate anchor, ethics and halo
+          echo "Running agent.validate ..."
+          VALIDATE=$(curl -sS -X POST "$AURORA_MCP_URL/call" \
+            -H "Authorization: Bearer $ORION_JWT" \
+            -H "Content-Type: application/json" \
+            -d '{"tool":"agent.validate","params":{}}')
+          echo "Validate result: $VALIDATE"
+          echo "validate=$VALIDATE" >> $GITHUB_OUTPUT
+
+          # Sentinel drift gate
+          echo "Running sentinel.drift_gate ..."
+          SENTINEL=$(curl -sS -X POST "$AURORA_MCP_URL/call" \
+            -H "Authorization: Bearer $ORION_JWT" \
+            -H "Content-Type: application/json" \
+            -d '{"tool":"sentinel.drift_gate","params":{}}')
+          echo "Sentinel result: $SENTINEL"
+          echo "sentinel=$SENTINEL" >> $GITHUB_OUTPUT
+
+          # Drift sweep across all relays
+          echo "Running ops.drift_sweep ..."
+          SWEEP=$(curl -sS -X POST "$AURORA_MCP_URL/call" \
+            -H "Authorization: Bearer $ORION_JWT" \
+            -H "Content-Type: application/json" \
+            -d '{"tool":"ops.drift_sweep","params":{}}')
+          echo "Sweep result: $SWEEP"
+          echo "sweep=$SWEEP" >> $GITHUB_OUTPUT
+
+          # Parse results using jq (pre-installed on GitHub runners)
+          VALIDATE_OK=$(echo "$VALIDATE" | jq -r '.ok')
+          SENTINEL_OK=$(echo "$SENTINEL" | jq -r '.ok')
+
+          if [ "$VALIDATE_OK" != "true" ] || [ "$SENTINEL_OK" != "true" ]; then
+            echo "ORION validation or sentinel check failed"
+            exit 1
+          fi
+
+      - name: Summarize results as comment
+        if: always()
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          message: |
+            **ORION Check (005 Safe Path)**
+            
+            ```json
+            {{ steps.orion.outputs.validate }}
+            ```
+            
+            **Sentinel:**
+            
+            ```json
+            {{ steps.orion.outputs.sentinel }}
+            ```
+            
+            **Drift Sweep:**
+            
+            ```json
+            {{ steps.orion.outputs.sweep }}
+            ```

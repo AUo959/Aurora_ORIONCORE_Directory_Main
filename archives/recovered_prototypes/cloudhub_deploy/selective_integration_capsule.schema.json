@@ -1,0 +1,199 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Selective Integration Capsule",
+  "capsule_id": "AURORA_SI_SCHEMA_V2_5",
+  "augmentation": "SELECTIVE_INTEGRATION",
+  "version": "v2.5",
+  "role": "schema_definition",
+  "ethics_protocol": "Picard_Delta_3",
+  "anchor_seed": "EOS_SEED_ORION",
+  "beacon_contact": {
+    "channel": "ZIPWIZ",
+    "status": "schema-metadata"
+  },
+  "threadreflect": {
+    "mode": "schema_alignment",
+    "coverage": "selective_integration_capsule"
+  },
+  "augmentations": [
+    "SELECTIVE_INTEGRATION"
+  ],
+  "type": "object",
+  "required": [
+    "capsule_id",
+    "source",
+    "extracted_modules",
+    "triage",
+    "approvals",
+    "canonization"
+  ],
+  "properties": {
+    "capsule_id": {
+      "type": "string",
+      "pattern": "^AURORA_SI_[A-Za-z0-9_\\-]+$"
+    },
+    "created_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "protocol_ref": {
+      "type": "string",
+      "const": "AURORA.SelectiveIntegration.v2.5"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "name",
+        "type"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "zip",
+            "repo",
+            "docset"
+          ]
+        },
+        "uri": {
+          "type": "string"
+        },
+        "hash": {
+          "type": "string"
+        }
+      }
+    },
+    "extracted_modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "path",
+          "integration_path",
+          "redundancy_flag"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "scaffold",
+              "hook",
+              "utility"
+            ]
+          },
+          "path": {
+            "type": "string"
+          },
+          "integration_path": {
+            "type": "string"
+          },
+          "redundancy_flag": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "telemetry": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "triage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "module_id",
+          "specialist",
+          "decision"
+        ],
+        "properties": {
+          "module_id": {
+            "type": "string"
+          },
+          "specialist": {
+            "type": "string"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "include",
+              "backup_only",
+              "reject"
+            ]
+          },
+          "risk_notes": {
+            "type": "string"
+          },
+          "backout_plan": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "approvals": {
+      "type": "object",
+      "required": [
+        "alex",
+        "aurora"
+      ],
+      "properties": {
+        "alex": {
+          "type": "string",
+          "enum": [
+            "approved",
+            "rejected"
+          ]
+        },
+        "aurora": {
+          "type": "string",
+          "enum": [
+            "prepared",
+            "merged",
+            "aborted"
+          ]
+        },
+        "pilot": {
+          "type": "string",
+          "enum": [
+            "not_required",
+            "approved",
+            "overridden"
+          ]
+        }
+      }
+    },
+    "canonization": {
+      "type": "object",
+      "required": [
+        "merge_uri",
+        "rollback_capsule_id"
+      ],
+      "properties": {
+        "merge_uri": {
+          "type": "string"
+        },
+        "rollback_capsule_id": {
+          "type": "string"
+        },
+        "meta_retro_ref": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "bundle_id": "BAY02_0814_EXAMPLE_0001",
+  "created_at": "2026-02-08T08:14:00-05:00",
+  "created_by": "ZIPWiz",
+  "anchor_seed": "EOS_SEED_ORION",
+  "ethics_protocol": "Picard_Delta_3",
+  "trust_anchor": "BeaconSeal::Auto-Named",
+  "beacon_mode": "ZIPWizard",
+  "source": {
+    "origin": "staging",
+    "threads": [
+      "GUMAS_StagingBay"
+    ],
+    "notes": "Example manifest illustrating paired bundle packaging."
+  },
+  "indexes": [
+    "L3_INDEX__ORION_MASTER_INDEX__v0.1.0__2026-02-08__BAY02_0814.data.json"
+  ],
+  "paired_bundle_check": {
+    "status": "warn",
+    "missing_pairs": [],
+    "notes": "Replace with actual check results at packaging time."
+  },
+  "hash_algorithm": "sha256",
+  "contents": [
+    {
+      "path": "bundle.manifest.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "size_bytes": 0,
+      "role": "manifest"
+    },
+    {
+      "path": "bundle.manifest.schema.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "size_bytes": 0,
+      "role": "manifest"
+    },
+    {
+      "path": "ZIPWizard_Universal_Beacon_Capsule.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "size_bytes": 0,
+      "role": "beacon"
+    }
+  ]
+}

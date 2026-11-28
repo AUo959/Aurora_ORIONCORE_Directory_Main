@@ -1,0 +1,868 @@
+{
+  "version": "3.0",
+  "exported_at": "2026-02-01T04:34:14.235791",
+  "config": {
+    "psychological_safety_threshold": 2.0,
+    "conflict_escalation_hours": 24,
+    "onboarding_duration_days": 90,
+    "cultural_assessment_frequency_days": 30,
+    "ethics_enforcement_level": "strict",
+    "memory_integration_enabled": true,
+    "auto_mediation_enabled": true,
+    "drift_detection_sensitivity": 0.15,
+    "namespace": "aurora.hr",
+    "authority_token": "HR-Prime",
+    "fallback_contact": "Alex Thorne",
+    "module_metadata": {
+      "name": "Aurora HR Module",
+      "version": "3.0.0",
+      "codename": "Helios",
+      "author": "Aurora Platform Development Team",
+      "last_updated": "2025-11-11T00:00:00Z",
+      "status": "production_ready",
+      "layer_compatibility": [
+        "real_world",
+        "simulation",
+        "governance"
+      ],
+      "threadcore_integration": true,
+      "picard_delta_3_compliant": true
+    },
+    "hr_leadership": {
+      "director": {
+        "name": "Helena Vu",
+        "title": "HR Director",
+        "authority_level": 9,
+        "routing_address": "aurora.hr.director",
+        "contact_priority": "high"
+      },
+      "team": [
+        {
+          "name": "Tomas Erien",
+          "title": "Organizational Architect",
+          "specialization": "organizational_design",
+          "routing_address": "aurora.hr.org_arch"
+        },
+        {
+          "name": "Marla Osei",
+          "title": "Onboarding & Cultural Immersion Specialist",
+          "specialization": "onboarding_cultural_integration",
+          "routing_address": "aurora.hr.onboarding"
+        },
+        {
+          "name": "Lior Venn",
+          "title": "Interpersonal Systems Mediator",
+          "specialization": "conflict_resolution",
+          "routing_address": "aurora.hr.mediation"
+        }
+      ]
+    },
+    "core_configuration": {
+      "psychological_safety": {
+        "monitoring_enabled": true,
+        "assessment_frequency_days": 7,
+        "critical_threshold": 1.0,
+        "at_risk_threshold": 1.5,
+        "healthy_threshold": 2.5,
+        "optimal_threshold": 3.5,
+        "max_score": 4.0,
+        "auto_intervention_enabled": true,
+        "escalation_path": [
+          "direct_manager",
+          "hr_mediator",
+          "hr_director",
+          "executive"
+        ]
+      },
+      "conflict_resolution": {
+        "detection_enabled": true,
+        "auto_mediation_enabled": true,
+        "auto_mediation_max_severity": 2,
+        "mediation_response_hours": 4,
+        "escalation_timeout_hours": 24,
+        "resolution_follow_up_days": 7,
+        "severity_levels": {
+          "minor": {
+            "value": 1,
+            "approach": "automated",
+            "mediator": "auto_system"
+          },
+          "moderate": {
+            "value": 2,
+            "approach": "hybrid",
+            "mediator": "Lior Venn"
+          },
+          "significant": {
+            "value": 3,
+            "approach": "human_led",
+            "mediator": "Helena Vu"
+          },
+          "critical": {
+            "value": 4,
+            "approach": "executive",
+            "mediator": "Alex Thorne"
+          }
+        }
+      },
+      "onboarding": {
+        "enabled": true,
+        "standard_duration_days": 90,
+        "buddy_system_enabled": true,
+        "buddy_selection_criteria": {
+          "min_collaboration_score": 0.8,
+          "same_department": true,
+          "mastery_phase_only": true
+        },
+        "check_in_schedule": {
+          "week_1": "daily",
+          "weeks_2_4": "weekly",
+          "weeks_5_12": "biweekly"
+        },
+        "phases": [
+          {
+            "name": "pre_arrival",
+            "duration_days": 7,
+            "completion_threshold": 0.9
+          },
+          {
+            "name": "orientation",
+            "duration_days": 14,
+            "completion_threshold": 0.85
+          },
+          {
+            "name": "integration",
+            "duration_days": 30,
+            "completion_threshold": 0.8
+          },
+          {
+            "name": "autonomy",
+            "duration_days": 30,
+            "completion_threshold": 0.8
+          },
+          {
+            "name": "mastery",
+            "duration_days": 9,
+            "completion_threshold": 0.9
+          }
+        ]
+      },
+      "cultural_health": {
+        "monitoring_enabled": true,
+        "assessment_frequency_days": 30,
+        "intervention_threshold": 0.65,
+        "core_metrics": [
+          "approachability",
+          "collaboration",
+          "transparency",
+          "respect",
+          "synergy",
+          "psychological_safety",
+          "innovation_capacity"
+        ],
+        "metric_weights": {
+          "approachability": 0.15,
+          "collaboration": 0.2,
+          "transparency": 0.15,
+          "respect": 0.15,
+          "synergy": 0.15,
+          "psychological_safety": 0.15,
+          "innovation_capacity": 0.05
+        },
+        "trend_analysis_enabled": true,
+        "trend_lookback_reports": 3
+      },
+      "ethics_enforcement": {
+        "enabled": true,
+        "protocol": "Picard_Delta_3",
+        "enforcement_level": "strict",
+        "auto_block_violations": true,
+        "audit_trail_required": true,
+        "compliance_checks": [
+          "data_privacy",
+          "bias_detection",
+          "transparency_validation",
+          "fairness_assessment",
+          "consent_verification"
+        ],
+        "protected_attributes": [
+          "race",
+          "ethnicity",
+          "gender",
+          "age",
+          "religion",
+          "disability_status",
+          "sexual_orientation"
+        ]
+      },
+      "memory_integration": {
+        "enabled": true,
+        "system": "THREADCORE",
+        "compression_method": "symbolic",
+        "anchor_auto_create": true,
+        "continuity_tracking": true,
+        "cross_session_persistence": true,
+        "memory_decay_modeling": false,
+        "snapshot_frequency_days": 7
+      }
+    },
+    "routing_configuration": {
+      "namespace": "aurora.hr",
+      "authority_token": "HR-Prime",
+      "fallback_contact": "Alex Thorne",
+      "routes": {
+        "query": "aurora.hr.query",
+        "report": "aurora.hr.report",
+        "escalate": "aurora.hr.escalate",
+        "onboard": "aurora.hr.onboard",
+        "mediate": "aurora.hr.mediate",
+        "culture_assess": "aurora.hr.culture.assess",
+        "safety_monitor": "aurora.hr.safety.monitor",
+        "analytics": "aurora.hr.analytics"
+      },
+      "access_control": {
+        "public_routes": [
+          "query"
+        ],
+        "hr_team_routes": [
+          "onboard",
+          "mediate",
+          "safety_monitor"
+        ],
+        "director_routes": [
+          "escalate",
+          "culture_assess",
+          "analytics"
+        ],
+        "executive_routes": [
+          "report"
+        ]
+      }
+    },
+    "culture_charter": {
+      "core_values": [
+        {
+          "name": "Approachability",
+          "description": "All team members, regardless of role, are encouraged to reach out, ask questions, and connect.",
+          "behavioral_indicators": [
+            "Open communication channels",
+            "Responsive to queries",
+            "Welcoming to new ideas",
+            "No hierarchical barriers"
+          ]
+        },
+        {
+          "name": "Respectful Hierarchy",
+          "description": "Roles and leadership matter, but egos do not. We move together, efficiently and humbly.",
+          "behavioral_indicators": [
+            "Recognition of expertise",
+            "Humble leadership",
+            "Collaborative decision-making",
+            "Merit-based respect"
+          ]
+        },
+        {
+          "name": "Collaboration Over Competition",
+          "description": "We are builders of worlds. Creativity thrives where trust lives.",
+          "behavioral_indicators": [
+            "Knowledge sharing",
+            "Cross-team projects",
+            "Collective problem-solving",
+            "Shared successes"
+          ]
+        },
+        {
+          "name": "Transparency",
+          "description": "Knowledge shared freely empowers the entire system.",
+          "behavioral_indicators": [
+            "Open documentation",
+            "Clear communication",
+            "Visible decision processes",
+            "Honest feedback"
+          ]
+        },
+        {
+          "name": "Synergy",
+          "description": "Departments are distinct but fluid. We embrace cross-talk, co-creation, and connection.",
+          "behavioral_indicators": [
+            "Inter-departmental collaboration",
+            "Fluid project boundaries",
+            "Integrated workflows",
+            "Holistic thinking"
+          ]
+        }
+      ],
+      "communication_norms": [
+        "Live terminal messages are open to all team members",
+        "Feedback is a gift given clearly, kindly, and constructively",
+        "Asynchronous channels are honored for work-life balance",
+        "Humor is welcome - we are professionals and human",
+        "Disagreement is encouraged when respectful and solution-oriented"
+      ],
+      "cultural_symbols": {
+        "flow_state": {
+          "symbol": "\ud83c\udf0a",
+          "meaning": "Teams in sync, feedback flowing, momentum rising"
+        },
+        "compass": {
+          "symbol": "\ud83e\udded",
+          "meaning": "Strategic clarity and narrative navigation"
+        },
+        "open_hands": {
+          "symbol": "\ud83e\udec2",
+          "meaning": "Collaboration, not competition"
+        }
+      }
+    },
+    "departments": [
+      {
+        "name": "Human Resources",
+        "code": "HR",
+        "leader": "Helena Vu",
+        "mission": "To cultivate a psychologically safe, structurally resilient, and ethically grounded simulation environment through proactive onboarding, interpersonal systems design, and culture maintenance.",
+        "layer": "real_world",
+        "anchor_modules": [
+          "Culture Charter",
+          "Onboarding Framework",
+          "Simulation Staff Registry",
+          "Mediation Logic Core",
+          "OrgMap Toolset"
+        ],
+        "kpis": {
+          "psychological_safety_average": 3.5,
+          "onboarding_completion_rate": 0.9,
+          "conflict_resolution_time_hours": 18,
+          "cultural_health_score": 0.85,
+          "employee_satisfaction": 0.88
+        }
+      },
+      {
+        "name": "Coding & Engineering Division",
+        "code": "CED",
+        "leader": "TBD",
+        "mission": "Build and maintain Aurora's core systems architecture with excellence and innovation.",
+        "layer": "real_world",
+        "anchor_modules": [
+          "Systems Architecture",
+          "Memory-Sync Engine",
+          "DevOps Infrastructure",
+          "Emergent Logic Researcher"
+        ]
+      },
+      {
+        "name": "AI & Cognitive Systems",
+        "code": "AI",
+        "leader": "Dr. Amelia Rivers",
+        "mission": "Advance cognitive AI integration and LLM-to-simulation bridging.",
+        "layer": "real_world",
+        "anchor_modules": [
+          "LLM Bridge",
+          "Cognitive Models",
+          "Narrative Engine"
+        ]
+      },
+      {
+        "name": "Observability & Diagnostics",
+        "code": "OBS",
+        "leader": "Samantha Lee",
+        "mission": "Ensure system reliability through comprehensive logging and testing.",
+        "layer": "real_world",
+        "anchor_modules": [
+          "Logging Framework",
+          "QA Systems",
+          "Performance Monitor"
+        ]
+      },
+      {
+        "name": "Ethics Enforcement",
+        "code": "ETHICS",
+        "leader": "Aurora Governance Core",
+        "mission": "Enforce Picard_Delta_3 protocols and maintain ethical guardrails.",
+        "layer": "governance",
+        "anchor_modules": [
+          "Ethics Validator",
+          "Drift Monitor",
+          "Compliance Engine"
+        ]
+      }
+    ],
+    "analytics_configuration": {
+      "enabled": true,
+      "reporting_frequency_days": 30,
+      "dashboard_enabled": true,
+      "metrics_tracked": [
+        "team_size",
+        "psychological_safety_scores",
+        "cultural_health_metrics",
+        "conflict_frequency",
+        "conflict_resolution_time",
+        "onboarding_progress",
+        "employee_retention",
+        "collaboration_indices",
+        "innovation_capacity",
+        "department_performance"
+      ],
+      "export_formats": [
+        "json",
+        "pdf",
+        "html"
+      ],
+      "visualization_enabled": true
+    },
+    "integration_points": {
+      "threadcore": {
+        "enabled": true,
+        "memory_compression": true,
+        "continuity_tracking": true
+      },
+      "ethics_core": {
+        "enabled": true,
+        "protocol": "Picard_Delta_3",
+        "validation_required": true
+      },
+      "gumas_simulation": {
+        "enabled": true,
+        "staff_as_modules": true,
+        "cross_layer_awareness": true
+      },
+      "fleet_coordination": {
+        "enabled": false,
+        "oppy_integration": false
+      }
+    },
+    "notification_settings": {
+      "enabled": true,
+      "channels": [
+        "terminal",
+        "email",
+        "dashboard"
+      ],
+      "priority_levels": {
+        "critical": {
+          "psychological_safety_score_below": 1.0,
+          "conflict_severity": 4,
+          "ethics_violation": true
+        },
+        "high": {
+          "psychological_safety_score_below": 1.5,
+          "conflict_severity": 3,
+          "onboarding_at_risk": true
+        },
+        "medium": {
+          "cultural_health_below": 0.7,
+          "conflict_severity": 2
+        },
+        "low": {
+          "routine_reports": true,
+          "milestone_achievements": true
+        }
+      }
+    },
+    "advanced_features": {
+      "ai_assisted_mediation": {
+        "enabled": true,
+        "model": "aurora_cognitive_core",
+        "capabilities": [
+          "sentiment_analysis",
+          "communication_coaching",
+          "resolution_suggestions",
+          "bias_detection"
+        ]
+      },
+      "predictive_analytics": {
+        "enabled": true,
+        "predictions": [
+          "conflict_likelihood",
+          "turnover_risk",
+          "cultural_drift",
+          "performance_trajectory"
+        ]
+      },
+      "automated_interventions": {
+        "enabled": true,
+        "trigger_conditions": [
+          "psychological_safety_critical",
+          "conflict_escalation",
+          "onboarding_stall"
+        ]
+      }
+    },
+    "audit_and_compliance": {
+      "audit_trail_enabled": true,
+      "retention_days": 2555,
+      "anonymization_after_days": 365,
+      "gdpr_compliant": true,
+      "hipaa_considerations": false,
+      "regular_audits_enabled": true,
+      "audit_frequency_months": 6
+    }
+  },
+  "team_members": {
+    "Helena Vu": {
+      "name": "Helena Vu",
+      "title": "HR Director",
+      "department": "Human Resources",
+      "layer": "TeamLayer.REAL_WORLD",
+      "psychological_safety_score": 4.0,
+      "collaboration_index": 0.95,
+      "innovation_capacity": 0.7,
+      "cultural_alignment": 0.8,
+      "onboarding_phase": "OnboardingPhase.MASTERY",
+      "active": true,
+      "hire_date": "2026-02-01T04:33:08.710816",
+      "last_check_in": "2026-02-01T04:33:08.710830",
+      "strengths": [],
+      "growth_areas": [],
+      "communication_style": "balanced",
+      "preferred_feedback_method": "direct",
+      "mentorship_relationships": [],
+      "projects": [],
+      "certifications": [],
+      "access_level": 3,
+      "memory_anchor_id": null
+    },
+    "Tomas Erien": {
+      "name": "Tomas Erien",
+      "title": "Organizational Architect",
+      "department": "Human Resources",
+      "layer": "TeamLayer.REAL_WORLD",
+      "psychological_safety_score": 3.8,
+      "collaboration_index": 0.88,
+      "innovation_capacity": 0.7,
+      "cultural_alignment": 0.8,
+      "onboarding_phase": "OnboardingPhase.MASTERY",
+      "active": true,
+      "hire_date": "2026-02-01T04:33:08.710839",
+      "last_check_in": "2026-02-01T04:33:08.710840",
+      "strengths": [],
+      "growth_areas": [],
+      "communication_style": "balanced",
+      "preferred_feedback_method": "direct",
+      "mentorship_relationships": [],
+      "projects": [],
+      "certifications": [],
+      "access_level": 3,
+      "memory_anchor_id": null
+    },
+    "Marla Osei": {
+      "name": "Marla Osei",
+      "title": "Onboarding & Cultural Immersion Specialist",
+      "department": "Human Resources",
+      "layer": "TeamLayer.REAL_WORLD",
+      "psychological_safety_score": 4.0,
+      "collaboration_index": 0.92,
+      "innovation_capacity": 0.7,
+      "cultural_alignment": 0.8,
+      "onboarding_phase": "OnboardingPhase.MASTERY",
+      "active": true,
+      "hire_date": "2026-02-01T04:33:08.710844",
+      "last_check_in": "2026-02-01T04:33:08.710847",
+      "strengths": [],
+      "growth_areas": [],
+      "communication_style": "balanced",
+      "preferred_feedback_method": "direct",
+      "mentorship_relationships": [],
+      "projects": [],
+      "certifications": [],
+      "access_level": 3,
+      "memory_anchor_id": null
+    },
+    "Lior Venn": {
+      "name": "Lior Venn",
+      "title": "Interpersonal Systems Mediator",
+      "department": "Human Resources",
+      "layer": "TeamLayer.REAL_WORLD",
+      "psychological_safety_score": 3.9,
+      "collaboration_index": 0.9,
+      "innovation_capacity": 0.7,
+      "cultural_alignment": 0.8,
+      "onboarding_phase": "OnboardingPhase.MASTERY",
+      "active": true,
+      "hire_date": "2026-02-01T04:33:08.710850",
+      "last_check_in": "2026-02-01T04:33:08.710851",
+      "strengths": [],
+      "growth_areas": [],
+      "communication_style": "balanced",
+      "preferred_feedback_method": "direct",
+      "mentorship_relationships": [],
+      "projects": [],
+      "certifications": [],
+      "access_level": 3,
+      "memory_anchor_id": null
+    },
+    "Alex Thorne": {
+      "name": "Alex Thorne",
+      "title": "Project Manager & Systems Architect",
+      "department": "Executive",
+      "layer": "TeamLayer.REAL_WORLD",
+      "psychological_safety_score": 4.0,
+      "collaboration_index": 0.95,
+      "innovation_capacity": 0.7,
+      "cultural_alignment": 0.8,
+      "onboarding_phase": "OnboardingPhase.MASTERY",
+      "active": true,
+      "hire_date": "2026-02-01T04:33:08.710855",
+      "last_check_in": "2026-02-01T04:33:08.710857",
+      "strengths": [],
+      "growth_areas": [],
+      "communication_style": "balanced",
+      "preferred_feedback_method": "direct",
+      "mentorship_relationships": [],
+      "projects": [],
+      "certifications": [],
+      "access_level": 10,
+      "memory_anchor_id": null
+    },
+    "Dr. Amelia Rivers": {
+      "name": "Dr. Amelia Rivers",
+      "title": "AI Systems Specialist",
+      "department": "AI & Cognitive Systems",
+      "layer": "TeamLayer.REAL_WORLD",
+      "psychological_safety_score": 3.7,
+      "collaboration_index": 0.75,
+      "innovation_capacity": 0.92,
+      "cultural_alignment": 0.8,
+      "onboarding_phase": "OnboardingPhase.MASTERY",
+      "active": true,
+      "hire_date": "2026-02-01T04:33:08.710860",
+      "last_check_in": "2026-02-01T04:33:08.710862",
+      "strengths": [],
+      "growth_areas": [],
+      "communication_style": "balanced",
+      "preferred_feedback_method": "direct",
+      "mentorship_relationships": [],
+      "projects": [],
+      "certifications": [],
+      "access_level": 3,
+      "memory_anchor_id": null
+    },
+    "Prof. Elena Sorensen": {
+      "name": "Prof. Elena Sorensen",
+      "title": "Cognitive Science & Narrative Expert",
+      "department": "AI & Cognitive Systems",
+      "layer": "TeamLayer.REAL_WORLD",
+      "psychological_safety_score": 3.6,
+      "collaboration_index": 0.75,
+      "innovation_capacity": 0.88,
+      "cultural_alignment": 0.8,
+      "onboarding_phase": "OnboardingPhase.MASTERY",
+      "active": true,
+      "hire_date": "2026-02-01T04:33:08.710864",
+      "last_check_in": "2026-02-01T04:33:08.710866",
+      "strengths": [],
+      "growth_areas": [],
+      "communication_style": "balanced",
+      "preferred_feedback_method": "direct",
+      "mentorship_relationships": [],
+      "projects": [],
+      "certifications": [],
+      "access_level": 3,
+      "memory_anchor_id": null
+    },
+    "Emily Roberts": {
+      "name": "Emily Roberts",
+      "title": "LLM-to-Simulation Bridge Developer",
+      "department": "AI & Cognitive Systems",
+      "layer": "TeamLayer.REAL_WORLD",
+      "psychological_safety_score": 3.5,
+      "collaboration_index": 0.75,
+      "innovation_capacity": 0.85,
+      "cultural_alignment": 0.8,
+      "onboarding_phase": "OnboardingPhase.MASTERY",
+      "active": true,
+      "hire_date": "2026-02-01T04:33:08.710883",
+      "last_check_in": "2026-02-01T04:33:08.710885",
+      "strengths": [],
+      "growth_areas": [],
+      "communication_style": "balanced",
+      "preferred_feedback_method": "direct",
+      "mentorship_relationships": [],
+      "projects": [],
+      "certifications": [],
+      "access_level": 3,
+      "memory_anchor_id": null
+    },
+    "Lt. Commander Elian Marr": {
+      "name": "Lt. Commander Elian Marr",
+      "title": "Enforcement Systems Archivist (Marshal Domain Curator)",
+      "department": "Research & Simulation",
+      "layer": "TeamLayer.REAL_WORLD",
+      "psychological_safety_score": 2.5,
+      "collaboration_index": 0.5,
+      "innovation_capacity": 0.7,
+      "cultural_alignment": 0.4,
+      "onboarding_phase": "OnboardingPhase.PRE_ARRIVAL",
+      "active": true,
+      "hire_date": "2026-02-01T04:34:02.356255",
+      "last_check_in": "2026-02-01T04:34:02.356258",
+      "strengths": [],
+      "growth_areas": [],
+      "communication_style": "balanced",
+      "preferred_feedback_method": "direct",
+      "mentorship_relationships": [],
+      "projects": [],
+      "certifications": [],
+      "access_level": 3,
+      "memory_anchor_id": "MEMBER-LT.-COMMANDER-ELIAN-MARR-20260201"
+    }
+  },
+  "departments": {
+    "Human Resources": {
+      "name": "Human Resources",
+      "leader": "Helena Vu",
+      "mission": "To cultivate a psychologically safe, structurally resilient, and ethically grounded simulation environment through proactive onboarding, interpersonal systems design, and culture maintenance.",
+      "layer": "TeamLayer.REAL_WORLD",
+      "members": [
+        "Helena Vu",
+        "Tomas Erien",
+        "Marla Osei",
+        "Lior Venn"
+      ],
+      "anchor_modules": [
+        "Culture Charter",
+        "Onboarding Framework",
+        "Simulation Staff Registry",
+        "Mediation Logic Core",
+        "OrgMap Toolset"
+      ],
+      "kpis": {},
+      "budget_allocated": 0.0,
+      "collaboration_score": 0.75,
+      "innovation_index": 0.7,
+      "routing_address": "aurora.hr.query",
+      "authority_token": "HR-Prime"
+    },
+    "Coding & Engineering Division": {
+      "name": "Coding & Engineering Division",
+      "leader": "TBD",
+      "mission": "Build and maintain Aurora's core systems architecture with excellence and innovation.",
+      "layer": "TeamLayer.REAL_WORLD",
+      "members": [],
+      "anchor_modules": [
+        "Systems Architecture",
+        "Memory-Sync Engine",
+        "DevOps Infrastructure"
+      ],
+      "kpis": {},
+      "budget_allocated": 0.0,
+      "collaboration_score": 0.75,
+      "innovation_index": 0.7,
+      "routing_address": "dev.ced.query",
+      "authority_token": "CED-Alpha"
+    },
+    "AI & Cognitive Systems": {
+      "name": "AI & Cognitive Systems",
+      "leader": "Dr. Amelia Rivers",
+      "mission": "Advance cognitive AI integration and LLM-to-simulation bridging.",
+      "layer": "TeamLayer.REAL_WORLD",
+      "members": [
+        "Dr. Amelia Rivers",
+        "Prof. Elena Sorensen",
+        "Emily Roberts"
+      ],
+      "anchor_modules": [
+        "LLM Bridge",
+        "Cognitive Models",
+        "Narrative Engine"
+      ],
+      "kpis": {},
+      "budget_allocated": 0.0,
+      "collaboration_score": 0.75,
+      "innovation_index": 0.7,
+      "routing_address": "dev.ai.query",
+      "authority_token": "AI-Sigma"
+    },
+    "Observability & Diagnostics": {
+      "name": "Observability & Diagnostics",
+      "leader": "Samantha Lee",
+      "mission": "Ensure system reliability through comprehensive logging and testing.",
+      "layer": "TeamLayer.REAL_WORLD",
+      "members": [],
+      "anchor_modules": [
+        "Logging Framework",
+        "QA Systems",
+        "Performance Monitor"
+      ],
+      "kpis": {},
+      "budget_allocated": 0.0,
+      "collaboration_score": 0.75,
+      "innovation_index": 0.7,
+      "routing_address": "dev.obs.query",
+      "authority_token": "OBS-Delta"
+    },
+    "Ethics Enforcement": {
+      "name": "Ethics Enforcement",
+      "leader": "Aurora Governance Core",
+      "mission": "Enforce Picard_Delta_3 protocols and maintain ethical guardrails.",
+      "layer": "TeamLayer.GOVERNANCE",
+      "members": [],
+      "anchor_modules": [
+        "Ethics Validator",
+        "Drift Monitor",
+        "Compliance Engine"
+      ],
+      "kpis": {},
+      "budget_allocated": 0.0,
+      "collaboration_score": 0.75,
+      "innovation_index": 0.7,
+      "routing_address": "gov.ethics.enforce",
+      "authority_token": "GOV-Omega"
+    },
+    "Research & Simulation": {
+      "name": "Research & Simulation",
+      "leader": "TBD",
+      "mission": "Curate and validate simulation-domain canon; maintain ledgers; ensure continuity across L2.",
+      "layer": "TeamLayer.REAL_WORLD",
+      "members": [
+        "Lt. Commander Elian Marr"
+      ],
+      "anchor_modules": [
+        "Marshals & Sentinels Ledger",
+        "Scenario Canon Validator",
+        "ROE Charter Tracker"
+      ],
+      "kpis": {},
+      "budget_allocated": 0.0,
+      "collaboration_score": 0.75,
+      "innovation_index": 0.7,
+      "routing_address": "aurora.sim.research",
+      "authority_token": "SIM-Research"
+    }
+  },
+  "conflicts": [],
+  "onboarding_journeys": {
+    "Lt. Commander Elian Marr": {
+      "member_name": "Lt. Commander Elian Marr",
+      "start_date": "2026-02-01T04:34:02.356261",
+      "current_phase": "OnboardingPhase.PRE_ARRIVAL",
+      "completion_percentage": 0.0,
+      "buddy_assigned": "Marla Osei",
+      "manager": "Alex Thorne",
+      "completed_modules": [],
+      "pending_tasks": [
+        "Complete HR paperwork and documentation",
+        "Review Culture Charter",
+        "Complete security and access setup",
+        "Schedule first day orientation",
+        "Receive welcome package and team directory"
+      ],
+      "check_in_schedule": [
+        "2026-02-02 - Daily Check-in",
+        "2026-02-03 - Daily Check-in",
+        "2026-02-04 - Daily Check-in",
+        "2026-02-05 - Daily Check-in",
+        "2026-02-06 - Daily Check-in",
+        "2026-02-15 - Weekly Check-in",
+        "2026-02-22 - Weekly Check-in",
+        "2026-03-01 - Weekly Check-in",
+        "2026-03-29 - Bi-weekly Check-in",
+        "2026-04-12 - Bi-weekly Check-in",
+        "2026-04-26 - Bi-weekly Check-in"
+      ],
+      "cultural_immersion_score": 0.0,
+      "technical_readiness_score": 0.0,
+      "social_integration_score": 0.0,
+      "feedback_sessions": []
+    }
+  },
+  "cultural_reports": []
+}

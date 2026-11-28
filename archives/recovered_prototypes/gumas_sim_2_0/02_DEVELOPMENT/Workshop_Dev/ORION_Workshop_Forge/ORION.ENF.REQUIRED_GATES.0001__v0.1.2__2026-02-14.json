@@ -1,0 +1,84 @@
+{
+  "anchor_seed": "EOS_SEED_ORION",
+  "bundle_hints": [
+    "ORION_CORE__WorkshopAndForgeModule__v1.2.3__2026-02-14__STRUCTURED_ARCHIVE.zip",
+    "ORION_CORE__WorkshopAndForgeModule__v1.2.1__2026-02-14__STRUCTURED_ARCHIVE.zip",
+    "ORION_CORE__WorkshopAndForgeModule__v1.2.2__2026-02-14__STRUCTURED_ARCHIVE.zip",
+    "ORION_CORE__WorkshopAndForgeModule__v1.2.1__2026-02-14__STRUCTURED_ARCHIVE (1).zip"
+  ],
+  "docid": "ORION.ENF.REQUIRED_GATES.0001",
+  "doctype": "enforcement_lock",
+  "ethics_protocol": "Picard_Delta_3",
+  "lastupdated": "2026-02-14",
+  "policy": {
+    "hard_fail_on_hash_mismatch": true,
+    "hard_fail_on_missing": true,
+    "how_to_resolve": "Compute SHA-256 over ZIP member bytes directly (no unzip needed). Match against approved_hashes.",
+    "where_to_place": "Project root alongside Front Door NAV, or library/L3_governance/enforcement/ if your loader reads inside bundles."
+  },
+  "required_gates": [
+    {
+      "artifacts": [
+        {
+          "approved_hashes_sha256": [
+            "4073f4a00a4211c24b664e0a277eaefce98eeeb239a9dd79e7741a11fed6ff08"
+          ],
+          "type": "rules_json",
+          "zip_member": "library/L3_governance/rules/ORION.L3.NARRSTYLE.CTL.0001__v0.2.2__2026-02-14.rules.json"
+        },
+        {
+          "approved_hashes_sha256": [
+            "1002477943a6ab9bb1172e0672b739be93259ff176280cfb8465ac88e6bf3f83"
+          ],
+          "type": "module_md",
+          "zip_member": "library/L3_governance/modules/ORION.L3.NARRSTYLE.CTL.0001__v0.2.2__2026-02-14.md"
+        }
+      ],
+      "docid": "ORION.L3.NARRSTYLE.CTL.0001",
+      "mandatory_hook": "POST_DRAFT_PRE_DISPLAY",
+      "must_run": true,
+      "name": "Cadence & Tone Linter (CTL)",
+      "version": "0.2.2"
+    },
+    {
+      "artifacts": [
+        {
+          "approved_hashes_sha256": [
+            "8b134207db6ae17d406dd4640dadf59a6d1d1fc0fb88d0eb7490167c6454b2ed"
+          ],
+          "type": "protocol_md",
+          "zip_member": "library/L3_governance/protocols/ORION.L3.WORKSHOPGATES.0001__v1.0.1__2026-02-13.md"
+        }
+      ],
+      "docid": "ORION.L3.WORKSHOPGATES.0001",
+      "mandatory_hook": "RUN_CLASS_RESOLUTION",
+      "must_run": true,
+      "name": "Workshop + Forge Run Gates",
+      "version": "1.0.1"
+    },
+    {
+      "artifacts": [
+        {
+          "approved_hashes_sha256": [
+            "e77fe6851f7f564d6b65354f8454108f204381fa5a008ffb8f19844ab33dde1a"
+          ],
+          "type": "rules_json",
+          "zip_member": "library/L3_governance/rules/ORION.L3.EVIDENCE.GATE.0001__v0.1.0__2026-02-14.rules.json"
+        },
+        {
+          "approved_hashes_sha256": [
+            "5b2ee1d97ded2c6da29d228bf4bff27a2607b796862d2dc9ba506140b5b51dc7"
+          ],
+          "type": "module_md",
+          "zip_member": "library/L3_governance/modules/ORION.L3.EVIDENCE.GATE.0001__v0.1.0__2026-02-14.md"
+        }
+      ],
+      "docid": "ORION.L3.EVIDENCE.GATE.0001",
+      "mandatory_hook": "POST_DRAFT_PRE_DISPLAY",
+      "must_run": true,
+      "name": "Evidence Gate (EG)",
+      "version": "0.1.0"
+    }
+  ],
+  "version": "0.1.2"
+}

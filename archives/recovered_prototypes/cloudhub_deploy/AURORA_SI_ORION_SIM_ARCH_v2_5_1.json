@@ -1,0 +1,136 @@
+{
+  "capsule_id": "AURORA_SI_ORION_SIM_ARCH_v2_5_1",
+  "created_utc": "2025-08-19T12:00:00+00:00",
+  "protocol_ref": "AURORA.SelectiveIntegration.v2.5",
+  "source": {
+    "name": "ORION Simulation & THERMAX bundle",
+    "type": "zip",
+    "uri": "file:///mnt/data/ORION_Simulation_Architecture-1.zip;+file:///mnt/data/THERMAX_CO_RATIFICATION_SUBMISSION_001.zip",
+    "hash": "TBD"
+  },
+  "extracted_modules": [
+    {
+      "id": "ethics_layer_js",
+      "category": "hook",
+      "path": "/mnt/data/ethics_layer.js",
+      "integration_path": "/l3/ethics/picard_delta_3/ethics_layer.js",
+      "redundancy_flag": 0,
+      "telemetry": [
+        "ethics_receipts_rate_pct"
+      ],
+      "notes": "Implements Picard_Delta_3 enforcement and receipt logging."
+    },
+    {
+      "id": "command_node_js",
+      "category": "scaffold",
+      "path": "/mnt/data/command_node.js",
+      "integration_path": "/l3/threadcore/command_node.js",
+      "redundancy_flag": 0,
+      "telemetry": [
+        "agent_invocations_per_tick",
+        "anchor_ping_latency_ms"
+      ],
+      "notes": "THREADCORE command routing; wire to HALO anchor pings."
+    },
+    {
+      "id": "halo_anchor_json",
+      "category": "utility",
+      "path": "/mnt/data/halo-anchor.json",
+      "integration_path": "/l1/anchors/halo-anchor.json",
+      "redundancy_flag": 0,
+      "telemetry": [
+        "anchor_ping_p95_ms"
+      ],
+      "notes": "Anchor seed EOS_SEED_ORION; used by HALO continuity."
+    },
+    {
+      "id": "canon_card_v25",
+      "category": "scaffold",
+      "path": "/mnt/data/aurora_v25_canon_card.json",
+      "integration_path": "/l1/canon/aurora_v25_canon_card.json",
+      "redundancy_flag": 0,
+      "telemetry": [
+        "narrative_bleed_incidents"
+      ],
+      "notes": "Defines guardrails and ops doctrine for v2.5."
+    },
+    {
+      "id": "boundary_hardening_plan_v2_5",
+      "category": "scaffold",
+      "path": "/mnt/data/IMP_PLAN_L1_L2_L3_BOUNDARY_HARDENING_v2.5 (1).json",
+      "integration_path": "/ops/plans/boundary_hardening_v2_5.json",
+      "redundancy_flag": 0,
+      "telemetry": [
+        "drift_early_warnings",
+        "ethics_receipts_count"
+      ],
+      "notes": "Phase gates; semantic firewall; predictive drift model."
+    },
+    {
+      "id": "orion_character_integration_v1",
+      "category": "hook",
+      "path": "/mnt/data/ORION_CHARACTER_INTEGRATION_v1.json",
+      "integration_path": "/l1/characters/hooks.json",
+      "redundancy_flag": 0,
+      "telemetry": [
+        "schema_branches",
+        "merge_success"
+      ],
+      "notes": "Opt\u2011in character hooks for engines HDE++, RAL, WGE, TEV2_OPPY, ACE."
+    }
+  ],
+  "triage": [
+    {
+      "module_id": "ethics_layer_js",
+      "specialist": "Naomi",
+      "decision": "include",
+      "risk_notes": "Verify Thermax provenance on all writes.",
+      "backout_plan": "Switch to ethics receipts stub + freeze"
+    },
+    {
+      "module_id": "command_node_js",
+      "specialist": "Archy",
+      "decision": "include",
+      "risk_notes": "Ensure delta_lock==0.000 before routing changes.",
+      "backout_plan": "Repoint to previous command router and roll HALO snapshot"
+    },
+    {
+      "module_id": "halo_anchor_json",
+      "specialist": "Tobias",
+      "decision": "include",
+      "risk_notes": "Anchor collision check at import.",
+      "backout_plan": "Rebind to last-good anchor bundle"
+    },
+    {
+      "module_id": "canon_card_v25",
+      "specialist": "Alex",
+      "decision": "include",
+      "risk_notes": "Crew comms prepared for posture changes.",
+      "backout_plan": "Revert to v2.4 canon card"
+    },
+    {
+      "module_id": "boundary_hardening_plan_v2_5",
+      "specialist": "Aurora",
+      "decision": "include",
+      "risk_notes": "Gate strictness may throttle L2 throughput.",
+      "backout_plan": "Pause Phase 2+ and keep Phase 0-1 only"
+    },
+    {
+      "module_id": "orion_character_integration_v1",
+      "specialist": "Liora",
+      "decision": "backup_only",
+      "risk_notes": "Enable per-character after postures trained.",
+      "backout_plan": "Disable hooks via UI; keep mirror for audit."
+    }
+  ],
+  "approvals": {
+    "alex": "approved",
+    "aurora": "prepared",
+    "pilot": "not_required"
+  },
+  "canonization": {
+    "merge_uri": "mesh://aurora/canon/v2.5.1",
+    "rollback_capsule_id": "HALO_SNAPSHOT_2025-08-19T12:00:00Z",
+    "meta_retro_ref": "IMP_PLAN_L1_L2_L3_BOUNDARY_HARDENING_v2.5"
+  }
+}

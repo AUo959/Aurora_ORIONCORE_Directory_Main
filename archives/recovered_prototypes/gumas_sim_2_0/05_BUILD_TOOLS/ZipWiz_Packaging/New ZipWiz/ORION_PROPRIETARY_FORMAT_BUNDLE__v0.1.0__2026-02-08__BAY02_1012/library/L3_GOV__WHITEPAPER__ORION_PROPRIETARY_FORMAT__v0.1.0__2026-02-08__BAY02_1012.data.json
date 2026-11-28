@@ -1,0 +1,76 @@
+{
+  "doc": {
+    "docid": "ORION.L3.GOV.FORMAT.WHITEPAPER.0001",
+    "title": "ORION / GUMAS Proprietary Project Format",
+    "version": "0.1.0",
+    "layer": "L3",
+    "domain": "governance",
+    "canon_status": "draft",
+    "authority_tier": "secondary",
+    "precedence": 860,
+    "conflict_policy": "override",
+    "created_at": "2026-02-08",
+    "updated_at": "2026-02-08"
+  },
+  "invariants": {
+    "anchor_seed": "EOS_SEED_ORION",
+    "ethics_protocol": "Picard_Delta_3"
+  },
+  "classification": {
+    "system": "ORION-DDC",
+    "code": "L3.GOV.FORMAT.WHITEPAPER",
+    "facets": {
+      "layer": "L3",
+      "domain": "governance",
+      "doctype": "whitepaper",
+      "audience": "human",
+      "authority": "secondary"
+    }
+  },
+  "relationships": [],
+  "payload": {
+    "design_goals": [
+      "Deterministic ingestion (machine truth in validated JSON)",
+      "Auditability (no silent merges; provenance required)",
+      "Layer safety (prevent L2/L3 bleed into L1 literal history)",
+      "Progressive disclosure (index-first retrieval)",
+      "Stable identity (docid + version + typed relationships)"
+    ],
+    "canon_states": [
+      "STAGING",
+      "CANON_PROMOTE",
+      "CANON"
+    ],
+    "paired_bundle_standard": {
+      "md_role": "human wrapper",
+      "data_json_role": "authoritative ingest payload",
+      "schema_json_role": "validation contract"
+    },
+    "envelope_required_fields": [
+      "docid",
+      "title",
+      "version",
+      "layer",
+      "domain",
+      "authority_tier",
+      "precedence",
+      "conflict_policy",
+      "invariants.anchor_seed",
+      "invariants.ethics_protocol",
+      "classification",
+      "relationships",
+      "payload"
+    ],
+    "invariants": {
+      "anchor_seed": "EOS_SEED_ORION",
+      "ethics_protocol_default": "Picard_Delta_3"
+    },
+    "packaging": {
+      "archive_first": true,
+      "zip_must_include": [
+        "00_README_INDEX.md",
+        "bundle.manifest.json"
+      ]
+    }
+  }
+}

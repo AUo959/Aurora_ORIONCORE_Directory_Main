@@ -1,0 +1,60 @@
+{
+  "docid": "ORION.ENF.HOOKMAP.0001",
+  "doctype": "hookmap",
+  "hooks": [
+    {
+      "actions": [
+        {
+          "action": "resolve_run_class_from_staged_inputs",
+          "gate_docid": "ORION.L3.WORKSHOPGATES.0001"
+        },
+        {
+          "action": "emit_phase_header_before_output",
+          "gate_docid": "ORION.L3.WORKSHOPGATES.0001"
+        }
+      ],
+      "fail_mode": "HARD_FAIL",
+      "hook_id": "RUN_CLASS_RESOLUTION",
+      "required": true,
+      "when": "before_any_output_generation"
+    },
+    {
+      "actions": [
+        {
+          "action": "lint_and_rewrite_if_needed",
+          "gate_docid": "ORION.L3.NARRSTYLE.CTL.0001"
+        },
+        {
+          "action": "log_rewrite_fail_escalate_with_hashes",
+          "gate_docid": "ORION.L3.NARRSTYLE.CTL.0001"
+        },
+        {
+          "action": "validate_evidence_discipline_and_rewrite_if_needed",
+          "gate_docid": "ORION.L3.EVIDENCE.GATE.0001"
+        }
+      ],
+      "fail_mode": "HARD_FAIL",
+      "hook_id": "POST_DRAFT_PRE_DISPLAY",
+      "required": true,
+      "when": "after_draft_generation_before_display_save_or_promote"
+    },
+    {
+      "actions": [
+        {
+          "action": "block_ship_if_release_linter_missing",
+          "gate_docid": "ORION.L3.WORKSHOPGATES.0001"
+        },
+        {
+          "action": "require_receipts_run_lock_build_receipt_audit_spine",
+          "gate_docid": "ORION.L3.WORKSHOPGATES.0001"
+        }
+      ],
+      "fail_mode": "HARD_FAIL",
+      "hook_id": "PRE_SHIP_PACKAGING",
+      "required": true,
+      "when": "before_packaging_structured_zip_or_publishing_outputs"
+    }
+  ],
+  "lastupdated": "2026-02-14",
+  "version": "0.1.2"
+}

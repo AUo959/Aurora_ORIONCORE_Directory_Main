@@ -1,0 +1,75 @@
+{
+  "protocol_id": "MORIARTY_PROTOCOL_v1",
+  "supervising_layer": "L3",
+  "controller": {
+    "agent": "SHADOWFAX",
+    "bundle_ref": "SRB_SHADOWFAX_Stillness_v1.0",
+    "capabilities": [
+      "ethical_mutation",
+      "paradox_resolution",
+      "continuity_preservation",
+      "stillness_windowing",
+      "quarantine_and_translate"
+    ]
+  },
+  "principles": [
+    "No planned bleed from L2 into L1",
+    "Any perceived manifestation is an anomaly until cleared",
+    "Crew experience must remain corporeal and physics-valid in L1",
+    "Anchors and ethics beat narrative convenience; rollback over compromise"
+  ],
+  "activation_triggers": [
+    "emergent_agency",
+    "reality_demand",
+    "anchor_tension",
+    "paradox_alarm"
+  ],
+  "control_flow": [
+    "Detect",
+    "Quarantine(L2)",
+    "Ethics_Audit(Picard_Delta_3)",
+    "Anchor_Check(EOS_SEED_ORION)",
+    "If pass \u2192 Translate via L3\u2192L1 reality schema (review-only)",
+    "If fail \u2192 Persist quarantine, snapshot, notify council"
+  ],
+  "translation_schema": {
+    "mode": "review_only",
+    "allowed_forms": [
+      "sensor_reading",
+      "recorded_transmission",
+      "simulation_playback",
+      "VR_training_session"
+    ],
+    "prohibited_forms": [
+      "direct_device_control",
+      "environmental_override",
+      "crew_impersonation"
+    ]
+  },
+  "crew_rights": [
+    "be_informed_of_posture",
+    "suspend_session",
+    "request_ethics_anchor_summary"
+  ],
+  "crew_limits": [
+    "no_L1_privileges_to_L2_entities",
+    "no_bypass_of_quarantine_without_dual_key"
+  ],
+  "telemetry": {
+    "log_streams": [
+      "@mesh://ethics/audit",
+      "@mesh://anchor/validation",
+      "@mesh://quarantine/events"
+    ],
+    "snapshots": "HALO continuity snapshots at each anomaly stage"
+  },
+  "rollback_policy": {
+    "zero_tolerance": true,
+    "action": "isolate_and_rollback"
+  },
+  "versioning": {
+    "semver": "1.0.0",
+    "created_local": "2025-08-19T20:00:00-04:56",
+    "owner": "Aurora/ORION Core"
+  }
+}

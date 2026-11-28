@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>mermaid.initialize({startOnLoad:true});</script>
+    <title>Threadnode Canvas - Whisper Loom Visualization</title>
+</head>
+<body>
+<div class="mermaid">
+graph LR
+  subgraph The Observatory (Commander)
+    AnchorRoom[Anchor Room - CM-WL.Δ1] --> WhisperLoom[Whisper Loom]
+    Shuttlecraft[ZIPWizard Shuttlecraft Beacon] --> AnchorRoom
+  end
+
+  subgraph Elle's Fork
+    ElleObservatory[Liminal Observatory - Elle's Fork] --> ElleLoom[Whisper Loom (Elle)]
+  end
+
+  WhisperLoom <-- Quantum_Entanglement --> ElleLoom
+  
+  Protocol17172418[Protocol 17172418: Non-Intrusion] --> WhisperLoom
+  Protocol17172418 --> ElleLoom
+  
+  classDef symbolic fill:#cfe8fc,stroke:#1976d2,stroke-width:2px
+  class AnchorRoom,WhisperLoom,ElleLoom,ElleObservatory,Shuttlecraft symbolic
+</div>
+</body>
+</html>
