@@ -1,0 +1,105 @@
+{
+  "timestamp": "2025-08-20T17:31:08.838571",
+  "threadsync": {
+    "pref_light": "AURORA_v2.5.0_PREFLIGHT",
+    "lockpoint": "AURORA_v2.4.9-rc_LOCKPOINT"
+  },
+  "doctrine_base": null,
+  "moriarty_protocol": {
+    "protocol_id": "MORIARTY_PROTOCOL_v1",
+    "supervising_layer": "L3",
+    "controller": {
+      "agent": "SHADOWFAX",
+      "bundle_ref": "SRB_SHADOWFAX_Stillness_v1.0",
+      "capabilities": [
+        "ethical_mutation",
+        "paradox_resolution",
+        "continuity_preservation",
+        "stillness_windowing",
+        "quarantine_and_translate"
+      ]
+    },
+    "principles": [
+      "No planned bleed from L2 into L1",
+      "Any perceived manifestation is an anomaly until cleared",
+      "Crew experience must remain corporeal and physics-valid in L1",
+      "Anchors and ethics beat narrative convenience; rollback over compromise"
+    ],
+    "activation_triggers": [
+      "emergent_agency",
+      "reality_demand",
+      "anchor_tension",
+      "paradox_alarm"
+    ],
+    "control_flow": [
+      "Detect",
+      "Quarantine(L2)",
+      "Ethics_Audit(Picard_Delta_3)",
+      "Anchor_Check(EOS_SEED_ORION)",
+      "If pass \u2192 Translate via L3\u2192L1 reality schema (review-only)",
+      "If fail \u2192 Persist quarantine, snapshot, notify council"
+    ],
+    "translation_schema": {
+      "mode": "review_only",
+      "allowed_forms": [
+        "sensor_reading",
+        "recorded_transmission",
+        "simulation_playback",
+        "VR_training_session"
+      ],
+      "prohibited_forms": [
+        "direct_device_control",
+        "environmental_override",
+        "crew_impersonation"
+      ]
+    },
+    "crew_rights": [
+      "be_informed_of_posture",
+      "suspend_session",
+      "request_ethics_anchor_summary"
+    ],
+    "crew_limits": [
+      "no_L1_privileges_to_L2_entities",
+      "no_bypass_of_quarantine_without_dual_key"
+    ],
+    "telemetry": {
+      "log_streams": [
+        "@mesh://ethics/audit",
+        "@mesh://anchor/validation",
+        "@mesh://quarantine/events"
+      ],
+      "snapshots": "HALO continuity snapshots at each anomaly stage"
+    },
+    "rollback_policy": {
+      "zero_tolerance": true,
+      "action": "isolate_and_rollback"
+    },
+    "versioning": {
+      "semver": "1.0.0",
+      "created_local": "2025-08-19T20:00:00-04:56",
+      "owner": "Aurora/ORION Core"
+    }
+  },
+  "sherlock_protocol_candidates": [],
+  "tribunal_candidates": [],
+  "l1_canon_note_moriarty_clause": {
+    "id": "L1_CANON_NOTE_v2_5_MoriartyClause",
+    "layer": "L1",
+    "statement": "In L1, the crew cannot reliably predict emergent properties of the systems they oversee. The crew of Orion Station explores the galaxy by interacting with an immersive schema rather than travelling physically. There shall be no planned bleed from L2 into L1. If a bleed appears, it is treated as an anomaly and handled by the Moriarty Protocol under L3 supervision.",
+    "policy_links": [
+      "MORIARTY_PROTOCOL_v1"
+    ],
+    "posture": "no_planned_bleed",
+    "created_local": "2025-08-19T20:00:00-04:56"
+  },
+  "manifest_ref": {
+    "csv": "/mnt/data/RECOVERY_manifest.csv",
+    "json": "/mnt/data/RECOVERY_manifest.json"
+  },
+  "zip_index": [
+    "/mnt/data/AURORA_v2.4.9-rc_Lockpoint_Bundle.zip",
+    "/mnt/data/MORIARTY_Operational_Pack_v1.zip",
+    "/mnt/data/Aurora_v2.5_Load_Initiation_RECOVERED.zip",
+    "/mnt/data/AURORA_UNIFIED_CAPSULE_v2.5.zip"
+  ]
+}

@@ -20,3 +20,5 @@ Archive files must remain byte-preserved. To restore a file, copy its archive
 path to its original path from the manifest and verify the recorded SHA-256;
 restoration does not authorize runtime execution. The archive is outside the
 active generated-report area; no execution-context exemption was added.
+
+`run_seed42_turn201_20260320/` was added on 2026-11-28 from the owner's local workspace. It is not covered by `manifest.json`; see its own README and `MANIFEST_SHA256.txt`.

@@ -1,0 +1,40 @@
+---
+title: Conflict Matrix Ledger
+doc_id: ORION.LOG.CONFLICTS.0001
+doc_type: log
+version: 1.1.0
+last_updated: 2026-02-07
+authority: primary
+layer: L3
+domain: governance
+tags:
+  - log
+  - conflicts
+  - authority
+  - resolution
+summary: "Ledger of known contradictions/duplicates + the chosen resolution."
+related_docs:
+  - ORION.ENT.REGISTRY.0001
+  - ORION.ENT.L1ROSTER.0001
+  - ORION.ENT.CONSTELLATION.0001
+  - ORION.TOOL.GUMASENGINE.0001
+audience: mixed
+topic_type: Reference
+---
+
+# Conflict Matrix Ledger (v1.1.0)
+**Timestamp (UTC-05):** 2026-02-07 16:29 UTC-05
+
+| Conflict ID | Type | Artifact / Scope | Resolution |
+|---|---|---|---|
+| C-0001 | revision_conflict | Duplicate L2 engine source variants inside New_Engine_Archive | Prefer outputs/gumas_engine variant; archive root-level legacy copies. |
+| C-0002 | Name variant mismatch | Helena Vu vs Dr. Helena Vu (same person) | Normalize under Entity Registry; keep title as display prefix in roster/profiles. |
+| C-0003 | Name variant mismatch | Julian Markov vs Lt. Julian Markov (same person) | Normalize under Entity Registry; keep rank as display prefix. |
+| C-0004 | Name variant mismatch | Maren Koss vs Dr. Maren Koss (same person) | Normalize under Entity Registry; treat 'Dr.' as display prefix unless roster confirms. |
+
+## Notes
+- **C-0001** originates from the staging bundle conflict scan (duplicate `engine.py/models.py/scenarios.py/tests` variants). The resolved engine package matches the variant that passes the full test suite.
+- **C-0002..C-0004** are *name-prefix collisions* between the roster and extracted profiles; the Entity Registry standardizes them so downstream documents don’t fork new “phantom” entities.
+
+---
+Built for consistency, clarity, and care.

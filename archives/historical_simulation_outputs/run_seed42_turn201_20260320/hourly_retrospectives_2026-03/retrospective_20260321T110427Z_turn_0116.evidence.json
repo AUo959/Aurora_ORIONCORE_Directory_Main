@@ -1,0 +1,342 @@
+{
+  "anchor_hash": "sha256:78de30a891c0d5068af78cc484cbe390e0c4933c7e6820a6a62e54d88f622366",
+  "civil_war_factions": [
+    {
+      "host_faction_id": "ai_warlord",
+      "insurgency_id": "INS_ai_warlord_001",
+      "insurgent_strength": 1.0,
+      "phase": "civil_war",
+      "popular_support": 0.42048246550876245,
+      "territory_controlled": 0.8
+    },
+    {
+      "host_faction_id": "galactic_union",
+      "insurgency_id": "INS_galactic_union_000",
+      "insurgent_strength": 1.0,
+      "phase": "civil_war",
+      "popular_support": 0.40787750760318164,
+      "territory_controlled": 0.8
+    },
+    {
+      "host_faction_id": "kaelar_orders",
+      "insurgency_id": "INS_kaelar_orders_009",
+      "insurgent_strength": 1.0,
+      "phase": "civil_war",
+      "popular_support": 0.4235089567678476,
+      "territory_controlled": 0.8
+    },
+    {
+      "host_faction_id": "separatist_confed",
+      "insurgency_id": "INS_separatist_confed_004",
+      "insurgent_strength": 1.0,
+      "phase": "civil_war",
+      "popular_support": 0.4342053381276033,
+      "territory_controlled": 0.8
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "population_pressure_dominates",
+      "event_refs": [
+        "EVT_0116_population_001_6259995cab (sha256:6259995cab3eb954efd10158c476faadfd4799eb4449efc121058f36f1b8b49b)",
+        "EVT_0116_population_002_ba9d9a69b0 (sha256:ba9d9a69b014073153b4d13913cf82d8feb46799e5d6e4cf59cfd4b21638df76)",
+        "EVT_0116_population_003_f1e2438733 (sha256:f1e24387339323fe4540a4a6928aa595572900b334dc1a78d079aba7dfbd1ef4)",
+        "EVT_0116_population_004_1f1ff4c993 (sha256:1f1ff4c993f9b6b8be94486baef12cb799fbf3dee32ad6e6f485bc3da65926c5)",
+        "EVT_0116_population_005_030a20bbf6 (sha256:030a20bbf6c3c87a901b9e2e6dc1caaf955e6f053e02d23a02f4b3c721cf36a5)"
+      ],
+      "evidence": [
+        "phase_counts population=14 intelligence=19 rebellion=6 technology=0",
+        "event_type_counts POPULATION_MIGRATION=11 REFUGEE_CRISIS=3"
+      ],
+      "falsifier": "This claim is false if recomputing turn 116 from ledger checkpoint sha256:1a0b1ad690e9e81bea46bdfa8be8262e68c989ed80bedfd9a9ad10a2e5b812f0 yields no population events, or if conflict_pressure is not 0.000 in the exported snapshot.",
+      "statement": "Civilian stress and displacement remained a major pressure vector in turn 116: population accounted for 14/39 event atoms, while conflict_pressure remained 0.000 and insurgency_pressure remained 0.667."
+    },
+    {
+      "claim_id": "civil_war_regime_persists",
+      "event_refs": [
+        "EVT_0116_rebellion_006_d9fdf32697 (sha256:d9fdf32697bd0ab8160717c43650c9ff6355023e22237d4290ff63ca471be25c)",
+        "EVT_0116_rebellion_001_9d5d2ad7d0 (sha256:9d5d2ad7d0345a59f7bb6f939511d8fe4d067dc965ff921c23ad6159e24c52d8)",
+        "EVT_0116_rebellion_005_993bb9730b (sha256:993bb9730bd7d874123d6260550e337fbcd4b0b6cd0bcc0a896f8de3e4485c07)",
+        "EVT_0116_rebellion_003_fd41b55c33 (sha256:fd41b55c33af7222e6d469bb713a7bea0fb80ee21a711b325cdf01f2357d9e05)",
+        "EVT_0116_rebellion_002_aea8760c25 (sha256:aea8760c253b106e1347bc9e4c7c1299b04e90d22287e4975ba9ab2863bbbff6)"
+      ],
+      "evidence": [
+        "active_insurgency_count=4",
+        "civil_war_factions=ai_warlord territory=0.800 support=0.420, galactic_union territory=0.800 support=0.408, kaelar_orders territory=0.800 support=0.424, separatist_confed territory=0.800 support=0.434",
+        "event_type_counts CIVIL_WAR_ONSET=2 STATE_FRAGMENTATION=3"
+      ],
+      "falsifier": "This claim is false if the exported `v3_state.insurgencies` list does not contain these factions with `phase=civil_war`, or if the rebellion events referenced above are absent from the same ledger checkpoint.",
+      "statement": "Civil-war conditions persisted in 4 factions: ai_warlord, galactic_union, kaelar_orders, separatist_confed."
+    },
+    {
+      "claim_id": "intelligence_pressure_broad",
+      "event_refs": [
+        "EVT_0116_intelligence_013_17ce954625 (sha256:17ce954625627692f1cd45553a8e49830a070c8ace67741a11c10e2870f0d479)",
+        "EVT_0116_intelligence_008_e0d345b858 (sha256:e0d345b85800bf699b7b28ca628b9191fa602c947b810b68f6dfa32647b0b5ca)",
+        "EVT_0116_intelligence_011_4913798857 (sha256:4913798857a45528cb2bba3ed87b1292ba636bfc0ce9ff4f2289c84222ccad8a)",
+        "EVT_0116_intelligence_009_8f85f864b2 (sha256:8f85f864b2cd4d41adf3d71922d069e0a92c35970be491ebe158be44628012d9)",
+        "EVT_0116_intelligence_012_14fa5745c6 (sha256:14fa5745c63cd8698de960c371db46e54a7d368a83911db60186f0c003bb4e87)"
+      ],
+      "evidence": [
+        "phase_count intelligence=19",
+        "defending_factions=crimson_pact, galactic_union, kaelar_orders, outer_colonies, pmc_syndicate, prime_construct, tharaxian_nomads, velar_imperium, zyphari_compact",
+        "event_type_counts INTELLIGENCE_COMPROMISE=16 SURVEILLANCE_EXPANSION=3"
+      ],
+      "falsifier": "This claim is false if replaying the same turn yields fewer intelligence events or a different defending-faction set from the same event IDs.",
+      "statement": "Intelligence pressure remained broad, with 16 compromise events touching 9 defending factions and 3 surveillance expansions."
+    }
+  ],
+  "deterministic_samples": [
+    {
+      "event_id": "EVT_0116_population_013_e2f4ac79bf",
+      "event_type": "POPULATION_MIGRATION",
+      "payload_hash": "sha256:e2f4ac79bfac3cbe2035cc3663bdeaf13f8163ede241629c4b9b901d227e60ed",
+      "phase": "population",
+      "summary": "tharaxian_nomads -> vorran_clans migration magnitude=0.0112"
+    },
+    {
+      "event_id": "EVT_0116_population_012_4e75627dab",
+      "event_type": "POPULATION_MIGRATION",
+      "payload_hash": "sha256:4e75627dab351923d2fb0fdb969362139b872bb788ab1d577b2cd2a0fc883eee",
+      "phase": "population",
+      "summary": "vorran_clans -> elari_ascendancy migration magnitude=0.0092"
+    },
+    {
+      "event_id": "EVT_0116_intelligence_019_b3b3b6c9b0",
+      "event_type": "SURVEILLANCE_EXPANSION",
+      "payload_hash": "sha256:b3b3b6c9b0dbbba0b10fef025a6a056c60ac90b2b0dfdff1d1650804caa570c8",
+      "phase": "intelligence",
+      "summary": "ai_warlord surveillance=totalitarian legitimacy_penalty=-0.025"
+    }
+  ],
+  "event_ledger_path": "/sessions/wizardly-gracious-dirac/mnt/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/advanced_event_ledger.ndjson",
+  "event_type_counts": {
+    "CIVIL_WAR_ONSET": 2,
+    "INTELLIGENCE_COMPROMISE": 16,
+    "POPULATION_MIGRATION": 11,
+    "REFUGEE_CRISIS": 3,
+    "SEPARATIST_DECLARATION": 1,
+    "STATE_FRAGMENTATION": 3,
+    "SURVEILLANCE_EXPANSION": 3
+  },
+  "generated_at_utc": "2026-03-21T11:04:27.991346+00:00",
+  "ledger_checkpoint_hash": "sha256:1a0b1ad690e9e81bea46bdfa8be8262e68c989ed80bedfd9a9ad10a2e5b812f0",
+  "named_operational_context": {
+    "logistics_hotspots": [
+      {
+        "name": "GU-FRONT-01",
+        "node_id": "logistics_gu_front_01_regional_node",
+        "throughput_score": 0.4
+      },
+      {
+        "name": "GU-LOG-01",
+        "node_id": "logistics_gu_log_01_trade_hub",
+        "throughput_score": 0.35
+      },
+      {
+        "name": "Vel-Surak",
+        "node_id": "logistics_vel_surak_trade_hub",
+        "throughput_score": 0.92
+      },
+      {
+        "name": "ZY-TRADE-01",
+        "node_id": "logistics_zy_trade_01_trade_hub",
+        "throughput_score": 0.35
+      }
+    ],
+    "pressure_hotspots": [
+      {
+        "name": "GU-FRONT-01",
+        "pressure_id": "pressure_gu_front_01",
+        "severity": 0.25
+      }
+    ],
+    "top_mobile_assets": [
+      {
+        "asset_id": "VESSEL-GU-001",
+        "name": "G.U.S. Judicator Prime",
+        "weight": 5
+      },
+      {
+        "asset_id": "VESSEL-GU-002",
+        "name": "G.U.S. Umbra Stalker",
+        "weight": 5
+      },
+      {
+        "asset_id": "VESSEL-GU-003",
+        "name": "G.U.S. Iron Vow",
+        "weight": 5
+      },
+      {
+        "asset_id": "VESSEL-GU-004",
+        "name": "G.U.S. Resolute Bastion",
+        "weight": 5
+      },
+      {
+        "asset_id": "VESSEL-GU-005",
+        "name": "G.U.S. Ordinance Swift",
+        "weight": 5
+      }
+    ],
+    "top_named_characters": [
+      {
+        "entity_id": "char_admiral_selene_arcturus",
+        "name": "Admiral Selene Arcturus",
+        "weight": 5
+      },
+      {
+        "entity_id": "char_captain_alric_tann",
+        "name": "Captain Alric Tann",
+        "weight": 5
+      },
+      {
+        "entity_id": "char_chancellor_zylox",
+        "name": "Chancellor Zylox",
+        "weight": 5
+      },
+      {
+        "entity_id": "char_chief_engineer_rhen_kailo",
+        "name": "Chief Engineer Rhen Kailo",
+        "weight": 5
+      },
+      {
+        "entity_id": "char_chief_marshal_vael_saros",
+        "name": "Chief Marshal Vael Saros",
+        "weight": 5
+      }
+    ],
+    "top_named_locations": [
+      {
+        "entity_id": "loc_gu_core_01",
+        "name": "GU-CORE-01",
+        "weight": 5
+      },
+      {
+        "entity_id": "loc_gu_front_01",
+        "name": "GU-FRONT-01",
+        "weight": 5
+      },
+      {
+        "entity_id": "loc_gu_log_01",
+        "name": "GU-LOG-01",
+        "weight": 5
+      },
+      {
+        "entity_id": "loc_vel_border_01",
+        "name": "VEL-BORDER-01",
+        "weight": 3
+      },
+      {
+        "entity_id": "loc_vel_core_01",
+        "name": "VEL-CORE-01",
+        "weight": 3
+      }
+    ],
+    "top_named_organizations": [
+      {
+        "entity_id": "org_galactic_union",
+        "name": "Galactic Union",
+        "weight": 5
+      },
+      {
+        "entity_id": "org_interceptor_squads",
+        "name": "Interceptor Squads",
+        "weight": 5
+      },
+      {
+        "entity_id": "org_office_of_strategic_diplomacy",
+        "name": "Office of Strategic Diplomacy",
+        "weight": 5
+      },
+      {
+        "entity_id": "org_tactical_enforcement_officers",
+        "name": "Tactical Enforcement Officers",
+        "weight": 5
+      },
+      {
+        "entity_id": "org_the_black_hand",
+        "name": "The Black Hand",
+        "weight": 5
+      }
+    ]
+  },
+  "narrative_summary": "The observable turn was dominated by intelligence activity (19 of 39 event atoms). Civil-war state persisted across 4 factions, so L2 instability is still being carried by insurgency rather than interstate conflict. Intelligence compromise remained systemic, with compromise/surveillance activity concentrated in the same turn as civilian stress.",
+  "phase_counts": {
+    "intelligence": 19,
+    "population": 14,
+    "rebellion": 6
+  },
+  "schema_version": "hourly-l2-evidence-v1",
+  "seed": 42,
+  "spotlight_events": [
+    {
+      "event_id": "EVT_0116_rebellion_004_13adeb11cf",
+      "event_type": "SEPARATIST_DECLARATION",
+      "payload_hash": "sha256:13adeb11cf8493822c6fc477463d6e08066ab70f97be52d9674fd39cf5a0c0df",
+      "phase": "rebellion",
+      "score": 4.0,
+      "summary": "SEPARATIST_DECLARATION"
+    },
+    {
+      "event_id": "EVT_0116_rebellion_006_d9fdf32697",
+      "event_type": "CIVIL_WAR_ONSET",
+      "payload_hash": "sha256:d9fdf32697bd0ab8160717c43650c9ff6355023e22237d4290ff63ca471be25c",
+      "phase": "rebellion",
+      "score": 1.0,
+      "summary": "kaelar_orders civil war onset insurgent_strength=1.000 territory=0.800"
+    },
+    {
+      "event_id": "EVT_0116_rebellion_001_9d5d2ad7d0",
+      "event_type": "CIVIL_WAR_ONSET",
+      "payload_hash": "sha256:9d5d2ad7d0345a59f7bb6f939511d8fe4d067dc965ff921c23ad6159e24c52d8",
+      "phase": "rebellion",
+      "score": 1.0,
+      "summary": "galactic_union civil war onset insurgent_strength=1.000 territory=0.800"
+    },
+    {
+      "event_id": "EVT_0116_population_001_6259995cab",
+      "event_type": "REFUGEE_CRISIS",
+      "payload_hash": "sha256:6259995cab3eb954efd10158c476faadfd4799eb4449efc121058f36f1b8b49b",
+      "phase": "population",
+      "score": 0.89,
+      "summary": "galactic_union refugee stress=0.500 refugee_population=0.890"
+    },
+    {
+      "event_id": "EVT_0116_intelligence_013_17ce954625",
+      "event_type": "INTELLIGENCE_COMPROMISE",
+      "payload_hash": "sha256:17ce954625627692f1cd45553a8e49830a070c8ace67741a11c10e2870f0d479",
+      "phase": "intelligence",
+      "score": 0.8029999999999999,
+      "summary": "prime_construct compromised by ai_warlord ci_strength=0.197"
+    }
+  ],
+  "supporting_metrics": {
+    "active_insurgency_count": 4,
+    "conflict_pressure": 0.0,
+    "insurgency_pressure": 0.6666666666666666
+  },
+  "top_factions": [
+    {
+      "count": 9,
+      "name": "galactic_union"
+    },
+    {
+      "count": 5,
+      "name": "ai_warlord"
+    },
+    {
+      "count": 5,
+      "name": "velar_imperium"
+    },
+    {
+      "count": 5,
+      "name": "zyphari_compact"
+    },
+    {
+      "count": 5,
+      "name": "tharaxian_nomads"
+    }
+  ],
+  "turn": 116,
+  "turn_event_atom_count": 39
+}

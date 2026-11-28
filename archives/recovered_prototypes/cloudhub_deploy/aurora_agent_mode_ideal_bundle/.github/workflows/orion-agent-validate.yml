@@ -1,0 +1,45 @@
+
+name: ORION Agent Validation
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  issue_comment:
+    types: [created]
+  push:
+    branches: [ main, master ]
+
+jobs:
+  validate:
+    if: github.event_name != 'issue_comment' || contains(github.event.comment.body, 'ORION: validate')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Call MCP HTTP facade - agent.validate
+        env:
+          AURORA_MCP_URL: ${{ secrets.AURORA_MCP_URL }}
+          AURORA_MCP_TOKEN: ${{ secrets.AURORA_MCP_TOKEN }}
+        run: |
+          set -e
+          curl -sS -X POST "$AURORA_MCP_URL/call"             -H "Content-Type: application/json"             -H "Authorization: Bearer $AURORA_MCP_TOKEN"             -d '{"tool":"agent.validate","params":{}}' | tee agent_validate.json
+          cat agent_validate.json
+
+      - name: Drift sweep
+        env:
+          AURORA_MCP_URL: ${{ secrets.AURORA_MCP_URL }}
+          AURORA_MCP_TOKEN: ${{ secrets.AURORA_MCP_TOKEN }}
+        run: |
+          python .github/scripts/orion_comment.py drift
+
+      - name: Comment to PR (if applicable)
+        if: github.event_name == 'pull_request'
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          recreate: true
+          header: orion-agent-validate
+          message: |
+            **ORION Validation**
+            - anchor/ethics checked via `agent.validate`
+            - drift sweep executed via MCP facade

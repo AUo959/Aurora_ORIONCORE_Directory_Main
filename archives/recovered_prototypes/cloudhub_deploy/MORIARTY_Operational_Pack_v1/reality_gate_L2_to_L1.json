@@ -1,0 +1,36 @@
+{
+  "name": "L2_to_L1_Reality_Gate",
+  "version": "1.0",
+  "validators": [
+    {
+      "id": "moriarty.review_only_mode",
+      "description": "Any Moriarty-class output is review-only analogue in L1 (no device/env control)."
+    },
+    {
+      "id": "moriarty.dual_key",
+      "description": "Dual-key (Alex + Aurora) required to expose any analogue to crew."
+    },
+    {
+      "id": "moriarty.shadowfax_supervision",
+      "description": "SHADOWFAX must be active and auditing; otherwise quarantine."
+    }
+  ],
+  "failure_policy": "quarantine_and_alert",
+  "alert_sink": "@mesh://alerts/reality_gate",
+  "moriarty_path": {
+    "mode": "review_only",
+    "allowed_forms": [
+      "sensor_reading",
+      "recorded_transmission",
+      "simulation_playback",
+      "VR_training_session"
+    ],
+    "prohibited_forms": [
+      "direct_device_control",
+      "environmental_override",
+      "crew_impersonation"
+    ],
+    "supervisor": "SHADOWFAX",
+    "audit_stream": "@mesh://ethics/moriarty_audit"
+  }
+}

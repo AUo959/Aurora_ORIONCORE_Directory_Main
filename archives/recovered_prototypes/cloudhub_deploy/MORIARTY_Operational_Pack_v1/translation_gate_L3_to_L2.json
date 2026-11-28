@@ -1,0 +1,20 @@
+{
+  "name": "L3_to_L2_Translation_Gate",
+  "version": "1.0",
+  "rules": [
+    {
+      "symbolic": "moriarty:anomaly_lane",
+      "translate_to": {
+        "layer": "L2",
+        "kind": "event",
+        "payload": {
+          "type": "moriarty_review_only",
+          "controller": "SHADOWFAX",
+          "bundle": "SRB_SHADOWFAX_Stillness_v1.0"
+        }
+      }
+    }
+  ],
+  "reject_if_no_rule": true,
+  "log_sink": "@mesh://firewall/logs"
+}

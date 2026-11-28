@@ -1,0 +1,51 @@
+<html><head><meta charset='utf-8'><title>ORION Workshop Pass — README</title></head><body>
+<h1>ORION Workshop Pass — L2 Intake (v1.0.0)</h1>
+<br/>
+<p>**Built at (UTC):** 2026-02-14T00:59:04Z  </p>
+<p>**Anchor:** `EOS_SEED_ORION`  </p>
+<p>**Seed (derived):** `3828028968` (`0xe42b1628`)  </p>
+<p>**Input hash:** `dbfd283e837482f24ad9d57324ff6a56a92987671638fe511db66f580c4ea17a`  </p>
+<br/>
+<p>This bundle is a **staging-mode workshop pass** over a mixed set of L2 engine / research artifacts.</p>
+<p>Raw inputs are preserved; extracted archives are unpacked once; normalized modules are created where needed.</p>
+<br/>
+<h2>What you got</h2>
+<br/>
+<h3>1) Raw inputs (unchanged)</h3>
+<li>`01_INPUTS/` — exact copies of the files you provided.</li>
+<br/>
+<h3>2) Single-pass extraction</h3>
+<li>`02_EXTRACTED/` — unzip results (deduped by SHA-256; see `99_AUDIT/RUN_LOCK.json`).</li>
+<br/>
+<h3>3) Normalized ORION modules</h3>
+<li>`03_NORMALIZED/ORION__L2_CONVREG__ORION.L2.CONVREG.0001__v1.0.0__2026-02-09.md`</li>
+<p>  - Adds YAML frontmatter and preserves the Convergence Regulator research/spec.</p>
+<li>`03_NORMALIZED/ORION__L2_RESEARCH_PROCGEN__ORION.L2.RESEARCH.PROCGEN.0001__v0.1.0__2026-02-09.md`</li>
+<p>  - Sanitizes the Minecraft/JARVIS report (removes leading HTML image tag) + adds YAML frontmatter.</p>
+<br/>
+<h3>4) Indices + decisions</h3>
+<li>`04_INDICES/SSOT_MATRIX.json` — SSOT/ADR-lite selections + rationale.</li>
+<li>`04_INDICES/DOC_INDEX.json` — doc-level inventory (docid/version/authority where detectable).</li>
+<br/>
+<h3>5) Audit receipts (determinism capsule)</h3>
+<li>`99_AUDIT/RUN_LOCK.json`</li>
+<li>`99_AUDIT/BUILD_RECEIPT.json`</li>
+<li>`bundle.manifest.json` (full file manifest + hashes)</li>
+<br/>
+<h2>Notable findings</h2>
+<br/>
+<li>**Duplicate archive:** the two `ORION_L2_LANGUAGE_ENGINE_INTEGRATION_PACK__v1.3.0` zips are byte-identical (same SHA-256). Canonical is the one **without** `(1)`; the other is treated as an alias.</li>
+<li>**Scope split is intentional:**</li>
+<p>  - v1.1 engine source bundle = **implementation SSOT** (full code embedded in Markdown).  </p>
+<p>  - v1.3 integrated “bundle” = **design target** for naming/place/language integration (curated spec bundle).</p>
+<br/>
+<h2>Immediate next build actions (optional, but logically next)</h2>
+<br/>
+<p>1. **Reconcile v1.3 API/spec deltas into the v1.1 code bundle** (keep v1.1 as runtime truth until tests pass).  </p>
+<p>2. **Promote Convergence Regulator** into an implementable engine submodule (likely hooks in Phase 6 emergent event generation + telemetry in TickResult).  </p>
+<p>3. **Convert Minecraft procgen ideas into GUMAS analogs** (seed determinism + layered pipelines + diversity metrics) — already captured in the normalized research note.</p>
+<br/>
+<p>---</p>
+<br/>
+<p>Built for consistency, clarity, and care.</p>
+</body></html>

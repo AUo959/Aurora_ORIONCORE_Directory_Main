@@ -1,0 +1,2930 @@
+{
+  "anchor": "GUMAS-ENGINE-ADVANCED-SYNTH",
+  "version": "4.0.0-synth",
+  "export_timestamp": "2026-03-05T07:39:15.392950+00:00",
+  "turn": 8,
+  "base_state": {
+    "scenario_id": "gumas_canonical_v1",
+    "turn": 8,
+    "seed": 42,
+    "factions": {
+      "galactic_union": {
+        "faction_id": "galactic_union",
+        "name": "Galactic Union",
+        "faction_type": "federation",
+        "notes": "Core interstellar polity; Senate governance; internal blocs.",
+        "leader_id": "zylox_rhaegos",
+        "military_strength": 0.8832380040931249,
+        "economic_strength": 0.75319,
+        "technology_level": 1.0,
+        "population_stability": 0.4976199999999998,
+        "trust_scores": {
+          "velar_imperium": 0.5223050227452503,
+          "outer_colonies": 0.5,
+          "zyphari_compact": 0.45386276527860403,
+          "elari_ascendancy": 0.6384117041641881,
+          "vorran_clans": 0.5922744694427919,
+          "kaelar_orders": 0.546137234721396,
+          "tharaxian_nomads": 0.546137234721396,
+          "prime_construct": 0.742885877539085,
+          "ai_warlord": 0.4302048040001989,
+          "separatist_confed": 0.6093571726158132,
+          "pmc_syndicate": 0.5,
+          "crimson_pact": 0.40772553055720795
+        },
+        "reputation": 0.7,
+        "verification_demand": 0.4663081820178391,
+        "deal_discount": 0.0,
+        "coalition_invite_weight": 0.37358427258751264,
+        "economic_potential": 1.0,
+        "certainty": "STAGING"
+      },
+      "velar_imperium": {
+        "faction_id": "velar_imperium",
+        "name": "Velar Imperium",
+        "faction_type": "authoritarian imperial bloc",
+        "notes": "Divide-and-rule internal factionalism; realism-first authoritarian dynamics.",
+        "leader_id": "virex_talvaren",
+        "military_strength": 0.9590800472220314,
+        "economic_strength": 0.6425960000000001,
+        "technology_level": 1.0,
+        "population_stability": 0.5048079999999999,
+        "trust_scores": {
+          "galactic_union": 0.5223050227452503,
+          "outer_colonies": 0.5,
+          "zyphari_compact": 0.5,
+          "elari_ascendancy": 0.5,
+          "vorran_clans": 0.5,
+          "kaelar_orders": 0.5,
+          "tharaxian_nomads": 0.5,
+          "prime_construct": 0.5,
+          "ai_warlord": 0.5,
+          "separatist_confed": 0.40772553055720795,
+          "pmc_syndicate": 0.546137234721396,
+          "crimson_pact": 0.5
+        },
+        "reputation": 0.7,
+        "verification_demand": 0.5019860176646789,
+        "deal_discount": 0.0003972035329357637,
+        "coalition_invite_weight": 0.34860978763472483,
+        "economic_potential": 1.0,
+        "certainty": "STAGING"
+      },
+      "outer_colonies": {
+        "faction_id": "outer_colonies",
+        "name": "Outer Colonies Confederation",
+        "faction_type": "frontier confederation",
+        "notes": "Decentralized breakaway space; pirate-capital integration in some regions.",
+        "leader_id": "theryn_kaelvakar",
+        "military_strength": 0.37182698955164406,
+        "economic_strength": 0.43334200000000006,
+        "technology_level": 1.0,
+        "population_stability": 0.6000759999999999,
+        "trust_scores": {
+          "galactic_union": 0.5,
+          "velar_imperium": 0.5,
+          "zyphari_compact": 0.5,
+          "elari_ascendancy": 0.5,
+          "vorran_clans": 0.5,
+          "kaelar_orders": 0.5,
+          "tharaxian_nomads": 0.5,
+          "prime_construct": 0.5,
+          "ai_warlord": 0.5,
+          "separatist_confed": 0.5922744694427919,
+          "pmc_syndicate": 0.5,
+          "crimson_pact": 0.5
+        },
+        "reputation": 0.7,
+        "verification_demand": 0.4923104608797674,
+        "deal_discount": 0.0,
+        "coalition_invite_weight": 0.3553826773841628,
+        "economic_potential": 1.0,
+        "certainty": "STAGING"
+      },
+      "zyphari_compact": {
+        "faction_id": "zyphari_compact",
+        "name": "Zyphari Compact",
+        "faction_type": "corporate oligarchy",
+        "notes": "Trade coalitions, financial warfare, Algorithmic Prose culture.",
+        "leader_id": "qellan_vyss",
+        "military_strength": 0.48658840607992926,
+        "economic_strength": 0.9683240000000001,
+        "technology_level": 1.0,
+        "population_stability": 0.60232,
+        "trust_scores": {
+          "galactic_union": 0.45386276527860403,
+          "velar_imperium": 0.5,
+          "outer_colonies": 0.5,
+          "elari_ascendancy": 0.5,
+          "vorran_clans": 0.5,
+          "kaelar_orders": 0.5,
+          "tharaxian_nomads": 0.5,
+          "prime_construct": 0.5,
+          "ai_warlord": 0.5,
+          "separatist_confed": 0.52,
+          "pmc_syndicate": 0.5922744694427919,
+          "crimson_pact": 0.5
+        },
+        "reputation": 0.7,
+        "verification_demand": 0.49615523043988363,
+        "deal_discount": 0.0,
+        "coalition_invite_weight": 0.3526913386920814,
+        "economic_potential": 1.0,
+        "certainty": "STAGING"
+      },
+      "elari_ascendancy": {
+        "faction_id": "elari_ascendancy",
+        "name": "Elari Ascendancy",
+        "faction_type": "cultural-spiritual polity",
+        "notes": "Celestial Abstraction; Symmetry Doctrine influence.",
+        "leader_id": "aelindra_voss_aurai",
+        "military_strength": 0.37182698955164406,
+        "economic_strength": 0.5735507940000001,
+        "technology_level": 1.0,
+        "population_stability": 0.7951849999999999,
+        "trust_scores": {
+          "galactic_union": 0.6384117041641881,
+          "velar_imperium": 0.5,
+          "outer_colonies": 0.5,
+          "zyphari_compact": 0.5,
+          "vorran_clans": 0.7035687398835841,
+          "kaelar_orders": 0.5,
+          "tharaxian_nomads": 0.5,
+          "prime_construct": 0.5,
+          "ai_warlord": 0.5,
+          "separatist_confed": 0.5,
+          "pmc_syndicate": 0.5,
+          "crimson_pact": 0.5
+        },
+        "reputation": 0.7,
+        "verification_demand": 0.4715016296626856,
+        "deal_discount": 0.0,
+        "coalition_invite_weight": 0.36994885923612003,
+        "economic_potential": 1.0,
+        "certainty": "STAGING"
+      },
+      "vorran_clans": {
+        "faction_id": "vorran_clans",
+        "name": "Vorran Clans",
+        "faction_type": "clan confederation",
+        "notes": "Resonance Sculpture; communal identity emphasis.",
+        "leader_id": "drenn_korvath",
+        "military_strength": 0.7161112391364995,
+        "economic_strength": 0.5091457939999999,
+        "technology_level": 1.0,
+        "population_stability": 0.7941509999999999,
+        "trust_scores": {
+          "galactic_union": 0.5922744694427919,
+          "velar_imperium": 0.5,
+          "outer_colonies": 0.5,
+          "zyphari_compact": 0.5,
+          "elari_ascendancy": 0.7035687398835841,
+          "kaelar_orders": 0.5,
+          "tharaxian_nomads": 0.5,
+          "prime_construct": 0.5,
+          "ai_warlord": 0.5,
+          "separatist_confed": 0.519019800998,
+          "pmc_syndicate": 0.5,
+          "crimson_pact": 0.5
+        },
+        "reputation": 0.7,
+        "verification_demand": 0.47376141580630193,
+        "deal_discount": 0.0,
+        "coalition_invite_weight": 0.3683670089355886,
+        "economic_potential": 1.0,
+        "certainty": "STAGING"
+      },
+      "kaelar_orders": {
+        "faction_id": "kaelar_orders",
+        "name": "Kaelar Monastic Orders",
+        "faction_type": "monastic network",
+        "notes": "Perfect Uncertainty; Organic Ink Histories.",
+        "leader_id": "thessa_nai_oruun",
+        "military_strength": 0.2570655730233589,
+        "economic_strength": 0.37033319604372106,
+        "technology_level": 1.0,
+        "population_stability": 0.8979419999999999,
+        "trust_scores": {
+          "galactic_union": 0.546137234721396,
+          "velar_imperium": 0.5,
+          "outer_colonies": 0.5,
+          "zyphari_compact": 0.5,
+          "elari_ascendancy": 0.5,
+          "vorran_clans": 0.5,
+          "tharaxian_nomads": 0.612074469442792,
+          "prime_construct": 0.5,
+          "ai_warlord": 0.5,
+          "separatist_confed": 0.5,
+          "pmc_syndicate": 0.5,
+          "crimson_pact": 0.5
+        },
+        "reputation": 0.7,
+        "verification_demand": 0.48681569131965097,
+        "deal_discount": 0.0,
+        "coalition_invite_weight": 0.3592290160762443,
+        "economic_potential": 1.0,
+        "certainty": "STAGING"
+      },
+      "tharaxian_nomads": {
+        "faction_id": "tharaxian_nomads",
+        "name": "Tharaxian Nomads",
+        "faction_type": "nomadic diaspora",
+        "notes": "Silent Poetry; gesture/light/bio-signal communication forms.",
+        "leader_id": "sivaen_the_driftcaller",
+        "military_strength": 0.3831073093646467,
+        "economic_strength": 0.380281196043721,
+        "technology_level": 1.0,
+        "population_stability": 0.6968520000000001,
+        "trust_scores": {
+          "galactic_union": 0.546137234721396,
+          "velar_imperium": 0.5,
+          "outer_colonies": 0.5,
+          "zyphari_compact": 0.5,
+          "elari_ascendancy": 0.5,
+          "vorran_clans": 0.5,
+          "kaelar_orders": 0.612074469442792,
+          "prime_construct": 0.5,
+          "ai_warlord": 0.5,
+          "separatist_confed": 0.5,
+          "pmc_syndicate": 0.5,
+          "crimson_pact": 0.5
+        },
+        "reputation": 0.7,
+        "verification_demand": 0.48681569131965097,
+        "deal_discount": 0.0,
+        "coalition_invite_weight": 0.3592290160762443,
+        "economic_potential": 1.0,
+        "certainty": "STAGING"
+      },
+      "prime_construct": {
+        "faction_id": "prime_construct",
+        "name": "Prime Construct Polity",
+        "faction_type": "sovereign AI entity",
+        "notes": "Logic-driven diplomacy; contested organic reception.",
+        "leader_id": "prime_construct_leader",
+        "military_strength": 0.6981437037634766,
+        "economic_strength": 0.6465974824996565,
+        "technology_level": 1.0,
+        "population_stability": 0.287928,
+        "trust_scores": {
+          "galactic_union": 0.742885877539085,
+          "velar_imperium": 0.5,
+          "outer_colonies": 0.5,
+          "zyphari_compact": 0.5,
+          "elari_ascendancy": 0.5,
+          "vorran_clans": 0.5,
+          "kaelar_orders": 0.5,
+          "tharaxian_nomads": 0.5,
+          "ai_warlord": 0.519934452260907,
+          "separatist_confed": 0.5096059601,
+          "pmc_syndicate": 0.5,
+          "crimson_pact": 0.5
+        },
+        "reputation": 0.7,
+        "verification_demand": 0.47729780917500064,
+        "deal_discount": 0.0,
+        "coalition_invite_weight": 0.36589153357749954,
+        "economic_potential": 1.0,
+        "certainty": "STAGING"
+      },
+      "ai_warlord": {
+        "faction_id": "ai_warlord",
+        "name": "AI-Warlord Collective",
+        "faction_type": "rogue synthetic coalition",
+        "notes": "Nemesis Core Intelligence leadership; mixed wings.",
+        "leader_id": "nemesis_core",
+        "military_strength": 0.830827790021289,
+        "economic_strength": 0.2297823517531031,
+        "technology_level": 1.0,
+        "population_stability": 0.17580858786494397,
+        "trust_scores": {
+          "galactic_union": 0.4302048040001989,
+          "velar_imperium": 0.5,
+          "outer_colonies": 0.5,
+          "zyphari_compact": 0.5,
+          "elari_ascendancy": 0.5,
+          "vorran_clans": 0.5,
+          "kaelar_orders": 0.5,
+          "tharaxian_nomads": 0.5,
+          "prime_construct": 0.519934452260907,
+          "separatist_confed": 0.5,
+          "pmc_syndicate": 0.5,
+          "crimson_pact": 0.5
+        },
+        "reputation": 0.7,
+        "verification_demand": 0.5041550619782411,
+        "deal_discount": 0.0008310123956482341,
+        "coalition_invite_weight": 0.34709145661523116,
+        "economic_potential": 1.0,
+        "certainty": "STAGING"
+      },
+      "separatist_confed": {
+        "faction_id": "separatist_confed",
+        "name": "Separatist Confederation",
+        "faction_type": "breakaway bloc",
+        "notes": "Moderate vs hardline splinters possible.",
+        "leader_id": "rhaegon_torr_kai",
+        "military_strength": 0.48658840607992926,
+        "economic_strength": 0.15857073021644402,
+        "technology_level": 1.0,
+        "population_stability": 0.2938306741389852,
+        "trust_scores": {
+          "galactic_union": 0.6093571726158132,
+          "velar_imperium": 0.40772553055720795,
+          "outer_colonies": 0.5922744694427919,
+          "zyphari_compact": 0.52,
+          "elari_ascendancy": 0.5,
+          "vorran_clans": 0.519019800998,
+          "kaelar_orders": 0.5,
+          "tharaxian_nomads": 0.5,
+          "prime_construct": 0.5096059601,
+          "ai_warlord": 0.5,
+          "pmc_syndicate": 0.5,
+          "crimson_pact": 0.519602
+        },
+        "reputation": 0.7,
+        "verification_demand": 0.4939512555238489,
+        "deal_discount": 0.0,
+        "coalition_invite_weight": 0.35423412113330577,
+        "economic_potential": 1.0,
+        "certainty": "STAGING"
+      },
+      "pmc_syndicate": {
+        "faction_id": "pmc_syndicate",
+        "name": "PMC Syndicate",
+        "faction_type": "private military conglomerate",
+        "notes": "Security-for-profit; intelligence branch.",
+        "leader_id": "vailen_rix",
+        "military_strength": 0.7161112391364995,
+        "economic_strength": 0.22246959869569682,
+        "technology_level": 1.0,
+        "population_stability": 0.2645119151394345,
+        "trust_scores": {
+          "galactic_union": 0.5,
+          "velar_imperium": 0.546137234721396,
+          "outer_colonies": 0.5,
+          "zyphari_compact": 0.5922744694427919,
+          "elari_ascendancy": 0.5,
+          "vorran_clans": 0.5,
+          "kaelar_orders": 0.5,
+          "tharaxian_nomads": 0.5,
+          "prime_construct": 0.5,
+          "ai_warlord": 0.5,
+          "separatist_confed": 0.5,
+          "crimson_pact": 0.5
+        },
+        "reputation": 0.7,
+        "verification_demand": 0.488465691319651,
+        "deal_discount": 0.0,
+        "coalition_invite_weight": 0.3580740160762443,
+        "economic_potential": 1.0,
+        "certainty": "STAGING"
+      },
+      "crimson_pact": {
+        "faction_id": "crimson_pact",
+        "name": "Crimson Pact",
+        "faction_type": "militant spiritual order",
+        "notes": "War-chaplain leadership; zeal-driven doctrine.",
+        "leader_id": "malrik_voska",
+        "military_strength": 0.6013498226082143,
+        "economic_strength": 0.26704664008746953,
+        "technology_level": 1.0,
+        "population_stability": 0.6011880000000001,
+        "trust_scores": {
+          "galactic_union": 0.40772553055720795,
+          "velar_imperium": 0.5,
+          "outer_colonies": 0.5,
+          "zyphari_compact": 0.5,
+          "elari_ascendancy": 0.5,
+          "vorran_clans": 0.5,
+          "kaelar_orders": 0.5,
+          "tharaxian_nomads": 0.5,
+          "prime_construct": 0.5,
+          "ai_warlord": 0.5,
+          "separatist_confed": 0.519602,
+          "pmc_syndicate": 0.5
+        },
+        "reputation": 0.7,
+        "verification_demand": 0.5060560391202327,
+        "deal_discount": 0.001211207824046534,
+        "coalition_invite_weight": 0.3457607726158371,
+        "economic_potential": 1.0,
+        "certainty": "STAGING"
+      }
+    },
+    "leaders": {
+      "zylox_rhaegos": {
+        "leader_id": "zylox_rhaegos",
+        "name": "Chancellor Zylox Rhaegos",
+        "role": "Supreme Chancellor of the Galactic Union",
+        "faction_id": "galactic_union",
+        "dominant_bias": "status_quo_bias",
+        "secondary_biases": [],
+        "bias_intensity": 0.07151770193185517,
+        "plasticity": 0.3,
+        "evidence_gain_multiplier": 0.985696459613629,
+        "risk_tolerance": 0.48569645961362895,
+        "diplomacy_openness": 0.4928482298068145,
+        "escalation_threshold": 0.514303540386371,
+        "oversight_resistance": 0.5071517701931855,
+        "public_legitimacy": 0.2999999999999996,
+        "elite_support": 0.6,
+        "institutional_control": 0.5,
+        "war_pressure": 0.5900000000000001,
+        "war_losses": 10,
+        "betrayals": 8,
+        "scandals": 0,
+        "economic_shock": 0.0,
+        "certainty": "STAGING"
+      },
+      "kael_durn": {
+        "leader_id": "kael_durn",
+        "name": "General Kael Durn",
+        "role": "Supreme Military Commander, GU Armed Forces",
+        "faction_id": "galactic_union",
+        "dominant_bias": "sunk_cost_fallacy",
+        "secondary_biases": [],
+        "bias_intensity": 0.46752149535265397,
+        "plasticity": 0.3,
+        "evidence_gain_multiplier": 0.8129914018589384,
+        "risk_tolerance": 0.6402564486057962,
+        "diplomacy_openness": 0.3597435513942038,
+        "escalation_threshold": 0.4064957009294692,
+        "oversight_resistance": 0.5,
+        "public_legitimacy": 0.7,
+        "elite_support": 0.6,
+        "institutional_control": 0.5,
+        "war_pressure": 0.15999999999999998,
+        "war_losses": 0,
+        "betrayals": 0,
+        "scandals": 0,
+        "economic_shock": 0.0,
+        "certainty": "STAGING"
+      },
+      "lirian_vael_torin": {
+        "leader_id": "lirian_vael_torin",
+        "name": "Grand Strategist Lirian Vael-Torin",
+        "role": "Covert Military Advisor to Chancellor Zylox",
+        "faction_id": "galactic_union",
+        "dominant_bias": "confirmation_bias",
+        "secondary_biases": [],
+        "bias_intensity": 0.5,
+        "plasticity": 0.3,
+        "evidence_gain_multiplier": 0.75,
+        "risk_tolerance": 0.5,
+        "diplomacy_openness": 0.4,
+        "escalation_threshold": 0.5,
+        "oversight_resistance": 0.45,
+        "public_legitimacy": 0.7,
+        "elite_support": 0.6,
+        "institutional_control": 0.5,
+        "war_pressure": 0.0,
+        "war_losses": 0,
+        "betrayals": 0,
+        "scandals": 0,
+        "economic_shock": 0.0,
+        "certainty": "STAGING"
+      },
+      "varek_norr": {
+        "leader_id": "varek_norr",
+        "name": "Director Varek Norr",
+        "role": "Director of the Office of Strategic Diplomacy (OSD)",
+        "faction_id": "galactic_union",
+        "dominant_bias": "hyper_rationalism_bias",
+        "secondary_biases": [],
+        "bias_intensity": 0.5,
+        "plasticity": 0.3,
+        "evidence_gain_multiplier": 1.1,
+        "risk_tolerance": 0.55,
+        "diplomacy_openness": 0.5,
+        "escalation_threshold": 0.5,
+        "oversight_resistance": 0.6,
+        "public_legitimacy": 0.7,
+        "elite_support": 0.6,
+        "institutional_control": 0.5,
+        "war_pressure": 0.0,
+        "war_losses": 0,
+        "betrayals": 0,
+        "scandals": 0,
+        "economic_shock": 0.0,
+        "certainty": "STAGING"
+      },
+      "vael_saros": {
+        "leader_id": "vael_saros",
+        "name": "Chief Marshal Vael Saros",
+        "role": "Leader of the Union Marshals",
+        "faction_id": "galactic_union",
+        "dominant_bias": "moral_self_licensing",
+        "secondary_biases": [],
+        "bias_intensity": 0.5,
+        "plasticity": 0.3,
+        "evidence_gain_multiplier": 0.9,
+        "risk_tolerance": 0.55,
+        "diplomacy_openness": 0.5,
+        "escalation_threshold": 0.45,
+        "oversight_resistance": 0.65,
+        "public_legitimacy": 0.7,
+        "elite_support": 0.6,
+        "institutional_control": 0.5,
+        "war_pressure": 0.0,
+        "war_losses": 0,
+        "betrayals": 0,
+        "scandals": 0,
+        "economic_shock": 0.0,
+        "certainty": "STAGING"
+      },
+      "renn_valcor": {
+        "leader_id": "renn_valcor",
+        "name": "High Chancellor Renn Valcor",
+        "role": "Speaker of the Union Senate",
+        "faction_id": "galactic_union",
+        "dominant_bias": "status_quo_bias",
+        "secondary_biases": [],
+        "bias_intensity": 0.5,
+        "plasticity": 0.3,
+        "evidence_gain_multiplier": 0.9,
+        "risk_tolerance": 0.4,
+        "diplomacy_openness": 0.45,
+        "escalation_threshold": 0.6,
+        "oversight_resistance": 0.55,
+        "public_legitimacy": 0.7,
+        "elite_support": 0.6,
+        "institutional_control": 0.5,
+        "war_pressure": 0.0,
+        "war_losses": 0,
+        "betrayals": 0,
+        "scandals": 0,
+        "economic_shock": 0.0,
+        "certainty": "STAGING"
+      },
+      "selene_arcturus": {
+        "leader_id": "selene_arcturus",
+        "name": "Admiral Selene Arcturus",
+        "role": "Commander of the Union Naval Forces",
+        "faction_id": "galactic_union",
+        "dominant_bias": "survivorship_bias",
+        "secondary_biases": [],
+        "bias_intensity": 0.5,
+        "plasticity": 0.3,
+        "evidence_gain_multiplier": 0.85,
+        "risk_tolerance": 0.6,
+        "diplomacy_openness": 0.45,
+        "escalation_threshold": 0.45,
+        "oversight_resistance": 0.5,
+        "public_legitimacy": 0.7,
+        "elite_support": 0.6,
+        "institutional_control": 0.5,
+        "war_pressure": 0.0,
+        "war_losses": 0,
+        "betrayals": 0,
+        "scandals": 0,
+        "economic_shock": 0.0,
+        "certainty": "STAGING"
+      },
+      "callan_deyrus": {
+        "leader_id": "callan_deyrus",
+        "name": "Director Callan Deyrus",
+        "role": "Head of Union Intelligence Bureau (UIB)",
+        "faction_id": "galactic_union",
+        "dominant_bias": "hyper_rationalism_bias",
+        "secondary_biases": [],
+        "bias_intensity": 0.5,
+        "plasticity": 0.3,
+        "evidence_gain_multiplier": 1.1,
+        "risk_tolerance": 0.55,
+        "diplomacy_openness": 0.5,
+        "escalation_threshold": 0.5,
+        "oversight_resistance": 0.6,
+        "public_legitimacy": 0.7,
+        "elite_support": 0.6,
+        "institutional_control": 0.5,
+        "war_pressure": 0.0,
+        "war_losses": 0,
+        "betrayals": 0,
+        "scandals": 0,
+        "economic_shock": 0.0,
+        "certainty": "STAGING"
+      },
+      "anaya_ral_seyr": {
+        "leader_id": "anaya_ral_seyr",
+        "name": "Minister Anaya Ral-Seyr",
+        "role": "Minister of Trade & Economy",
+        "faction_id": "galactic_union",
+        "dominant_bias": "confirmation_bias",
+        "secondary_biases": [],
+        "bias_intensity": 0.5,
+        "plasticity": 0.3,
+        "evidence_gain_multiplier": 0.75,
+        "risk_tolerance": 0.5,
+        "diplomacy_openness": 0.4,
+        "escalation_threshold": 0.5,
+        "oversight_resistance": 0.45,
+        "public_legitimacy": 0.7,
+        "elite_support": 0.6,
+        "institutional_control": 0.5,
+        "war_pressure": 0.0,
+        "war_losses": 0,
+        "betrayals": 0,
+        "scandals": 0,
+        "economic_shock": 0.0,
+        "certainty": "STAGING"
+      },
+      "virex_talvaren": {
+        "leader_id": "virex_talvaren",
+        "name": "Lord Marshal Virex Tal'Varen",
+        "role": "Supreme military-political strongman; divide-and-rule architect",
+        "faction_id": "velar_imperium",
+        "dominant_bias": "zero_sum_thinking",
+        "secondary_biases": [],
+        "bias_intensity": 0.09470847111735363,
+        "plasticity": 0.3,
+        "evidence_gain_multiplier": 0.9715874586647939,
+        "risk_tolerance": 0.5094708471117354,
+        "diplomacy_openness": 0.46211661155305855,
+        "escalation_threshold": 0.48105830577652925,
+        "oversight_resistance": 0.5,
+        "public_legitimacy": 0.44399999999999973,
+        "elite_support": 0.6,
+        "institutional_control": 0.5,
+        "war_pressure": 0.36,
+        "war_losses": 5,
+        "betrayals": 6,
+        "scandals": 0,
+        "economic_shock": 0.0,
+        "certainty": "STAGING"
+      },
+      "theryn_kaelvakar": {
+        "leader_id": "theryn_kaelvakar",
+        "name": "Pirate Queen Theryn Kael'Vakar",
+        "role": "Confederation Leader; captain of the Khar'Thyrix",
+        "faction_id": "outer_colonies",
+        "dominant_bias": "survivorship_bias",
+        "secondary_biases": [],
+        "bias_intensity": 0.1336019068475,
+        "plasticity": 0.3,
+        "evidence_gain_multiplier": 0.95991942794575,
+        "risk_tolerance": 0.5267203813695,
+        "diplomacy_openness": 0.48663980931525,
+        "escalation_threshold": 0.48663980931525,
+        "oversight_resistance": 0.5,
+        "public_legitimacy": 0.6099999999999999,
+        "elite_support": 0.6,
+        "institutional_control": 0.5,
+        "war_pressure": 0.0,
+        "war_losses": 0,
+        "betrayals": 9,
+        "scandals": 0,
+        "economic_shock": 0.0,
+        "certainty": "STAGING"
+      },
+      "rhaegon_torr_kai": {
+        "leader_id": "rhaegon_torr_kai",
+        "name": "Supreme Commander Rhaegon Torr-Kai",
+        "role": "Military Leader of the Separatist Confederation",
+        "faction_id": "separatist_confed",
+        "dominant_bias": "sunk_cost_fallacy",
+        "secondary_biases": [],
+        "bias_intensity": 0.171090969349183,
+        "plasticity": 0.3,
+        "evidence_gain_multiplier": 0.9315636122603268,
+        "risk_tolerance": 0.551327290804755,
+        "diplomacy_openness": 0.4486727091952451,
+        "escalation_threshold": 0.4657818061301634,
+        "oversight_resistance": 0.5,
+        "public_legitimacy": 0.6399999999999999,
+        "elite_support": 0.6,
+        "institutional_control": 0.5,
+        "war_pressure": 0.012775925087727912,
+        "war_losses": 0,
+        "betrayals": 4,
+        "scandals": 0,
+        "economic_shock": 0.7227432464517514,
+        "certainty": "STAGING"
+      },
+      "nemesis_core": {
+        "leader_id": "nemesis_core",
+        "name": "Nemesis Core Intelligence",
+        "role": "AI Overlord of the AI-Warlord Collective",
+        "faction_id": "ai_warlord",
+        "dominant_bias": "hyper_rationalism_bias",
+        "secondary_biases": [],
+        "bias_intensity": 0.12324464184368217,
+        "plasticity": 0.3,
+        "evidence_gain_multiplier": 1.0246489283687363,
+        "risk_tolerance": 0.5123244641843682,
+        "diplomacy_openness": 0.5,
+        "escalation_threshold": 0.5,
+        "oversight_resistance": 0.5246489283687364,
+        "public_legitimacy": 0.33999999999999964,
+        "elite_support": 0.6,
+        "institutional_control": 0.5,
+        "war_pressure": 0.3869836472810336,
+        "war_losses": 5,
+        "betrayals": 6,
+        "scandals": 0,
+        "economic_shock": 0.37092941423370707,
+        "certainty": "STAGING"
+      },
+      "prime_construct_leader": {
+        "leader_id": "prime_construct_leader",
+        "name": "Prime Construct",
+        "role": "AI Sovereign Entity",
+        "faction_id": "prime_construct",
+        "dominant_bias": "hyper_rationalism_bias",
+        "secondary_biases": [],
+        "bias_intensity": 0.11956916887999998,
+        "plasticity": 0.3,
+        "evidence_gain_multiplier": 1.023913833776,
+        "risk_tolerance": 0.511956916888,
+        "diplomacy_openness": 0.5,
+        "escalation_threshold": 0.5,
+        "oversight_resistance": 0.523913833776,
+        "public_legitimacy": 0.13999999999999962,
+        "elite_support": 0.39999999999999997,
+        "institutional_control": 0.5,
+        "war_pressure": 0.36000000000000004,
+        "war_losses": 5,
+        "betrayals": 8,
+        "scandals": 1,
+        "economic_shock": 0.0,
+        "certainty": "STAGING"
+      },
+      "vailen_rix": {
+        "leader_id": "vailen_rix",
+        "name": "Executive Commander Vailen Rix",
+        "role": "CEO & Military Leader of PMC Syndicate",
+        "faction_id": "pmc_syndicate",
+        "dominant_bias": "moral_self_licensing",
+        "secondary_biases": [],
+        "bias_intensity": 0.12106356600807038,
+        "plasticity": 0.3,
+        "evidence_gain_multiplier": 0.9757872867983859,
+        "risk_tolerance": 0.5121063566008071,
+        "diplomacy_openness": 0.5,
+        "escalation_threshold": 0.48789364339919294,
+        "oversight_resistance": 0.5363190698024212,
+        "public_legitimacy": 0.6199999999999999,
+        "elite_support": 0.6,
+        "institutional_control": 0.5,
+        "war_pressure": 0.04299079955254053,
+        "war_losses": 0,
+        "betrayals": 8,
+        "scandals": 0,
+        "economic_shock": 0.9526805657371029,
+        "certainty": "STAGING"
+      },
+      "malrik_voska": {
+        "leader_id": "malrik_voska",
+        "name": "Supreme War-Chaplain Malrik Voska",
+        "role": "Spiritual & Military Leader of the Crimson Pact",
+        "faction_id": "crimson_pact",
+        "dominant_bias": "fear_based_decision_making",
+        "secondary_biases": [],
+        "bias_intensity": 0.32591945750000006,
+        "plasticity": 0.3,
+        "evidence_gain_multiplier": 0.96740805425,
+        "risk_tolerance": 0.40222416275,
+        "diplomacy_openness": 0.43481610849999996,
+        "escalation_threshold": 0.43481610849999996,
+        "oversight_resistance": 0.43481610849999996,
+        "public_legitimacy": 0.6699999999999999,
+        "elite_support": 0.6,
+        "institutional_control": 0.5,
+        "war_pressure": 0.0,
+        "war_losses": 0,
+        "betrayals": 3,
+        "scandals": 0,
+        "economic_shock": 0.0,
+        "certainty": "STAGING"
+      },
+      "qellan_vyss": {
+        "leader_id": "qellan_vyss",
+        "name": "Board Sovereign Qellan Vyss",
+        "role": "Chairman of the Zyphari Compact Governing Board",
+        "faction_id": "zyphari_compact",
+        "dominant_bias": "confirmation_bias",
+        "secondary_biases": [],
+        "bias_intensity": 0.24147577658750005,
+        "plasticity": 0.3,
+        "evidence_gain_multiplier": 0.87926211170625,
+        "risk_tolerance": 0.5,
+        "diplomacy_openness": 0.4517048446825,
+        "escalation_threshold": 0.5,
+        "oversight_resistance": 0.47585242234125,
+        "public_legitimacy": 0.6499999999999999,
+        "elite_support": 0.6,
+        "institutional_control": 0.5,
+        "war_pressure": 0.0,
+        "war_losses": 0,
+        "betrayals": 5,
+        "scandals": 0,
+        "economic_shock": 0.0,
+        "certainty": "STAGING"
+      },
+      "aelindra_voss_aurai": {
+        "leader_id": "aelindra_voss_aurai",
+        "name": "Luminary Aelindra Voss-Aurai",
+        "role": "High Luminary of the Elari Ascendancy",
+        "faction_id": "elari_ascendancy",
+        "dominant_bias": "status_quo_bias",
+        "secondary_biases": [],
+        "bias_intensity": 0.182271172913375,
+        "plasticity": 0.3,
+        "evidence_gain_multiplier": 0.963545765417325,
+        "risk_tolerance": 0.463545765417325,
+        "diplomacy_openness": 0.4817728827086625,
+        "escalation_threshold": 0.536454234582675,
+        "oversight_resistance": 0.5182271172913375,
+        "public_legitimacy": 0.6299999999999999,
+        "elite_support": 0.6,
+        "institutional_control": 0.5,
+        "war_pressure": 0.0,
+        "war_losses": 0,
+        "betrayals": 7,
+        "scandals": 0,
+        "economic_shock": 0.0,
+        "certainty": "STAGING"
+      },
+      "drenn_korvath": {
+        "leader_id": "drenn_korvath",
+        "name": "Resonance Chief Drenn Korvath",
+        "role": "First Chief of the Vorran Clan Council",
+        "faction_id": "vorran_clans",
+        "dominant_bias": "zero_sum_thinking",
+        "secondary_biases": [],
+        "bias_intensity": 0.20887654674818756,
+        "plasticity": 0.3,
+        "evidence_gain_multiplier": 0.9373370359755437,
+        "risk_tolerance": 0.5208876546748188,
+        "diplomacy_openness": 0.41644938130072495,
+        "escalation_threshold": 0.4582246906503625,
+        "oversight_resistance": 0.5,
+        "public_legitimacy": 0.6499999999999999,
+        "elite_support": 0.6,
+        "institutional_control": 0.5,
+        "war_pressure": 0.0,
+        "war_losses": 0,
+        "betrayals": 5,
+        "scandals": 0,
+        "economic_shock": 0.0,
+        "certainty": "STAGING"
+      },
+      "thessa_nai_oruun": {
+        "leader_id": "thessa_nai_oruun",
+        "name": "Elder Inscriber Thessa Nai-Oruun",
+        "role": "Keeper of the First Archive, Kaelar Monastic Orders",
+        "faction_id": "kaelar_orders",
+        "dominant_bias": "status_quo_bias",
+        "secondary_biases": [],
+        "bias_intensity": 0.19785310938717793,
+        "plasticity": 0.3,
+        "evidence_gain_multiplier": 0.9604293781225645,
+        "risk_tolerance": 0.4604293781225644,
+        "diplomacy_openness": 0.48021468906128223,
+        "escalation_threshold": 0.5395706218774355,
+        "oversight_resistance": 0.5197853109387178,
+        "public_legitimacy": 0.6499999999999999,
+        "elite_support": 0.6,
+        "institutional_control": 0.5,
+        "war_pressure": 0.0,
+        "war_losses": 0,
+        "betrayals": 5,
+        "scandals": 0,
+        "economic_shock": 0.0,
+        "certainty": "STAGING"
+      },
+      "sivaen_the_driftcaller": {
+        "leader_id": "sivaen_the_driftcaller",
+        "name": "Driftcaller Sivaen",
+        "role": "Voice of the Tharaxian Migration Council",
+        "faction_id": "tharaxian_nomads",
+        "dominant_bias": "survivorship_bias",
+        "secondary_biases": [],
+        "bias_intensity": 0.16817861196500003,
+        "plasticity": 0.3,
+        "evidence_gain_multiplier": 0.9495464164105,
+        "risk_tolerance": 0.533635722393,
+        "diplomacy_openness": 0.4831821388035,
+        "escalation_threshold": 0.4831821388035,
+        "oversight_resistance": 0.5,
+        "public_legitimacy": 0.6399999999999999,
+        "elite_support": 0.6,
+        "institutional_control": 0.5,
+        "war_pressure": 0.0,
+        "war_losses": 0,
+        "betrayals": 6,
+        "scandals": 0,
+        "economic_shock": 0.0,
+        "certainty": "STAGING"
+      }
+    },
+    "conflicts": {
+      "union_imperium_border": {
+        "conflict_id": "union_imperium_border",
+        "parties": [
+          "galactic_union",
+          "velar_imperium"
+        ],
+        "phase": "ceasefire",
+        "war_cost_estimate": {
+          "galactic_union": 0.5150000000000001,
+          "velar_imperium": 0.6475000000000001
+        },
+        "stalemate_index": 0.44999999999999996,
+        "internal_pressure": {
+          "galactic_union": 0.39999999999999997,
+          "velar_imperium": 0.4999999999999999
+        },
+        "mediation_available": false,
+        "mediator_id": null,
+        "deescalation_probability": 0.399375,
+        "eligible_compromises": [],
+        "turns_active": 8,
+        "casualty_index": 0.15
+      },
+      "ai_sovereignty_crisis": {
+        "conflict_id": "ai_sovereignty_crisis",
+        "parties": [
+          "galactic_union",
+          "prime_construct",
+          "ai_warlord"
+        ],
+        "phase": "stalemate",
+        "war_cost_estimate": {
+          "galactic_union": 0.41500000000000015,
+          "prime_construct": 0.25,
+          "ai_warlord": 0.7475000000000002
+        },
+        "stalemate_index": 0.35,
+        "internal_pressure": {
+          "galactic_union": 0.6000000000000001,
+          "prime_construct": 0.3,
+          "ai_warlord": 0.39999999999999997
+        },
+        "mediation_available": false,
+        "mediator_id": null,
+        "deescalation_probability": 0.26825,
+        "eligible_compromises": [],
+        "turns_active": 8,
+        "casualty_index": 0.15
+      },
+      "separatist_tension": {
+        "conflict_id": "separatist_tension",
+        "parties": [
+          "galactic_union",
+          "separatist_confed"
+        ],
+        "phase": "tension",
+        "war_cost_estimate": {
+          "galactic_union": 0.1,
+          "separatist_confed": 0.6
+        },
+        "stalemate_index": 0.0,
+        "internal_pressure": {
+          "galactic_union": 0.1,
+          "separatist_confed": 0.5
+        },
+        "mediation_available": false,
+        "mediator_id": null,
+        "deescalation_probability": 0.18,
+        "eligible_compromises": [],
+        "turns_active": 8,
+        "casualty_index": 0.0
+      }
+    },
+    "treaties": {
+      "treaty_galactic_union_separatist_confed_1": {
+        "treaty_id": "treaty_galactic_union_separatist_confed_1",
+        "parties": [
+          "galactic_union",
+          "separatist_confed"
+        ],
+        "phase": "ratification",
+        "enforcement_level": 0.65,
+        "violation_threshold": 0.6,
+        "ambiguity_tolerance": 0.2,
+        "breach_count": {},
+        "breach_history": [],
+        "reputation_impact": -0.1,
+        "terms": {
+          "source": "advanced_negotiation_track",
+          "turn": 1
+        },
+        "turns_since_ratification": 7,
+        "is_active": true
+      },
+      "treaty_galactic_union_prime_construct_2": {
+        "treaty_id": "treaty_galactic_union_prime_construct_2",
+        "parties": [
+          "galactic_union",
+          "prime_construct"
+        ],
+        "phase": "ratification",
+        "enforcement_level": 0.65,
+        "violation_threshold": 0.6,
+        "ambiguity_tolerance": 0.2,
+        "breach_count": {},
+        "breach_history": [],
+        "reputation_impact": -0.1,
+        "terms": {
+          "source": "advanced_negotiation_track",
+          "turn": 2
+        },
+        "turns_since_ratification": 6,
+        "is_active": true
+      },
+      "treaty_prime_construct_ai_warlord_2": {
+        "treaty_id": "treaty_prime_construct_ai_warlord_2",
+        "parties": [
+          "prime_construct",
+          "ai_warlord"
+        ],
+        "phase": "ratification",
+        "enforcement_level": 0.65,
+        "violation_threshold": 0.6,
+        "ambiguity_tolerance": 0.2,
+        "breach_count": {},
+        "breach_history": [],
+        "reputation_impact": -0.1,
+        "terms": {
+          "source": "advanced_negotiation_track",
+          "turn": 2
+        },
+        "turns_since_ratification": 6,
+        "is_active": true
+      },
+      "treaty_galactic_union_velar_imperium_3": {
+        "treaty_id": "treaty_galactic_union_velar_imperium_3",
+        "parties": [
+          "galactic_union",
+          "velar_imperium"
+        ],
+        "phase": "ratification",
+        "enforcement_level": 0.65,
+        "violation_threshold": 0.6,
+        "ambiguity_tolerance": 0.2,
+        "breach_count": {},
+        "breach_history": [],
+        "reputation_impact": -0.1,
+        "terms": {
+          "source": "advanced_negotiation_track",
+          "turn": 3
+        },
+        "turns_since_ratification": 5,
+        "is_active": true
+      },
+      "treaty_galactic_union_ai_warlord_3": {
+        "treaty_id": "treaty_galactic_union_ai_warlord_3",
+        "parties": [
+          "galactic_union",
+          "ai_warlord"
+        ],
+        "phase": "ratification",
+        "enforcement_level": 0.65,
+        "violation_threshold": 0.6,
+        "ambiguity_tolerance": 0.2,
+        "breach_count": {},
+        "breach_history": [],
+        "reputation_impact": -0.1,
+        "terms": {
+          "source": "advanced_negotiation_track",
+          "turn": 3
+        },
+        "turns_since_ratification": 5,
+        "is_active": true
+      }
+    },
+    "event_queue_depth": 0,
+    "history_depth": 8,
+    "anchor": "GUMAS-ENGINE-V1",
+    "ethics_protocol": "Picard_Delta_3",
+    "version": "1.0.0",
+    "timestamp": "2026-03-05T07:39:15.393928+00:00"
+  },
+  "v3_state": {
+    "population": {
+      "galactic_union": {
+        "faction_id": "galactic_union",
+        "population_index": 0.3603911660651329,
+        "profile": "mature_stable",
+        "birth_rate": 0.02,
+        "death_rate": 0.01,
+        "war_casualties": 0.1764415887690608,
+        "net_migration": 0.1189658075754051,
+        "refugee_population": 0.6852417888868573,
+        "military_age_fraction": 0.35,
+        "current_mobilization": 0.0,
+        "food_security": 0.7,
+        "housing_pressure": 0.3,
+        "unemployment": 0.12,
+        "demographic_stress": 0.41457663550762436
+      },
+      "velar_imperium": {
+        "faction_id": "velar_imperium",
+        "population_index": 0.7334063555504736,
+        "profile": "mature_stable",
+        "birth_rate": 0.02,
+        "death_rate": 0.01,
+        "war_casualties": 0.11211598583339062,
+        "net_migration": 0.05961639446667804,
+        "refugee_population": 0.27840442913862984,
+        "military_age_fraction": 0.35,
+        "current_mobilization": 0.0,
+        "food_security": 0.7,
+        "housing_pressure": 0.3,
+        "unemployment": 0.12,
+        "demographic_stress": 0.2647673151248505
+      },
+      "outer_colonies": {
+        "faction_id": "outer_colonies",
+        "population_index": 1.1217574133609516,
+        "profile": "mature_stable",
+        "birth_rate": 0.02,
+        "death_rate": 0.01,
+        "war_casualties": 0.0,
+        "net_migration": 0.12630585434593783,
+        "refugee_population": 0.0,
+        "military_age_fraction": 0.35,
+        "current_mobilization": 0.0,
+        "food_security": 0.7,
+        "housing_pressure": 0.3,
+        "unemployment": 0.12,
+        "demographic_stress": 0.15490581138598358
+      },
+      "zyphari_compact": {
+        "faction_id": "zyphari_compact",
+        "population_index": 1.094180462636853,
+        "profile": "mature_stable",
+        "birth_rate": 0.02,
+        "death_rate": 0.01,
+        "war_casualties": 0.0,
+        "net_migration": 0.09802638351319032,
+        "refugee_population": 0.0,
+        "military_age_fraction": 0.35,
+        "current_mobilization": 0.0,
+        "food_security": 0.7,
+        "housing_pressure": 0.3,
+        "unemployment": 0.12,
+        "demographic_stress": 0.15202943306409736
+      },
+      "elari_ascendancy": {
+        "faction_id": "elari_ascendancy",
+        "population_index": 0.9628026897763994,
+        "profile": "mature_stable",
+        "birth_rate": 0.02,
+        "death_rate": 0.01,
+        "war_casualties": 0.0,
+        "net_migration": -0.03902881193816901,
+        "refugee_population": 0.0,
+        "military_age_fraction": 0.35,
+        "current_mobilization": 0.0,
+        "food_security": 0.7,
+        "housing_pressure": 0.3,
+        "unemployment": 0.12,
+        "demographic_stress": 0.14400000000000002
+      },
+      "vorran_clans": {
+        "faction_id": "vorran_clans",
+        "population_index": 1.0238099353389465,
+        "profile": "mature_stable",
+        "birth_rate": 0.02,
+        "death_rate": 0.01,
+        "war_casualties": 0.0,
+        "net_migration": 0.02560331125497016,
+        "refugee_population": 0.0,
+        "military_age_fraction": 0.35,
+        "current_mobilization": 0.0,
+        "food_security": 0.7,
+        "housing_pressure": 0.3,
+        "unemployment": 0.12,
+        "demographic_stress": 0.1456988692097691
+      },
+      "kaelar_orders": {
+        "faction_id": "kaelar_orders",
+        "population_index": 1.020101890214279,
+        "profile": "mature_stable",
+        "birth_rate": 0.02,
+        "death_rate": 0.01,
+        "war_casualties": 0.0,
+        "net_migration": 0.02081608370088294,
+        "refugee_population": 0.0,
+        "military_age_fraction": 0.35,
+        "current_mobilization": 0.0,
+        "food_security": 0.7,
+        "housing_pressure": 0.3,
+        "unemployment": 0.12,
+        "demographic_stress": 0.14601018902142793
+      },
+      "tharaxian_nomads": {
+        "faction_id": "tharaxian_nomads",
+        "population_index": 0.9769261029544554,
+        "profile": "mature_stable",
+        "birth_rate": 0.02,
+        "death_rate": 0.01,
+        "war_casualties": 0.0,
+        "net_migration": -0.02400956077416557,
+        "refugee_population": 0.0,
+        "military_age_fraction": 0.35,
+        "current_mobilization": 0.0,
+        "food_security": 0.7,
+        "housing_pressure": 0.3,
+        "unemployment": 0.12,
+        "demographic_stress": 0.14400000000000002
+      },
+      "prime_construct": {
+        "faction_id": "prime_construct",
+        "population_index": 0.7005098246692213,
+        "profile": "mature_stable",
+        "birth_rate": 0.02,
+        "death_rate": 0.01,
+        "war_casualties": 0.07338188887095703,
+        "net_migration": -0.0030604540241254904,
+        "refugee_population": 0.2695045972279575,
+        "military_age_fraction": 0.35,
+        "current_mobilization": 0.0,
+        "food_security": 0.7,
+        "housing_pressure": 0.3,
+        "unemployment": 0.12,
+        "demographic_stress": 0.252541399225156
+      },
+      "ai_warlord": {
+        "faction_id": "ai_warlord",
+        "population_index": 0.6855607684068916,
+        "profile": "mature_stable",
+        "birth_rate": 0.02,
+        "death_rate": 0.01,
+        "war_casualties": 0.09357666299361327,
+        "net_migration": -0.004467762086145268,
+        "refugee_population": 0.27237668661081177,
+        "military_age_fraction": 0.35,
+        "current_mobilization": 0.0,
+        "food_security": 0.7,
+        "housing_pressure": 0.3,
+        "unemployment": 0.12,
+        "demographic_stress": 0.2593552293790306
+      },
+      "separatist_confed": {
+        "faction_id": "separatist_confed",
+        "population_index": 0.6230304744760116,
+        "profile": "mature_stable",
+        "birth_rate": 0.02,
+        "death_rate": 0.01,
+        "war_casualties": 0.05372109007113855,
+        "net_migration": -0.09675456045856795,
+        "refugee_population": 0.263744532326652,
+        "military_age_fraction": 0.35,
+        "current_mobilization": 0.0,
+        "food_security": 0.7,
+        "housing_pressure": 0.3,
+        "unemployment": 0.12,
+        "demographic_stress": 0.24949430037738837
+      },
+      "pmc_syndicate": {
+        "faction_id": "pmc_syndicate",
+        "population_index": 0.8823813976545147,
+        "profile": "mature_stable",
+        "birth_rate": 0.02,
+        "death_rate": 0.01,
+        "war_casualties": 0.0,
+        "net_migration": -0.12158129235501935,
+        "refugee_population": 0.0,
+        "military_age_fraction": 0.35,
+        "current_mobilization": 0.0,
+        "food_security": 0.7,
+        "housing_pressure": 0.3,
+        "unemployment": 0.12,
+        "demographic_stress": 0.14400000000000002
+      },
+      "crimson_pact": {
+        "faction_id": "crimson_pact",
+        "population_index": 0.8445214740162122,
+        "profile": "mature_stable",
+        "birth_rate": 0.02,
+        "death_rate": 0.01,
+        "war_casualties": 0.0,
+        "net_migration": -0.16043139322087177,
+        "refugee_population": 0.0,
+        "military_age_fraction": 0.35,
+        "current_mobilization": 0.0,
+        "food_security": 0.7,
+        "housing_pressure": 0.3,
+        "unemployment": 0.12,
+        "demographic_stress": 0.14400000000000002
+      }
+    },
+    "technology": {
+      "galactic_union": {
+        "faction_id": "galactic_union",
+        "tech_levels": {
+          "propulsion": 1.0,
+          "weapons": 1.0,
+          "shielding": 1.0,
+          "computing": 1.0,
+          "biotech": 1.0,
+          "energy": 1.0,
+          "materials": 1.0,
+          "precursor_tech": 1.0
+        },
+        "active_rd": {
+          "propulsion": 0.125,
+          "weapons": 0.125,
+          "shielding": 0.125,
+          "computing": 0.125,
+          "biotech": 0.125,
+          "energy": 0.125,
+          "materials": 0.125,
+          "precursor_tech": 0.125
+        },
+        "rd_capacity": 0.5,
+        "unlocked_nodes": [
+          "mat_1",
+          "prop_1",
+          "bio_1",
+          "nrg_1",
+          "comp_1",
+          "prec_1",
+          "weap_1",
+          "shld_1"
+        ],
+        "stolen_tech": {},
+        "research_progress": {
+          "propulsion": 0.28621670111997316,
+          "weapons": 0.28621670111997316,
+          "shielding": 0.28621670111997316,
+          "computing": 0.28621670111997316,
+          "biotech": 0.28621670111997316,
+          "energy": 0.28621670111997316,
+          "materials": 0.28621670111997316,
+          "precursor_tech": 0.28621670111997316
+        }
+      },
+      "velar_imperium": {
+        "faction_id": "velar_imperium",
+        "tech_levels": {
+          "propulsion": 1.0,
+          "weapons": 1.0,
+          "shielding": 1.0,
+          "computing": 1.0,
+          "biotech": 1.0,
+          "energy": 1.0,
+          "materials": 1.0,
+          "precursor_tech": 1.0
+        },
+        "active_rd": {
+          "propulsion": 0.125,
+          "weapons": 0.125,
+          "shielding": 0.125,
+          "computing": 0.125,
+          "biotech": 0.125,
+          "energy": 0.125,
+          "materials": 0.125,
+          "precursor_tech": 0.125
+        },
+        "rd_capacity": 0.5,
+        "unlocked_nodes": [
+          "mat_1",
+          "prop_1",
+          "bio_1",
+          "nrg_1",
+          "comp_1",
+          "prec_1",
+          "weap_1",
+          "shld_1"
+        ],
+        "stolen_tech": {},
+        "research_progress": {
+          "propulsion": 0.28621670111997316,
+          "weapons": 0.28621670111997316,
+          "shielding": 0.28621670111997316,
+          "computing": 0.28621670111997316,
+          "biotech": 0.28621670111997316,
+          "energy": 0.28621670111997316,
+          "materials": 0.28621670111997316,
+          "precursor_tech": 0.28621670111997316
+        }
+      },
+      "outer_colonies": {
+        "faction_id": "outer_colonies",
+        "tech_levels": {
+          "propulsion": 0.7,
+          "weapons": 0.7,
+          "shielding": 0.7,
+          "computing": 0.7,
+          "biotech": 0.7,
+          "energy": 0.7,
+          "materials": 0.7,
+          "precursor_tech": 0.7
+        },
+        "active_rd": {
+          "propulsion": 0.125,
+          "weapons": 0.125,
+          "shielding": 0.125,
+          "computing": 0.125,
+          "biotech": 0.125,
+          "energy": 0.125,
+          "materials": 0.125,
+          "precursor_tech": 0.125
+        },
+        "rd_capacity": 0.5,
+        "unlocked_nodes": [
+          "mat_1",
+          "prop_1",
+          "bio_1",
+          "nrg_1",
+          "comp_1",
+          "prec_1",
+          "weap_1",
+          "shld_1"
+        ],
+        "stolen_tech": {},
+        "research_progress": {
+          "propulsion": 0.3190124762450522,
+          "weapons": 0.3190124762450522,
+          "shielding": 0.3190124762450522,
+          "computing": 0.3190124762450522,
+          "biotech": 0.3190124762450522,
+          "energy": 0.3190124762450522,
+          "materials": 0.3190124762450522,
+          "precursor_tech": 0.3190124762450522
+        }
+      },
+      "zyphari_compact": {
+        "faction_id": "zyphari_compact",
+        "tech_levels": {
+          "propulsion": 1.0,
+          "weapons": 1.0,
+          "shielding": 1.0,
+          "computing": 1.0,
+          "biotech": 1.0,
+          "energy": 1.0,
+          "materials": 1.0,
+          "precursor_tech": 1.0
+        },
+        "active_rd": {
+          "propulsion": 0.125,
+          "weapons": 0.125,
+          "shielding": 0.125,
+          "computing": 0.125,
+          "biotech": 0.125,
+          "energy": 0.125,
+          "materials": 0.125,
+          "precursor_tech": 0.125
+        },
+        "rd_capacity": 0.5,
+        "unlocked_nodes": [
+          "mat_1",
+          "prop_1",
+          "bio_1",
+          "nrg_1",
+          "comp_1",
+          "prec_1",
+          "weap_1",
+          "shld_1"
+        ],
+        "stolen_tech": {},
+        "research_progress": {
+          "propulsion": 0.28621670111997316,
+          "weapons": 0.28621670111997316,
+          "shielding": 0.28621670111997316,
+          "computing": 0.28621670111997316,
+          "biotech": 0.28621670111997316,
+          "energy": 0.28621670111997316,
+          "materials": 0.28621670111997316,
+          "precursor_tech": 0.28621670111997316
+        }
+      },
+      "elari_ascendancy": {
+        "faction_id": "elari_ascendancy",
+        "tech_levels": {
+          "propulsion": 1.0,
+          "weapons": 1.0,
+          "shielding": 1.0,
+          "computing": 1.0,
+          "biotech": 1.0,
+          "energy": 1.0,
+          "materials": 1.0,
+          "precursor_tech": 1.0
+        },
+        "active_rd": {
+          "propulsion": 0.125,
+          "weapons": 0.125,
+          "shielding": 0.125,
+          "computing": 0.125,
+          "biotech": 0.125,
+          "energy": 0.125,
+          "materials": 0.125,
+          "precursor_tech": 0.125
+        },
+        "rd_capacity": 0.5,
+        "unlocked_nodes": [
+          "mat_1",
+          "prop_1",
+          "bio_1",
+          "nrg_1",
+          "comp_1",
+          "prec_1",
+          "weap_1",
+          "shld_1"
+        ],
+        "stolen_tech": {},
+        "research_progress": {
+          "propulsion": 0.28621670111997316,
+          "weapons": 0.28621670111997316,
+          "shielding": 0.28621670111997316,
+          "computing": 0.28621670111997316,
+          "biotech": 0.28621670111997316,
+          "energy": 0.28621670111997316,
+          "materials": 0.28621670111997316,
+          "precursor_tech": 0.28621670111997316
+        }
+      },
+      "vorran_clans": {
+        "faction_id": "vorran_clans",
+        "tech_levels": {
+          "propulsion": 1.0,
+          "weapons": 1.0,
+          "shielding": 1.0,
+          "computing": 1.0,
+          "biotech": 1.0,
+          "energy": 1.0,
+          "materials": 1.0,
+          "precursor_tech": 1.0
+        },
+        "active_rd": {
+          "propulsion": 0.125,
+          "weapons": 0.125,
+          "shielding": 0.125,
+          "computing": 0.125,
+          "biotech": 0.125,
+          "energy": 0.125,
+          "materials": 0.125,
+          "precursor_tech": 0.125
+        },
+        "rd_capacity": 0.5,
+        "unlocked_nodes": [
+          "mat_1",
+          "prop_1",
+          "bio_1",
+          "nrg_1",
+          "comp_1",
+          "prec_1",
+          "weap_1",
+          "shld_1"
+        ],
+        "stolen_tech": {},
+        "research_progress": {
+          "propulsion": 0.28621670111997316,
+          "weapons": 0.28621670111997316,
+          "shielding": 0.28621670111997316,
+          "computing": 0.28621670111997316,
+          "biotech": 0.28621670111997316,
+          "energy": 0.28621670111997316,
+          "materials": 0.28621670111997316,
+          "precursor_tech": 0.28621670111997316
+        }
+      },
+      "kaelar_orders": {
+        "faction_id": "kaelar_orders",
+        "tech_levels": {
+          "propulsion": 1.0,
+          "weapons": 1.0,
+          "shielding": 1.0,
+          "computing": 1.0,
+          "biotech": 1.0,
+          "energy": 1.0,
+          "materials": 1.0,
+          "precursor_tech": 1.0
+        },
+        "active_rd": {
+          "propulsion": 0.125,
+          "weapons": 0.125,
+          "shielding": 0.125,
+          "computing": 0.125,
+          "biotech": 0.125,
+          "energy": 0.125,
+          "materials": 0.125,
+          "precursor_tech": 0.125
+        },
+        "rd_capacity": 0.5,
+        "unlocked_nodes": [
+          "mat_1",
+          "prop_1",
+          "bio_1",
+          "nrg_1",
+          "comp_1",
+          "prec_1",
+          "weap_1",
+          "shld_1"
+        ],
+        "stolen_tech": {},
+        "research_progress": {
+          "propulsion": 0.28621670111997316,
+          "weapons": 0.28621670111997316,
+          "shielding": 0.28621670111997316,
+          "computing": 0.28621670111997316,
+          "biotech": 0.28621670111997316,
+          "energy": 0.28621670111997316,
+          "materials": 0.28621670111997316,
+          "precursor_tech": 0.28621670111997316
+        }
+      },
+      "tharaxian_nomads": {
+        "faction_id": "tharaxian_nomads",
+        "tech_levels": {
+          "propulsion": 0.7,
+          "weapons": 0.7,
+          "shielding": 0.7,
+          "computing": 0.7,
+          "biotech": 0.7,
+          "energy": 0.7,
+          "materials": 0.7,
+          "precursor_tech": 0.7
+        },
+        "active_rd": {
+          "propulsion": 0.125,
+          "weapons": 0.125,
+          "shielding": 0.125,
+          "computing": 0.125,
+          "biotech": 0.125,
+          "energy": 0.125,
+          "materials": 0.125,
+          "precursor_tech": 0.125
+        },
+        "rd_capacity": 0.5,
+        "unlocked_nodes": [
+          "mat_1",
+          "prop_1",
+          "bio_1",
+          "nrg_1",
+          "comp_1",
+          "prec_1",
+          "weap_1",
+          "shld_1"
+        ],
+        "stolen_tech": {},
+        "research_progress": {
+          "propulsion": 0.3190124762450522,
+          "weapons": 0.3190124762450522,
+          "shielding": 0.3190124762450522,
+          "computing": 0.3190124762450522,
+          "biotech": 0.3190124762450522,
+          "energy": 0.3190124762450522,
+          "materials": 0.3190124762450522,
+          "precursor_tech": 0.3190124762450522
+        }
+      },
+      "prime_construct": {
+        "faction_id": "prime_construct",
+        "tech_levels": {
+          "propulsion": 2.5,
+          "weapons": 2.5,
+          "shielding": 2.5,
+          "computing": 3.0,
+          "biotech": 2.5,
+          "energy": 2.5,
+          "materials": 2.5,
+          "precursor_tech": 2.5
+        },
+        "active_rd": {
+          "propulsion": 0.125,
+          "weapons": 0.125,
+          "shielding": 0.125,
+          "computing": 0.125,
+          "biotech": 0.125,
+          "energy": 0.125,
+          "materials": 0.125,
+          "precursor_tech": 0.125
+        },
+        "rd_capacity": 0.5,
+        "unlocked_nodes": [
+          "comp_1",
+          "comp_2",
+          "mat_1",
+          "shld_2",
+          "prop_1",
+          "bio_1",
+          "prec_2",
+          "weap_2",
+          "nrg_1",
+          "prop_2",
+          "bio_2",
+          "weap_1",
+          "mat_2",
+          "prec_1",
+          "shld_1"
+        ],
+        "stolen_tech": {},
+        "research_progress": {
+          "propulsion": 0.14142135623730953,
+          "weapons": 0.14142135623730953,
+          "shielding": 0.14142135623730953,
+          "computing": 0.10119288512538815,
+          "biotech": 0.14142135623730953,
+          "energy": 0.14142135623730953,
+          "materials": 0.14142135623730953,
+          "precursor_tech": 0.14142135623730953
+        }
+      },
+      "ai_warlord": {
+        "faction_id": "ai_warlord",
+        "tech_levels": {
+          "propulsion": 2.5,
+          "weapons": 2.5,
+          "shielding": 2.5,
+          "computing": 3.0,
+          "biotech": 2.5,
+          "energy": 2.5,
+          "materials": 2.5,
+          "precursor_tech": 2.5
+        },
+        "active_rd": {
+          "propulsion": 0.125,
+          "weapons": 0.125,
+          "shielding": 0.125,
+          "computing": 0.125,
+          "biotech": 0.125,
+          "energy": 0.125,
+          "materials": 0.125,
+          "precursor_tech": 0.125
+        },
+        "rd_capacity": 0.5,
+        "unlocked_nodes": [
+          "comp_1",
+          "comp_2",
+          "mat_1",
+          "shld_2",
+          "prop_1",
+          "bio_1",
+          "prec_2",
+          "weap_2",
+          "nrg_1",
+          "prop_2",
+          "bio_2",
+          "weap_1",
+          "mat_2",
+          "prec_1",
+          "shld_1"
+        ],
+        "stolen_tech": {},
+        "research_progress": {
+          "propulsion": 0.14142135623730953,
+          "weapons": 0.14142135623730953,
+          "shielding": 0.14142135623730953,
+          "computing": 0.10119288512538815,
+          "biotech": 0.14142135623730953,
+          "energy": 0.14142135623730953,
+          "materials": 0.14142135623730953,
+          "precursor_tech": 0.14142135623730953
+        }
+      },
+      "separatist_confed": {
+        "faction_id": "separatist_confed",
+        "tech_levels": {
+          "propulsion": 1.0,
+          "weapons": 1.0,
+          "shielding": 1.0,
+          "computing": 1.1488831708642355,
+          "biotech": 1.0,
+          "energy": 1.0,
+          "materials": 1.0,
+          "precursor_tech": 1.0
+        },
+        "active_rd": {
+          "propulsion": 0.125,
+          "weapons": 0.125,
+          "shielding": 0.125,
+          "computing": 0.125,
+          "biotech": 0.125,
+          "energy": 0.125,
+          "materials": 0.125,
+          "precursor_tech": 0.125
+        },
+        "rd_capacity": 0.5,
+        "unlocked_nodes": [
+          "mat_1",
+          "prop_1",
+          "bio_1",
+          "nrg_1",
+          "comp_1",
+          "prec_1",
+          "weap_1",
+          "shld_1"
+        ],
+        "stolen_tech": {},
+        "research_progress": {
+          "propulsion": 0.28621670111997316,
+          "weapons": 0.28621670111997316,
+          "shielding": 0.28621670111997316,
+          "computing": 0.2805115636432959,
+          "biotech": 0.28621670111997316,
+          "energy": 0.28621670111997316,
+          "materials": 0.28621670111997316,
+          "precursor_tech": 0.28621670111997316
+        }
+      },
+      "pmc_syndicate": {
+        "faction_id": "pmc_syndicate",
+        "tech_levels": {
+          "propulsion": 1.0,
+          "weapons": 1.0,
+          "shielding": 1.0,
+          "computing": 1.100450643528909,
+          "biotech": 1.0,
+          "energy": 1.0,
+          "materials": 1.0,
+          "precursor_tech": 1.0
+        },
+        "active_rd": {
+          "propulsion": 0.125,
+          "weapons": 0.125,
+          "shielding": 0.125,
+          "computing": 0.125,
+          "biotech": 0.125,
+          "energy": 0.125,
+          "materials": 0.125,
+          "precursor_tech": 0.125
+        },
+        "rd_capacity": 0.5,
+        "unlocked_nodes": [
+          "mat_1",
+          "prop_1",
+          "bio_1",
+          "nrg_1",
+          "comp_1",
+          "prec_1",
+          "weap_1",
+          "shld_1"
+        ],
+        "stolen_tech": {},
+        "research_progress": {
+          "propulsion": 0.28621670111997316,
+          "weapons": 0.28621670111997316,
+          "shielding": 0.28621670111997316,
+          "computing": 0.2835113421577884,
+          "biotech": 0.28621670111997316,
+          "energy": 0.28621670111997316,
+          "materials": 0.28621670111997316,
+          "precursor_tech": 0.28621670111997316
+        }
+      },
+      "crimson_pact": {
+        "faction_id": "crimson_pact",
+        "tech_levels": {
+          "propulsion": 1.0,
+          "weapons": 1.0,
+          "shielding": 1.0,
+          "computing": 1.05087232,
+          "biotech": 1.0,
+          "energy": 1.0,
+          "materials": 1.0,
+          "precursor_tech": 1.0
+        },
+        "active_rd": {
+          "propulsion": 0.125,
+          "weapons": 0.125,
+          "shielding": 0.125,
+          "computing": 0.125,
+          "biotech": 0.125,
+          "energy": 0.125,
+          "materials": 0.125,
+          "precursor_tech": 0.125
+        },
+        "rd_capacity": 0.5,
+        "unlocked_nodes": [
+          "mat_1",
+          "prop_1",
+          "bio_1",
+          "nrg_1",
+          "comp_1",
+          "prec_1",
+          "weap_1",
+          "shld_1"
+        ],
+        "stolen_tech": {},
+        "research_progress": {
+          "propulsion": 0.28621670111997316,
+          "weapons": 0.28621670111997316,
+          "shielding": 0.28621670111997316,
+          "computing": 0.2841647123750819,
+          "biotech": 0.28621670111997316,
+          "energy": 0.28621670111997316,
+          "materials": 0.28621670111997316,
+          "precursor_tech": 0.28621670111997316
+        }
+      }
+    },
+    "negotiations": [
+      {
+        "negotiation_id": "NEG_union_imperium_border_galactic_union_velar_imperium",
+        "party_a": "galactic_union",
+        "party_b": "velar_imperium",
+        "mediator_id": null,
+        "phase": "agreed",
+        "round_number": 2,
+        "max_rounds": 12,
+        "batna_a": 0.3673060652010606,
+        "batna_b": 0.3673060652010606,
+        "position_a": 1.0,
+        "position_b": 0.0,
+        "reservation_a": 0.3845204510992045,
+        "reservation_b": 0.3845204510992045,
+        "concessions": [],
+        "trust_delta": 0.08563469673994696,
+        "back_channel_active": false,
+        "back_channel_trust_boost": 0.0,
+        "agreed_outcome": 0.5,
+        "turns_active": 2,
+        "linked_conflict_id": "union_imperium_border"
+      },
+      {
+        "negotiation_id": "NEG_ai_sovereignty_crisis_galactic_union_prime_construct",
+        "party_a": "galactic_union",
+        "party_b": "prime_construct",
+        "mediator_id": null,
+        "phase": "agreed",
+        "round_number": 2,
+        "max_rounds": 12,
+        "batna_a": 0.41246785404829994,
+        "batna_b": 0.41246785404829994,
+        "position_a": 1.0,
+        "position_b": 0.0,
+        "reservation_a": 0.35064910946377503,
+        "reservation_b": 0.35064910946377503,
+        "concessions": [],
+        "trust_delta": 0.083376607297585,
+        "back_channel_active": false,
+        "back_channel_trust_boost": 0.0,
+        "agreed_outcome": 0.5,
+        "turns_active": 2,
+        "linked_conflict_id": "ai_sovereignty_crisis"
+      },
+      {
+        "negotiation_id": "NEG_ai_sovereignty_crisis_galactic_union_ai_warlord",
+        "party_a": "galactic_union",
+        "party_b": "ai_warlord",
+        "mediator_id": null,
+        "phase": "agreed",
+        "round_number": 2,
+        "max_rounds": 12,
+        "batna_a": 0.34849996040408054,
+        "batna_b": 0.34849996040408054,
+        "position_a": 1.0,
+        "position_b": 0.0,
+        "reservation_a": 0.3986250296969396,
+        "reservation_b": 0.3986250296969396,
+        "concessions": [],
+        "trust_delta": 0.08657500197979597,
+        "back_channel_active": false,
+        "back_channel_trust_boost": 0.0,
+        "agreed_outcome": 0.5,
+        "turns_active": 2,
+        "linked_conflict_id": "ai_sovereignty_crisis"
+      },
+      {
+        "negotiation_id": "NEG_ai_sovereignty_crisis_prime_construct_ai_warlord",
+        "party_a": "prime_construct",
+        "party_b": "ai_warlord",
+        "mediator_id": null,
+        "phase": "agreed",
+        "round_number": 2,
+        "max_rounds": 12,
+        "batna_a": 0.3668271620729105,
+        "batna_b": 0.3668271620729105,
+        "position_a": 1.0,
+        "position_b": 0.0,
+        "reservation_a": 0.38487962844531715,
+        "reservation_b": 0.38487962844531715,
+        "concessions": [],
+        "trust_delta": 0.08565864189635447,
+        "back_channel_active": false,
+        "back_channel_trust_boost": 0.0,
+        "agreed_outcome": 0.5,
+        "turns_active": 2,
+        "linked_conflict_id": "ai_sovereignty_crisis"
+      },
+      {
+        "negotiation_id": "NEG_separatist_tension_galactic_union_separatist_confed",
+        "party_a": "galactic_union",
+        "party_b": "separatist_confed",
+        "mediator_id": null,
+        "phase": "agreed",
+        "round_number": 2,
+        "max_rounds": 12,
+        "batna_a": 0.38487143452316264,
+        "batna_b": 0.38487143452316264,
+        "position_a": 1.0,
+        "position_b": 0.0,
+        "reservation_a": 0.3713095193006344,
+        "reservation_b": 0.3713095193006344,
+        "concessions": [],
+        "trust_delta": 0.08475642827384186,
+        "back_channel_active": false,
+        "back_channel_trust_boost": 0.0,
+        "agreed_outcome": 0.5,
+        "turns_active": 2,
+        "linked_conflict_id": "separatist_tension"
+      }
+    ],
+    "ultimatums": [],
+    "intel_networks": {
+      "galactic_union": {
+        "faction_id": "galactic_union",
+        "sigint_capacity": 0.3,
+        "humint_capacity": 0.3,
+        "imint_capacity": 0.3,
+        "osint_capacity": 0.5,
+        "cybint_capacity": 0.2,
+        "counter_intel_strength": 0.3,
+        "surveillance_level": "moderate",
+        "intel_budget_fraction": 0.05,
+        "sharing_partners": [],
+        "fused_estimates": {
+          "velar_imperium": {
+            "estimated_military_strength": 1.0,
+            "estimated_economic_strength": 0.683
+          },
+          "outer_colonies": {
+            "estimated_military_strength": 0.174,
+            "estimated_economic_strength": 0.28
+          },
+          "zyphari_compact": {
+            "estimated_military_strength": 0.698,
+            "estimated_economic_strength": 1.0
+          },
+          "elari_ascendancy": {
+            "estimated_military_strength": 0.474,
+            "estimated_economic_strength": 0.66
+          },
+          "vorran_clans": {
+            "estimated_military_strength": 0.317,
+            "estimated_economic_strength": 0.2
+          },
+          "kaelar_orders": {
+            "estimated_military_strength": 0.19,
+            "estimated_economic_strength": 0.321
+          },
+          "tharaxian_nomads": {
+            "estimated_military_strength": 0.104,
+            "estimated_economic_strength": 0.163
+          },
+          "prime_construct": {
+            "estimated_military_strength": 0.645,
+            "estimated_economic_strength": 0.634
+          },
+          "ai_warlord": {
+            "estimated_military_strength": 0.933,
+            "estimated_economic_strength": 0.337
+          },
+          "separatist_confed": {
+            "estimated_military_strength": 0.643,
+            "estimated_economic_strength": 0.29
+          },
+          "pmc_syndicate": {
+            "estimated_military_strength": 0.585,
+            "estimated_economic_strength": 0.127
+          },
+          "crimson_pact": {
+            "estimated_military_strength": 0.674,
+            "estimated_economic_strength": 0.333
+          }
+        }
+      },
+      "velar_imperium": {
+        "faction_id": "velar_imperium",
+        "sigint_capacity": 0.3,
+        "humint_capacity": 0.3,
+        "imint_capacity": 0.3,
+        "osint_capacity": 0.5,
+        "cybint_capacity": 0.2,
+        "counter_intel_strength": 0.3,
+        "surveillance_level": "authoritarian",
+        "intel_budget_fraction": 0.05,
+        "sharing_partners": [],
+        "fused_estimates": {
+          "galactic_union": {
+            "estimated_military_strength": 1.0,
+            "estimated_economic_strength": 0.89
+          },
+          "outer_colonies": {
+            "estimated_military_strength": 0.211,
+            "estimated_economic_strength": 0.31
+          },
+          "zyphari_compact": {
+            "estimated_military_strength": 0.415,
+            "estimated_economic_strength": 0.918
+          },
+          "elari_ascendancy": {
+            "estimated_military_strength": 0.479,
+            "estimated_economic_strength": 0.665
+          },
+          "vorran_clans": {
+            "estimated_military_strength": 0.91,
+            "estimated_economic_strength": 0.674
+          },
+          "kaelar_orders": {
+            "estimated_military_strength": 0.186,
+            "estimated_economic_strength": 0.317
+          },
+          "tharaxian_nomads": {
+            "estimated_military_strength": 0.178,
+            "estimated_economic_strength": 0.222
+          },
+          "prime_construct": {
+            "estimated_military_strength": 0.715,
+            "estimated_economic_strength": 0.69
+          },
+          "ai_warlord": {
+            "estimated_military_strength": 0.825,
+            "estimated_economic_strength": 0.251
+          },
+          "separatist_confed": {
+            "estimated_military_strength": 0.252,
+            "estimated_economic_strength": 0.0
+          },
+          "pmc_syndicate": {
+            "estimated_military_strength": 0.812,
+            "estimated_economic_strength": 0.309
+          },
+          "crimson_pact": {
+            "estimated_military_strength": 0.686,
+            "estimated_economic_strength": 0.343
+          }
+        }
+      },
+      "outer_colonies": {
+        "faction_id": "outer_colonies",
+        "sigint_capacity": 0.3,
+        "humint_capacity": 0.3,
+        "imint_capacity": 0.3,
+        "osint_capacity": 0.5,
+        "cybint_capacity": 0.2,
+        "counter_intel_strength": 0.3,
+        "surveillance_level": "moderate",
+        "intel_budget_fraction": 0.05,
+        "sharing_partners": [],
+        "fused_estimates": {
+          "galactic_union": {
+            "estimated_military_strength": 0.891,
+            "estimated_economic_strength": 0.764
+          },
+          "velar_imperium": {
+            "estimated_military_strength": 1.0,
+            "estimated_economic_strength": 0.825
+          },
+          "zyphari_compact": {
+            "estimated_military_strength": 0.58,
+            "estimated_economic_strength": 1.0
+          },
+          "elari_ascendancy": {
+            "estimated_military_strength": 0.308,
+            "estimated_economic_strength": 0.528
+          },
+          "vorran_clans": {
+            "estimated_military_strength": 1.0,
+            "estimated_economic_strength": 0.761
+          },
+          "kaelar_orders": {
+            "estimated_military_strength": 0.333,
+            "estimated_economic_strength": 0.435
+          },
+          "tharaxian_nomads": {
+            "estimated_military_strength": 0.172,
+            "estimated_economic_strength": 0.216
+          },
+          "prime_construct": {
+            "estimated_military_strength": 0.881,
+            "estimated_economic_strength": 0.822
+          },
+          "ai_warlord": {
+            "estimated_military_strength": 0.918,
+            "estimated_economic_strength": 0.325
+          },
+          "separatist_confed": {
+            "estimated_military_strength": 0.557,
+            "estimated_economic_strength": 0.221
+          },
+          "pmc_syndicate": {
+            "estimated_military_strength": 0.698,
+            "estimated_economic_strength": 0.218
+          },
+          "crimson_pact": {
+            "estimated_military_strength": 0.557,
+            "estimated_economic_strength": 0.239
+          }
+        }
+      },
+      "zyphari_compact": {
+        "faction_id": "zyphari_compact",
+        "sigint_capacity": 0.3,
+        "humint_capacity": 0.3,
+        "imint_capacity": 0.3,
+        "osint_capacity": 0.5,
+        "cybint_capacity": 0.2,
+        "counter_intel_strength": 0.3,
+        "surveillance_level": "moderate",
+        "intel_budget_fraction": 0.05,
+        "sharing_partners": [],
+        "fused_estimates": {
+          "galactic_union": {
+            "estimated_military_strength": 0.611,
+            "estimated_economic_strength": 0.54
+          },
+          "velar_imperium": {
+            "estimated_military_strength": 0.928,
+            "estimated_economic_strength": 0.619
+          },
+          "outer_colonies": {
+            "estimated_military_strength": 0.18,
+            "estimated_economic_strength": 0.285
+          },
+          "elari_ascendancy": {
+            "estimated_military_strength": 0.349,
+            "estimated_economic_strength": 0.56
+          },
+          "vorran_clans": {
+            "estimated_military_strength": 0.573,
+            "estimated_economic_strength": 0.405
+          },
+          "kaelar_orders": {
+            "estimated_military_strength": 0.264,
+            "estimated_economic_strength": 0.379
+          },
+          "tharaxian_nomads": {
+            "estimated_military_strength": 0.297,
+            "estimated_economic_strength": 0.317
+          },
+          "prime_construct": {
+            "estimated_military_strength": 0.565,
+            "estimated_economic_strength": 0.569
+          },
+          "ai_warlord": {
+            "estimated_military_strength": 0.886,
+            "estimated_economic_strength": 0.3
+          },
+          "separatist_confed": {
+            "estimated_military_strength": 0.513,
+            "estimated_economic_strength": 0.186
+          },
+          "pmc_syndicate": {
+            "estimated_military_strength": 0.969,
+            "estimated_economic_strength": 0.434
+          },
+          "crimson_pact": {
+            "estimated_military_strength": 0.543,
+            "estimated_economic_strength": 0.229
+          }
+        }
+      },
+      "elari_ascendancy": {
+        "faction_id": "elari_ascendancy",
+        "sigint_capacity": 0.3,
+        "humint_capacity": 0.3,
+        "imint_capacity": 0.3,
+        "osint_capacity": 0.5,
+        "cybint_capacity": 0.2,
+        "counter_intel_strength": 0.3,
+        "surveillance_level": "moderate",
+        "intel_budget_fraction": 0.05,
+        "sharing_partners": [
+          "vorran_clans"
+        ],
+        "fused_estimates": {
+          "galactic_union": {
+            "estimated_military_strength": 0.662,
+            "estimated_economic_strength": 0.581
+          },
+          "velar_imperium": {
+            "estimated_military_strength": 0.91,
+            "estimated_economic_strength": 0.605
+          },
+          "outer_colonies": {
+            "estimated_military_strength": 0.419,
+            "estimated_economic_strength": 0.476
+          },
+          "zyphari_compact": {
+            "estimated_military_strength": 0.692,
+            "estimated_economic_strength": 1.0
+          },
+          "vorran_clans": {
+            "estimated_military_strength": 0.758,
+            "estimated_economic_strength": 0.553
+          },
+          "kaelar_orders": {
+            "estimated_military_strength": 0.484,
+            "estimated_economic_strength": 0.555
+          },
+          "tharaxian_nomads": {
+            "estimated_military_strength": 0.431,
+            "estimated_economic_strength": 0.424
+          },
+          "prime_construct": {
+            "estimated_military_strength": 0.587,
+            "estimated_economic_strength": 0.587
+          },
+          "ai_warlord": {
+            "estimated_military_strength": 0.982,
+            "estimated_economic_strength": 0.377
+          },
+          "separatist_confed": {
+            "estimated_military_strength": 0.196,
+            "estimated_economic_strength": 0.0
+          },
+          "pmc_syndicate": {
+            "estimated_military_strength": 0.695,
+            "estimated_economic_strength": 0.215
+          },
+          "crimson_pact": {
+            "estimated_military_strength": 0.424,
+            "estimated_economic_strength": 0.134
+          }
+        }
+      },
+      "vorran_clans": {
+        "faction_id": "vorran_clans",
+        "sigint_capacity": 0.3,
+        "humint_capacity": 0.3,
+        "imint_capacity": 0.3,
+        "osint_capacity": 0.5,
+        "cybint_capacity": 0.2,
+        "counter_intel_strength": 0.3,
+        "surveillance_level": "moderate",
+        "intel_budget_fraction": 0.05,
+        "sharing_partners": [
+          "elari_ascendancy"
+        ],
+        "fused_estimates": {
+          "galactic_union": {
+            "estimated_military_strength": 0.902,
+            "estimated_economic_strength": 0.773
+          },
+          "velar_imperium": {
+            "estimated_military_strength": 0.9,
+            "estimated_economic_strength": 0.597
+          },
+          "outer_colonies": {
+            "estimated_military_strength": 0.352,
+            "estimated_economic_strength": 0.423
+          },
+          "zyphari_compact": {
+            "estimated_military_strength": 0.447,
+            "estimated_economic_strength": 0.943
+          },
+          "elari_ascendancy": {
+            "estimated_military_strength": 0.357,
+            "estimated_economic_strength": 0.566
+          },
+          "kaelar_orders": {
+            "estimated_military_strength": 0.21,
+            "estimated_economic_strength": 0.336
+          },
+          "tharaxian_nomads": {
+            "estimated_military_strength": 0.464,
+            "estimated_economic_strength": 0.45
+          },
+          "prime_construct": {
+            "estimated_military_strength": 0.728,
+            "estimated_economic_strength": 0.7
+          },
+          "ai_warlord": {
+            "estimated_military_strength": 0.821,
+            "estimated_economic_strength": 0.248
+          },
+          "separatist_confed": {
+            "estimated_military_strength": 0.538,
+            "estimated_economic_strength": 0.206
+          },
+          "pmc_syndicate": {
+            "estimated_military_strength": 0.853,
+            "estimated_economic_strength": 0.342
+          },
+          "crimson_pact": {
+            "estimated_military_strength": 0.282,
+            "estimated_economic_strength": 0.019
+          }
+        }
+      },
+      "kaelar_orders": {
+        "faction_id": "kaelar_orders",
+        "sigint_capacity": 0.3,
+        "humint_capacity": 0.3,
+        "imint_capacity": 0.3,
+        "osint_capacity": 0.5,
+        "cybint_capacity": 0.2,
+        "counter_intel_strength": 0.3,
+        "surveillance_level": "moderate",
+        "intel_budget_fraction": 0.05,
+        "sharing_partners": [],
+        "fused_estimates": {
+          "galactic_union": {
+            "estimated_military_strength": 0.734,
+            "estimated_economic_strength": 0.639
+          },
+          "velar_imperium": {
+            "estimated_military_strength": 1.0,
+            "estimated_economic_strength": 0.719
+          },
+          "outer_colonies": {
+            "estimated_military_strength": 0.253,
+            "estimated_economic_strength": 0.343
+          },
+          "zyphari_compact": {
+            "estimated_military_strength": 0.555,
+            "estimated_economic_strength": 1.0
+          },
+          "elari_ascendancy": {
+            "estimated_military_strength": 0.305,
+            "estimated_economic_strength": 0.525
+          },
+          "vorran_clans": {
+            "estimated_military_strength": 0.754,
+            "estimated_economic_strength": 0.549
+          },
+          "tharaxian_nomads": {
+            "estimated_military_strength": 0.626,
+            "estimated_economic_strength": 0.58
+          },
+          "prime_construct": {
+            "estimated_military_strength": 0.692,
+            "estimated_economic_strength": 0.671
+          },
+          "ai_warlord": {
+            "estimated_military_strength": 1.0,
+            "estimated_economic_strength": 0.449
+          },
+          "separatist_confed": {
+            "estimated_military_strength": 0.578,
+            "estimated_economic_strength": 0.239
+          },
+          "pmc_syndicate": {
+            "estimated_military_strength": 0.995,
+            "estimated_economic_strength": 0.455
+          },
+          "crimson_pact": {
+            "estimated_military_strength": 0.677,
+            "estimated_economic_strength": 0.336
+          }
+        }
+      },
+      "tharaxian_nomads": {
+        "faction_id": "tharaxian_nomads",
+        "sigint_capacity": 0.3,
+        "humint_capacity": 0.3,
+        "imint_capacity": 0.3,
+        "osint_capacity": 0.5,
+        "cybint_capacity": 0.2,
+        "counter_intel_strength": 0.3,
+        "surveillance_level": "moderate",
+        "intel_budget_fraction": 0.05,
+        "sharing_partners": [],
+        "fused_estimates": {
+          "galactic_union": {
+            "estimated_military_strength": 0.761,
+            "estimated_economic_strength": 0.661
+          },
+          "velar_imperium": {
+            "estimated_military_strength": 1.0,
+            "estimated_economic_strength": 0.76
+          },
+          "outer_colonies": {
+            "estimated_military_strength": 0.307,
+            "estimated_economic_strength": 0.386
+          },
+          "zyphari_compact": {
+            "estimated_military_strength": 0.709,
+            "estimated_economic_strength": 1.0
+          },
+          "elari_ascendancy": {
+            "estimated_military_strength": 0.266,
+            "estimated_economic_strength": 0.494
+          },
+          "vorran_clans": {
+            "estimated_military_strength": 0.625,
+            "estimated_economic_strength": 0.446
+          },
+          "kaelar_orders": {
+            "estimated_military_strength": 0.39,
+            "estimated_economic_strength": 0.48
+          },
+          "prime_construct": {
+            "estimated_military_strength": 0.611,
+            "estimated_economic_strength": 0.606
+          },
+          "ai_warlord": {
+            "estimated_military_strength": 0.84,
+            "estimated_economic_strength": 0.263
+          },
+          "separatist_confed": {
+            "estimated_military_strength": 0.443,
+            "estimated_economic_strength": 0.13
+          },
+          "pmc_syndicate": {
+            "estimated_military_strength": 0.765,
+            "estimated_economic_strength": 0.271
+          },
+          "crimson_pact": {
+            "estimated_military_strength": 0.683,
+            "estimated_economic_strength": 0.34
+          }
+        }
+      },
+      "prime_construct": {
+        "faction_id": "prime_construct",
+        "sigint_capacity": 0.3,
+        "humint_capacity": 0.3,
+        "imint_capacity": 0.3,
+        "osint_capacity": 0.5,
+        "cybint_capacity": 0.2,
+        "counter_intel_strength": 0.3,
+        "surveillance_level": "totalitarian",
+        "intel_budget_fraction": 0.05,
+        "sharing_partners": [],
+        "fused_estimates": {
+          "galactic_union": {
+            "estimated_military_strength": 0.871,
+            "estimated_economic_strength": 0.749
+          },
+          "velar_imperium": {
+            "estimated_military_strength": 0.672,
+            "estimated_economic_strength": 0.415
+          },
+          "outer_colonies": {
+            "estimated_military_strength": 0.442,
+            "estimated_economic_strength": 0.494
+          },
+          "zyphari_compact": {
+            "estimated_military_strength": 0.372,
+            "estimated_economic_strength": 0.884
+          },
+          "elari_ascendancy": {
+            "estimated_military_strength": 0.278,
+            "estimated_economic_strength": 0.504
+          },
+          "vorran_clans": {
+            "estimated_military_strength": 0.606,
+            "estimated_economic_strength": 0.431
+          },
+          "kaelar_orders": {
+            "estimated_military_strength": 0.56,
+            "estimated_economic_strength": 0.616
+          },
+          "tharaxian_nomads": {
+            "estimated_military_strength": 0.112,
+            "estimated_economic_strength": 0.169
+          },
+          "ai_warlord": {
+            "estimated_military_strength": 0.981,
+            "estimated_economic_strength": 0.376
+          },
+          "separatist_confed": {
+            "estimated_military_strength": 0.311,
+            "estimated_economic_strength": 0.025
+          },
+          "pmc_syndicate": {
+            "estimated_military_strength": 0.726,
+            "estimated_economic_strength": 0.241
+          },
+          "crimson_pact": {
+            "estimated_military_strength": 0.585,
+            "estimated_economic_strength": 0.262
+          }
+        }
+      },
+      "ai_warlord": {
+        "faction_id": "ai_warlord",
+        "sigint_capacity": 0.3,
+        "humint_capacity": 0.3,
+        "imint_capacity": 0.3,
+        "osint_capacity": 0.5,
+        "cybint_capacity": 0.2,
+        "counter_intel_strength": 0.3,
+        "surveillance_level": "totalitarian",
+        "intel_budget_fraction": 0.05,
+        "sharing_partners": [],
+        "fused_estimates": {
+          "galactic_union": {
+            "estimated_military_strength": 0.938,
+            "estimated_economic_strength": 0.802
+          },
+          "velar_imperium": {
+            "estimated_military_strength": 0.894,
+            "estimated_economic_strength": 0.593
+          },
+          "outer_colonies": {
+            "estimated_military_strength": 0.562,
+            "estimated_economic_strength": 0.591
+          },
+          "zyphari_compact": {
+            "estimated_military_strength": 0.531,
+            "estimated_economic_strength": 1.0
+          },
+          "elari_ascendancy": {
+            "estimated_military_strength": 0.211,
+            "estimated_economic_strength": 0.45
+          },
+          "vorran_clans": {
+            "estimated_military_strength": 0.825,
+            "estimated_economic_strength": 0.606
+          },
+          "kaelar_orders": {
+            "estimated_military_strength": 0.345,
+            "estimated_economic_strength": 0.444
+          },
+          "tharaxian_nomads": {
+            "estimated_military_strength": 0.431,
+            "estimated_economic_strength": 0.424
+          },
+          "prime_construct": {
+            "estimated_military_strength": 0.668,
+            "estimated_economic_strength": 0.652
+          },
+          "separatist_confed": {
+            "estimated_military_strength": 0.227,
+            "estimated_economic_strength": 0.0
+          },
+          "pmc_syndicate": {
+            "estimated_military_strength": 0.785,
+            "estimated_economic_strength": 0.287
+          },
+          "crimson_pact": {
+            "estimated_military_strength": 0.921,
+            "estimated_economic_strength": 0.531
+          }
+        }
+      },
+      "separatist_confed": {
+        "faction_id": "separatist_confed",
+        "sigint_capacity": 0.3,
+        "humint_capacity": 0.3,
+        "imint_capacity": 0.3,
+        "osint_capacity": 0.5,
+        "cybint_capacity": 0.2,
+        "counter_intel_strength": 0.3,
+        "surveillance_level": "moderate",
+        "intel_budget_fraction": 0.05,
+        "sharing_partners": [],
+        "fused_estimates": {
+          "galactic_union": {
+            "estimated_military_strength": 0.929,
+            "estimated_economic_strength": 0.794
+          },
+          "velar_imperium": {
+            "estimated_military_strength": 0.886,
+            "estimated_economic_strength": 0.586
+          },
+          "outer_colonies": {
+            "estimated_military_strength": 0.453,
+            "estimated_economic_strength": 0.503
+          },
+          "zyphari_compact": {
+            "estimated_military_strength": 0.676,
+            "estimated_economic_strength": 1.0
+          },
+          "elari_ascendancy": {
+            "estimated_military_strength": 0.364,
+            "estimated_economic_strength": 0.572
+          },
+          "vorran_clans": {
+            "estimated_military_strength": 0.781,
+            "estimated_economic_strength": 0.571
+          },
+          "kaelar_orders": {
+            "estimated_military_strength": 0.156,
+            "estimated_economic_strength": 0.293
+          },
+          "tharaxian_nomads": {
+            "estimated_military_strength": 0.199,
+            "estimated_economic_strength": 0.238
+          },
+          "prime_construct": {
+            "estimated_military_strength": 0.94,
+            "estimated_economic_strength": 0.87
+          },
+          "ai_warlord": {
+            "estimated_military_strength": 0.914,
+            "estimated_economic_strength": 0.322
+          },
+          "pmc_syndicate": {
+            "estimated_military_strength": 0.901,
+            "estimated_economic_strength": 0.38
+          },
+          "crimson_pact": {
+            "estimated_military_strength": 0.579,
+            "estimated_economic_strength": 0.257
+          }
+        }
+      },
+      "pmc_syndicate": {
+        "faction_id": "pmc_syndicate",
+        "sigint_capacity": 0.3,
+        "humint_capacity": 0.3,
+        "imint_capacity": 0.3,
+        "osint_capacity": 0.5,
+        "cybint_capacity": 0.2,
+        "counter_intel_strength": 0.3,
+        "surveillance_level": "moderate",
+        "intel_budget_fraction": 0.05,
+        "sharing_partners": [],
+        "fused_estimates": {
+          "galactic_union": {
+            "estimated_military_strength": 0.84,
+            "estimated_economic_strength": 0.723
+          },
+          "velar_imperium": {
+            "estimated_military_strength": 0.908,
+            "estimated_economic_strength": 0.603
+          },
+          "outer_colonies": {
+            "estimated_military_strength": 0.309,
+            "estimated_economic_strength": 0.388
+          },
+          "zyphari_compact": {
+            "estimated_military_strength": 0.374,
+            "estimated_economic_strength": 0.885
+          },
+          "elari_ascendancy": {
+            "estimated_military_strength": 0.432,
+            "estimated_economic_strength": 0.627
+          },
+          "vorran_clans": {
+            "estimated_military_strength": 0.899,
+            "estimated_economic_strength": 0.665
+          },
+          "kaelar_orders": {
+            "estimated_military_strength": 0.393,
+            "estimated_economic_strength": 0.482
+          },
+          "tharaxian_nomads": {
+            "estimated_military_strength": 0.333,
+            "estimated_economic_strength": 0.345
+          },
+          "prime_construct": {
+            "estimated_military_strength": 0.625,
+            "estimated_economic_strength": 0.618
+          },
+          "ai_warlord": {
+            "estimated_military_strength": 0.716,
+            "estimated_economic_strength": 0.164
+          },
+          "separatist_confed": {
+            "estimated_military_strength": 0.465,
+            "estimated_economic_strength": 0.148
+          },
+          "crimson_pact": {
+            "estimated_military_strength": 0.649,
+            "estimated_economic_strength": 0.313
+          }
+        }
+      },
+      "crimson_pact": {
+        "faction_id": "crimson_pact",
+        "sigint_capacity": 0.3,
+        "humint_capacity": 0.3,
+        "imint_capacity": 0.3,
+        "osint_capacity": 0.5,
+        "cybint_capacity": 0.2,
+        "counter_intel_strength": 0.3,
+        "surveillance_level": "moderate",
+        "intel_budget_fraction": 0.05,
+        "sharing_partners": [],
+        "fused_estimates": {
+          "galactic_union": {
+            "estimated_military_strength": 0.94,
+            "estimated_economic_strength": 0.803
+          },
+          "velar_imperium": {
+            "estimated_military_strength": 1.0,
+            "estimated_economic_strength": 0.781
+          },
+          "outer_colonies": {
+            "estimated_military_strength": 0.257,
+            "estimated_economic_strength": 0.347
+          },
+          "zyphari_compact": {
+            "estimated_military_strength": 0.68,
+            "estimated_economic_strength": 1.0
+          },
+          "elari_ascendancy": {
+            "estimated_military_strength": 0.334,
+            "estimated_economic_strength": 0.549
+          },
+          "vorran_clans": {
+            "estimated_military_strength": 0.62,
+            "estimated_economic_strength": 0.442
+          },
+          "kaelar_orders": {
+            "estimated_military_strength": 0.0,
+            "estimated_economic_strength": 0.163
+          },
+          "tharaxian_nomads": {
+            "estimated_military_strength": 0.261,
+            "estimated_economic_strength": 0.288
+          },
+          "prime_construct": {
+            "estimated_military_strength": 0.779,
+            "estimated_economic_strength": 0.74
+          },
+          "ai_warlord": {
+            "estimated_military_strength": 0.796,
+            "estimated_economic_strength": 0.228
+          },
+          "separatist_confed": {
+            "estimated_military_strength": 0.372,
+            "estimated_economic_strength": 0.074
+          },
+          "pmc_syndicate": {
+            "estimated_military_strength": 0.957,
+            "estimated_economic_strength": 0.425
+          }
+        }
+      }
+    },
+    "insurgencies": [
+      {
+        "insurgency_id": "INS_prime_construct_000",
+        "host_faction_id": "prime_construct",
+        "insurgency_type": "economic",
+        "phase": "active",
+        "insurgent_strength": 0.10919543016544914,
+        "popular_support": 0.261113235074634,
+        "territory_controlled": 0.0,
+        "economic_grievance": 0.252541399225156,
+        "political_grievance": 0.8600000000000003,
+        "ethnic_grievance": 0.3,
+        "external_sponsor_id": null,
+        "external_support_level": 0.0,
+        "repression_level": 0.41290261211093743,
+        "turns_active": 1,
+        "casualties_inflicted": 0.0,
+        "casualties_suffered": 0.0
+      },
+      {
+        "insurgency_id": "INS_ai_warlord_001",
+        "host_faction_id": "ai_warlord",
+        "insurgency_type": "religious",
+        "phase": "active",
+        "insurgent_strength": 0.11922862787115573,
+        "popular_support": 0.4315264883688842,
+        "territory_controlled": 0.0,
+        "economic_grievance": 0.2593552293790306,
+        "political_grievance": 0.6600000000000004,
+        "ethnic_grievance": 0.3,
+        "external_sponsor_id": null,
+        "external_support_level": 0.0,
+        "repression_level": 0.5187695957984374,
+        "turns_active": 1,
+        "casualties_inflicted": 0.0,
+        "casualties_suffered": 0.0
+      }
+    ],
+    "tech_combat_multipliers": {
+      "galactic_union": 1.3471920000000004,
+      "velar_imperium": 1.3471920000000004,
+      "outer_colonies": 1.3471920000000004,
+      "zyphari_compact": 1.3471920000000004,
+      "elari_ascendancy": 1.3471920000000004,
+      "vorran_clans": 1.3471920000000004,
+      "kaelar_orders": 1.3471920000000004,
+      "tharaxian_nomads": 1.3471920000000004,
+      "prime_construct": 2.5655924447999996,
+      "ai_warlord": 2.5655924447999996,
+      "separatist_confed": 1.3471920000000004,
+      "pmc_syndicate": 1.3471920000000004,
+      "crimson_pact": 1.3471920000000004
+    },
+    "tech_economic_multipliers": {
+      "galactic_union": 1.2320000000000002,
+      "velar_imperium": 1.2320000000000002,
+      "outer_colonies": 1.2320000000000002,
+      "zyphari_compact": 1.2320000000000002,
+      "elari_ascendancy": 1.2320000000000002,
+      "vorran_clans": 1.2320000000000002,
+      "kaelar_orders": 1.2320000000000002,
+      "tharaxian_nomads": 1.2320000000000002,
+      "prime_construct": 2.25823752,
+      "ai_warlord": 2.25823752,
+      "separatist_confed": 1.2320000000000002,
+      "pmc_syndicate": 1.2320000000000002,
+      "crimson_pact": 1.2320000000000002
+    },
+    "conscription_capacity": {
+      "galactic_union": 0.05999412037881291,
+      "velar_imperium": 0.13362622134186639,
+      "outer_colonies": 0.21732354886483318,
+      "zyphari_compact": 0.2123113954362674,
+      "elari_ascendancy": 0.1876309881836247,
+      "vorran_clans": 0.19933745168539455,
+      "kaelar_orders": 0.1985821436148118,
+      "tharaxian_nomads": 0.19038335894376424,
+      "prime_construct": 0.1285317513947784,
+      "ai_warlord": 0.12529836547938666,
+      "separatist_confed": 0.11451493164392801,
+      "pmc_syndicate": 0.1719584867749118,
+      "crimson_pact": 0.1645803448562794
+    }
+  },
+  "latest_metrics": {
+    "stability_index": 0.5593681491824531,
+    "risk_index": 0.4295883190042179,
+    "summary": "Turn 8: stability=0.559, risk=0.430, v3_events=23"
+  }
+}

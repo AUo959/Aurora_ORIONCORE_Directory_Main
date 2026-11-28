@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ORION.L3.SCHEMA.IMPL.FORMATNOTES.0001.v0.1.0",
+  "title": "ORION Engine Implementation Notes Schema",
+  "allOf": [
+    {
+      "$ref": "ORION.L3.SCHEMA.DOCENVELOPE.0001.v0.2.0"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "payload": {
+          "type": "object",
+          "required": [
+            "gating_invariants",
+            "index_first_retrieval",
+            "validation",
+            "packaging_rule",
+            "minimal_pipeline",
+            "conflict_handling"
+          ],
+          "properties": {
+            "gating_invariants": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "index_first_retrieval": {
+              "type": "object"
+            },
+            "validation": {
+              "type": "object"
+            },
+            "packaging_rule": {
+              "type": "object"
+            },
+            "minimal_pipeline": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "conflict_handling": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "payload"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

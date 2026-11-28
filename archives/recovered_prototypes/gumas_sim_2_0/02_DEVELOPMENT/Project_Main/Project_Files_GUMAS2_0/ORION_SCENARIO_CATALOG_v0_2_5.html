@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>ORION Scenario Catalog — v0.2.5</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; line-height: 1.45; margin: 2rem auto; padding: 0 1rem; max-width: 980px; }
+    h1, h2, h3 { line-height: 1.15; }
+    .meta { padding: 1rem; border: 1px solid rgba(127,127,127,.35); border-radius: 12px; }
+    .meta .row { display: grid; grid-template-columns: 180px 1fr; gap: .5rem 1rem; }
+    .small { font-size: .95rem; opacity: .9; }
+    .toc { columns: 2; column-gap: 2rem; }
+    .card { padding: 1.25rem; border: 1px solid rgba(127,127,127,.35); border-radius: 14px; margin: 1rem 0; }
+    .submeta { margin-bottom: .5rem; }
+    .pill { display: inline-block; padding: .15rem .5rem; border: 1px solid rgba(127,127,127,.45); border-radius: 999px; font-size: .85rem; opacity: .9; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; }
+    .knobs { width: 100%; border-collapse: collapse; }
+    .knobs th, .knobs td { border: 1px solid rgba(127,127,127,.35); padding: .5rem; vertical-align: top; }
+    .knobs th { text-align: left; }
+    hr { border: none; border-top: 1px solid rgba(127,127,127,.35); margin: 2rem 0; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .toc { columns: 1; } }
+  </style>
+</head>
+<body>
+  <h1>ORION Scenario Catalog <span class="small">v0.2.5</span></h1>
+
+  <div class="meta">
+    <div class="row"><div><strong>Doc ID</strong></div><div>ORION.L3.SCN.CATALOG.0001</div></div>
+    <div class="row"><div><strong>Type</strong></div><div>catalog</div></div>
+    <div class="row"><div><strong>Layer</strong></div><div>L3 (Layer 3)</div></div>
+    <div class="row"><div><strong>Anchor</strong></div><div>EOS_SEED_ORION</div></div>
+    <div class="row"><div><strong>Ethics</strong></div><div>Picard_Delta_3</div></div>
+    <div class="row"><div><strong>Last updated</strong></div><div>2026-02-11</div></div>
+    <div class="row"><div><strong>ID blocks</strong></div><div>SCN-0001-0099 = Core set (Universal Primitives); SCN-0101-0199 = Dune-derived Expansion (setting-neutral abstractions); SCN-0201-0299 = LOTR-derived Expansion (setting-neutral abstractions); SCN-0301-0399 = Star Wars-derived Expansion (setting-neutral abstractions)</div></div>
+    <p class="small"><strong>Intent:</strong> Context-agnostic scenario atoms that can be re-skinned across genres. Variation lives in knobs and fusion, not proper nouns.</p>
+    <p class="small"><strong>Field note:</strong> Cards may include an optional <strong>Wiring (links)</strong> line to indicate common compositions of scenario primitives.</p>
+  </div>
+
+  <hr/>
+  <h2>Table of contents</h2>
+  <div class="toc">
+    <h3>Core set</h3><ul><li><a href="#SCN-0001">SCN-0001 — The Extraction</a></li>
+<li><a href="#SCN-0002">SCN-0002 — The Contested Claim</a></li>
+<li><a href="#SCN-0003">SCN-0003 — The Siege of Access</a></li>
+<li><a href="#SCN-0004">SCN-0004 — The Equalizer Emerges</a></li>
+<li><a href="#SCN-0005">SCN-0005 — The Summit That Must Hold</a></li>
+<li><a href="#SCN-0006">SCN-0006 — The Infiltration Test</a></li>
+<li><a href="#SCN-0007">SCN-0007 — The Heist of Meaning</a></li>
+<li><a href="#SCN-0008">SCN-0008 — The Untrusted Messenger</a></li>
+<li><a href="#SCN-0009">SCN-0009 — The Disaster With a Human Cause</a></li>
+<li><a href="#SCN-0010">SCN-0010 — The Oath vs Outcome</a></li>
+<li><a href="#SCN-0011">SCN-0011 — The Rival Specialists</a></li>
+<li><a href="#SCN-0012">SCN-0012 — The Gate That Is Not Physical</a></li>
+<li><a href="#SCN-0013">SCN-0013 — The Clandestine Murder</a></li></ul>
+    <h3>Dune-derived expansion</h3><ul><li><a href="#SCN-0101">SCN-0101 — Resource Monopoly</a></li>
+<li><a href="#SCN-0102">SCN-0102 — Myth Weaponization</a></li>
+<li><a href="#SCN-0104">SCN-0104 — Formal Intrigue</a></li></ul>
+    <h3>LOTR-derived expansion</h3><ul><li><a href="#SCN-0201">SCN-0201 — Corrupting Artifact</a></li>
+<li><a href="#SCN-0203">SCN-0203 — Alliance of Old Rivals</a></li></ul>
+    <h3>Star Wars-derived expansion</h3><ul><li><a href="#SCN-0301">SCN-0301 — Occupation and Insurgency</a></li>
+<li><a href="#SCN-0302">SCN-0302 — The Cell Network</a></li>
+<li><a href="#SCN-0303">SCN-0303 — Superweapon Deterrence</a></li>
+<li><a href="#SCN-0304">SCN-0304 — Smuggler Corridor</a></li>
+<li><a href="#SCN-0305">SCN-0305 — Hidden Heir, Dangerous Truth</a></li>
+<li><a href="#SCN-0306">SCN-0306 — Defector With the Vulnerability</a></li>
+<li><a href="#SCN-0307">SCN-0307 — Synthetic Personhood Dispute</a></li>
+<li><a href="#SCN-0308">SCN-0308 — Disposable Army</a></li></ul>
+  </div>
+
+  <hr/>
+  <h2>Controlled tag vocabulary</h2>
+  <p>[Access, Legitimacy, Scarcity, Secrecy, Diffusion, Diplomacy, Identity, Justice, Stability, Survival, Truth, Power]</p>
+
+  <h2>Fusion table (proven pairings)</h2>
+  <table class="knobs">
+    <thead><tr><th>Spine</th><th>Poison</th><th>Resulting scenario feel</th></tr></thead>
+    <tbody>
+      <tr><td>SCN-0001 The Extraction</td><td>SCN-0008 The Untrusted Messenger</td><td>Rescue or exfil where the asset may be lying and verification is delayed.</td></tr><tr><td>SCN-0005 The Summit That Must Hold</td><td>SCN-0004 The Equalizer Emerges</td><td>Negotiations threatened by a new capability spreading in the shadows.</td></tr><tr><td>SCN-0002 The Contested Claim</td><td>SCN-0012 The Gate That Is Not Physical</td><td>Legitimacy hinges on ritual, law, or credentials rather than force.</td></tr><tr><td>SCN-0013 The Clandestine Murder</td><td>SCN-0104 Formal Intrigue</td><td>Investigation becomes a proxy battle inside a polite, murderous power structure.</td></tr><tr><td>SCN-0013 The Clandestine Murder</td><td>SCN-0007 The Heist of Meaning</td><td>The murder is tied to an object/proof that confers legitimacy or capability.</td></tr><tr><td>SCN-0303 Superweapon Deterrence</td><td>SCN-0006 The Infiltration Test</td><td>A sabotage/heist under total security with catastrophic failure conditions.</td></tr><tr><td>SCN-0306 Defector With the Vulnerability</td><td>SCN-0001 The Extraction</td><td>Classic 'get them out' plot where the payload is their testimony and proof.</td></tr><tr><td>SCN-0307 Synthetic Personhood Dispute</td><td>SCN-0002 The Contested Claim</td><td>Rights recognition framed as a legitimacy and jurisdiction battle.</td></tr>
+    </tbody>
+  </table>
+
+  <hr/>
+  <h2>Reskin glossary (mini-grammar)</h2>
+  <p class="small">Use these mappings to reskin cards quickly without changing the underlying conflict pattern.</p>
+  
+    <h3>Role reskins</h3>
+    <table class="knobs">
+      <thead><tr><th>Token</th><th>Reskin options</th></tr></thead>
+      <tbody><tr><td><strong>Gatekeeper</strong></td><td>tower captain; firewall admin; customs desk; council clerk; platform moderator</td></tr><tr><td><strong>Asset</strong></td><td>queen; witness; dataset; artifact; prototype; defector</td></tr><tr><td><strong>Pursuer</strong></td><td>rival team; audit unit; bounty hunters; incident response; political fixer</td></tr><tr><td><strong>Insider</strong></td><td>servant; sysadmin; clerk; aide; courier; local guide</td></tr><tr><td><strong>Arbiter</strong></td><td>judge; elder; regulator; certification board; neutral mediator</td></tr><tr><td><strong>Patron</strong></td><td>duke; board chair; ministry; sponsor; cartel boss; grant committee</td></tr><tr><td><strong>Spoiler</strong></td><td>assassin; saboteur; leak source; provocateur; false-flag planner</td></tr><tr><td><strong>Validator</strong></td><td>forensics lab; crypto check; priestly rite; background investigation; peer review</td></tr></tbody>
+    </table>
+    
+  
+    <h3>Domain reskins</h3>
+    <table class="knobs">
+      <thead><tr><th>Token</th><th>Reskin options</th></tr></thead>
+      <tbody><tr><td><strong>Controlled space</strong></td><td>fortress; server enclave; restricted district; quarantined zone; vault</td></tr><tr><td><strong>Chokepoint resource</strong></td><td>water; energy; compute; medicine; shipping lane; rare mineral; bandwidth</td></tr><tr><td><strong>Non-physical gate</strong></td><td>credential; caste; clearance; ritual; legal status; API key</td></tr><tr><td><strong>Summit</strong></td><td>peace talks; merger negotiation; trial; accreditation review; ceasefire meeting</td></tr><tr><td><strong>Equalizer</strong></td><td>new weapon; leak; training method; exploit; cure; cheap sensor; open-source model</td></tr><tr><td><strong>Legitimacy</strong></td><td>divine right; legal mandate; algorithmic certification; public trust; lineage</td></tr><tr><td><strong>Secrecy</strong></td><td>deniability; compartmentalization; encryption; taboo; classified ritual</td></tr></tbody>
+    </table>
+    
+
+  <hr/>
+  <h2>Scenario cards — Core set (SCN-0001-0099)</h2>
+  
+    <section class="card" id="SCN-0001">
+      <h3>SCN-0001 — The Extraction</h3>
+      <div class="submeta"><span class="pill">v0.2.0</span></div>
+      <p><strong>Core pattern:</strong> Retrieve a person or asset from a controlled space before conditions change.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Extractor</li><li>Asset</li><li>Gatekeeper</li><li>Insider</li><li>Pursuer</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Get the asset out intact (optionally without scandal).</p>
+          <p><strong>Opposition:</strong> Access control, pursuit, and misinformation.</p>
+          <p><strong>Pressure:</strong> clock; exposure</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>rare->common</td></tr><tr><td><strong>Institution strength</strong></td><td>weak->totalizing</td></tr><tr><td><strong>Transparency</strong></td><td>hidden->public</td></tr><tr><td><strong>Mobility</strong></td><td>trapped->fluid</td></tr><tr><td><strong>Dominant solver</strong></td><td>ability | tech | bureaucracy</td></tr><tr><td><strong>Scarcity</strong></td><td>abundant->desperate</td></tr><tr><td><strong>Norm enforcement</strong></td><td>loose->taboo</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Do you harm innocents or burn the Insider to succeed?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Clean extraction</li><li>Extraction with exposure</li><li>Partial extraction</li><li>Failure but key intel recovered</li><li>Swap or negotiated release</li></ul>
+      <p><strong>Tags:</strong> [Access, Secrecy, Survival]</p>
+      
+      <p><strong>Notes:</strong> Reskins cleanly as rescue, data exfiltration, artifact recovery, whistleblower evacuation.</p>
+    </section>
+    
+    <section class="card" id="SCN-0002">
+      <h3>SCN-0002 — The Contested Claim</h3>
+      <div class="submeta"><span class="pill">v0.2.0</span></div>
+      <p><strong>Core pattern:</strong> Two or more parties assert legitimate authority over the same thing.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Claimant A</li><li>Claimant B</li><li>Arbiter</li><li>Power Broker</li><li>Stakeholders</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Secure legitimacy (not merely force).</p>
+          <p><strong>Opposition:</strong> Competing narratives and enforcement capacity.</p>
+          <p><strong>Pressure:</strong> reputation; jurisdiction</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>uneven</td></tr><tr><td><strong>Institution strength</strong></td><td>weak->totalizing</td></tr><tr><td><strong>Transparency</strong></td><td>mixed</td></tr><tr><td><strong>Mobility</strong></td><td>constrained</td></tr><tr><td><strong>Dominant solver</strong></td><td>bureaucracy | violence | wealth</td></tr><tr><td><strong>Scarcity</strong></td><td>strained</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong->taboo</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Do you privilege truth, stability, or consent when they diverge?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Recognized transfer</li><li>Dual rule</li><li>Split or partition</li><li>Purge or crackdown</li><li>Constraint charter / power-sharing</li></ul>
+      <p><strong>Tags:</strong> [Legitimacy, Power, Stability]</p>
+      
+      <p><strong>Notes:</strong> Use for succession crises, IP disputes, jurisdiction conflicts, leadership transitions.</p>
+    </section>
+    
+    <section class="card" id="SCN-0003">
+      <h3>SCN-0003 — The Siege of Access</h3>
+      <div class="submeta"><span class="pill">v0.2.0</span></div>
+      <p><strong>Core pattern:</strong> A route, resource, or system is blocked; someone must open, break, or bypass it.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Blockader</li><li>Breaker</li><li>Resource Holder</li><li>Opportunist</li><li>Collateral Party</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Restore access on acceptable terms.</p>
+          <p><strong>Opposition:</strong> Fortification (physical/social/digital) plus attrition.</p>
+          <p><strong>Pressure:</strong> scarcity; cascade</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>uneven</td></tr><tr><td><strong>Institution strength</strong></td><td>moderate</td></tr><tr><td><strong>Transparency</strong></td><td>mixed</td></tr><tr><td><strong>Mobility</strong></td><td>trapped->constrained</td></tr><tr><td><strong>Dominant solver</strong></td><td>violence | craft | bureaucracy</td></tr><tr><td><strong>Scarcity</strong></td><td>strained->desperate</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Is it acceptable to destroy shared infrastructure to win?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Breach and reopen</li><li>Relief arrives</li><li>Negotiated corridor</li><li>Sabotage stalemate</li><li>Mutual ruin</li></ul>
+      <p><strong>Tags:</strong> [Access, Scarcity, Power]</p>
+      
+      <p><strong>Notes:</strong> Blockades, embargoes, locked databases, quarantines, bureaucratic holds.</p>
+    </section>
+    
+    <section class="card" id="SCN-0004">
+      <h3>SCN-0004 — The Equalizer Emerges</h3>
+      <div class="submeta"><span class="pill">v0.2.0</span></div>
+      <p><strong>Core pattern:</strong> A capability spreads that threatens an entrenched advantage.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Equalizer Holder</li><li>Suppressor</li><li>Distributor</li><li>Regulator</li><li>Early Victim</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Control diffusion (accelerate, contain, or redirect).</p>
+          <p><strong>Opposition:</strong> Fear, profiteering, crackdown, and copyability.</p>
+          <p><strong>Pressure:</strong> exposure; cascade</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>rare->common</td></tr><tr><td><strong>Institution strength</strong></td><td>weak->totalizing</td></tr><tr><td><strong>Transparency</strong></td><td>hidden</td></tr><tr><td><strong>Mobility</strong></td><td>fluid</td></tr><tr><td><strong>Dominant solver</strong></td><td>tech | ability | wealth</td></tr><tr><td><strong>Scarcity</strong></td><td>strained</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong->taboo</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Who deserves access to power, and what harms justify restriction?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Suppression</li><li>Proliferation</li><li>Licensing / controlled access</li><li>Black market dominance</li><li>Catastrophic misuse then reform</li></ul>
+      <p><strong>Tags:</strong> [Diffusion, Power, Justice]</p>
+      
+      <p><strong>Notes:</strong> Weapons, AI tools, cures, leaks, training methods, cryptographic breaks.</p>
+    </section>
+    
+    <section class="card" id="SCN-0005">
+      <h3>SCN-0005 — The Summit That Must Hold</h3>
+      <div class="submeta"><span class="pill">v0.2.0</span></div>
+      <p><strong>Core pattern:</strong> A fragile agreement is threatened by sabotage, mistrust, or a single incident.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Negotiator</li><li>Spoiler</li><li>Security Lead</li><li>Mediator</li><li>Scapegoat Candidate</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Keep the process intact long enough to lock terms.</p>
+          <p><strong>Opposition:</strong> Provocation, leaks, false flags, opportunists.</p>
+          <p><strong>Pressure:</strong> reputation; clock</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>uneven</td></tr><tr><td><strong>Institution strength</strong></td><td>moderate</td></tr><tr><td><strong>Transparency</strong></td><td>mixed->public</td></tr><tr><td><strong>Mobility</strong></td><td>constrained</td></tr><tr><td><strong>Dominant solver</strong></td><td>diplomacy | bureaucracy | violence</td></tr><tr><td><strong>Scarcity</strong></td><td>strained</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Do you trade justice or transparency for peace?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Agreement holds</li><li>Agreement holds with rot</li><li>Collapse into conflict</li><li>Delayed truce</li><li>War averted but truth buried</li></ul>
+      <p><strong>Tags:</strong> [Diplomacy, Stability, Secrecy]</p>
+      
+      <p><strong>Notes:</strong> Treaties, corporate mergers, ceasefires, regulatory negotiations.</p>
+    </section>
+    
+    <section class="card" id="SCN-0006">
+      <h3>SCN-0006 — The Infiltration Test</h3>
+      <div class="submeta"><span class="pill">v0.2.0</span></div>
+      <p><strong>Core pattern:</strong> Someone must pass as inside long enough to change an outcome.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Infiltrator</li><li>Verifier</li><li>Handler</li><li>Target</li><li>Unwitting Ally</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Alter a decision, steal intel, plant doubt, or trigger release.</p>
+          <p><strong>Opposition:</strong> Audits, social traps, background checks, pattern recognition.</p>
+          <p><strong>Pressure:</strong> exposure; uncertainty</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>uneven</td></tr><tr><td><strong>Institution strength</strong></td><td>moderate->totalizing</td></tr><tr><td><strong>Transparency</strong></td><td>hidden</td></tr><tr><td><strong>Mobility</strong></td><td>fluid</td></tr><tr><td><strong>Dominant solver</strong></td><td>secrecy | craft | bureaucracy</td></tr><tr><td><strong>Scarcity</strong></td><td>strained</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> How much manipulation is acceptable for a desired outcome?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Success unseen</li><li>Success discovered later</li><li>Partial success</li><li>Exposure with bargaining</li><li>Moral injury / blowback</li></ul>
+      <p><strong>Tags:</strong> [Secrecy, Truth, Power]</p>
+      
+      <p><strong>Notes:</strong> Undercover journalism, penetration tests, social engineering.</p>
+    </section>
+    
+    <section class="card" id="SCN-0007">
+      <h3>SCN-0007 — The Heist of Meaning</h3>
+      <div class="submeta"><span class="pill">v0.2.0</span></div>
+      <p><strong>Core pattern:</strong> Steal, replace, or expose an object that carries institutional power (literal or symbolic).</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Thief</li><li>Custodian</li><li>Engineer</li><li>Fence</li><li>Investigator</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Change who controls legitimacy or capability.</p>
+          <p><strong>Opposition:</strong> Layered security and consequence ripples.</p>
+          <p><strong>Pressure:</strong> traceability; exposure</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>uneven</td></tr><tr><td><strong>Institution strength</strong></td><td>moderate</td></tr><tr><td><strong>Transparency</strong></td><td>hidden->public</td></tr><tr><td><strong>Mobility</strong></td><td>constrained->fluid</td></tr><tr><td><strong>Dominant solver</strong></td><td>craft | tech | wealth</td></tr><tr><td><strong>Scarcity</strong></td><td>strained</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong->taboo</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Is truth worth destabilizing a society or system?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Silent swap</li><li>Public reveal</li><li>Controlled reform</li><li>Violent backlash</li><li>Object revealed as decoy</li></ul>
+      <p><strong>Tags:</strong> [Truth, Legitimacy, Secrecy]</p>
+      
+      <p><strong>Notes:</strong> Artifact theft, election evidence, key escrow, holy relics, audit logs.</p>
+    </section>
+    
+    <section class="card" id="SCN-0008">
+      <h3>SCN-0008 — The Untrusted Messenger</h3>
+      <div class="submeta"><span class="pill">v0.2.0</span></div>
+      <p><strong>Core pattern:</strong> Critical information must cross hostile space where credibility is contested.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Messenger</li><li>Receiver</li><li>Interceptor</li><li>Forger</li><li>Validator</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Deliver truth (or prevent delivery) with integrity intact.</p>
+          <p><strong>Opposition:</strong> Interception, spoofing, doubt, coercion.</p>
+          <p><strong>Pressure:</strong> clock; verification lag</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>uneven</td></tr><tr><td><strong>Institution strength</strong></td><td>weak->totalizing</td></tr><tr><td><strong>Transparency</strong></td><td>hidden->public</td></tr><tr><td><strong>Mobility</strong></td><td>constrained->fluid</td></tr><tr><td><strong>Dominant solver</strong></td><td>bureaucracy | tech | trust</td></tr><tr><td><strong>Scarcity</strong></td><td>strained</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Is it acceptable to lie to transmit a deeper truth?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Verified delivery</li><li>Delivered but distrusted</li><li>Message altered</li><li>Messenger flipped</li><li>New protocol created</li></ul>
+      <p><strong>Tags:</strong> [Truth, Access, Secrecy]</p>
+      
+      <p><strong>Notes:</strong> Cryptography, courier plots, leaks, whistleblowing, rumor chains.</p>
+    </section>
+    
+    <section class="card" id="SCN-0009">
+      <h3>SCN-0009 — The Disaster With a Human Cause</h3>
+      <div class="submeta"><span class="pill">v0.2.0</span></div>
+      <p><strong>Core pattern:</strong> A crisis framed as natural is downstream of policy, neglect, or profit.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Responder</li><li>Denier</li><li>Beneficiary</li><li>Affected Group</li><li>Investigator</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Stop harm now and address root causes without triggering collapse.</p>
+          <p><strong>Opposition:</strong> Perverse incentives, bureaucracy, scapegoating.</p>
+          <p><strong>Pressure:</strong> cascade; attrition</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>uneven</td></tr><tr><td><strong>Institution strength</strong></td><td>moderate->totalizing</td></tr><tr><td><strong>Transparency</strong></td><td>mixed</td></tr><tr><td><strong>Mobility</strong></td><td>constrained</td></tr><tr><td><strong>Dominant solver</strong></td><td>bureaucracy | wealth | violence</td></tr><tr><td><strong>Scarcity</strong></td><td>strained->desperate</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Accountability versus capacity: punish, or keep the only people who can fix it?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Patch only</li><li>Systemic reform</li><li>Cover-up holds</li><li>Reform with backlash</li><li>Regime change</li></ul>
+      <p><strong>Tags:</strong> [Justice, Stability, Truth]</p>
+      
+      <p><strong>Notes:</strong> Infrastructure failures, epidemics, ecological collapse, financial crises.</p>
+    </section>
+    
+    <section class="card" id="SCN-0010">
+      <h3>SCN-0010 — The Oath vs Outcome</h3>
+      <div class="submeta"><span class="pill">v0.2.0</span></div>
+      <p><strong>Core pattern:</strong> A binding rule collides with the only path to prevent catastrophe.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Bound Actor</li><li>Beneficiary</li><li>Enforcer</li><li>Witness</li><li>Opportunist</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Prevent worst case while surviving legitimacy fallout.</p>
+          <p><strong>Opposition:</strong> The rule itself and those weaponizing it.</p>
+          <p><strong>Pressure:</strong> precedent; reputation</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>uneven</td></tr><tr><td><strong>Institution strength</strong></td><td>moderate</td></tr><tr><td><strong>Transparency</strong></td><td>hidden->public</td></tr><tr><td><strong>Mobility</strong></td><td>fluid</td></tr><tr><td><strong>Dominant solver</strong></td><td>identity | law | violence</td></tr><tr><td><strong>Scarcity</strong></td><td>strained</td></tr><tr><td><strong>Norm enforcement</strong></td><td>taboo</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Is duty to principle higher than duty to lives?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Rule broken in secret</li><li>Public martyrdom</li><li>Loophole exploited</li><li>Rule reformed</li><li>Cynicism spreads</li></ul>
+      <p><strong>Tags:</strong> [Justice, Legitimacy, Stability]</p>
+      
+      <p><strong>Notes:</strong> Paladins, doctors, auditors, regulators, commanders, whistleblowers.</p>
+    </section>
+    
+    <section class="card" id="SCN-0011">
+      <h3>SCN-0011 — The Rival Specialists</h3>
+      <div class="submeta"><span class="pill">v0.2.0</span></div>
+      <p><strong>Core pattern:</strong> Conflict is decided by a small cadre with asymmetric capability while the majority bears consequences.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Specialist Team A</li><li>Specialist Team B</li><li>Patron</li><li>Civilian Stakeholders</li><li>Counter-Specialist Cell</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Win without triggering mass escalation or legitimacy collapse.</p>
+          <p><strong>Opposition:</strong> Rival cadre and diffusion of countermeasures.</p>
+          <p><strong>Pressure:</strong> collateral; secrecy</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>rare</td></tr><tr><td><strong>Institution strength</strong></td><td>moderate->totalizing</td></tr><tr><td><strong>Transparency</strong></td><td>hidden</td></tr><tr><td><strong>Mobility</strong></td><td>fluid</td></tr><tr><td><strong>Dominant solver</strong></td><td>ability | violence | secrecy</td></tr><tr><td><strong>Scarcity</strong></td><td>strained</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Preserve monopoly for stability, or allow democratization with chaos risk?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Quiet victory</li><li>Public victory</li><li>Stalemate to treaty</li><li>Revolution</li><li>Specialist collapse</li></ul>
+      <p><strong>Tags:</strong> [Power, Secrecy, Stability]</p>
+      
+      <p><strong>Notes:</strong> Ninjas, knights, pilots, hackers, wizards, special ops teams.</p>
+    </section>
+    
+    <section class="card" id="SCN-0012">
+      <h3>SCN-0012 — The Gate That Is Not Physical</h3>
+      <div class="submeta"><span class="pill">v0.2.0</span></div>
+      <p><strong>Core pattern:</strong> The barrier is law, culture, protocol, or identity rather than a wall.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Seeker</li><li>Gatekeeper</li><li>Interpreter</li><li>Rule-Bender</li><li>Moral Authority</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Cross the boundary legitimately (or convincingly).</p>
+          <p><strong>Opposition:</strong> Norms, paperwork, stigma, ritual.</p>
+          <p><strong>Pressure:</strong> jurisdiction; reputation</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>uneven</td></tr><tr><td><strong>Institution strength</strong></td><td>moderate->totalizing</td></tr><tr><td><strong>Transparency</strong></td><td>mixed</td></tr><tr><td><strong>Mobility</strong></td><td>constrained</td></tr><tr><td><strong>Dominant solver</strong></td><td>bureaucracy | identity | wealth</td></tr><tr><td><strong>Scarcity</strong></td><td>abundant->strained</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong->taboo</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Who gets excluded for safety, and who decides?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Granted passage</li><li>Denied but rerouted</li><li>Passage with cost</li><li>System exposed</li><li>System reinforced</li></ul>
+      <p><strong>Tags:</strong> [Access, Identity, Legitimacy]</p>
+      
+      <p><strong>Notes:</strong> Borders, credentials, caste, clearances, rituals, platform access.</p>
+    </section>
+    
+    <section class="card" id="SCN-0013">
+      <h3>SCN-0013 — The Clandestine Murder</h3>
+      <div class="submeta"><span class="pill">v0.1.0</span></div>
+      <p><strong>Core pattern:</strong> An elite, secretive team loses one of its own under unclear circumstances; the survivors must investigate while secrecy and enemies close in.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Investigators (squad survivors)</li><li>Victim (with secrets)</li><li>Internal Suspect</li><li>External Actor</li><li>Gatekeeper (oversight/command)</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Identify the killer and prevent the investigation from destroying the unit's operational integrity.</p>
+          <p><strong>Opposition:</strong> Classified evidence, compromised witnesses, layered motives (loyalty/leverage/ideology), and crackdown risk if exposed.</p>
+          <p><strong>Pressure:</strong> clock; exposure; paranoia</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>rare</td></tr><tr><td><strong>Institution strength</strong></td><td>moderate->totalizing</td></tr><tr><td><strong>Transparency</strong></td><td>hidden</td></tr><tr><td><strong>Mobility</strong></td><td>constrained</td></tr><tr><td><strong>Dominant solver</strong></td><td>truth | trust | coercion</td></tr><tr><td><strong>Scarcity</strong></td><td>strained</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong->taboo</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Do you prioritize truth if it shatters the team and endangers others, or prioritize secrecy if it means the killer may walk?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Killer identified; unit survives under tighter control</li><li>Killer identified; truth buried for continuity</li><li>Wrong suspect punished; slow rot</li><li>External culprit found; internal betrayal unresolved</li><li>Investigation triggers collapse (unit dissolved or goes rogue)</li></ul>
+      <p><strong>Tags:</strong> [Secrecy, Truth, Justice]</p>
+      <p><strong>Wiring (links):</strong> Often composes as SCN-0011 (The Rival Specialists) + a closed-room variant of SCN-0006 (The Infiltration Test), with the extra constraint that investigators are also suspects.</p>
+      <p><strong>Notes:</strong> Reskins as ninja cell, knightly order, special operations unit, hacker crew, wizard cabal, starship boarding team.</p>
+    </section>
+    
+
+  <hr/>
+  <h2>Scenario cards — Dune-derived expansion (SCN-0101-0199)</h2>
+  
+    <section class="card" id="SCN-0101">
+      <h3>SCN-0101 — Resource Monopoly</h3>
+      <div class="submeta"><span class="pill">v0.1.0</span></div>
+      <p><strong>Core pattern:</strong> One scarce resource underwrites civilization; control of its source becomes the real throne.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Resource Stewards</li><li>Dependents</li><li>Enforcers</li><li>Smugglers</li><li>Indigenous Stakeholders</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Secure supply or break dependency without collapse.</p>
+          <p><strong>Opposition:</strong> Sabotage, embargo, ecological limits, price war.</p>
+          <p><strong>Pressure:</strong> scarcity; cascade</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>uneven</td></tr><tr><td><strong>Institution strength</strong></td><td>totalizing</td></tr><tr><td><strong>Transparency</strong></td><td>mixed</td></tr><tr><td><strong>Mobility</strong></td><td>constrained</td></tr><tr><td><strong>Dominant solver</strong></td><td>wealth | violence | bureaucracy</td></tr><tr><td><strong>Scarcity</strong></td><td>desperate</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Stabilize the system by coercion, or risk mass harm by disrupting it?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Monopoly hardened</li><li>Monopoly broken</li><li>Supply collapse</li><li>Distributed stewardship</li><li>Black market governance</li></ul>
+      <p><strong>Tags:</strong> [Scarcity, Power, Stability]</p>
+      
+      <p><strong>Notes:</strong> Energy grids, chip fabs, cure patents, water rights, data pipelines.</p>
+    </section>
+    
+    <section class="card" id="SCN-0102">
+      <h3>SCN-0102 — Myth Weaponization</h3>
+      <div class="submeta"><span class="pill">v0.1.0</span></div>
+      <p><strong>Core pattern:</strong> A savior narrative is engineered or exploited to mobilize a population, then it gains momentum of its own.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Claimant</li><li>Myth-Curators</li><li>True Believers</li><li>Skeptics</li><li>Violent Fringe</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Gain legitimacy fast (or stop the myth from hardening).</p>
+          <p><strong>Opposition:</strong> Competing claims, prophecy traps, radicalization.</p>
+          <p><strong>Pressure:</strong> reputation; exposure</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>rare</td></tr><tr><td><strong>Institution strength</strong></td><td>moderate</td></tr><tr><td><strong>Transparency</strong></td><td>hidden</td></tr><tr><td><strong>Mobility</strong></td><td>fluid</td></tr><tr><td><strong>Dominant solver</strong></td><td>identity | violence</td></tr><tr><td><strong>Scarcity</strong></td><td>strained</td></tr><tr><td><strong>Norm enforcement</strong></td><td>taboo</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Is it acceptable to lie if the lie prevents worse violence, or causes it later?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Myth stabilizes society</li><li>Myth ignites mass violence</li><li>Claimant rejects myth and fractures support</li><li>Extremists capture the myth</li><li>Myth revealed and legitimacy collapses</li></ul>
+      <p><strong>Tags:</strong> [Legitimacy, Identity, Power]</p>
+      
+      <p><strong>Notes:</strong> Propaganda, founder stories, corporate cults, revolutionary myths.</p>
+    </section>
+    
+    <section class="card" id="SCN-0104">
+      <h3>SCN-0104 — Formal Intrigue</h3>
+      <div class="submeta"><span class="pill">v0.1.0</span></div>
+      <p><strong>Core pattern:</strong> Politics is civil on paper while assassination, leverage, and betrayal do the actual work.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Patron</li><li>Rival Patron</li><li>Agent</li><li>Insider</li><li>Scapegoat</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Win position without triggering open war.</p>
+          <p><strong>Opposition:</strong> Traps, double agents, blackmail, deniable violence.</p>
+          <p><strong>Pressure:</strong> exposure; jurisdiction</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>uneven</td></tr><tr><td><strong>Institution strength</strong></td><td>moderate</td></tr><tr><td><strong>Transparency</strong></td><td>hidden</td></tr><tr><td><strong>Mobility</strong></td><td>fluid</td></tr><tr><td><strong>Dominant solver</strong></td><td>bureaucracy | violence</td></tr><tr><td><strong>Scarcity</strong></td><td>abundant->strained</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Do you preserve peace by tolerating covert murder?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Quiet victory</li><li>Pyrrhic win with scandal</li><li>Escalation to war</li><li>Reform attempt</li><li>System ossifies into paranoia</li></ul>
+      <p><strong>Tags:</strong> [Secrecy, Power, Legitimacy]</p>
+      
+      <p><strong>Notes:</strong> Courts, boards, intelligence agencies, academic politics, organized crime.</p>
+    </section>
+    
+
+  <hr/>
+  <h2>Scenario cards — LOTR-derived expansion (SCN-0201-0299)</h2>
+  
+    <section class="card" id="SCN-0201">
+      <h3>SCN-0201 — Corrupting Artifact</h3>
+      <div class="submeta"><span class="pill">v0.1.0</span></div>
+      <p><strong>Core pattern:</strong> A portable object grants decisive power while gradually corrupting its bearer and distorting incentives around it.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Bearer</li><li>Seekers (multiple factions)</li><li>Keeper (tempted guardian)</li><li>Corruption Voice</li><li>Destroyer (only one who can end it)</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Remove, secure, or destroy the object before it captures the bearer or the world.</p>
+          <p><strong>Opposition:</strong> Temptation, pursuit, betrayal, and the object's escalating influence.</p>
+          <p><strong>Pressure:</strong> clock; exposure</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>rare</td></tr><tr><td><strong>Institution strength</strong></td><td>weak->totalizing</td></tr><tr><td><strong>Transparency</strong></td><td>hidden->public</td></tr><tr><td><strong>Mobility</strong></td><td>constrained->fluid</td></tr><tr><td><strong>Dominant solver</strong></td><td>ability | violence | secrecy</td></tr><tr><td><strong>Scarcity</strong></td><td>strained</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong->taboo</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Do you use the power to win now, knowing it changes you and likely creates the next tyranny?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Object destroyed at great cost</li><li>Object secured and normalized (slow corruption)</li><li>Bearer falls and becomes new tyrant</li><li>Object lost (uncertain future)</li><li>Object weaponized to stop a threat then spirals</li></ul>
+      <p><strong>Tags:</strong> [Power, Secrecy, Truth]</p>
+      
+      <p><strong>Notes:</strong> Superweapons, blackmail files, god-mode keys, addictive tech, cursed symbols.</p>
+    </section>
+    
+    <section class="card" id="SCN-0203">
+      <h3>SCN-0203 — Alliance of Old Rivals</h3>
+      <div class="submeta"><span class="pill">v0.1.0</span></div>
+      <p><strong>Core pattern:</strong> Traditional enemies must cooperate against a larger threat while mistrust and old harms remain unresolved.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Rival Leaders</li><li>Mediator</li><li>Shared Threat</li><li>Spoiler</li><li>Rank-and-File (resentful base)</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Hold a coalition together long enough to survive the external threat.</p>
+          <p><strong>Opposition:</strong> Historical grievance, sabotage, culture clash, opportunism.</p>
+          <p><strong>Pressure:</strong> reputation; uncertainty</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>uneven</td></tr><tr><td><strong>Institution strength</strong></td><td>moderate</td></tr><tr><td><strong>Transparency</strong></td><td>mixed</td></tr><tr><td><strong>Mobility</strong></td><td>fluid</td></tr><tr><td><strong>Dominant solver</strong></td><td>diplomacy | identity | violence</td></tr><tr><td><strong>Scarcity</strong></td><td>strained</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong->taboo</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Do you grant justice for past harms now (risking collapse) or defer it (risking future betrayal)?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Coalition holds and wins</li><li>Coalition holds but fractures after victory</li><li>Coalition collapses mid-crisis</li><li>One party defects for survival</li><li>Mediator becomes scapegoat to preserve unity</li></ul>
+      <p><strong>Tags:</strong> [Diplomacy, Stability, Justice]</p>
+      
+      <p><strong>Notes:</strong> Wartime coalitions, corporate alliances, interagency task forces.</p>
+    </section>
+    
+
+  <hr/>
+  <h2>Scenario cards — Star Wars-derived expansion (SCN-0301-0399)</h2>
+  
+    <section class="card" id="SCN-0301">
+      <h3>SCN-0301 — Occupation and Insurgency</h3>
+      <div class="submeta"><span class="pill">v0.1.0</span></div>
+      <p><strong>Core pattern:</strong> A central authority occupies a region; resistance must organize under surveillance while protecting civilians from retaliation.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Occupiers</li><li>Resistance Cell(s)</li><li>Civilian Community</li><li>Collaborator/Local Elite</li><li>Information Broker</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Shift the balance of control without turning the populace into collateral.</p>
+          <p><strong>Opposition:</strong> Surveillance, reprisals, informants, and resource asymmetry.</p>
+          <p><strong>Pressure:</strong> exposure; attrition</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>uneven</td></tr><tr><td><strong>Institution strength</strong></td><td>totalizing</td></tr><tr><td><strong>Transparency</strong></td><td>hidden->public</td></tr><tr><td><strong>Mobility</strong></td><td>constrained</td></tr><tr><td><strong>Dominant solver</strong></td><td>secrecy | legitimacy | violence</td></tr><tr><td><strong>Scarcity</strong></td><td>strained</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Do you accept tactics that endanger civilians to achieve liberation sooner?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Occupation collapses</li><li>Occupation adapts (harder control)</li><li>Resistance captured but idea spreads</li><li>Negotiated autonomy</li><li>Civil war among resistance factions</li></ul>
+      <p><strong>Tags:</strong> [Secrecy, Justice, Stability]</p>
+      
+      <p><strong>Notes:</strong> Works for empires, corporations, cartels, cult control, or algorithmic governance.</p>
+    </section>
+    
+    <section class="card" id="SCN-0302">
+      <h3>SCN-0302 — The Cell Network</h3>
+      <div class="submeta"><span class="pill">v0.1.0</span></div>
+      <p><strong>Core pattern:</strong> A rebellion relies on small, semi-isolated cells; coordination is hard, trust is fragile, and one leak can cascade.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Cell Leaders</li><li>Courier/Relay</li><li>Counterintelligence Unit</li><li>Recruiter</li><li>False Cell (trap)</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Coordinate actions across cells without creating a single point of failure.</p>
+          <p><strong>Opposition:</strong> Infiltration, comms spoofing, paranoia, and ego clashes.</p>
+          <p><strong>Pressure:</strong> exposure; uncertainty</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>uneven</td></tr><tr><td><strong>Institution strength</strong></td><td>moderate->totalizing</td></tr><tr><td><strong>Transparency</strong></td><td>hidden</td></tr><tr><td><strong>Mobility</strong></td><td>fluid</td></tr><tr><td><strong>Dominant solver</strong></td><td>secrecy | trust | tech</td></tr><tr><td><strong>Scarcity</strong></td><td>strained</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong->taboo</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> How much internal coercion or surveillance is acceptable inside a liberation movement?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Network hardens (resilient)</li><li>Network fractures (purges)</li><li>Network compromised (roll-up)</li><li>Network goes public (mass uprising)</li><li>Third-party hijacks the cause</li></ul>
+      <p><strong>Tags:</strong> [Secrecy, Truth, Survival]</p>
+      
+      <p><strong>Notes:</strong> Underground presses, hacker collectives, student movements, partisan warfare.</p>
+    </section>
+    
+    <section class="card" id="SCN-0303">
+      <h3>SCN-0303 — Superweapon Deterrence</h3>
+      <div class="submeta"><span class="pill">v0.1.0</span></div>
+      <p><strong>Core pattern:</strong> A single catastrophic capability is used to compel obedience; counterplay is sabotage, theft of plans, or delegitimization.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Deterrence Holder</li><li>Targeted Polities</li><li>Saboteur Team</li><li>Security Bureau</li><li>Sympathetic Insider</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Neutralize the deterrent without triggering the catastrophe it threatens.</p>
+          <p><strong>Opposition:</strong> Overwhelming security, time pressure, and political fear.</p>
+          <p><strong>Pressure:</strong> clock; cascade</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>rare</td></tr><tr><td><strong>Institution strength</strong></td><td>totalizing</td></tr><tr><td><strong>Transparency</strong></td><td>public</td></tr><tr><td><strong>Mobility</strong></td><td>constrained</td></tr><tr><td><strong>Dominant solver</strong></td><td>craft | secrecy | violence</td></tr><tr><td><strong>Scarcity</strong></td><td>strained</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Is it acceptable to gamble with mass death to break an otherwise permanent tyranny?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Weapon neutralized quietly</li><li>Weapon neutralized publicly (regime shock)</li><li>Partial success (worse deterrence)</li><li>Catastrophe triggered</li><li>Deterrence shifts hands</li></ul>
+      <p><strong>Tags:</strong> [Power, Stability, Survival]</p>
+      <p><strong>Wiring (links):</strong> Often composes as SCN-0006 (The Infiltration Test) + SCN-0007 (The Heist of Meaning) under a hard deadline.</p>
+      <p><strong>Notes:</strong> Reskins as doomsday devices, financial kill-switches, bioengineering threats, infrastructure bombs.</p>
+    </section>
+    
+    <section class="card" id="SCN-0304">
+      <h3>SCN-0304 — Smuggler Corridor</h3>
+      <div class="submeta"><span class="pill">v0.1.0</span></div>
+      <p><strong>Core pattern:</strong> Illicit logistics keeps people alive under blockade; smugglers become moral and political gatekeepers.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Smuggler Crew</li><li>Blockaders/Customs</li><li>Clients (desperate)</li><li>Informant</li><li>Rival Corridor Operator</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Move goods/people/info through a chokepoint without becoming the new oppressor.</p>
+          <p><strong>Opposition:</strong> Interdiction, betrayals, price shocks, and mission creep into violence.</p>
+          <p><strong>Pressure:</strong> scarcity; exposure</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>uneven</td></tr><tr><td><strong>Institution strength</strong></td><td>moderate</td></tr><tr><td><strong>Transparency</strong></td><td>hidden</td></tr><tr><td><strong>Mobility</strong></td><td>fluid</td></tr><tr><td><strong>Dominant solver</strong></td><td>craft | wealth | secrecy</td></tr><tr><td><strong>Scarcity</strong></td><td>desperate</td></tr><tr><td><strong>Norm enforcement</strong></td><td>taboo</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> When does survival-smuggling become exploitation, and who judges?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Corridor stabilizes and becomes institution</li><li>Corridor collapses (famine/flight)</li><li>Smugglers become warlords</li><li>Corridor legalized</li><li>Corridor sold out</li></ul>
+      <p><strong>Tags:</strong> [Access, Scarcity, Secrecy]</p>
+      <p><strong>Wiring (links):</strong> Pairs well with SCN-0003 (The Siege of Access) when the blockade is the main antagonist.</p>
+      
+    </section>
+    
+    <section class="card" id="SCN-0305">
+      <h3>SCN-0305 — Hidden Heir, Dangerous Truth</h3>
+      <div class="submeta"><span class="pill">v0.1.0</span></div>
+      <p><strong>Core pattern:</strong> A private lineage or origin story, if revealed, reorders legitimacy and personal identity; enemies weaponize the revelation.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Revealed Actor</li><li>Keeper of Truth</li><li>Weaponizer (adversary)</li><li>Ally Who Feels Betrayed</li><li>Public/Institution</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Survive the revelation while choosing what kind of legitimacy to stand on afterward.</p>
+          <p><strong>Opposition:</strong> Blackmail, propaganda, identity crisis, institutional capture.</p>
+          <p><strong>Pressure:</strong> reputation; exposure</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>uneven</td></tr><tr><td><strong>Institution strength</strong></td><td>moderate->totalizing</td></tr><tr><td><strong>Transparency</strong></td><td>hidden->public</td></tr><tr><td><strong>Mobility</strong></td><td>fluid</td></tr><tr><td><strong>Dominant solver</strong></td><td>identity | law | violence</td></tr><tr><td><strong>Scarcity</strong></td><td>strained</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong->taboo</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Do you reveal the truth if it destabilizes society but could prevent future tyranny?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Truth revealed and legitimacy rebuilt</li><li>Truth buried (slow rot)</li><li>Truth weaponized (civil fracture)</li><li>Revealed actor rejects legacy and redefines self</li><li>Institution rewrites history</li></ul>
+      <p><strong>Tags:</strong> [Identity, Legitimacy, Truth]</p>
+      
+      <p><strong>Notes:</strong> Founders, whistleblowers, secret funding, hidden crimes, adoption/lineage politics.</p>
+    </section>
+    
+    <section class="card" id="SCN-0306">
+      <h3>SCN-0306 — Defector With the Vulnerability</h3>
+      <div class="submeta"><span class="pill">v0.1.0</span></div>
+      <p><strong>Core pattern:</strong> An insider defects carrying the one piece of information that can topple a dominant system, but credibility and extraction are both uncertain.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Defector</li><li>Extractor</li><li>Validator</li><li>Pursuers</li><li>Handler With Agenda</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Get the defector and proof to a place where action is possible.</p>
+          <p><strong>Opposition:</strong> Counterintelligence, misinformation, internal politics among allies.</p>
+          <p><strong>Pressure:</strong> clock; verification lag</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>uneven</td></tr><tr><td><strong>Institution strength</strong></td><td>totalizing</td></tr><tr><td><strong>Transparency</strong></td><td>hidden</td></tr><tr><td><strong>Mobility</strong></td><td>constrained->fluid</td></tr><tr><td><strong>Dominant solver</strong></td><td>secrecy | trust | craft</td></tr><tr><td><strong>Scarcity</strong></td><td>strained</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Do you sacrifice the defector to secure proof, or risk everything to save them too?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Defector delivered + proof validates</li><li>Defector delivered but proof fails</li><li>Defector captured but info leaks</li><li>Allies fracture over agenda</li><li>Defector double-agent trap revealed</li></ul>
+      <p><strong>Tags:</strong> [Truth, Secrecy, Access]</p>
+      <p><strong>Wiring (links):</strong> Clean composition of SCN-0001 (The Extraction) + SCN-0008 (The Untrusted Messenger).</p>
+      
+    </section>
+    
+    <section class="card" id="SCN-0307">
+      <h3>SCN-0307 — Synthetic Personhood Dispute</h3>
+      <div class="submeta"><span class="pill">v0.1.0</span></div>
+      <p><strong>Core pattern:</strong> Created beings are treated as property or tools; a rights claim forces institutions to define personhood under pressure.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Synthetic/Created Group</li><li>Owners/Users</li><li>Abolitionists/Advocates</li><li>Regulator/Arbiter</li><li>Security/Enforcers</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Resolve the status question without triggering mass violence or exploitation loopholes.</p>
+          <p><strong>Opposition:</strong> Economic dependence, prejudice, fear of precedent, and coercive enforcement.</p>
+          <p><strong>Pressure:</strong> jurisdiction; reputation</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>uneven</td></tr><tr><td><strong>Institution strength</strong></td><td>moderate->totalizing</td></tr><tr><td><strong>Transparency</strong></td><td>mixed->public</td></tr><tr><td><strong>Mobility</strong></td><td>constrained</td></tr><tr><td><strong>Dominant solver</strong></td><td>law | identity | wealth</td></tr><tr><td><strong>Scarcity</strong></td><td>strained</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong->taboo</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> If emancipation collapses infrastructure, is that an argument against rights or against the system?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Rights recognized</li><li>Partial rights (licensed personhood)</li><li>Crackdown and suppression</li><li>Runaway autonomy (secession)</li><li>Quiet reform via workarounds</li></ul>
+      <p><strong>Tags:</strong> [Justice, Legitimacy, Identity]</p>
+      
+      <p><strong>Notes:</strong> Droids, clones, engineered workers, uplifted animals, sentient software.</p>
+    </section>
+    
+    <section class="card" id="SCN-0308">
+      <h3>SCN-0308 — Disposable Army</h3>
+      <div class="submeta"><span class="pill">v0.1.0</span></div>
+      <p><strong>Core pattern:</strong> A state fields an engineered or coerced force designed for obedience; commanders must decide whether they are people or instruments.</p>
+      <div class="grid">
+        <div>
+          <p><strong>Roles (slots):</strong></p>
+          <ul><li>Engineered Soldiers</li><li>Command Authority</li><li>Ethics Dissident</li><li>Supplier/Designer</li><li>Civilian Witnesses</li></ul>
+        </div>
+        <div>
+          <p><strong>Objective:</strong> Win the war while confronting the moral cost and downstream instability of disposable people.</p>
+          <p><strong>Opposition:</strong> Institutional inertia, conditioning, fear of mutiny, external enemies.</p>
+          <p><strong>Pressure:</strong> attrition; precedent</p>
+        </div>
+      </div>
+      <p><strong>Knobs:</strong></p>
+      <table class="knobs">
+        <thead><tr><th>Knob</th><th>Default / range</th></tr></thead>
+        <tbody><tr><td><strong>Power distribution</strong></td><td>uneven</td></tr><tr><td><strong>Institution strength</strong></td><td>totalizing</td></tr><tr><td><strong>Transparency</strong></td><td>mixed</td></tr><tr><td><strong>Mobility</strong></td><td>fluid</td></tr><tr><td><strong>Dominant solver</strong></td><td>bureaucracy | violence | identity</td></tr><tr><td><strong>Scarcity</strong></td><td>strained</td></tr><tr><td><strong>Norm enforcement</strong></td><td>strong</td></tr></tbody>
+      </table>
+      <p><strong>Ethical hook:</strong> Do you free the force and risk collapse, or keep them bound and become what you oppose?</p>
+      <p><strong>End states:</strong></p>
+      <ul><li>Emancipation and reform</li><li>Mutiny and civil conflict</li><li>Force used then discarded</li><li>Force becomes new regime</li><li>Gradual rights transition</li></ul>
+      <p><strong>Tags:</strong> [Justice, Stability, Power]</p>
+      
+      <p><strong>Notes:</strong> Conscripts, debt armies, child soldiers, automated forces with human oversight.</p>
+    </section>
+    
+
+  <hr/>
+  <p class="small"><strong>Built for consistency, clarity, and care.</strong></p>
+</body>
+</html>

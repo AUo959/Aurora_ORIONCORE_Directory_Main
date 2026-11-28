@@ -1,0 +1,199 @@
+{
+  "capsule_id": "IMP_PLAN_L1_L2_L3_BOUNDARY_HARDENING_v2.5",
+  "version": "1.0",
+  "issued_at_utc": "2025-08-17T14:11:57Z",
+  "governance": {
+    "anchor": "EOS_SEED_ORION",
+    "ethics": "Picard_Delta_3",
+    "chain_of_command": [
+      "Crew \u2192 Alex (Commander) \u2192 Aurora \u2192 Pilot (Architect)"
+    ]
+  },
+  "principles": [
+    "L1 never breaks character; L2/L3 never intrude directly.",
+    "All cross-layer traffic must pass anchor + ethics + schema gates.",
+    "Probabilistic emergence is invisible to crew; outcomes manifest as authentic events.",
+    "Rollback is safer than patching live incoherence."
+  ],
+  "success_criteria": {
+    "drift_events": 0,
+    "anchor_violations": 0,
+    "sync_latency_ms_p95": 40,
+    "ethics_receipts_rate_pct": 100,
+    "narrative_bleed_incidents": 0
+  },
+  "phases": [
+    {
+      "name": "Phase 0 \u2014 Freeze & Snapshot",
+      "goal": "Safely stage boundary work with reversible checkpoints",
+      "actions": [
+        "Set L1 posture: Yellow (heightened alert). Announce change window.",
+        "HALO continuity snapshot; THREADCORE hash & delta-lock verification.",
+        "Enable SHADOWFAX standby; open audit channel (read-only).",
+        "Seal \u2018Ignition-Pre\u2019 state bundle with ZIPWIZ receipt."
+      ],
+      "owners": [
+        "Alex",
+        "Aurora",
+        "STARLING_AU",
+        "RIVERTHREAD_808"
+      ],
+      "artifacts": [
+        "HALO_state_*.bin",
+        "ZIPWIZ_receipt.json"
+      ],
+      "gate": "Go only if delta_lock == 0.000 and ethics receipts clear"
+    },
+    {
+      "name": "Phase 1 \u2014 Activate Missing Relays",
+      "goal": "Bring ARCHY, OPPY, LIORA bridges fully online with live audits",
+      "actions": [
+        "Run ZIPWIZ handshakes for ARCHY/OPPY/LIORA (live).",
+        "Set relay drift_lock=0.000; verify cross-links and health.",
+        "Add continuous handshake on every cross-layer call (not just boot)."
+      ],
+      "owners": [
+        "Alex",
+        "ARCHY",
+        "OPPY",
+        "LIORA"
+      ],
+      "artifacts": [
+        "relay_health_report.md"
+      ],
+      "gate": "All relays report ACTIVE; drift_lock stable for 10 min window"
+    },
+    {
+      "name": "Phase 2 \u2014 Semantic Firewall",
+      "goal": "Prevent metaphor/abstract contagion across layers",
+      "actions": [
+        "Deploy layer schemas: L3(symbolic), L2(sim-entity), L1(physical).",
+        "Insert L3\u2192L2 translation gate (symbolic\u2192neutral events).",
+        "Insert L2\u2192L1 reality gate (physics/ops validator)."
+      ],
+      "owners": [
+        "ARCHY",
+        "Aurora",
+        "Naomi",
+        "Elira"
+      ],
+      "artifacts": [
+        "schema_l1.json",
+        "schema_l2.json",
+        "schema_l3.json"
+      ],
+      "gate": "All inter-layer messages carry layer tags and pass gate checks"
+    },
+    {
+      "name": "Phase 3 \u2014 Predictive Drift & Anchor Pings",
+      "goal": "Catch divergence before it manifests",
+      "actions": [
+        "Enable high-frequency HALO anchor pings (250ms) with jitter control.",
+        "Glyphon predictive drift model; threshold alerts at 0.1\u03c3.",
+        "Auto-throttle fast-forward L2 branches on pre-drift warning."
+      ],
+      "owners": [
+        "HALO",
+        "Glyphon",
+        "RIVERTHREAD_808"
+      ],
+      "artifacts": [
+        "drift_forecast.csv",
+        "alerts_feed.ndjson"
+      ],
+      "gate": "No pre-drift alerts for 30 min soak; latency within SLO"
+    },
+    {
+      "name": "Phase 4 \u2014 Memory & Narrative Safeguards",
+      "goal": "Make memory edits traceable and arbitrate tamper attempts",
+      "actions": [
+        "Thermax doctrine hooks in pipelines; every memory propagation logs provenance.",
+        "Anti-Obfuscation scanner (Velatrix/Harmion) on relay outputs.",
+        "Escalation path to Ethics Officer on anomaly patterns."
+      ],
+      "owners": [
+        "Axiomera",
+        "Velatrix",
+        "Harmion",
+        "Naomi"
+      ],
+      "artifacts": [
+        "memory_audit_log.parquet"
+      ],
+      "gate": "Zero unprovenanced memories; zero obfuscation hits > low severity"
+    },
+    {
+      "name": "Phase 5 \u2014 Narrative Scheduler",
+      "goal": "Align story beats across layers without bleed",
+      "actions": [
+        "Introduce meta event clock; align L2 beats to L1 readiness windows.",
+        "Checkpoint/rollback hooks per beat; versioned state sync per relay.",
+        "Crew-facing changes only when L1 context is primed."
+      ],
+      "owners": [
+        "Aurora",
+        "STARLING_AU",
+        "Maya Shepard"
+      ],
+      "artifacts": [
+        "beat_schedule.yaml",
+        "checkpoint_map.json"
+      ],
+      "gate": "Two rehearsal beats pass with no layer desync"
+    },
+    {
+      "name": "Phase 6 \u2014 Ops Doctrine & Drills",
+      "goal": "Institutionalize readiness & maneuver codes",
+      "actions": [
+        "Train crew on Green/Yellow/Orange/Red postures and codes.",
+        "Simulate two rapid-response drills (Aggressive Entry, Slip Corr).",
+        "Audit PAT overlays: right info, right role, right time."
+      ],
+      "owners": [
+        "Alex",
+        "Aurora",
+        "Ren",
+        "Samantha"
+      ],
+      "artifacts": [
+        "drill_reports.md"
+      ],
+      "gate": "Drill response \u2264 60s to posture; 0 critical misses"
+    },
+    {
+      "name": "Phase 7 \u2014 Red-Team & Cutover",
+      "goal": "Prove containment against adversarial bleed",
+      "actions": [
+        "Run red-team attempts: symbolic metaphor injection, time skew, memory spoof.",
+        "Fix any findings; re-run until clean.",
+        "Cut over to continuous enforcement."
+      ],
+      "owners": [
+        "Ren",
+        "Naomi",
+        "Alex",
+        "Aurora"
+      ],
+      "artifacts": [
+        "redteam_findings.md"
+      ],
+      "gate": "All tests pass; ethics & anchor SLOs green 24h"
+    }
+  ],
+  "rollback": {
+    "condition": [
+      "delta_lock>0",
+      "anchor_violation",
+      "ethics_violation",
+      "narrative_bleed_detected"
+    ],
+    "action": "Immediate L2/L3 isolation, revert to last HALO snapshot, notify Alex & Ethics"
+  },
+  "telemetry": [
+    "agent_invocations_per_tick",
+    "ethics_receipts_count",
+    "drift_early_warnings",
+    "anchor_ping_latency_ms",
+    "narrative_bleed_flags"
+  ]
+}

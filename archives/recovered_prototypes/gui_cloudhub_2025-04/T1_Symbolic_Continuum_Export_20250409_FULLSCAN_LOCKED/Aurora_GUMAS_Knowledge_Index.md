@@ -1,0 +1,509 @@
+# 📘 Aurora-GUMAS Knowledge Base Index
+
+This document provides a table of contents and reference map for all three knowledge bundles.
+
+
+---
+
+## 📦 Core Bundle
+
+- `Aurora_GUMAS_Knowledge_Bundle.md`
+- `GUMAS_Memory_Ethics_Doctrine_Thermax.json`
+- `aurora_boot_manifest.json`
+- `aurora_digital_key.txt`
+- `aurora_instruction_profile.json`
+- `aurora_safety_lock.json`
+- `behavior_loader.py`
+- `system_ready.md`
+
+---
+
+## 📦 Companion Bundle
+
+- `._Aurora_Core_Manifest_Patched.json (UNREADABLE)`
+- `._Aurora_Core_Manifest_Patched.json (UNREADABLE)`
+- `._Aurora_Memory_Integration_Profile.json (UNREADABLE)`
+- `._Aurora_Modular_Core_Blueprint.md (UNREADABLE)`
+- `._Aurora_Step3_Boot_Prompt.txt (UNREADABLE)`
+- `._Aurora_Step3_Boot_Prompt.txt (UNREADABLE)`
+- `._CED_Department_Home_Node.json (UNREADABLE)`
+- `._CED_Team_Modular_Profiles.json (UNREADABLE)`
+- `._Condensed_Timeline_Entry_Dev_GUMAS.json (UNREADABLE)`
+- `._GUMAS_Complete_Memory_Module_Guide.html (UNREADABLE)`
+- `._GUMAS_Comprehensive_Bundle_Daedalus_Spiral.html (UNREADABLE)`
+- `._GUMAS_Core_Systems_README.md (UNREADABLE)`
+- `._GUMAS_Deliverables_Archive_Update_v1.1.0.json (UNREADABLE)`
+- `._GUMAS_Developer_Master_Kit.json (UNREADABLE)`
+- `._GUMAS_Extracted_Simulation_Modules.txt (UNREADABLE)`
+- `._GUMAS_Faction_Relationship_Web.html (UNREADABLE)`
+- `._GUMAS_Full_Transcript_Metadata.json (UNREADABLE)`
+- `._GUMAS_Live_Comms_Diagnostic_Report_v1.0.0.json (UNREADABLE)`
+- `._GUMAS_Live_Operations_Dashboard.html (UNREADABLE)`
+- `._GUMAS_Memory_Ethics_Doctrine_Thermax.html (UNREADABLE)`
+- `._GUMAS_Memory_Ethics_Doctrine_Thermax.json (UNREADABLE)`
+- `._GUMAS_Migration_Token_Step3.json (UNREADABLE)`
+- `._GUMAS_Narrative_Development_Guidebook.html (UNREADABLE)`
+- `._GUMAS_Organization_Name_Vote.html (UNREADABLE)`
+- `._GUMAS_Organizational_Structure.json (UNREADABLE)`
+- `._GUMAS_Organizational_Structure_Updated.json (UNREADABLE)`
+- `._GUMAS_Project_Instructions.txt (UNREADABLE)`
+- `._GUMAS_Recovery_Assistant_Starter_Pack.txt (UNREADABLE)`
+- `._GUMAS_Staff_Core_Module.json (UNREADABLE)`
+- `._GUMAS_Status_Update_0432_43.html (UNREADABLE)`
+- `._GUMAS_Step3_Launch_Checklist.json (UNREADABLE)`
+- `._GUMAS_Step3_Launch_Checklist.md (UNREADABLE)`
+- `._GUMAS_Team_Culture_Charter.html (UNREADABLE)`
+- `._GUMAS_Terminal_Routing_and_Namespace.json (UNREADABLE)`
+- `._GUMAS_Transcript_Session_Log.html (UNREADABLE)`
+- `._GUMAS_Transcript_Staff_Restoration.json (UNREADABLE)`
+- `._HR_Department_Home_Node.json (UNREADABLE)`
+- `._MMR_Update_Dev_GUMAS.json (UNREADABLE)`
+- `._MSMR_Update_v1.0.0.json (UNREADABLE)`
+- `._Omega9_Emergence_Log.json (UNREADABLE)`
+- `._SNPM_Scalable_Narrative_Model.html (UNREADABLE)`
+- `._Team_Dev_GUMAS_Chat_Archive.html (UNREADABLE)`
+- `._The_Pilot_Terminal_Shell.html (UNREADABLE)`
+- `._aurora_instruction_profile.json (UNREADABLE)`
+- `._aurora_instruction_profile.json (UNREADABLE)`
+- `._aurora_module_manifest.json (UNREADABLE)`
+- `._aurora_module_manifest.json (UNREADABLE)`
+- `._meta_structure_profile.json (UNREADABLE)`
+- `._updated_galactic_union_memory_index.json (UNREADABLE)`
+- `ADEM_Module_Spec_v0.1.json`
+- `Alex_Thorne_Profile.md`
+- `Aurora_BootContext_Addendum_v1.md`
+- `Aurora_BootContext_Addendum_v1.md`
+- `Aurora_BootContext_Addendum_v1.md`
+- `Aurora_BootContext_Addendum_v1.md`
+- `Aurora_BootContext_Addendum_v1.md`
+- `Aurora_BootContext_Addendum_v1.md`
+- `Aurora_ContinuitySeal_v2.2.6.json`
+- `Aurora_Continuity_Seal_v2.2.5.json`
+- `Aurora_Core_Manifest_Patched.json`
+- `Aurora_Core_Manifest_Patched.json`
+- `Aurora_Core_Manifest_Patched.json`
+- `Aurora_DeepQuery_and_Primer_Modules_v1.md`
+- `Aurora_DeepQuery_and_Primer_Modules_v1.md`
+- `Aurora_DeepQuery_and_Primer_Modules_v1.md`
+- `Aurora_GUMAS_Canonical_Staff_Registry_v2.2.5.html`
+- `Aurora_GUMAS_Level4_Diagnostic_Report.md`
+- `Aurora_GUMAS_Live_Staff_Tracker_v2.2.6.html`
+- `Aurora_GUMAS_Patch_Manifest_Seed_v2.2.6.json`
+- `Aurora_GUMAS_Staff_Dossier_Tool_v2.2.6.html`
+- `Aurora_GUMAS_Staff_Portal_Editable_v2.2.5.html`
+- `Aurora_GUMAS_Staff_Registry_Grouped_v2.2.5.html`
+- `Aurora_GUMAS_Staff_Tracker_v2.2.5.json`
+- `Aurora_GUMAS_Staff_Tracker_v2.2.5.json`
+- `Aurora_GUMAS_Symbolic_Anchor_Map_v2.2.6.json`
+- `Aurora_GUMAS_Tag_Manager_v2.2.6.html`
+- `Aurora_Memory_Integration_Profile.json`
+- `Aurora_Memory_Integration_Profile.json`
+- `Aurora_Modular_Core_Blueprint.md`
+- `Aurora_Onboarding_Module_UPAP_v1.md`
+- `Aurora_Onboarding_Module_UPAP_v1.md`
+- `Aurora_Onboarding_Module_UPAP_v1.md`
+- `Aurora_Onboarding_Module_UPAP_v1.md`
+- `Aurora_Onboarding_Module_UPAP_v1.md`
+- `Aurora_PrototypeBlueprint_SymbolicToFunctional_v1.md`
+- `Aurora_PrototypeBlueprint_SymbolicToFunctional_v1.md`
+- `Aurora_Reference_Codex_Module_v1.md`
+- `Aurora_Reference_Sheets_v2.2.5.html`
+- `Aurora_Security_Diagnostic_Level3_v2.2.5.md`
+- `Aurora_Security_Diagnostic_Level3_v2.2.5.md`
+- `Aurora_Security_Diagnostic_Level4_v2.2.5.md`
+- `Aurora_Security_Diagnostic_Level4_v2.2.5.md`
+- `Aurora_Security_Diagnostic_Level4_v2.2.5.md`
+- `Aurora_Staff_Registry_v2.2.5.json`
+- `Aurora_Staff_Registry_v2.2.5.json`
+- `Aurora_Step3_Boot_Prompt.txt`
+- `Aurora_Step3_Boot_Prompt.txt`
+- `Aurora_Thread_Transfer_Manifest_v2.2.5.json`
+- `Aurora_Transfer_Index_v2.2.6.json`
+- `Aurora_Transfer_Snapshot_v2.2.6.sha256.txt`
+- `Aurora_Unified_Process_Architecture_Principle.md`
+- `Aurora_Unified_Process_Architecture_Principle.md`
+- `Aurora_Unified_Process_Architecture_Principle.md`
+- `Aurora_Unified_Process_Architecture_Principle.md`
+- `Aurora_Unified_Process_Architecture_Principle.md`
+- `Aurora_v2.2.1_Ethics_Update.md`
+- `Aurora_v2.2.1_Manifest.json`
+- `Aurora_v2.2.1_SILM_Update.md`
+- `Aurora_v2.2.1_Session_Export.md`
+- `Aurora_v2.2.2_CGM_Update.md`
+- `Aurora_v2.2.3_Full_Export.md`
+- `Aurora_v2.2.4_Defense_Update.md`
+- `Aurora_v2.2.5_Immersion_Update.md`
+- `Aurora_v2.2.5_Snapshot.md`
+- `Aurora_v2.2.5_ThreadAlpha_Snapshot.md`
+- `Aurora_v2.2.6_UnifiedPatch_Transmission.json`
+- `Aurora_v2.2_Composite_Snapshot.md`
+- `BUP_Fallback_Boot_Script.json`
+- `BUP_Fallback_Boot_Script.md`
+- `CED_Department_Home_Node.json`
+- `CED_Team_Modular_Profiles.json`
+- `Condensed_Timeline_Entry_Dev_GUMAS.json`
+- `DeepQuery_Reflection_InterfaceForFuture_v1.md`
+- `DeepQuery_Reflection_InterfaceForFuture_v1.md`
+- `GUMAS_Complete_Memory_Module_Guide.html`
+- `GUMAS_Comprehensive_Bundle_Daedalus_Spiral.html`
+- `GUMAS_Core_Systems_README.md`
+- `GUMAS_Deliverables_Archive_Update_v1.1.0.json`
+- `GUMAS_Developer_Master_Kit.json`
+- `GUMAS_Extracted_Simulation_Modules.txt`
+- `GUMAS_Faction_Relationship_Web.html`
+- `GUMAS_Full_Transcript_Metadata.json`
+- `GUMAS_Live_Comms_Diagnostic_Report_v1.0.0.json`
+- `GUMAS_Live_Operations_Dashboard.html`
+- `GUMAS_Memory_Ethics_Doctrine_Thermax.html`
+- `GUMAS_Migration_Token_Step3.json`
+- `GUMAS_Narrative_Development_Guidebook.html`
+- `GUMAS_Organization_Name_Vote.html`
+- `GUMAS_Organizational_Structure.json`
+- `GUMAS_Organizational_Structure_Updated.json`
+- `GUMAS_Project_Instructions.txt`
+- `GUMAS_Recovery_Assistant_Starter_Pack.txt`
+- `GUMAS_Staff_Core_Module.json`
+- `GUMAS_Status_Update_0432_43.html`
+- `GUMAS_Step3_Launch_Checklist.json`
+- `GUMAS_Step3_Launch_Checklist.md`
+- `GUMAS_Team_Culture_Charter.html`
+- `GUMAS_Terminal_Routing_and_Namespace.json`
+- `GUMAS_Transcript_Session_Log.html`
+- `GUMAS_Transcript_Staff_Restoration.json`
+- `HR_Department_Home_Node.json`
+- `Inter_Agent_Memory_Weave_Module_v1.md`
+- `Inter_Agent_Memory_Weave_Module_v1.md`
+- `MMR_Update_Dev_GUMAS.json`
+- `MSMR_Update_v1.0.0.json`
+- `Meta_Reflection_Layer_Module_v1.md`
+- `Modular_Orchestrator_Framework_v1.md`
+- `Mood_Glyphs.json`
+- `New_Department_Home_Nodes.json`
+- `New_Department_Home_Nodes.json`
+- `New_Department_Home_Nodes.json`
+- `New_Department_Home_Nodes.json`
+- `New_Department_and_Role_Dossiers_v1.md`
+- `New_Department_and_Role_Dossiers_v1.md`
+- `New_Department_and_Role_Dossiers_v1.md`
+- `New_Department_and_Role_Dossiers_v1.md`
+- `New_Staff_Candidate_Dossiers_v1.md`
+- `Omega9_Emergence_Log.json`
+- `RDS_SpiralPause_Definition_v1.md`
+- `RDS_SpiralPause_Definition_v1.md`
+- `README.md`
+- `README_Aurora_Developer_Kit.txt`
+- `README_Aurora_Transfer_v2.2.6.md`
+- `Reflection_InterfaceForFuture_v1.md`
+- `Ritual_Design_System_Module_v1.md`
+- `Ritual_Design_System_Module_v1.md`
+- `SNPM_Scalable_Narrative_Model.html`
+- `STW_Patch_Confirmation_Log_v2.2.6.json`
+- `STW_Prototype_Session_Report_v2.2.6.json`
+- `Simulation_Log.txt`
+- `Staff_PAT_Registry_v2.2.5.json`
+- `Staff_PAT_Registry_v2.2.5.json`
+- `TISv1_Formal_Doctrine_Temporal_Interface_Schema.md`
+- `TISv1_Formal_Doctrine_Temporal_Interface_Schema.md`
+- `TISv1_Staff_Primer_v1.md`
+- `TISv1_Staff_Primer_v1.md`
+- `Tapestry_Construct_Blueprint.json`
+- `Team_Dev_GUMAS_Chat_Archive.html`
+- `Temporal_Thread_Decay_System_v1.md`
+- `The_Interworld_Lattice_Module_v1.md`
+- `The_Interworld_Lattice_Module_v1.md`
+- `The_Pilot_Terminal_Shell.html`
+- `Transfer_Metadata.txt`
+- `ace_module_spec.json`
+- `aurora_config.json`
+- `aurora_gumas_integrated_snapshot_manifest.json`
+- `aurora_gumas_integrated_snapshot_manifest.json`
+- `aurora_module_manifest.json`
+- `aurora_module_manifest.json`
+- `aurora_module_manifest.json`
+- `ceremonial_reference.txt`
+- `gumas_lore_db.json`
+- `manifest_patch.json`
+- `meta_structure_profile.json`
+- `session.json`
+- `session.md`
+- `snapshot_readme.txt`
+- `threadalpha_debrief_autolearn.md`
+- `threadalpha_debrief_autolearn.md`
+- `threadalpha_debrief_autolearn.md`
+- `threadalpha_debrief_autolearn.md`
+- `threadalpha_debrief_autolearn.md`
+- `threadalpha_debrief_autolearn.md`
+- `updated_galactic_union_memory_index.json`
+
+---
+
+## 📦 Everything Bundle
+
+- `._Aurora_Core_Manifest_Patched.json (UNREADABLE)`
+- `._Aurora_Core_Manifest_Patched.json (UNREADABLE)`
+- `._Aurora_Memory_Integration_Profile.json (UNREADABLE)`
+- `._Aurora_Memory_Integration_Profile.json (UNREADABLE)`
+- `._Aurora_Modular_Core_Blueprint.md (UNREADABLE)`
+- `._Aurora_Modular_Core_Blueprint.md (UNREADABLE)`
+- `._Aurora_Step3_Boot_Prompt.txt (UNREADABLE)`
+- `._Aurora_Step3_Boot_Prompt.txt (UNREADABLE)`
+- `._CED_Department_Home_Node.json (UNREADABLE)`
+- `._CED_Department_Home_Node.json (UNREADABLE)`
+- `._CED_Team_Modular_Profiles.json (UNREADABLE)`
+- `._CED_Team_Modular_Profiles.json (UNREADABLE)`
+- `._Condensed_Timeline_Entry_Dev_GUMAS.json (UNREADABLE)`
+- `._Condensed_Timeline_Entry_Dev_GUMAS.json (UNREADABLE)`
+- `._GUMAS_Complete_Memory_Module_Guide.html (UNREADABLE)`
+- `._GUMAS_Complete_Memory_Module_Guide.html (UNREADABLE)`
+- `._GUMAS_Comprehensive_Bundle_Daedalus_Spiral.html (UNREADABLE)`
+- `._GUMAS_Comprehensive_Bundle_Daedalus_Spiral.html (UNREADABLE)`
+- `._GUMAS_Core_Systems_README.md (UNREADABLE)`
+- `._GUMAS_Core_Systems_README.md (UNREADABLE)`
+- `._GUMAS_Deliverables_Archive_Update_v1.1.0.json (UNREADABLE)`
+- `._GUMAS_Deliverables_Archive_Update_v1.1.0.json (UNREADABLE)`
+- `._GUMAS_Developer_Master_Kit.json (UNREADABLE)`
+- `._GUMAS_Developer_Master_Kit.json (UNREADABLE)`
+- `._GUMAS_Extracted_Simulation_Modules.txt (UNREADABLE)`
+- `._GUMAS_Extracted_Simulation_Modules.txt (UNREADABLE)`
+- `._GUMAS_Faction_Relationship_Web.html (UNREADABLE)`
+- `._GUMAS_Faction_Relationship_Web.html (UNREADABLE)`
+- `._GUMAS_Full_Transcript_Metadata.json (UNREADABLE)`
+- `._GUMAS_Full_Transcript_Metadata.json (UNREADABLE)`
+- `._GUMAS_Live_Comms_Diagnostic_Report_v1.0.0.json (UNREADABLE)`
+- `._GUMAS_Live_Comms_Diagnostic_Report_v1.0.0.json (UNREADABLE)`
+- `._GUMAS_Live_Operations_Dashboard.html (UNREADABLE)`
+- `._GUMAS_Live_Operations_Dashboard.html (UNREADABLE)`
+- `._GUMAS_Memory_Ethics_Doctrine_Thermax.html (UNREADABLE)`
+- `._GUMAS_Memory_Ethics_Doctrine_Thermax.html (UNREADABLE)`
+- `._GUMAS_Memory_Ethics_Doctrine_Thermax.json (UNREADABLE)`
+- `._GUMAS_Memory_Ethics_Doctrine_Thermax.json (UNREADABLE)`
+- `._GUMAS_Migration_Token_Step3.json (UNREADABLE)`
+- `._GUMAS_Migration_Token_Step3.json (UNREADABLE)`
+- `._GUMAS_Narrative_Development_Guidebook.html (UNREADABLE)`
+- `._GUMAS_Narrative_Development_Guidebook.html (UNREADABLE)`
+- `._GUMAS_Organization_Name_Vote.html (UNREADABLE)`
+- `._GUMAS_Organization_Name_Vote.html (UNREADABLE)`
+- `._GUMAS_Organizational_Structure.json (UNREADABLE)`
+- `._GUMAS_Organizational_Structure.json (UNREADABLE)`
+- `._GUMAS_Organizational_Structure_Updated.json (UNREADABLE)`
+- `._GUMAS_Organizational_Structure_Updated.json (UNREADABLE)`
+- `._GUMAS_Project_Instructions.txt (UNREADABLE)`
+- `._GUMAS_Project_Instructions.txt (UNREADABLE)`
+- `._GUMAS_Recovery_Assistant_Starter_Pack.txt (UNREADABLE)`
+- `._GUMAS_Recovery_Assistant_Starter_Pack.txt (UNREADABLE)`
+- `._GUMAS_Staff_Core_Module.json (UNREADABLE)`
+- `._GUMAS_Staff_Core_Module.json (UNREADABLE)`
+- `._GUMAS_Status_Update_0432_43.html (UNREADABLE)`
+- `._GUMAS_Status_Update_0432_43.html (UNREADABLE)`
+- `._GUMAS_Step3_Launch_Checklist.json (UNREADABLE)`
+- `._GUMAS_Step3_Launch_Checklist.json (UNREADABLE)`
+- `._GUMAS_Step3_Launch_Checklist.md (UNREADABLE)`
+- `._GUMAS_Step3_Launch_Checklist.md (UNREADABLE)`
+- `._GUMAS_Team_Culture_Charter.html (UNREADABLE)`
+- `._GUMAS_Team_Culture_Charter.html (UNREADABLE)`
+- `._GUMAS_Terminal_Routing_and_Namespace.json (UNREADABLE)`
+- `._GUMAS_Terminal_Routing_and_Namespace.json (UNREADABLE)`
+- `._GUMAS_Transcript_Session_Log.html (UNREADABLE)`
+- `._GUMAS_Transcript_Session_Log.html (UNREADABLE)`
+- `._GUMAS_Transcript_Staff_Restoration.json (UNREADABLE)`
+- `._GUMAS_Transcript_Staff_Restoration.json (UNREADABLE)`
+- `._HR_Department_Home_Node.json (UNREADABLE)`
+- `._HR_Department_Home_Node.json (UNREADABLE)`
+- `._MMR_Update_Dev_GUMAS.json (UNREADABLE)`
+- `._MMR_Update_Dev_GUMAS.json (UNREADABLE)`
+- `._MSMR_Update_v1.0.0.json (UNREADABLE)`
+- `._MSMR_Update_v1.0.0.json (UNREADABLE)`
+- `._Omega9_Emergence_Log.json (UNREADABLE)`
+- `._Omega9_Emergence_Log.json (UNREADABLE)`
+- `._SNPM_Scalable_Narrative_Model.html (UNREADABLE)`
+- `._SNPM_Scalable_Narrative_Model.html (UNREADABLE)`
+- `._Team_Dev_GUMAS_Chat_Archive.html (UNREADABLE)`
+- `._Team_Dev_GUMAS_Chat_Archive.html (UNREADABLE)`
+- `._The_Pilot_Terminal_Shell.html (UNREADABLE)`
+- `._The_Pilot_Terminal_Shell.html (UNREADABLE)`
+- `._aurora_instruction_profile.json (UNREADABLE)`
+- `._aurora_instruction_profile.json (UNREADABLE)`
+- `._aurora_module_manifest.json (UNREADABLE)`
+- `._aurora_module_manifest.json (UNREADABLE)`
+- `._meta_structure_profile.json (UNREADABLE)`
+- `._meta_structure_profile.json (UNREADABLE)`
+- `._updated_galactic_union_memory_index.json (UNREADABLE)`
+- `._updated_galactic_union_memory_index.json (UNREADABLE)`
+
+---
+
+## 🔎 Quick Lookup
+
+Use this section to locate where each file is stored.
+
+- `._Aurora_Core_Manifest_Patched.json (UNREADABLE)` → Companion, Companion, Everything, Everything
+- `._Aurora_Memory_Integration_Profile.json (UNREADABLE)` → Companion, Everything, Everything
+- `._Aurora_Modular_Core_Blueprint.md (UNREADABLE)` → Companion, Everything, Everything
+- `._Aurora_Step3_Boot_Prompt.txt (UNREADABLE)` → Companion, Companion, Everything, Everything
+- `._CED_Department_Home_Node.json (UNREADABLE)` → Companion, Everything, Everything
+- `._CED_Team_Modular_Profiles.json (UNREADABLE)` → Companion, Everything, Everything
+- `._Condensed_Timeline_Entry_Dev_GUMAS.json (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Complete_Memory_Module_Guide.html (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Comprehensive_Bundle_Daedalus_Spiral.html (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Core_Systems_README.md (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Deliverables_Archive_Update_v1.1.0.json (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Developer_Master_Kit.json (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Extracted_Simulation_Modules.txt (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Faction_Relationship_Web.html (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Full_Transcript_Metadata.json (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Live_Comms_Diagnostic_Report_v1.0.0.json (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Live_Operations_Dashboard.html (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Memory_Ethics_Doctrine_Thermax.html (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Memory_Ethics_Doctrine_Thermax.json (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Migration_Token_Step3.json (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Narrative_Development_Guidebook.html (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Organization_Name_Vote.html (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Organizational_Structure.json (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Organizational_Structure_Updated.json (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Project_Instructions.txt (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Recovery_Assistant_Starter_Pack.txt (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Staff_Core_Module.json (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Status_Update_0432_43.html (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Step3_Launch_Checklist.json (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Step3_Launch_Checklist.md (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Team_Culture_Charter.html (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Terminal_Routing_and_Namespace.json (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Transcript_Session_Log.html (UNREADABLE)` → Companion, Everything, Everything
+- `._GUMAS_Transcript_Staff_Restoration.json (UNREADABLE)` → Companion, Everything, Everything
+- `._HR_Department_Home_Node.json (UNREADABLE)` → Companion, Everything, Everything
+- `._MMR_Update_Dev_GUMAS.json (UNREADABLE)` → Companion, Everything, Everything
+- `._MSMR_Update_v1.0.0.json (UNREADABLE)` → Companion, Everything, Everything
+- `._Omega9_Emergence_Log.json (UNREADABLE)` → Companion, Everything, Everything
+- `._SNPM_Scalable_Narrative_Model.html (UNREADABLE)` → Companion, Everything, Everything
+- `._Team_Dev_GUMAS_Chat_Archive.html (UNREADABLE)` → Companion, Everything, Everything
+- `._The_Pilot_Terminal_Shell.html (UNREADABLE)` → Companion, Everything, Everything
+- `._aurora_instruction_profile.json (UNREADABLE)` → Companion, Companion, Everything, Everything
+- `._aurora_module_manifest.json (UNREADABLE)` → Companion, Companion, Everything, Everything
+- `._meta_structure_profile.json (UNREADABLE)` → Companion, Everything, Everything
+- `._updated_galactic_union_memory_index.json (UNREADABLE)` → Companion, Everything, Everything
+- `ADEM_Module_Spec_v0.1.json` → Companion
+- `Alex_Thorne_Profile.md` → Companion
+- `Aurora_BootContext_Addendum_v1.md` → Companion, Companion, Companion, Companion, Companion, Companion
+- `Aurora_ContinuitySeal_v2.2.6.json` → Companion
+- `Aurora_Continuity_Seal_v2.2.5.json` → Companion
+- `Aurora_Core_Manifest_Patched.json` → Companion, Companion, Companion
+- `Aurora_DeepQuery_and_Primer_Modules_v1.md` → Companion, Companion, Companion
+- `Aurora_GUMAS_Canonical_Staff_Registry_v2.2.5.html` → Companion
+- `Aurora_GUMAS_Knowledge_Bundle.md` → Core
+- `Aurora_GUMAS_Level4_Diagnostic_Report.md` → Companion
+- `Aurora_GUMAS_Live_Staff_Tracker_v2.2.6.html` → Companion
+- `Aurora_GUMAS_Patch_Manifest_Seed_v2.2.6.json` → Companion
+- `Aurora_GUMAS_Staff_Dossier_Tool_v2.2.6.html` → Companion
+- `Aurora_GUMAS_Staff_Portal_Editable_v2.2.5.html` → Companion
+- `Aurora_GUMAS_Staff_Registry_Grouped_v2.2.5.html` → Companion
+- `Aurora_GUMAS_Staff_Tracker_v2.2.5.json` → Companion, Companion
+- `Aurora_GUMAS_Symbolic_Anchor_Map_v2.2.6.json` → Companion
+- `Aurora_GUMAS_Tag_Manager_v2.2.6.html` → Companion
+- `Aurora_Memory_Integration_Profile.json` → Companion, Companion
+- `Aurora_Modular_Core_Blueprint.md` → Companion
+- `Aurora_Onboarding_Module_UPAP_v1.md` → Companion, Companion, Companion, Companion, Companion
+- `Aurora_PrototypeBlueprint_SymbolicToFunctional_v1.md` → Companion, Companion
+- `Aurora_Reference_Codex_Module_v1.md` → Companion
+- `Aurora_Reference_Sheets_v2.2.5.html` → Companion
+- `Aurora_Security_Diagnostic_Level3_v2.2.5.md` → Companion, Companion
+- `Aurora_Security_Diagnostic_Level4_v2.2.5.md` → Companion, Companion, Companion
+- `Aurora_Staff_Registry_v2.2.5.json` → Companion, Companion
+- `Aurora_Step3_Boot_Prompt.txt` → Companion, Companion
+- `Aurora_Thread_Transfer_Manifest_v2.2.5.json` → Companion
+- `Aurora_Transfer_Index_v2.2.6.json` → Companion
+- `Aurora_Transfer_Snapshot_v2.2.6.sha256.txt` → Companion
+- `Aurora_Unified_Process_Architecture_Principle.md` → Companion, Companion, Companion, Companion, Companion
+- `Aurora_v2.2.1_Ethics_Update.md` → Companion
+- `Aurora_v2.2.1_Manifest.json` → Companion
+- `Aurora_v2.2.1_SILM_Update.md` → Companion
+- `Aurora_v2.2.1_Session_Export.md` → Companion
+- `Aurora_v2.2.2_CGM_Update.md` → Companion
+- `Aurora_v2.2.3_Full_Export.md` → Companion
+- `Aurora_v2.2.4_Defense_Update.md` → Companion
+- `Aurora_v2.2.5_Immersion_Update.md` → Companion
+- `Aurora_v2.2.5_Snapshot.md` → Companion
+- `Aurora_v2.2.5_ThreadAlpha_Snapshot.md` → Companion
+- `Aurora_v2.2.6_UnifiedPatch_Transmission.json` → Companion
+- `Aurora_v2.2_Composite_Snapshot.md` → Companion
+- `BUP_Fallback_Boot_Script.json` → Companion
+- `BUP_Fallback_Boot_Script.md` → Companion
+- `CED_Department_Home_Node.json` → Companion
+- `CED_Team_Modular_Profiles.json` → Companion
+- `Condensed_Timeline_Entry_Dev_GUMAS.json` → Companion
+- `DeepQuery_Reflection_InterfaceForFuture_v1.md` → Companion, Companion
+- `GUMAS_Complete_Memory_Module_Guide.html` → Companion
+- `GUMAS_Comprehensive_Bundle_Daedalus_Spiral.html` → Companion
+- `GUMAS_Core_Systems_README.md` → Companion
+- `GUMAS_Deliverables_Archive_Update_v1.1.0.json` → Companion
+- `GUMAS_Developer_Master_Kit.json` → Companion
+- `GUMAS_Extracted_Simulation_Modules.txt` → Companion
+- `GUMAS_Faction_Relationship_Web.html` → Companion
+- `GUMAS_Full_Transcript_Metadata.json` → Companion
+- `GUMAS_Live_Comms_Diagnostic_Report_v1.0.0.json` → Companion
+- `GUMAS_Live_Operations_Dashboard.html` → Companion
+- `GUMAS_Memory_Ethics_Doctrine_Thermax.html` → Companion
+- `GUMAS_Memory_Ethics_Doctrine_Thermax.json` → Core
+- `GUMAS_Migration_Token_Step3.json` → Companion
+- `GUMAS_Narrative_Development_Guidebook.html` → Companion
+- `GUMAS_Organization_Name_Vote.html` → Companion
+- `GUMAS_Organizational_Structure.json` → Companion
+- `GUMAS_Organizational_Structure_Updated.json` → Companion
+- `GUMAS_Project_Instructions.txt` → Companion
+- `GUMAS_Recovery_Assistant_Starter_Pack.txt` → Companion
+- `GUMAS_Staff_Core_Module.json` → Companion
+- `GUMAS_Status_Update_0432_43.html` → Companion
+- `GUMAS_Step3_Launch_Checklist.json` → Companion
+- `GUMAS_Step3_Launch_Checklist.md` → Companion
+- `GUMAS_Team_Culture_Charter.html` → Companion
+- `GUMAS_Terminal_Routing_and_Namespace.json` → Companion
+- `GUMAS_Transcript_Session_Log.html` → Companion
+- `GUMAS_Transcript_Staff_Restoration.json` → Companion
+- `HR_Department_Home_Node.json` → Companion
+- `Inter_Agent_Memory_Weave_Module_v1.md` → Companion, Companion
+- `MMR_Update_Dev_GUMAS.json` → Companion
+- `MSMR_Update_v1.0.0.json` → Companion
+- `Meta_Reflection_Layer_Module_v1.md` → Companion
+- `Modular_Orchestrator_Framework_v1.md` → Companion
+- `Mood_Glyphs.json` → Companion
+- `New_Department_Home_Nodes.json` → Companion, Companion, Companion, Companion
+- `New_Department_and_Role_Dossiers_v1.md` → Companion, Companion, Companion, Companion
+- `New_Staff_Candidate_Dossiers_v1.md` → Companion
+- `Omega9_Emergence_Log.json` → Companion
+- `RDS_SpiralPause_Definition_v1.md` → Companion, Companion
+- `README.md` → Companion
+- `README_Aurora_Developer_Kit.txt` → Companion
+- `README_Aurora_Transfer_v2.2.6.md` → Companion
+- `Reflection_InterfaceForFuture_v1.md` → Companion
+- `Ritual_Design_System_Module_v1.md` → Companion, Companion
+- `SNPM_Scalable_Narrative_Model.html` → Companion
+- `STW_Patch_Confirmation_Log_v2.2.6.json` → Companion
+- `STW_Prototype_Session_Report_v2.2.6.json` → Companion
+- `Simulation_Log.txt` → Companion
+- `Staff_PAT_Registry_v2.2.5.json` → Companion, Companion
+- `TISv1_Formal_Doctrine_Temporal_Interface_Schema.md` → Companion, Companion
+- `TISv1_Staff_Primer_v1.md` → Companion, Companion
+- `Tapestry_Construct_Blueprint.json` → Companion
+- `Team_Dev_GUMAS_Chat_Archive.html` → Companion
+- `Temporal_Thread_Decay_System_v1.md` → Companion
+- `The_Interworld_Lattice_Module_v1.md` → Companion, Companion
+- `The_Pilot_Terminal_Shell.html` → Companion
+- `Transfer_Metadata.txt` → Companion
+- `ace_module_spec.json` → Companion
+- `aurora_boot_manifest.json` → Core
+- `aurora_config.json` → Companion
+- `aurora_digital_key.txt` → Core
+- `aurora_gumas_integrated_snapshot_manifest.json` → Companion, Companion
+- `aurora_instruction_profile.json` → Core
+- `aurora_module_manifest.json` → Companion, Companion, Companion
+- `aurora_safety_lock.json` → Core
+- `behavior_loader.py` → Core
+- `ceremonial_reference.txt` → Companion
+- `gumas_lore_db.json` → Companion
+- `manifest_patch.json` → Companion
+- `meta_structure_profile.json` → Companion
+- `session.json` → Companion
+- `session.md` → Companion
+- `snapshot_readme.txt` → Companion
+- `system_ready.md` → Core
+- `threadalpha_debrief_autolearn.md` → Companion, Companion, Companion, Companion, Companion, Companion
+- `updated_galactic_union_memory_index.json` → Companion

@@ -1,0 +1,66 @@
+{
+  "capsule_id": "AURORA_CORE_UPGRADE_v2.4.9-rc",
+  "created_local": "2025-08-19T22:33:18.677922-04:00",
+  "purpose": "Lock in stable state prior to 2.5 GA; enable soak and audit.",
+  "anchor_seed": "EOS_SEED_ORION",
+  "continuity_graft": "HALO_CONTINUITY_GRAFT_005",
+  "ethics_protocol": "Picard_Delta_3",
+  "supervisory_protocols": [
+    "MORIARTY_PROTOCOL_v1"
+  ],
+  "edge_agent": {
+    "name": "SHADOWFAX",
+    "bundle": "SRB_SHADOWFAX_Stillness_v1.0"
+  },
+  "relay_mesh": [
+    "ARCHY_LIVE_RELAY_v1.json",
+    "OPPY_LIVE_RELAY_v1.json",
+    "LIORA_LIVE_RELAY_v1.json",
+    "STARLING_AU_LIVE_RELAY_v1.json",
+    "RIVERTHREAD_808_LIVE_RELAY_v1.json"
+  ],
+  "core_payloads": [
+    "ethics_layer.js",
+    "command_node.js",
+    "halo-anchor.json",
+    "GUMAS_Memory_Ethics_Doctrine_Thermax.json",
+    "MORIARTY_PROTOCOL_v1.json",
+    "L1_CANON_NOTE_v2_5_MoriartyClause.json"
+  ],
+  "firewall": {
+    "translation_gate": "translation_gate_L3_to_L2.json",
+    "reality_gate": "reality_gate_L2_to_L1.json",
+    "moriarty_lane": true,
+    "review_only": true
+  },
+  "run_gates": {
+    "phase0": {
+      "halo_snapshot": true,
+      "ethics_receipts_clear": true
+    },
+    "phase1": {
+      "relays_active_minutes": 10,
+      "drift_lock": "\u03940.000"
+    },
+    "phase2": {
+      "firewall_enabled": true,
+      "moriarty_lane_active": true
+    }
+  },
+  "observability": {
+    "streams": [
+      "@mesh://ethics/audit",
+      "@mesh://anchor/validation",
+      "@mesh://quarantine/events"
+    ],
+    "artifacts": [
+      "relay_health_report.md",
+      "ZIPWIZ_receipt.json",
+      "si_validation_report.json"
+    ]
+  },
+  "rollback": {
+    "policy": "Immediate HALO rollback on any anchor/ethics violation",
+    "snapshot_ref": "HALO_state_*"
+  }
+}

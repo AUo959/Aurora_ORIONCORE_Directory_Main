@@ -1,0 +1,16 @@
+# mcp_http_facade/requirements.txt
+
+# This requirements file lists the Python packages needed to run the
+# Model Context Protocol (MCP) HTTP façade.  The façade uses FastAPI
+# for the web framework, Uvicorn as the ASGI server, and PyJWT for
+# decoding JSON Web Tokens that carry anchor, ethics and HALO claims.
+#
+# Installing these dependencies into a virtual environment:
+#   python -m venv .venv
+#   source .venv/bin/activate
+#   pip install -r requirements.txt
+
+fastapi==0.110.0
+uvicorn==0.27.1
+PyJWT==2.8.0
+httpx==0.27.0

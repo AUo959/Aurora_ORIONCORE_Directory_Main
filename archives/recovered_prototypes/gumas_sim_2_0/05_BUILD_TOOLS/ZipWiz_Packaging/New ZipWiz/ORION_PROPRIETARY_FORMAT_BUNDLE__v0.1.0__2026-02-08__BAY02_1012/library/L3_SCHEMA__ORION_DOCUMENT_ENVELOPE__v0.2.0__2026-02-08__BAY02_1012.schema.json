@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ORION.L3.SCHEMA.DOCENVELOPE.0001.v0.2.0",
+  "title": "ORION Document Envelope Schema",
+  "type": "object",
+  "required": [
+    "doc",
+    "classification",
+    "invariants",
+    "relationships",
+    "payload"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "doc": {
+      "type": "object",
+      "required": [
+        "docid",
+        "title",
+        "version",
+        "layer",
+        "domain",
+        "authority_tier",
+        "precedence",
+        "conflict_policy"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "docid": {
+          "type": "string",
+          "minLength": 3
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "layer": {
+          "type": "string",
+          "enum": [
+            "L1",
+            "L2",
+            "L3"
+          ]
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canon_status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "revision",
+            "duplicate",
+            "unknown",
+            "authority",
+            "deprecated"
+          ],
+          "default": "draft"
+        },
+        "authority_tier": {
+          "type": "string",
+          "enum": [
+            "canonical",
+            "primary",
+            "reference",
+            "draft",
+            "deprecated"
+          ]
+        },
+        "precedence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "conflict_policy": {
+          "type": "string",
+          "enum": [
+            "override",
+            "merge",
+            "error"
+          ]
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        },
+        "source_files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "invariants": {
+      "type": "object",
+      "required": [
+        "anchor_seed",
+        "ethics_protocol"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "anchor_seed": {
+          "type": "string",
+          "const": "EOS_SEED_ORION"
+        },
+        "ethics_protocol": {
+          "type": "string",
+          "const": "Picard_Delta_3"
+        }
+      }
+    },
+    "classification": {
+      "type": "object",
+      "required": [
+        "system",
+        "code",
+        "facets"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "system": {
+          "type": "string",
+          "const": "ORION-DDC"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facets": {
+          "type": "object",
+          "required": [
+            "layer",
+            "domain",
+            "doctype"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "layer": {
+              "type": "string",
+              "enum": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "domain": {
+              "type": "string"
+            },
+            "doctype": {
+              "type": "string"
+            },
+            "audience": {
+              "type": "string"
+            },
+            "authority": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "target_docid"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "supersedes",
+              "depends_on",
+              "contradicts",
+              "clarifies",
+              "is_part_of",
+              "has_part",
+              "derived_from",
+              "related"
+            ]
+          },
+          "target_docid": {
+            "type": "string"
+          },
+          "target_version": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      },
+      "default": []
+    },
+    "docmap": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "section_id",
+              "heading"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "section_id": {
+                "type": "string"
+              },
+              "heading": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "priority": {
+                "type": "string",
+                "enum": [
+                  "HIGH",
+                  "MED",
+                  "LOW"
+                ],
+                "default": "MED"
+              },
+              "token_estimate": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "payload_ref": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}

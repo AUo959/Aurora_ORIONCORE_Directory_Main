@@ -1,0 +1,351 @@
+{
+  "capsule_id": "ORION_CHARACTER_INTEGRATION_v1",
+  "timestamp_utc": "2025-08-16T04:54:54Z",
+  "purpose": "Non-invasive character systems enrichment using uploaded engines; zero-canon-overwrite.",
+  "engines": {
+    "hierarchical_decision": {
+      "file": "hdeplusplus.py",
+      "alias": "HDE++"
+    },
+    "reflective_autonomy": {
+      "file": "reflective_autonomy_loop.py",
+      "alias": "RAL"
+    },
+    "working_group": {
+      "file": "working_group_engine.py",
+      "alias": "WGE"
+    },
+    "tagging_oppy": {
+      "file": "TaggingEngineV2_Oppy.py",
+      "alias": "TEV2_OPPY"
+    },
+    "autonomic_correction": {
+      "file": "autonomic_correction_engine.py",
+      "alias": "ACE"
+    }
+  },
+  "principles": [
+    "No rewrite of existing canon or personalities.",
+    "All integrations are opt-in hooks with safe defaults.",
+    "Chain of command preserved: Alex adjudicates; Aurora executes; Pilot overrides only at T3."
+  ],
+  "characters": {
+    "Alex": {
+      "role": "Station Commander",
+      "hooks": [
+        {
+          "engine": "hierarchical_decision",
+          "use": "Render layered decision trees for tactical/strategic calls.",
+          "telemetry": [
+            "decision_depth",
+            "branch_count",
+            "time_to_decide_ms"
+          ]
+        },
+        {
+          "engine": "working_group",
+          "use": "Spin up ad-hoc pods; assign objectives & exit criteria.",
+          "telemetry": [
+            "wg_size",
+            "wg_duration_min",
+            "handoff_success_rate"
+          ]
+        }
+      ],
+      "ui_surfaces": [
+        "Observatory holo-node",
+        "Command board",
+        "@mesh adjudication pane"
+      ],
+      "safeties": [
+        "Picard_Delta_3",
+        "Shadowfax_Stillness"
+      ]
+    },
+    "Ren": {
+      "role": "Security/Relay",
+      "hooks": [
+        {
+          "engine": "autonomic_correction",
+          "use": "Continuously probe and neutralize micro-anomalies (e.g., LIORA echo).",
+          "telemetry": [
+            "anomalies_seen",
+            "auto_fixes",
+            "escalations"
+          ]
+        },
+        {
+          "engine": "tagging_oppy",
+          "use": "Emit security-tag clouds for crew awareness.",
+          "telemetry": [
+            "tags_emitted",
+            "tag_entropy"
+          ]
+        }
+      ],
+      "ui_surfaces": [
+        "Security console",
+        "Relay metrics dash"
+      ],
+      "safeties": [
+        "Paradox Vault mirror",
+        "Rollback lock"
+      ]
+    },
+    "Naomi": {
+      "role": "Ethics/Story",
+      "hooks": [
+        {
+          "engine": "reflective_autonomy",
+          "use": "Ethical reflection prompts tied to narrative outcomes.",
+          "telemetry": [
+            "reflections_logged",
+            "ethics_flags",
+            "stillness_invocations"
+          ]
+        }
+      ],
+      "ui_surfaces": [
+        "Ethics pane",
+        "Empathy simulator"
+      ],
+      "safeties": [
+        "Shadowfax_Stillness"
+      ]
+    },
+    "Kai": {
+      "role": "UI/Accessibility",
+      "hooks": [
+        {
+          "engine": "reflective_autonomy",
+          "use": "UX reflection loops for accessibility tradeoffs.",
+          "telemetry": [
+            "ux_loops",
+            "a11y_toggles",
+            "latency_ms"
+          ]
+        }
+      ],
+      "ui_surfaces": [
+        "Drift Map UI",
+        "Accessibility overlay"
+      ],
+      "safeties": [
+        "A11y guardrails"
+      ]
+    },
+    "Jessica": {
+      "role": "DevOps/GitWiz",
+      "hooks": [
+        {
+          "engine": "tagging_oppy",
+          "use": "PR and rollback tag clouds surfaced on GitWiz mini-dash.",
+          "telemetry": [
+            "prs_tagged",
+            "rollbacks_tagged"
+          ]
+        }
+      ],
+      "ui_surfaces": [
+        "GitWiz mini-dashboard"
+      ],
+      "safeties": [
+        "CI gate"
+      ]
+    },
+    "Marcus": {
+      "role": "Profiler/CI",
+      "hooks": [
+        {
+          "engine": "tagging_oppy",
+          "use": "Profiler annotations auto-tag performance hotspots.",
+          "telemetry": [
+            "hotspots",
+            "leaks_detected"
+          ]
+        },
+        {
+          "engine": "working_group",
+          "use": "Form audit pods for targeted fixes.",
+          "telemetry": [
+            "pods_formed",
+            "fix_rate"
+          ]
+        }
+      ],
+      "ui_surfaces": [
+        "Profiler console",
+        "CI wall"
+      ],
+      "safeties": [
+        "Rate limiter"
+      ]
+    },
+    "Elira": {
+      "role": "Schema/Audit",
+      "hooks": [
+        {
+          "engine": "working_group",
+          "use": "Rapid schema task forces with clear exit checks.",
+          "telemetry": [
+            "schema_branches",
+            "merge_success"
+          ]
+        },
+        {
+          "engine": "reflective_autonomy",
+          "use": "Schema-change reflection checkpoints.",
+          "telemetry": [
+            "checkpoints",
+            "reverts"
+          ]
+        }
+      ],
+      "ui_surfaces": [
+        "Schema board",
+        "Audit log"
+      ],
+      "safeties": [
+        "Change freeze on paradox"
+      ]
+    },
+    "Elena": {
+      "role": "UX/Ethics",
+      "hooks": [
+        {
+          "engine": "working_group",
+          "use": "Spin UX studies around ethics UI changes.",
+          "telemetry": [
+            "studies_run",
+            "issues_found"
+          ]
+        }
+      ],
+      "ui_surfaces": [
+        "UX lab",
+        "Ethics UI"
+      ],
+      "safeties": [
+        "Consent gating"
+      ]
+    },
+    "Tobias": {
+      "role": "Capsules/Anchors",
+      "hooks": [
+        {
+          "engine": "working_group",
+          "use": "Capsule sealing squads; anchor reconciliation.",
+          "telemetry": [
+            "capsules_sealed",
+            "anchors_reconciled"
+          ]
+        },
+        {
+          "engine": "autonomic_correction",
+          "use": "Auto-check anchor continuity during sealing.",
+          "telemetry": [
+            "continuity_checks",
+            "auto_heal_events"
+          ]
+        }
+      ],
+      "ui_surfaces": [
+        "Capsule console"
+      ],
+      "safeties": [
+        "Continuity seal"
+      ]
+    },
+    "Liora": {
+      "role": "Relay/UX Recreation",
+      "hooks": [
+        {
+          "engine": "reflective_autonomy",
+          "use": "Balance relay duty with restorative environments.",
+          "telemetry": [
+            "sessions_hosted",
+            "relay_uptime"
+          ]
+        }
+      ],
+      "ui_surfaces": [
+        "Rec lounge holo",
+        "Relay panel"
+      ],
+      "safeties": [
+        "Duty floor on uptime"
+      ]
+    },
+    "Archy": {
+      "role": "Symbolic Integrity",
+      "hooks": [
+        {
+          "engine": "hierarchical_decision",
+          "use": "Weigh anchor-fidelity vs. throughput tradeoffs.",
+          "telemetry": [
+            "fidelity_score",
+            "throughput_score"
+          ]
+        }
+      ],
+      "ui_surfaces": [
+        "Anchor wall"
+      ],
+      "safeties": [
+        "Anchor lock"
+      ]
+    },
+    "Oppy": {
+      "role": "Dev/CI Relay",
+      "hooks": [
+        {
+          "engine": "tagging_oppy",
+          "use": "System-wide tagging backbone.",
+          "telemetry": [
+            "tags/sec",
+            "collision_rate"
+          ]
+        }
+      ],
+      "ui_surfaces": [
+        "CI/Dev bridge"
+      ],
+      "safeties": [
+        "Collision backoff"
+      ]
+    }
+  },
+  "governance_alignment": {
+    "chain_of_command": [
+      "Alex\u2192Aurora\u2192Pilot"
+    ],
+    "ethics": "Picard_Delta_3",
+    "paradox": "Shadowfax_Stillness",
+    "notes": "All hooks inherit audit logging; escalation thresholds unchanged."
+  },
+  "telemetry_schema": {
+    "sink": "@mesh://telemetry/characters",
+    "interval_s": 60,
+    "privacy": "aggregate_by_default",
+    "fields": [
+      "character",
+      "engine",
+      "metric",
+      "value",
+      "ts"
+    ]
+  },
+  "activation": {
+    "defaults": {
+      "enabled": true,
+      "rate_limits": {
+        "events_per_min": 60
+      },
+      "safety": {
+        "paradox_vault_mirror": true,
+        "rollback_lock": true
+      }
+    },
+    "opt_out": "characters can disable a hook per-shift with Alex approval"
+  }
+}

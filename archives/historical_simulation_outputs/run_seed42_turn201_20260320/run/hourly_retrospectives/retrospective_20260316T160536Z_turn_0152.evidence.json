@@ -1,0 +1,212 @@
+{
+  "anchor_hash": "sha256:78de30a891c0d5068af78cc484cbe390e0c4933c7e6820a6a62e54d88f622366",
+  "civil_war_factions": [
+    {
+      "host_faction_id": "ai_warlord",
+      "insurgency_id": "INS_ai_warlord_001",
+      "insurgent_strength": 1.0,
+      "phase": "civil_war",
+      "popular_support": 0.42048246550876245,
+      "territory_controlled": 0.8
+    },
+    {
+      "host_faction_id": "galactic_union",
+      "insurgency_id": "INS_galactic_union_000",
+      "insurgent_strength": 1.0,
+      "phase": "civil_war",
+      "popular_support": 0.40787750760318164,
+      "territory_controlled": 0.8
+    },
+    {
+      "host_faction_id": "kaelar_orders",
+      "insurgency_id": "INS_kaelar_orders_009",
+      "insurgent_strength": 1.0,
+      "phase": "civil_war",
+      "popular_support": 0.4235089567678476,
+      "territory_controlled": 0.8
+    },
+    {
+      "host_faction_id": "separatist_confed",
+      "insurgency_id": "INS_separatist_confed_004",
+      "insurgent_strength": 1.0,
+      "phase": "civil_war",
+      "popular_support": 0.4342053381276033,
+      "territory_controlled": 0.8
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "population_pressure_dominates",
+      "event_refs": [
+        "EVT_0152_population_001_8565a659bd (sha256:8565a659bdcb793cb65a9573ba23b819240b02d4d10c03c476089e9a75966f30)",
+        "EVT_0152_population_003_27473d094c (sha256:27473d094cc16c993668956b5b7e0aef1edad24a3fe3b5f99ebf5fc10e346223)",
+        "EVT_0152_population_002_2fd8a25620 (sha256:2fd8a256205bb181f3d53ee81e937d2bc7c7228af9e9ec0e1b0579b4ae3b03f7)",
+        "EVT_0152_population_005_c0c90954c7 (sha256:c0c90954c776b6b2fae2557e7e1bd96b0b805d2b14f7b058ae3db23e9ee136a7)",
+        "EVT_0152_population_007_4ebc8adea4 (sha256:4ebc8adea474782faf19b27d0269e5931ee3abef1c47cf9678a654f13034e868)"
+      ],
+      "evidence": [
+        "phase_counts population=13 intelligence=12 rebellion=8 technology=0",
+        "event_type_counts POPULATION_MIGRATION=10 REFUGEE_CRISIS=3"
+      ],
+      "falsifier": "This claim is false if recomputing turn 152 from ledger checkpoint sha256:c466b6e3e455bd0e9907b279bfa81b832cc4612d212ffd9ee16b6105ba921bbf yields no population events, or if conflict_pressure is not 0.000 in the exported snapshot.",
+      "statement": "Civilian stress and displacement remained a major pressure vector in turn 152: population accounted for 13/33 event atoms, while conflict_pressure remained 0.000 and insurgency_pressure remained 0.667."
+    },
+    {
+      "claim_id": "civil_war_regime_persists",
+      "event_refs": [
+        "EVT_0152_rebellion_005_9a5e46ee3d (sha256:9a5e46ee3d0ee5fc7ad7da0941017fefb32e443027c8f01f81936c37c8bb5b2d)",
+        "EVT_0152_rebellion_001_4c3b9a7b89 (sha256:4c3b9a7b89408e2517913059045cc79f18d25e90d8b8d183f28e28df2772640c)",
+        "EVT_0152_rebellion_006_6b9cb5c66f (sha256:6b9cb5c66f9f9a01cfb5456d3011e662b407f63c7d4e4c2844a48c7ed6451381)",
+        "EVT_0152_rebellion_003_95aa24ea43 (sha256:95aa24ea4377f05230016c6b3f73eee807a7e6dfa1d9fdc4973fd117aee8d6c1)",
+        "EVT_0152_rebellion_002_1086362548 (sha256:108636254844b4354c399aa520a17ec4a5435ba1901019e8b4ec176b88515436)"
+      ],
+      "evidence": [
+        "active_insurgency_count=4",
+        "civil_war_factions=ai_warlord territory=0.800 support=0.420, galactic_union territory=0.800 support=0.408, kaelar_orders territory=0.800 support=0.424, separatist_confed territory=0.800 support=0.434",
+        "event_type_counts CIVIL_WAR_ONSET=2 STATE_FRAGMENTATION=3"
+      ],
+      "falsifier": "This claim is false if the exported `v3_state.insurgencies` list does not contain these factions with `phase=civil_war`, or if the rebellion events referenced above are absent from the same ledger checkpoint.",
+      "statement": "Civil-war conditions persisted in 4 factions: ai_warlord, galactic_union, kaelar_orders, separatist_confed."
+    },
+    {
+      "claim_id": "intelligence_pressure_broad",
+      "event_refs": [
+        "EVT_0152_intelligence_005_aadf0c28be (sha256:aadf0c28be7975879d2b3289b472b5fa28641bb8ed389aa85cd5ea767dd5db15)",
+        "EVT_0152_intelligence_002_7c60efbb96 (sha256:7c60efbb962b0836c16dcc25f78aabfbd0d8d10e452fa5f6c3ee7d87f3c372c6)",
+        "EVT_0152_intelligence_001_f61ceb2b5a (sha256:f61ceb2b5a3bbdf2d8b5eef97c7a35c7ec341707d2dcc377e40083225369c888)",
+        "EVT_0152_intelligence_007_cb977779ae (sha256:cb977779ae7b9fcf41ad17e07888a825582638c32dd00a3aee1eaf7f1252211b)",
+        "EVT_0152_intelligence_003_3364c86443 (sha256:3364c86443df848ad14f060d187f2088ac5c82440475f0b6ca72421873550424)"
+      ],
+      "evidence": [
+        "phase_count intelligence=12",
+        "defending_factions=crimson_pact, outer_colonies, prime_construct, separatist_confed, tharaxian_nomads, velar_imperium, vorran_clans, zyphari_compact",
+        "event_type_counts INTELLIGENCE_COMPROMISE=9 SURVEILLANCE_EXPANSION=3"
+      ],
+      "falsifier": "This claim is false if replaying the same turn yields fewer intelligence events or a different defending-faction set from the same event IDs.",
+      "statement": "Intelligence pressure remained broad, with 9 compromise events touching 8 defending factions and 3 surveillance expansions."
+    }
+  ],
+  "deterministic_samples": [
+    {
+      "event_id": "EVT_0152_population_001_8565a659bd",
+      "event_type": "REFUGEE_CRISIS",
+      "payload_hash": "sha256:8565a659bdcb793cb65a9573ba23b819240b02d4d10c03c476089e9a75966f30",
+      "phase": "population",
+      "summary": "galactic_union refugee stress=0.555 refugee_population=1.513"
+    },
+    {
+      "event_id": "EVT_0152_intelligence_004_19b073275d",
+      "event_type": "INTELLIGENCE_COMPROMISE",
+      "payload_hash": "sha256:19b073275d5cecb3a15fa84279bc8d9d74c81e01112c22ba6a42fe7dc123b3bb",
+      "phase": "intelligence",
+      "summary": "vorran_clans compromised by zyphari_compact ci_strength=0.218"
+    },
+    {
+      "event_id": "EVT_0152_intelligence_011_e6f35a5b98",
+      "event_type": "SURVEILLANCE_EXPANSION",
+      "payload_hash": "sha256:e6f35a5b9875c539c32f05a113afecba08486d0205f21406470ba61260715aa7",
+      "phase": "intelligence",
+      "summary": "prime_construct surveillance=totalitarian legitimacy_penalty=-0.025"
+    }
+  ],
+  "event_ledger_path": "/sessions/friendly-adoring-bohr/mnt/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/advanced_event_ledger.ndjson",
+  "event_type_counts": {
+    "CIVIL_WAR_ONSET": 2,
+    "INTELLIGENCE_COMPROMISE": 9,
+    "MASS_CONSCRIPTION": 2,
+    "POPULATION_MIGRATION": 10,
+    "REFUGEE_CRISIS": 3,
+    "SEPARATIST_DECLARATION": 1,
+    "STATE_FRAGMENTATION": 3,
+    "SURVEILLANCE_EXPANSION": 3
+  },
+  "generated_at_utc": "2026-03-16T16:05:36.510003+00:00",
+  "ledger_checkpoint_hash": "sha256:c466b6e3e455bd0e9907b279bfa81b832cc4612d212ffd9ee16b6105ba921bbf",
+  "named_operational_context": {
+    "logistics_hotspots": [],
+    "pressure_hotspots": [],
+    "top_mobile_assets": [],
+    "top_named_characters": [],
+    "top_named_locations": [],
+    "top_named_organizations": []
+  },
+  "narrative_summary": "The observable turn was dominated by population activity (13 of 33 event atoms). Civil-war state persisted across 4 factions, so L2 instability is still being carried by insurgency rather than interstate conflict. Intelligence compromise remained systemic, with compromise/surveillance activity concentrated in the same turn as civilian stress.",
+  "phase_counts": {
+    "intelligence": 12,
+    "population": 13,
+    "rebellion": 8
+  },
+  "schema_version": "hourly-l2-evidence-v1",
+  "seed": 42,
+  "spotlight_events": [
+    {
+      "event_id": "EVT_0152_rebellion_004_59cec5514e",
+      "event_type": "SEPARATIST_DECLARATION",
+      "payload_hash": "sha256:59cec5514ea9d9926d01360b9c4d9eac570ec5e5d82243e49e499dfc83958d08",
+      "phase": "rebellion",
+      "score": 4.0,
+      "summary": "SEPARATIST_DECLARATION"
+    },
+    {
+      "event_id": "EVT_0152_population_001_8565a659bd",
+      "event_type": "REFUGEE_CRISIS",
+      "payload_hash": "sha256:8565a659bdcb793cb65a9573ba23b819240b02d4d10c03c476089e9a75966f30",
+      "phase": "population",
+      "score": 1.513,
+      "summary": "galactic_union refugee stress=0.555 refugee_population=1.513"
+    },
+    {
+      "event_id": "EVT_0152_rebellion_005_9a5e46ee3d",
+      "event_type": "CIVIL_WAR_ONSET",
+      "payload_hash": "sha256:9a5e46ee3d0ee5fc7ad7da0941017fefb32e443027c8f01f81936c37c8bb5b2d",
+      "phase": "rebellion",
+      "score": 1.0,
+      "summary": "kaelar_orders civil war onset insurgent_strength=1.000 territory=0.800"
+    },
+    {
+      "event_id": "EVT_0152_rebellion_001_4c3b9a7b89",
+      "event_type": "CIVIL_WAR_ONSET",
+      "payload_hash": "sha256:4c3b9a7b89408e2517913059045cc79f18d25e90d8b8d183f28e28df2772640c",
+      "phase": "rebellion",
+      "score": 1.0,
+      "summary": "galactic_union civil war onset insurgent_strength=1.000 territory=0.800"
+    },
+    {
+      "event_id": "EVT_0152_rebellion_006_6b9cb5c66f",
+      "event_type": "STATE_FRAGMENTATION",
+      "payload_hash": "sha256:6b9cb5c66f9f9a01cfb5456d3011e662b407f63c7d4e4c2844a48c7ed6451381",
+      "phase": "rebellion",
+      "score": 0.8,
+      "summary": "kaelar_orders fragmentation_risk=0.800 territory_split=0.800"
+    }
+  ],
+  "supporting_metrics": {
+    "active_insurgency_count": 4,
+    "conflict_pressure": 0.0,
+    "insurgency_pressure": 0.6666666666666666
+  },
+  "top_factions": [
+    {
+      "count": 7,
+      "name": "ai_warlord"
+    },
+    {
+      "count": 6,
+      "name": "velar_imperium"
+    },
+    {
+      "count": 5,
+      "name": "vorran_clans"
+    },
+    {
+      "count": 4,
+      "name": "crimson_pact"
+    },
+    {
+      "count": 4,
+      "name": "zyphari_compact"
+    }
+  ],
+  "turn": 152,
+  "turn_event_atom_count": 33
+}
