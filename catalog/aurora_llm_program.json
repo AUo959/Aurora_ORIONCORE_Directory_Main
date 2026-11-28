@@ -9,6 +9,38 @@
     "claude_code_agent": ".claude/agents/aurora-llm-steward.md",
     "status_tool": "tools/aurora_llm_program_status.py"
   },
+  "station_assignment": {
+    "status": "assigned",
+    "assigned_on": "2026-11-28",
+    "canon_status": "operating_label_not_canon_fact",
+    "reconciliation_receipt": "reports/analysis/aurora_llm/STATION_ASSIGNMENT_RECONCILIATION__2026-11-28.md",
+    "l1_holder": {
+      "entity_id": "ORION.ENTITY.0013",
+      "name": "Emily Roberts",
+      "layer": "L1",
+      "role": "LLM-Simulation Bridge Developer",
+      "division": "Simulation & Cognitive Systems",
+      "canonrec_path": "canon/L1/characters/ORION.ENTITY.0013__emily-roberts.md"
+    },
+    "subsystem": {
+      "entity_id": "ORION.ENTITY.0045",
+      "name": "OPPY",
+      "relay_id": "L2_OPPY",
+      "layer": "L2",
+      "role": "Operational Flight & Data Relay",
+      "l1_touchpoint": "OPPY_VECTOR_LOADER_L1",
+      "canonrec_path": "canon/L1/station/operational_library_v2_2/ORION__ENTITY_REGISTRY__v1.0.md",
+      "cloudbank_runtime_capsule": ".aurora/relays/OPPY_LIVE_RELAY_v1.json"
+    },
+    "partners": [
+      {"entity_id": "ORION.ENTITY.0039", "name": "Tobias Qin", "tracks": ["T4"]},
+      {"entity_id": "ORION.ENTITY.0044", "name": "LIORA", "tracks": ["T1", "T4"]},
+      {"entity_id": "ORION.ENTITY.0037", "name": "Samantha Lee", "tracks": ["T3"]},
+      {"entity_id": "ORION.ENTITY.0046", "name": "RIVERTHREAD_808", "tracks": ["T2", "T3"]},
+      {"entity_id": "ORION.ENTITY.0030", "name": "Olivia Nguyen", "tracks": ["T2", "T3"]}
+    ],
+    "authority_effect": "None. Owner gates are unchanged, and the label does not bind the CloudBank L1-EMB-RELAY-002 embodiment provider."
+  },
   "governing_rule": "Models reason; Aurora governs.",
   "tracks": [
     {
@@ -51,7 +83,8 @@
       "surfaces": [
         "catalog/backlog_archive/cloudbank-1466.md",
         "catalog/backlog_archive/cloudbank-1467.md",
-        "catalog/backlog_archive/cloudbank-1468.md"
+        "catalog/backlog_archive/cloudbank-1468.md",
+        "reports/analysis/aurora_llm/T3_PHASE0_BASELINE_RECEIPT__cloudbank-1466__2026-11-28.md"
       ],
       "task_ids": ["gh-cloudbank-1466", "gh-cloudbank-1467", "gh-cloudbank-1468"]
     },

@@ -1,0 +1,151 @@
+{
+  "receipt_id": "aurora_llm.t3.phase0.cloudbank-1466.2026-11-28",
+  "task_id": "gh-cloudbank-1466",
+  "track": "T3",
+  "gate": "phase0_baseline",
+  "result": "passed",
+  "recorded_at": "2026-11-28",
+  "steward_of_record": {
+    "l1_holder": "ORION.ENTITY.0013",
+    "subsystem": "ORION.ENTITY.0045"
+  },
+  "baseline": {
+    "repo": "AUo959/aurora-cloudbank-symbolic",
+    "branch": "main",
+    "sha": "a436a5dde8d914cccfd29da27a2a7e6b7ce3b29d",
+    "committed_at": "2026-11-28T16:04:13Z"
+  },
+  "prerequisite": {
+    "pr": 1461,
+    "merged_at": "2026-08-08T14:44:48Z",
+    "merge_commit": "7e0ad613f98ea8545eed03cb8ef569ecc82cd5f8"
+  },
+  "branch_protection_required_checks": [
+    "CI Check"
+  ],
+  "full_suite": {
+    "workflow": "Aurora CI (Minimal)",
+    "run_id": 46163167335,
+    "command": "pytest tests/",
+    "collected": 4474,
+    "passed": 4374,
+    "failed": 0,
+    "skipped": 93,
+    "xfailed": 9,
+    "xpassed": 2,
+    "subtests_passed": 242,
+    "duration_s": 428.49,
+    "python": "3.12.16",
+    "pytest": "9.2.0"
+  },
+  "post_merge_runs": [
+    {
+      "workflow": "Aurora CI (Minimal)",
+      "run_id": 46163167335,
+      "conclusion": "success",
+      "required": true
+    },
+    {
+      "workflow": "CodeQL",
+      "run_id": 46163167445,
+      "conclusion": "success"
+    },
+    {
+      "workflow": "Catastrophe Prevention",
+      "run_id": 46163167394,
+      "conclusion": "success"
+    },
+    {
+      "workflow": "Constellation CI",
+      "run_id": 46163167373,
+      "conclusion": "success"
+    },
+    {
+      "workflow": "Synergy Dashboard Module",
+      "run_id": 46163167342,
+      "conclusion": "success"
+    },
+    {
+      "workflow": "Simulation State Freshness Check",
+      "run_id": 46163167403,
+      "conclusion": "failure",
+      "warning": "W1"
+    },
+    {
+      "workflow": "SonarCloud Code Analysis",
+      "run_id": null,
+      "conclusion": "failure",
+      "warning": "W2"
+    }
+  ],
+  "preflight": {
+    "command": "python3 .aurora/init_l1.py preflight",
+    "exit_code": 0,
+    "output_path": "reports/analysis/aurora_llm/cloudbank_l1_preflight__a436a5dd__2026-11-28.json",
+    "output_sha256": "e4bf8fc3ef325a1935dbf0c101890698bb3056e1be8a0339f6e7107f37b109a1",
+    "runs": 2,
+    "identical": true,
+    "ready": true,
+    "blockers": [],
+    "tick": 0,
+    "run_created": false,
+    "resume_ready": false,
+    "runtime_contract_version": "1.3.0",
+    "python": "3.13.18"
+  },
+  "pinned_inputs_sha256": {
+    ".aurora/init_l1.py": "f1d9599c88282b3ff1a66f252b17974ca8a846d185273d17ad942dca59773ed5",
+    "config/l1_runtime_baseline.json": "645cad2c6d68fca45bc78960ddb5168e2a62ab10f8a7df9993ef219681f721b4",
+    "config/l1_embodiment_registry.json": "e0342abf519e979c440409cbd893a432038feb80ac716818801be078c49262e9"
+  },
+  "warnings": [
+    {
+      "id": "W1",
+      "text": "Simulation State Freshness Check fails on main: .aurora/SIMULATION_STATE.json 137 days old vs 14-day policy",
+      "route": "gh-cloudbank-1578"
+    },
+    {
+      "id": "W2",
+      "text": "SonarCloud quality gate fails on main",
+      "route": "informational; not a required check"
+    },
+    {
+      "id": "W3",
+      "text": "CloudBank runtime baseline pins CanonRec 1fc35f08, 54 commits behind CanonRec main a0eebd6",
+      "route": "CloudBank canon-sync process if Phase 1 needs newer canon fields"
+    }
+  ],
+  "quarantines": {
+    "cloudbank-1456": "closed 2026-09-06; orbital locus resolved_authority_boundary, exact point unresolved",
+    "crew_complement": "quarantined",
+    "fleet_authority": "CloudBank projection; CanonRec authority unverified"
+  },
+  "intended_experiment": {
+    "seed": 1337,
+    "seed_issued": false,
+    "phase1_metrics": [
+      "flow",
+      "pressure",
+      "entropy",
+      "coherence",
+      "recovery",
+      "rivercycle_overhead"
+    ]
+  },
+  "proposed_marker": {
+    "tag": "experiment-baseline/phase0-2026-11-28",
+    "created": false
+  },
+  "boundaries_kept": [
+    "no INIT",
+    "no live run",
+    "no L1 advance",
+    "no RiverCycle or learner code",
+    "no simulation-behavior change",
+    "no CanonRec write",
+    "no training"
+  ],
+  "unblocks": [
+    "gh-cloudbank-1467"
+  ]
+}

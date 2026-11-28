@@ -4,6 +4,7 @@ Status: ACTIVE PROGRAM CHARTER
 Canon status: non-canonical operating document
 Machine-readable registry: `catalog/aurora_llm_program.json`
 Steward: `aurora-llm-steward` (skill `skills/aurora-llm-steward/`, Claude Code agent `.claude/agents/aurora-llm-steward.md`)
+Station assignment: Emily Roberts (`ORION.ENTITY.0013`, L1) via OPPY (`ORION.ENTITY.0045`, L2 relay). See section 6a.
 Status instrument: `python3 tools/aurora_llm_program_status.py --cloudbank <CloudBank checkout>`
 
 ## 1. What "the Aurora LLM" means here
@@ -15,7 +16,7 @@ covers four existing bodies of work, inventoried on 2026-11-28:
 | --- | --- | --- | --- |
 | **T1 Model routing and catalog** | The provider LLMs Aurora runtimes call today (Claude, GPT) behind one routing interface | CloudBank `modules/ai_core/`, `scripts/validate_model_catalog.py`, weekly `model-catalog-validation.yml` | Live. Four available entries (Claude Opus 5, Claude Sonnet 5, GPT-6.1 Sol, GPT-6 Astra), all verified 2026-11-07/08. GPT-4 and GPT-4o disabled. Work orders #90 (GPT-6 role routing and eval gate) and #95 (delegated-agent state-delta contract) are open in the task queue. |
 | **T2 Aurora State Model (ASM)** | Aurora's own learned model: predicts simulated world and belief state, not prose | Root `catalog/contracts/aurora_state_model_contract_v0_1.json`, 4 schemas, fixtures, white paper, spec, implementation plan | Design-ready, not implemented. Root contract tests (G0) pass. No nested repo has adopted it. No dataset exists. Training is not authorized. |
-| **T3 Native learner experiment program** | Phase 0 baseline, passive RiverCycle telemetry, and the learner design gate | Archived CloudBank issues #1466, #1467, #1468 (`catalog/backlog_archive/`) | #1466's blocker (#1461) merged 2026-08-08, so Phase 0 is unblocked. #1467 and #1468 wait on it. |
+| **T3 Native learner experiment program** | Phase 0 baseline, passive RiverCycle telemetry, and the learner design gate | Archived CloudBank issues #1466, #1467, #1468 (`catalog/backlog_archive/`) | Phase 0 (#1466) passed 2026-11-28: baseline CloudBank `main` `a436a5dd`, read-only preflight `ready: true`, tick 0, full suite 4374 passed / 0 failed. Receipt: `reports/analysis/aurora_llm/T3_PHASE0_BASELINE_RECEIPT__cloudbank-1466__2026-11-28.md`. #1467 is unblocked; #1468 waits on #1467. |
 | **T4 LLM-facing runtime surfaces** | Code that sends prompts to a model and consumes the output | CloudBank `modules/narrative_river/`, `modules/ai_core/rag_chat.py`, `prompt_safety.py`, `token_budget.py`, `services/nemo_service/`; root ACE sandbox | Present. Changes here route through T1 for model selection. |
 
 T2 and T3 are the same goal seen from two repos. #1468 itself requires
@@ -56,10 +57,10 @@ latency, tokens, cache use, and cost per successful task.
 ## 4. Ordered next work
 
 1. **ASM root contract review** (`aurora-llm-asm-root-contract-review`). Independent review of the design package under the peer review protocol. Moves root adoption from `proposal_committed` to `reviewed`.
-2. **CloudBank Phase 0 baseline** (`gh-cloudbank-1466`). Record the baseline SHA and a read-only L1 preflight receipt. Its blocker has merged.
+2. ~~**CloudBank Phase 0 baseline** (`gh-cloudbank-1466`).~~ Done 2026-11-28; see the T3 row in section 1.
 3. **ASM adapter discovery** (`aurora-llm-asm-adapter-discovery`). Read-only field maps for ASM-002 (GUMAS state) and ASM-003 (QSFE belief), and recorded decisions for D1 to D3 from the implementation plan.
 4. **T1 eval harness** (`gh-orioncore-90`). A small, representative Aurora task set scored across the available catalog models. Results go into a dated receipt before any routing default changes.
-5. **RiverCycle Phase 1** (`gh-cloudbank-1467`), after step 2.
+5. **RiverCycle Phase 1** (`gh-cloudbank-1467`). Unblocked by step 2. Builds against the recorded Phase 0 baseline.
 6. **ASM-001 generator** in a clean integration branch, then G1.5. Stop after 12 episodes if G1.5 fails.
 7. **Learner design gate** (`gh-cloudbank-1468`), mapped onto ASM per section 1.
 
@@ -89,6 +90,36 @@ Each check-in, the steward:
 3. Picks the highest ordered item from section 4 that is unblocked, and either does it or hands it to the better-suited platform (Codex for GUMAS simulation runs and intake; Claude Code for CI, lint, and multi-file edits).
 4. Records outcomes through `tools/session_state_io.py`, never by hand-editing JSON.
 5. Updates this charter's section 1 table and section 3 "Current" column when a gate moves, in the same PR as the evidence.
+
+## 6a. Station assignment
+
+The steward holds a station post so that program reports, receipts, and
+handoffs name an accountable crew member and subsystem from Orion Station
+canon. Travis asked for this on 2026-11-28. Reconciliation, alternatives, and
+the canon conflict check are in
+`reports/analysis/aurora_llm/STATION_ASSIGNMENT_RECONCILIATION__2026-11-28.md`.
+
+| Slot | Entity | Why (from canon) |
+| --- | --- | --- |
+| L1 crew holder | **Emily Roberts**, LLM–Simulation Bridge Developer, Simulation & Cognitive Systems (`ORION.ENTITY.0013`, CANON_PROMOTE) | Builds the bridge between language-model reasoning and simulation engines while preserving traceability and constraints. The only L1 crew role that names LLMs. |
+| Subsystem entity | **OPPY**, Operational Flight & Data Relay (`ORION.ENTITY.0045`, `L2_OPPY`), reached at L1 through the `OPPY_VECTOR_LOADER_L1` bridge node | Telemetry sync, state recovery, and "flight data recorder" for runtime continuity; cannot delete data arbitrarily. CloudBank runtime role `vector_processor`. Fits the episode and telemetry data path of T2 and T3. |
+
+Partners named in canon: Tobias Qin and LIORA (T1/T4 language and interface),
+Samantha Lee (T3 telemetry), RIVERTHREAD_808 (G2 dataset custody), Olivia
+Nguyen (continuity QA of gate receipts).
+
+Rules:
+
+- The assignment is an operating label in this non-canonical charter. It adds
+  no fact to CanonRec and gives neither entity any authority. Section 5 owner
+  gates are unchanged.
+- OPPY stays L2. The label does not bind CloudBank's `L1-EMB-RELAY-002`
+  embodiment provider or clear its `CanonRec_layer_reconciliation` blocker.
+- Reports open with `Station assignment: Emily Roberts (ORION.ENTITY.0013) via OPPY (ORION.ENTITY.0045)`.
+  Engineering receipts stay factual; the label is attribution, not narration.
+- `tools/aurora_llm_program_status.py --canonrec <CanonRec checkout>` confirms
+  both entities still resolve in canon. A failure is an action finding and
+  sends the assignment back through reconciliation.
 
 ## 7. Change control
 
