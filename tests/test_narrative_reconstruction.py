@@ -28,7 +28,8 @@ def _run_hour_aboard(env: dict, scenario: str = "hour_aboard_scenario") -> Path:
         capture_output=True, text=True, cwd=REPO_ROOT, env=env, timeout=600,
     )
     assert result.returncode == 0, result.stderr[-800:]
-    runs = sorted((REPO_ROOT / "reports" / "simulation").glob(f"{scenario.removesuffix('_scenario')}_v1__*"))
+    report_root = Path(env.get("AURORA_SIM_REPORT_ROOT") or REPO_ROOT / "reports" / "simulation")
+    runs = sorted(report_root.glob(f"{scenario.removesuffix('_scenario')}_v1__*"))
     assert runs, f"no artifact directory produced for {scenario}"
     return runs[-1]
 
@@ -40,7 +41,8 @@ def test_reconstruction_carries_full_l3_run_and_event_chain(tmp_path):
     run (request/state/evaluation/response) and a coherent event chain."""
     state = tmp_path / "station_state.json"
     state.write_text(json.dumps({"hours_elapsed": 0, "pair_familiarity": {}, "atoms_total": 0}) + "\n")
-    env = {**os.environ, "AURORA_STATION_STATE": str(state), "PYTHONPATH": str(REPO_ROOT)}
+    env = {**os.environ, "AURORA_STATION_STATE": str(state), "PYTHONPATH": str(REPO_ROOT),
+           "AURORA_SIM_REPORT_ROOT": str(tmp_path / "simulation")}
 
     run_dir = _run_hour_aboard(env)
     recon = json.loads((run_dir / "narrative_reconstruction.json").read_text())
@@ -73,7 +75,8 @@ def test_reconstruction_event_chain_matches_closed_tasks(tmp_path):
     attributed to the crew member who signed it off."""
     state = tmp_path / "station_state.json"
     state.write_text(json.dumps({"hours_elapsed": 0, "pair_familiarity": {}, "atoms_total": 0}) + "\n")
-    env = {**os.environ, "AURORA_STATION_STATE": str(state), "PYTHONPATH": str(REPO_ROOT)}
+    env = {**os.environ, "AURORA_STATION_STATE": str(state), "PYTHONPATH": str(REPO_ROOT),
+           "AURORA_SIM_REPORT_ROOT": str(tmp_path / "simulation")}
 
     run_dir = _run_hour_aboard(env)
     recon = json.loads((run_dir / "narrative_reconstruction.json").read_text())
