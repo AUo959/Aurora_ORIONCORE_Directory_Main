@@ -23,7 +23,14 @@ Archive only. Nothing here is canon, active station state or runtime input, and 
 
 [PATH_MAP.tsv](PATH_MAP.tsv) lists every file with its original path, archive path and status (`landed`, `already_in_history` or `excluded`).
 
-B16 (Codex skill edits outside `skills/`) is handled in a separate PR, because it changes live skills instead of archiving files.
+B16 (`.codex_skill_edits/`, 38 files) was diffed against `skills/` instead of archived. Nothing needed merging:
+
+- 19 files are already in repository history.
+- The other 19 are snapshots dated 2026-03-06. That is before the 2026-05-30 consolidation of skills into `skills/` (`906311fb`). Every file has been changed in `skills/` since then (last commits 2026-05-30 to 2026-11-14).
+- Line differences are mostly the old iCloud and `/Users/...` paths, which the repository has since replaced with `~/dev` and `~/.codex` paths.
+- The only content found in the snapshots and not in `skills/` is in the skill-finder catalogs (`session_skill_catalog.json` and `general_utility_skill_catalog.json`). That is a `mesh-router` entry for a skill that does not exist in `skills/`, plus two `imagegen` scoring weights. Adding an entry for a skill that doesn't exist would be wrong, so nothing was merged.
+
+The local `.codex_skill_edits/` folder can be deleted.
 
 ## Method
 
