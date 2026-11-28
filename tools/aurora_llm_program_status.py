@@ -225,29 +225,41 @@ def _slot_finding(slot: str, entry: Dict[str, Any], canonrec: Path) -> Optional[
     return None
 
 
+def _complete_assignment(program: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """Return the registry's station_assignment when every slot is present, else None."""
+    assignment = program.get("station_assignment")
+    if not isinstance(assignment, dict):
+        return None
+    return assignment if all(isinstance(assignment.get(s), dict) for s in _ASSIGNMENT_SLOTS) else None
+
+
+def _receipt_finding(assignment: Dict[str, Any], root: Path) -> Optional[Finding]:
+    receipt = assignment.get("reconciliation_receipt", "")
+    if receipt and (root / receipt).is_file():
+        return None
+    return Finding("action", "steward", f"Station assignment receipt missing: {receipt or '(none)'}")
+
+
 def _assignment_section(
     program: Dict[str, Any], root: Path, canonrec: Optional[Path]
 ) -> Tuple[Optional[Dict[str, Any]], List[Finding]]:
-    assignment = program.get("station_assignment")
-    if not isinstance(assignment, dict) or not all(isinstance(assignment.get(s), dict) for s in _ASSIGNMENT_SLOTS):
+    assignment = _complete_assignment(program)
+    if assignment is None:
         return None, [Finding("action", "steward", "Registry has no complete station_assignment (l1_holder, subsystem).")]
-    section = {
+    section: Dict[str, Any] = {
         slot: {"entity_id": assignment[slot].get("entity_id"), "name": assignment[slot].get("name")}
         for slot in _ASSIGNMENT_SLOTS
     }
     section["canon_checked"] = canonrec is not None
-    findings: List[Finding] = []
-    receipt = assignment.get("reconciliation_receipt", "")
-    if not receipt or not (root / receipt).is_file():
-        findings.append(Finding("action", "steward", f"Station assignment receipt missing: {receipt or '(none)'}"))
     if canonrec is None:
-        findings.append(Finding("info", "steward", "CanonRec checkout not given; station assignment not re-checked (--canonrec)."))
-        return section, findings
-    for slot in _ASSIGNMENT_SLOTS:
-        finding = _slot_finding(slot, assignment[slot], canonrec)
-        if finding:
-            findings.append(finding)
-    return section, findings
+        checks = [
+            _receipt_finding(assignment, root),
+            Finding("info", "steward", "CanonRec checkout not given; station assignment not re-checked (--canonrec)."),
+        ]
+    else:
+        checks = [_receipt_finding(assignment, root)]
+        checks += [_slot_finding(slot, assignment[slot], canonrec) for slot in _ASSIGNMENT_SLOTS]
+    return section, [f for f in checks if f is not None]
 
 
 def _catalog_section(
