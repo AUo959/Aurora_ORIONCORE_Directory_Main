@@ -1,0 +1,275 @@
+{
+  "blockers": [],
+  "embodiment": {
+    "ace_coherence_seam_count": 1,
+    "ace_coherence_seams": [
+      {
+        "caller": {
+          "caller_ref": "cloudbank.l1.embodiment_registry",
+          "kind": "system"
+        },
+        "constraints": {
+          "activation_authority": false,
+          "canon_materialization_authority": false,
+          "experiment_advance_allowed": false,
+          "inspectable": true,
+          "runtime_mutation_allowed": false,
+          "specialist_first": true
+        },
+        "invocation_mode": "autonomic",
+        "query_kind": "facility_topology",
+        "question": "Determine the canonical L1 facility location for MCP Security / Shuttle Bay.",
+        "record_type": "ace_coherence_seam",
+        "requested_output": "canonical_location",
+        "schema_version": "0.1.0",
+        "subject": {
+          "context": {
+            "authority_class": "admission_and_security",
+            "blockers": [
+              "canonical_location",
+              "reviewed_routing_registry",
+              "quarantine_state_machine",
+              "actor_bound_approval"
+            ],
+            "causal_use_permitted": false,
+            "component": "MCP Security / Shuttle Bay",
+            "current_location": "unresolved",
+            "evidence_class": "recoverable_historical_implementation",
+            "l1_kind": "controlled_admission_facility",
+            "location_certainty": "UNCONFIRMED",
+            "provider_status": "unbound",
+            "required_for_resume": true,
+            "source_refs": [
+              "owner_mcp_embodiment_ruling",
+              "cloudbank_history:4f17e6c3"
+            ]
+          },
+          "entity_type": "facility",
+          "existence_status": "confirmed_unrecorded_attribute",
+          "subject_ref": "L1-EMB-MCP-SHUTTLE-BAY"
+        },
+        "target_engine": "ACE",
+        "trigger": {
+          "kind": "coherence_seam",
+          "reason": "The audited L1 embodiment registry contains a routine coherence gap for MCP Security / Shuttle Bay: canonical_location.",
+          "seam_ref": "L1-EMB-MCP-SHUTTLE-BAY:canonical_location",
+          "trigger_policy_ref": "ace.policy.l1-embodiment-coherence-seam.v1"
+        }
+      }
+    ],
+    "causal_component_ids": [
+      "L1-EMB-FLEET-DOCKING",
+      "L1-EMB-COMMUNICATIONS",
+      "L1-EMB-SENSORS-OBSERVATORY"
+    ],
+    "projection_role": "runtime_projection_non_authoritative",
+    "provider_counts": {
+      "blocked": 3,
+      "bound": 0,
+      "partial": 3,
+      "unbound": 10
+    },
+    "ready": false,
+    "registry_id": "ORION-L1-EMBODIMENT-REGISTRY-0.1",
+    "registry_status": "verified",
+    "resume_blockers": [
+      {
+        "blockers": [
+          "canonical_location",
+          "reviewed_routing_registry",
+          "quarantine_state_machine",
+          "actor_bound_approval"
+        ],
+        "component": "MCP Security / Shuttle Bay",
+        "embodiment_id": "L1-EMB-MCP-SHUTTLE-BAY",
+        "provider_status": "unbound"
+      },
+      {
+        "blockers": [
+          "human_principal_registry",
+          "standing_authority_scope",
+          "pending_decision_queue",
+          "actor_bound_receipt"
+        ],
+        "component": "Aurora command/control and human Command Bridge",
+        "embodiment_id": "L1-EMB-COMMAND-BRIDGE",
+        "provider_status": "blocked"
+      },
+      {
+        "blockers": [
+          "CanonRec_layer_reconciliation",
+          "physical_state_provider",
+          "liaison_binding"
+        ],
+        "component": "ARCHY",
+        "embodiment_id": "L1-EMB-RELAY-001",
+        "provider_status": "unbound"
+      },
+      {
+        "blockers": [
+          "CanonRec_layer_reconciliation",
+          "telemetry_provider",
+          "reactor_state_provider"
+        ],
+        "component": "OPPY",
+        "embodiment_id": "L1-EMB-RELAY-002",
+        "provider_status": "unbound"
+      },
+      {
+        "blockers": [
+          "CanonRec_layer_reconciliation",
+          "communications_provider",
+          "privacy_and_consent_adapter"
+        ],
+        "component": "LIORA",
+        "embodiment_id": "L1-EMB-RELAY-003",
+        "provider_status": "unbound"
+      },
+      {
+        "blockers": [
+          "CanonRec_layer_reconciliation",
+          "simulation_record_provider",
+          "report_release_policy"
+        ],
+        "component": "STARLING_AU",
+        "embodiment_id": "L1-EMB-RELAY-004",
+        "provider_status": "unbound"
+      },
+      {
+        "blockers": [
+          "CanonRec_layer_reconciliation",
+          "dataflow_provider",
+          "retention_authority"
+        ],
+        "component": "RIVERTHREAD_808",
+        "embodiment_id": "L1-EMB-RELAY-005",
+        "provider_status": "unbound"
+      },
+      {
+        "blockers": [
+          "CanonRec_layer_reconciliation",
+          "HALO_PAS_provider",
+          "observation_provenance",
+          "hold_release_receipts"
+        ],
+        "component": "HALO continuity system-entity / HALO-PAS",
+        "embodiment_id": "L1-EMB-HALO",
+        "provider_status": "unbound"
+      },
+      {
+        "blockers": [
+          "engine_adapter",
+          "facility_binding",
+          "resource_load_provider",
+          "checkpoint_receipts"
+        ],
+        "component": "GUMAS payload / Observatory / simulation laboratories",
+        "embodiment_id": "L1-EMB-GUMAS-LABS",
+        "provider_status": "unbound"
+      },
+      {
+        "blockers": [
+          "promoted_docking_topology",
+          "bay_occupancy_provider",
+          "trajectory_provider",
+          "launch_recovery_authority"
+        ],
+        "component": "Fleet and docking complex",
+        "embodiment_id": "L1-EMB-FLEET-DOCKING",
+        "provider_status": "partial"
+      },
+      {
+        "blockers": [
+          "custody_authority",
+          "bay_binding",
+          "actor_bound_dispatch_receipt",
+          "abort_recovery_state_machine"
+        ],
+        "component": "ORD drone dispatch",
+        "embodiment_id": "L1-EMB-ORD-DISPATCH",
+        "provider_status": "blocked"
+      },
+      {
+        "blockers": [
+          "storage_inventory",
+          "vault_topology",
+          "retention_deletion_receipts",
+          "replication_health_provider"
+        ],
+        "component": "Memory, storage, chronicle, and data vaults",
+        "embodiment_id": "L1-EMB-MEMORY-STORAGE",
+        "provider_status": "unbound"
+      },
+      {
+        "blockers": [
+          "LIORA_adapter",
+          "link_provider_provenance",
+          "privacy_decisions",
+          "antenna_relay_state"
+        ],
+        "component": "Station and ground communications",
+        "embodiment_id": "L1-EMB-COMMUNICATIONS",
+        "provider_status": "partial"
+      },
+      {
+        "blockers": [
+          "crew_roster_binding",
+          "promoted_habitation_topology",
+          "needs_engine_adapter",
+          "life_support_coupling",
+          "privacy_policy"
+        ],
+        "component": "Crew life and habitation",
+        "embodiment_id": "L1-EMB-CREW-LIFE",
+        "provider_status": "unbound"
+      },
+      {
+        "blockers": [
+          "human_Command_Bridge_adapter",
+          "delegation_policy",
+          "actor_bound_receipt",
+          "pending_denied_decisions",
+          "expiry_revocation"
+        ],
+        "component": "Ethics, Noor practice, and Triplex governance",
+        "embodiment_id": "L1-EMB-ETHICS-TRIPLEX",
+        "provider_status": "blocked"
+      },
+      {
+        "blockers": [
+          "sensor_registry",
+          "environmental_provider",
+          "structural_provider",
+          "biometric_privacy",
+          "astronomical_provider"
+        ],
+        "component": "Sensors and Observatory instrumentation",
+        "embodiment_id": "L1-EMB-SENSORS-OBSERVATORY",
+        "provider_status": "partial"
+      }
+    ]
+  },
+  "orbital_locus": {
+    "communications_latency": {
+      "certainty": "APPROX",
+      "delivery_resolution": "first_positive_advancement_window",
+      "exact_value_known": false,
+      "modeled_one_way_light_time_seconds": 5,
+      "policy": "modeled_nonzero_exact_value_unresolved",
+      "source_path": "canon/L1/station/POWERED_WATCH_AND_GROUND_SEGMENT.md"
+    },
+    "exact_point_resolved": false,
+    "siting_class": "lagrange_point",
+    "status": "resolved_siting_class_exact_point_unresolved"
+  },
+  "ready": true,
+  "resume_ready": false,
+  "run_created": false,
+  "runtime_contract_version": "1.3.0",
+  "tick": 0,
+  "warnings": [
+    "exact current human crew complement is unresolved and quarantined",
+    "exact Lagrange point and exact one-way communications light-time remain unresolved; runtime uses a provenance-labeled approximate nonzero latency model",
+    "fleet identities are a CloudBank runtime projection; CanonRec fleet authority is not verified and historical 2025 missions remain provenance only"
+  ]
+}

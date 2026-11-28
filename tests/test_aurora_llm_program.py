@@ -194,5 +194,68 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(status.main(["--root", str(self.tmp_path / "missing")]), 2)
 
 
+def _fake_canonrec(tmp_path: Path, program: dict, drop: str = "") -> Path:
+    """Write minimal CanonRec files holding each assignment slot's entity ID and name."""
+    canonrec = tmp_path / "canonrec"
+    for slot in status._ASSIGNMENT_SLOTS:
+        entry = program["station_assignment"][slot]
+        path = canonrec / entry["canonrec_path"]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        text = f"{entry['entity_id']} {entry['name']}\n"
+        path.write_text(text.replace(drop, "") if drop else text, encoding="utf-8")
+    return canonrec
+
+
+class StationAssignmentTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp_path = Path(self._tmp.name)
+        self.program = _load(PROGRAM)
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def test_registry_assigns_l1_holder_and_subsystem(self) -> None:
+        assignment = self.program["station_assignment"]
+        self.assertEqual(assignment["l1_holder"]["layer"], "L1")
+        self.assertEqual(assignment["l1_holder"]["entity_id"], "ORION.ENTITY.0013")
+        self.assertEqual(assignment["subsystem"]["entity_id"], "ORION.ENTITY.0045")
+        self.assertEqual(assignment["subsystem"]["layer"], "L2")
+        self.assertEqual(assignment["canon_status"], "operating_label_not_canon_fact")
+        self.assertTrue((REPO_ROOT / assignment["reconciliation_receipt"]).is_file())
+
+    def test_docs_name_the_assignment(self) -> None:
+        for path in (CHARTER, SKILL_MD, CLAUDE_AGENT):
+            text = path.read_text(encoding="utf-8")
+            self.assertIn("Emily Roberts", text, path)
+            self.assertIn("OPPY", text, path)
+
+    def test_assignment_resolves_against_canonrec(self) -> None:
+        canonrec = _fake_canonrec(self.tmp_path, self.program)
+        section, findings = status._assignment_section(self.program, REPO_ROOT, canonrec)
+        self.assertTrue(section["canon_checked"])
+        self.assertEqual(findings, [])
+
+    def test_missing_canon_entity_is_flagged(self) -> None:
+        canonrec = _fake_canonrec(self.tmp_path, self.program, drop="ORION.ENTITY.0045")
+        _, findings = status._assignment_section(self.program, REPO_ROOT, canonrec)
+        self.assertTrue(any(f.severity == "action" and "subsystem" in f.message for f in findings))
+
+    def test_missing_assignment_is_flagged(self) -> None:
+        program = dict(self.program)
+        program.pop("station_assignment")
+        section, findings = status._assignment_section(program, REPO_ROOT, None)
+        self.assertIsNone(section)
+        self.assertEqual([f.severity for f in findings], ["action"])
+
+    def test_without_canonrec_is_info_only(self) -> None:
+        _, findings = status._assignment_section(self.program, REPO_ROOT, None)
+        self.assertEqual([f.severity for f in findings], ["info"])
+
+    def test_root_local_receipt_surface_checks_root(self) -> None:
+        rel = "reports/analysis/aurora_llm/T3_PHASE0_BASELINE_RECEIPT__cloudbank-1466__2026-11-28.md"
+        self.assertTrue(status._surface_exists(REPO_ROOT, rel, "aurora-cloudbank-symbolic", None))
+
+
 if __name__ == "__main__":
     unittest.main()

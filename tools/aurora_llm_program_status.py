@@ -8,6 +8,8 @@
 # * ``catalog/session_state.json``  (task queue status for each linked task id)
 # * optionally a CloudBank checkout (``--cloudbank PATH``) for the model catalog in
 #   ``modules/ai_core/unified_ai_interface.py``
+# * optionally a CanonRec checkout (``--canonrec PATH``) to confirm that the steward's
+#   station assignment (L1 crew holder and subsystem entity) still resolves in canon
 #
 # The output is an instrument reading for the aurora-llm-steward agent. It does not
 # decide what to do next and it does not authorize anything.
@@ -16,12 +18,14 @@
 #     python3 tools/aurora_llm_program_status.py
 #     python3 tools/aurora_llm_program_status.py --json
 #     python3 tools/aurora_llm_program_status.py --cloudbank ../aurora-cloudbank-symbolic
+#     python3 tools/aurora_llm_program_status.py --canonrec ../CanonRec
 #     python3 tools/aurora_llm_program_status.py --today 2026-11-28
 #
 # Exit codes:
 #     0  report produced, no findings that need action
 #     1  report produced, at least one finding needs action (stale catalog claim,
-#        missing surface, task id not in the queue, training flag flipped)
+#        missing surface, task id not in the queue, training flag flipped, station
+#        assignment missing or no longer resolving in CanonRec)
 #     2  a required input file is missing or unreadable
 
 from __future__ import annotations
@@ -40,6 +44,9 @@ PROGRAM_PATH = Path("catalog/aurora_llm_program.json")
 CONTRACT_PATH = Path("catalog/contracts/aurora_state_model_contract_v0_1.json")
 SESSION_STATE_PATH = Path("catalog/session_state.json")
 CATALOG_SOURCE = Path("modules/ai_core/unified_ai_interface.py")
+# CloudBank-track surfaces that are root-repo records rather than CloudBank files.
+_ROOT_LOCAL_PREFIXES = ("catalog/backlog_archive/", "reports/analysis/aurora_llm/")
+_ASSIGNMENT_SLOTS = ("l1_holder", "subsystem")
 
 _CAPABILITY_BLOCK = re.compile(
     r"AIModel\.(?P<name>\w+):\s*ModelCapabilities\((?P<body>.*?)\n\s*\),",
@@ -65,6 +72,7 @@ class Report:
     today: str
     tracks: List[Dict[str, Any]] = field(default_factory=list)
     asm: Dict[str, Any] = field(default_factory=dict)
+    assignment: Optional[Dict[str, Any]] = None
     catalog: Optional[Dict[str, Any]] = None
     findings: List[Finding] = field(default_factory=list)
 
@@ -78,6 +86,7 @@ class Report:
             "needs_action": self.needs_action,
             "tracks": self.tracks,
             "asm": self.asm,
+            "assignment": self.assignment,
             "catalog": self.catalog,
             "findings": [f.to_dict() for f in self.findings],
         }
@@ -94,7 +103,7 @@ def _surface_exists(root: Path, surface: str, primary_repo: str, cloudbank: Opti
     if "(root)" in surface or primary_repo == "Aurora_ORIONCORE_Directory_Main":
         return (root / clean).exists()
     if primary_repo == "aurora-cloudbank-symbolic":
-        if clean.startswith("catalog/backlog_archive/"):
+        if clean.startswith(_ROOT_LOCAL_PREFIXES):
             return (root / clean).exists()
         if cloudbank is None:
             return None
@@ -203,6 +212,44 @@ def _asm_section(contract: Dict[str, Any]) -> Tuple[Dict[str, Any], List[Finding
     return asm, findings
 
 
+def _slot_finding(slot: str, entry: Dict[str, Any], canonrec: Path) -> Optional[Finding]:
+    """Check that one assignment slot's entity still appears, by ID and name, in its CanonRec file."""
+    rel = entry.get("canonrec_path", "")
+    path = canonrec / rel
+    if not rel or not path.is_file():
+        return Finding("action", "steward", f"{slot} canon file not found in CanonRec: {rel or '(none)'}")
+    text = path.read_text(encoding="utf-8")
+    missing = [key for key in ("entity_id", "name") if not entry.get(key) or entry[key] not in text]
+    if missing:
+        return Finding("action", "steward", f"{slot} {', '.join(missing)} not found in {rel}; re-run reconciliation.")
+    return None
+
+
+def _assignment_section(
+    program: Dict[str, Any], root: Path, canonrec: Optional[Path]
+) -> Tuple[Optional[Dict[str, Any]], List[Finding]]:
+    assignment = program.get("station_assignment")
+    if not isinstance(assignment, dict) or not all(isinstance(assignment.get(s), dict) for s in _ASSIGNMENT_SLOTS):
+        return None, [Finding("action", "steward", "Registry has no complete station_assignment (l1_holder, subsystem).")]
+    section = {
+        slot: {"entity_id": assignment[slot].get("entity_id"), "name": assignment[slot].get("name")}
+        for slot in _ASSIGNMENT_SLOTS
+    }
+    section["canon_checked"] = canonrec is not None
+    findings: List[Finding] = []
+    receipt = assignment.get("reconciliation_receipt", "")
+    if not receipt or not (root / receipt).is_file():
+        findings.append(Finding("action", "steward", f"Station assignment receipt missing: {receipt or '(none)'}"))
+    if canonrec is None:
+        findings.append(Finding("info", "steward", "CanonRec checkout not given; station assignment not re-checked (--canonrec)."))
+        return section, findings
+    for slot in _ASSIGNMENT_SLOTS:
+        finding = _slot_finding(slot, assignment[slot], canonrec)
+        if finding:
+            findings.append(finding)
+    return section, findings
+
+
 def _catalog_section(
     cloudbank: Optional[Path], max_age: int, today: date
 ) -> Tuple[Optional[Dict[str, Any]], List[Finding]]:
@@ -216,7 +263,7 @@ def _catalog_section(
     return {"source": str(CATALOG_SOURCE), "entries": entries}, findings
 
 
-def build_report(root: Path, cloudbank: Optional[Path], today: date) -> Report:
+def build_report(root: Path, cloudbank: Optional[Path], today: date, canonrec: Optional[Path] = None) -> Report:
     program = _load_json(root / PROGRAM_PATH)
     contract = _load_json(root / CONTRACT_PATH)
     tasks = _task_index(_load_json(root / SESSION_STATE_PATH))
@@ -228,6 +275,9 @@ def build_report(root: Path, cloudbank: Optional[Path], today: date) -> Report:
         report.findings.extend(findings)
 
     report.asm, findings = _asm_section(contract)
+    report.findings.extend(findings)
+
+    report.assignment, findings = _assignment_section(program, root, canonrec)
     report.findings.extend(findings)
 
     max_age = int(program.get("catalog_max_claim_age_days", 90))
@@ -272,6 +322,20 @@ def _render_asm(asm: Dict[str, Any]) -> List[str]:
     return lines
 
 
+def _render_assignment(assignment: Optional[Dict[str, Any]]) -> List[str]:
+    if not assignment:
+        return []
+    holder, subsystem = assignment["l1_holder"], assignment["subsystem"]
+    checked = "re-checked against CanonRec" if assignment["canon_checked"] else "not re-checked"
+    return [
+        "",
+        "## Station assignment",
+        f"- L1 holder: {holder['name']} ({holder['entity_id']})",
+        f"- Subsystem: {subsystem['name']} ({subsystem['entity_id']})",
+        f"- Canon: {checked}",
+    ]
+
+
 def _render_track_row(track: Dict[str, Any]) -> str:
     tasks = ", ".join(f"{t['id']} ({t['status'] or 'absent'})" for t in track["tasks"]) or "-"
     missing = ", ".join(s["path"] for s in track["surfaces"] if s["exists"] is False) or "none"
@@ -294,6 +358,7 @@ def render_markdown(report: Report) -> str:
     lines.append(f"Needs action: **{'yes' if report.needs_action else 'no'}**")
     lines.append("")
     lines.extend(_render_asm(report.asm))
+    lines.extend(_render_assignment(report.assignment))
     lines.extend(["", "## Tracks", "| Track | Linked tasks | Missing surfaces |", "| --- | --- | --- |"])
     lines.extend(_render_track_row(track) for track in report.tracks)
     lines.extend(_render_catalog(report.catalog))
@@ -308,13 +373,19 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path, default=REPO_ROOT, help="ORIONCORE checkout (default: this repo)")
     parser.add_argument("--cloudbank", type=Path, default=None, help="CloudBank checkout for catalog checks")
+    parser.add_argument("--canonrec", type=Path, default=None, help="CanonRec checkout for station assignment checks")
     parser.add_argument("--today", type=date.fromisoformat, default=None, help="Override today (YYYY-MM-DD)")
     parser.add_argument("--json", action="store_true", help="Emit JSON instead of Markdown")
     args = parser.parse_args(argv)
 
     today = args.today or date.today()
     try:
-        report = build_report(args.root.resolve(), args.cloudbank.resolve() if args.cloudbank else None, today)
+        report = build_report(
+            args.root.resolve(),
+            args.cloudbank.resolve() if args.cloudbank else None,
+            today,
+            args.canonrec.resolve() if args.canonrec else None,
+        )
     except (OSError, json.JSONDecodeError) as exc:
         print(f"aurora_llm_program_status: cannot read inputs: {exc}", file=sys.stderr)
         return 2

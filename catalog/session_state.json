@@ -733,24 +733,6 @@
       ]
     },
     {
-      "id": "gh-cloudbank-1466",
-      "status": "ready",
-      "priority": "high",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "[GitHub aurora-cloudbank-symbolic#1466] chore: establish the post-#1461 experiment baseline and rerun preflight. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1466 on 2026-11-27 (issue closed with pointer). Full body, 1 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1466.md.",
-      "created_at": "2026-11-27T17:15:18Z",
-      "updated_at": "2026-11-27T17:15:18Z",
-      "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/cloudbank-1466.md (original issue body and comment history) and resume from its last recorded state.",
-      "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1466.md are met on main, with evidence linked here.",
-      "approval_required": false,
-      "evidence_refs": [
-        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1466"
-      ]
-    },
-    {
       "id": "gh-cloudbank-1467",
       "status": "ready",
       "priority": "medium",
@@ -759,13 +741,14 @@
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "[GitHub aurora-cloudbank-symbolic#1467] feat: implement RiverCycle Phase 1 passive diagnostics. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1467 on 2026-11-27 (issue closed with pointer). Full body, 1 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1467.md.",
       "created_at": "2026-11-27T17:15:18Z",
-      "updated_at": "2026-11-27T17:15:18Z",
+      "updated_at": "2026-11-28T18:30:00Z",
       "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/cloudbank-1467.md (original issue body and comment history) and resume from its last recorded state.",
+      "next_action": "Phase 0 (#1466) passed 2026-11-28 on CloudBank main a436a5dd; build RiverCycle Phase 1 passive diagnostics against that baseline. Read catalog/backlog_archive/cloudbank-1467.md for scope and acceptance criteria, and reports/analysis/aurora_llm/T3_PHASE0_BASELINE_RECEIPT__cloudbank-1466__2026-11-28.md for the baseline, seed 1337 and metric set.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1467.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
-        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1467"
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1467",
+        "reports/analysis/aurora_llm/T3_PHASE0_BASELINE_RECEIPT__cloudbank-1466__2026-11-28.md"
       ]
     },
     {
@@ -1507,9 +1490,19 @@
       "evidence_refs": [
         "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1711"
       ]
+    },
+    {
+      "id": "gh-cloudbank-1466",
+      "status": "completed",
+      "completed_at": "2026-11-28T17:59:13Z",
+      "platform": "claude-code",
+      "detail": "Phase 0 gate passed 2026-11-28. Baseline CloudBank main a436a5dde8d914cccfd29da27a2a7e6b7ce3b29d; read-only preflight ready:true, blockers:[], tick 0, run_created false (output sha256 e4bf8fc3...); main CI full suite 4374 passed / 0 failed (run 46163167335). Warnings W1 (SIMULATION_STATE freshness -> gh-cloudbank-1578), W2 (SonarCloud QG, non-required), W3 (CanonRec pin 54 behind). Receipt: reports/analysis/aurora_llm/T3_PHASE0_BASELINE_RECEIPT__cloudbank-1466__2026-11-28.md",
+      "evidence_refs": [
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1466"
+      ]
     }
   ],
-  "last_updated": "2026-11-28T17:28:51Z",
+  "last_updated": "2026-11-28T17:59:13Z",
   "last_platform": "claude-code",
   "last_session_summary": "Built runnable fixtures for all 25 L2 scenario seed shortlist cards: generator (tools/l2_scenario_fixture_generator.py, --check drift gate), runner (tools/l2_scenario_fixture_run.py: hour_aboard on an isolated clock + CloudBank scenario_seed_initializer), 25 fixtures in catalog/generated_watch_scenarios, tests/test_l2_scenario_fixtures.py. 25/25 pass end-to-end.",
   "tool_versions": {
