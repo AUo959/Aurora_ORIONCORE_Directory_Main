@@ -1187,6 +1187,51 @@
         "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1711",
         "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1741"
       ]
+    },
+    {
+      "id": "gumas-ew-adaptation",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "either",
+      "kind": "work",
+      "repo": "AUo959/aurora-cloudbank-symbolic",
+      "description": "GUMAS battle runtime: Phase-4 commanders keep ACTIVE_JAM even when no friendly ship has a firing solution. Stealthy survivors track at ~445 q1000, below MAX_EFFECT_FIRE 500; PASSIVE_TRACK's +75 bonus would reach ~520. Add EW adaptation so a fleet without a fire-quality track switches to PASSIVE_TRACK.",
+      "created_at": "2026-11-28T17:25:37Z",
+      "updated_at": "2026-11-28T17:25:37Z",
+      "review_at": "2026-12-05T00:00:00Z",
+      "next_action": "Add a Phase-4 EW rule keyed on the live observation's best engageable contact quality vs the fire threshold; amend the command-policy spec; regenerate Run 0 + controls evidence in CloudBank.",
+      "definition_of_done": "CloudBank PR merged with spec amendment, tests, and regenerated evidence that CI reproduces byte for byte.",
+      "approval_required": false
+    },
+    {
+      "id": "gumas-stealth-fire-threshold-calibration",
+      "status": "ready",
+      "priority": "low",
+      "assigned_to": "either",
+      "kind": "work",
+      "repo": "AUo959/aurora-cloudbank-symbolic",
+      "description": "GUMAS battle runtime: stealth values for Sentinel/Obsidian classes vs Phase-6 fire thresholds (MAX_EFFECT_FIRE 500, CONTROLLED_FIRE 650) make surviving stealth ships effectively untargetable, so battles end in standoff. Unclear whether this is intended.",
+      "created_at": "2026-11-28T17:25:37Z",
+      "updated_at": "2026-11-28T17:25:37Z",
+      "review_at": "2026-12-05T00:00:00Z",
+      "next_action": "Run the canon conflict check: compare CanonRec class stealth/sensor doctrine against the Phase-6 contact-quality formula and thresholds; record whether the outcome matches canon and adjust calibration only through the spec-amendment process.",
+      "definition_of_done": "Written finding (in CloudBank simulation/specs) stating whether the stealth/threshold interaction is canon-consistent, plus any calibration PR it implies.",
+      "approval_required": false
+    },
+    {
+      "id": "gumas-propellant-model",
+      "status": "ready",
+      "priority": "low",
+      "assigned_to": "either",
+      "kind": "work",
+      "repo": "AUo959/aurora-cloudbank-symbolic",
+      "description": "GUMAS battle runtime has no propellant/delta-v budget. Speed caps (4 km/s tactical, amendment 2026-11-28b) bound guidance but WITHDRAW_VECTOR still burns at full throttle with no cost.",
+      "created_at": "2026-11-28T17:25:37Z",
+      "updated_at": "2026-11-28T17:25:37Z",
+      "review_at": "2026-12-12T00:00:00Z",
+      "next_action": "Draft a Phase-5 propellant/delta-v amendment (per-class budget from canon, throttle draws it down, empty tanks force HOLD/coast) and assess evidence impact.",
+      "definition_of_done": "Spec amendment and implementation merged in CloudBank with regenerated evidence, or a recorded decision that propellant is out of scope for v2.",
+      "approval_required": false
     }
   ],
   "completed_tasks": [
@@ -1464,7 +1509,7 @@
       ]
     }
   ],
-  "last_updated": "2026-11-28T02:42:27Z",
+  "last_updated": "2026-11-28T17:25:37Z",
   "last_platform": "claude-code",
   "last_session_summary": "Built runnable fixtures for all 25 L2 scenario seed shortlist cards: generator (tools/l2_scenario_fixture_generator.py, --check drift gate), runner (tools/l2_scenario_fixture_run.py: hour_aboard on an isolated clock + CloudBank scenario_seed_initializer), 25 fixtures in catalog/generated_watch_scenarios, tests/test_l2_scenario_fixtures.py. 25/25 pass end-to-end.",
   "tool_versions": {
