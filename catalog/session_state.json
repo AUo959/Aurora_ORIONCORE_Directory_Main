@@ -1215,6 +1215,24 @@
       "next_action": "Draft a Phase-5 propellant/delta-v amendment (per-class budget from canon, throttle draws it down, empty tanks force HOLD/coast) and assess evidence impact.",
       "definition_of_done": "Spec amendment and implementation merged in CloudBank with regenerated evidence, or a recorded decision that propellant is out of scope for v2.",
       "approval_required": false
+    },
+    {
+      "id": "gumas-exploratory-campaign-followup-20261129",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "either",
+      "kind": "work",
+      "repo": "aurora-cloudbank-symbolic-main",
+      "description": "Review the eight-run exploratory campaign at CloudBank 39244388: repeatability and baseline identity match; seven resolved boarding arrivals found targets out of action; selected seeds span rout, incapacity and standoff. Seven unique configurations, not a probability estimate.",
+      "created_at": "2026-11-29T23:54:21Z",
+      "updated_at": "2026-11-29T23:54:21Z",
+      "review_at": "2026-12-06T00:00:00Z",
+      "next_action": "Read reports/analysis/simulation_campaign_20261129/README.md and METHODS.md; use the retained traces to design a matched-seed geometry and boarding-opportunity sweep on a pinned current CloudBank revision. Record declared input deltas; preserve exploratory labels and separate accepted control evidence.",
+      "definition_of_done": "A development review receipt dispositions each finding and records a bounded paired experiment matrix with source revisions, valid input deltas, metrics and reproduction commands; any calibration change follows its own spec and validation workflow.",
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/simulation_campaign_20261129/README.md"
+      ]
     }
   ],
   "completed_tasks": [
@@ -1502,9 +1520,9 @@
       ]
     }
   ],
-  "last_updated": "2026-11-28T17:59:13Z",
-  "last_platform": "claude-code",
-  "last_session_summary": "Built runnable fixtures for all 25 L2 scenario seed shortlist cards: generator (tools/l2_scenario_fixture_generator.py, --check drift gate), runner (tools/l2_scenario_fixture_run.py: hour_aboard on an isolated clock + CloudBank scenario_seed_initializer), 25 fixtures in catalog/generated_watch_scenarios, tests/test_l2_scenario_fixtures.py. 25/25 pass end-to-end.",
+  "last_updated": "2026-11-29T23:54:21Z",
+  "last_platform": "codex",
+  "last_session_summary": "Completed eight pinned exploratory GUMAS battles (seven unique configurations plus exact replay) on CloudBank 39244388 and CanonRec dc629a5. Ledger/state validation, baseline committed-evidence match and replay decoded-trace equality pass. Unique cases: 15 boarding launches, seven arrivals all target_out_of_action, eight still in flight; selected seeds span rout/incapacity/standoff (42.50-105.50 total minutes). No engine/canon/live-L1 changes. Data, harness, methods and development brief: reports/analysis/simulation_campaign_20261129/. Queued paired geometry/boarding follow-up.",
   "tool_versions": {
     "gitleaks": "8.30.1",
     "codacy-analysis-cli": "installed (bundled Agentlinter 0.3.3)",
@@ -1528,64 +1546,64 @@
   },
   "recent_commits": [
     {
-      "sha": "33e7f34",
+      "sha": "8b8c2e39",
       "date": "2026-11-28",
       "platform": "claude-code",
-      "summary": "chore(queue): add GUMAS battle-runtime follow-ups (EW adaptation, stealth calibration, propellant)"
+      "summary": "archive: land the remaining local-only batches from the 2026-11-28 sweep (#142)"
     },
     {
-      "sha": "79a6c1e",
+      "sha": "d5079fba",
+      "date": "2026-11-28",
+      "platform": "claude-code",
+      "summary": "archive(ace): recover the local-only Jorenon Morrowen ACE promotion-review packet (#140)"
+    },
+    {
+      "sha": "36d184c9",
+      "date": "2026-11-28",
+      "platform": "claude-code",
+      "summary": "fix(tests): keep hour_aboard test runs out of simulation history (#141)"
+    },
+    {
+      "sha": "8b9267ef",
+      "date": "2026-11-28",
+      "platform": "claude-code",
+      "summary": "feat(llm): assign steward to Emily Roberts via OPPY; pass T3 Phase 0 (#1466) (#139)"
+    },
+    {
+      "sha": "281d0bfe",
+      "date": "2026-11-28",
+      "platform": "claude-code",
+      "summary": "chore(queue): add GUMAS battle-runtime follow-ups (#138)"
+    },
+    {
+      "sha": "79a6c1e7",
       "date": "2026-11-28",
       "platform": "claude-code",
       "summary": "archive(hr): recover local-only HR team profiles and staff registry SSOT (#137)"
     },
     {
-      "sha": "5b81498",
+      "sha": "5b81498c",
       "date": "2026-11-28",
       "platform": "claude-code",
       "summary": "chore(queue): complete gh-cloudbank-1711 Codacy half (CloudBank #1741); split provenance checks (#136)"
     },
     {
-      "sha": "ac7feb2",
+      "sha": "ac7feb22",
       "date": "2026-11-28",
       "platform": "claude-code",
       "summary": "chore(session-state): complete gh-cloudbank-1711-zero-capacity (CloudBank #1739) (#134)"
     },
     {
-      "sha": "ff73dfc",
+      "sha": "ff73dfc8",
       "date": "2026-11-28",
       "platform": "claude-code",
       "summary": "feat(l2-scenarios): station sim consumes seed roles, pressures and knobs (#133)"
     },
     {
-      "sha": "d8a6969",
+      "sha": "d8a69698",
       "date": "2026-11-28",
       "platform": "claude-code",
       "summary": "feat(llm-program): add Aurora LLM steward agent, charter, and status tool (#135)"
-    },
-    {
-      "sha": "7a0c9c8",
-      "date": "2026-11-28",
-      "platform": "claude-code",
-      "summary": "feat(l2-scenarios): runnable fixtures for all 25 scenario seed shortlist cards (#132)"
-    },
-    {
-      "sha": "de4dddf",
-      "date": "2026-11-28",
-      "platform": "claude-code",
-      "summary": "Track ORION scenario catalog v0.2.15 HTML as seed catalog source (#131)"
-    },
-    {
-      "sha": "935b99e",
-      "date": "2026-11-27",
-      "platform": "claude-code",
-      "summary": "chore(queue): archive CloudBank #1711 (GUMAS tracker) into backlog and task_queue (#130)"
-    },
-    {
-      "sha": "c2905b4",
-      "date": "2026-11-27",
-      "platform": "claude-code",
-      "summary": "feat(ui): add offline Aurora Operator Atlas interactive preview (#101)"
     }
   ],
   "security_events": [
@@ -1602,7 +1620,7 @@
   ],
   "pending_for_next_session": [],
   "known_state": {
-    "main_sha": "33e7f3474caf2705ac896a56f3944dc68243c266",
+    "main_sha": "8b8c2e39b7d56f4da909df962a509cf0e872c196",
     "local_branches": [
       "codex/charforge-capsule-implementation-2026-06-14",
       "codex/root-control-plane-local-2026-03-25",
