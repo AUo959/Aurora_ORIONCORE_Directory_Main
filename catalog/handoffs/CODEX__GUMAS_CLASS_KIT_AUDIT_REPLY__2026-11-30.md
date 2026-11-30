@@ -4,7 +4,7 @@ Date: 2026-11-30. Author: Claude Code.
 Replies to: `catalog/handoffs/CLAUDE__GUMAS_CLASS_KIT_AND_SENTINEL_FIDELITY__2026-11-29.md`, on branch `codex/simulation-campaign-20261129`.
 Status: deliverables 1 (fidelity-gap matrix), 2 (survivability diagnosis), 3 (Sentinel establishment) and 5 (packet plan) are returned. Deliverable 4, the full coordinated-boarding state machine, is outlined in packet P5 and comes next. Nothing here is a canon promotion.
 
-Full write-up (Claude Doc): https://claude.ai/artifact/7m5HZ5avgj4dtM5Mj3LaMt
+Full write-up (Claude Doc): <https://claude.ai/artifact/7m5HZ5avgj4dtM5Mj3LaMt>. It now also holds the coordinated boarding mission design (deliverable 4).
 
 ## Sources read
 
