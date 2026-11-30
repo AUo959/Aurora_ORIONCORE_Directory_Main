@@ -13,7 +13,7 @@ if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
 from ace import engine  # noqa: E402
-from ace.core import ACEError, validate_sourced_name  # noqa: E402
+from ace.core import ACEError, allocate_character_id, validate_sourced_name  # noqa: E402
 
 SOURCED = {"name": "Kryss Varnai", "source_refs": ["owner lore thread 2025-03"], "basis": "Named in the lore thread."}
 
@@ -93,3 +93,41 @@ def test_sourced_name_collision_fails_closed() -> None:
 def test_sourced_name_requires_provenance(value: object) -> None:
     with pytest.raises(ACEError):
         validate_sourced_name(value)
+
+
+class _Resolution:
+    def naming_receipt(self) -> dict[str, object]:
+        return {"canonical_name": "Kryss Varnai", "selection_mode": "generated"}
+
+
+def test_naming_receipt_marks_recovered_source_names() -> None:
+    receipt = engine._naming_receipt(_Resolution(), validate_sourced_name(SOURCED))
+    _expect(receipt["selection_mode"] == "recovered_source", "a sourced name must not be recorded as generated")
+    plain = engine._naming_receipt(_Resolution(), None)
+    _expect(plain["selection_mode"] == "generated", "generated names keep NameService's mode")
+
+
+def test_sourced_name_carries_staged_aliases_into_candidate() -> None:
+    sourced = validate_sourced_name({**SOURCED, "aliases": ["Varnai", "the Warden", "Varnai"]})
+    candidate = {"aliases": ["K. Varnai"], "doc_sources": ["q"]}
+    engine._apply_name_provenance(candidate, sourced)
+    _expect(candidate["aliases"] == ["K. Varnai", "Varnai", "the Warden"], "staged aliases must be kept, deduplicated")
+
+
+def test_sourced_name_allocates_name_based_character_id() -> None:
+    context = {"role": "remnant_operative", "sourced_name": validate_sourced_name(SOURCED)}
+    _expect(allocate_character_id("q", context, 808) == "char_kryss_varnai", "id must follow the sourced name")
+    explicit = {**SOURCED, "entity_id": "char_kryss_varnai"}
+    titled = {"role": "x", "sourced_name": validate_sourced_name({**explicit, "name": "High Warden Kryss Varnai"})}
+    _expect(allocate_character_id("q", titled, 808) == "char_kryss_varnai", "an explicit entity_id wins over the title")
+    generated = allocate_character_id("q", {"role": "remnant_operative"}, 808)
+    _expect(generated.startswith("char_remnant_operative_"), "generated characters keep role-based ids")
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [{"aliases": "Varnai"}, {"aliases": [""]}, {"entity_id": "Kryss"}, {"entity_id": "char_../x"}],
+)
+def test_sourced_name_rejects_malformed_identity_extras(extra: dict[str, object]) -> None:
+    with pytest.raises(ACEError):
+        validate_sourced_name({**SOURCED, **extra})

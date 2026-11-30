@@ -294,6 +294,8 @@ def _sourced_name_constraints(sourced_name: Mapping[str, Any] | None) -> dict[st
 def _apply_name_provenance(candidate: dict[str, Any], sourced_name: Mapping[str, Any] | None) -> None:
     if not sourced_name:
         return
+    # Staged aliases travel with a recovered-source name.
+    candidate["aliases"] = list(dict.fromkeys([*candidate["aliases"], *sourced_name.get("aliases", [])]))
     candidate["name_provenance"] = {
         "mode": "recovered_source",
         "source_refs": list(sourced_name["source_refs"]),
@@ -301,6 +303,14 @@ def _apply_name_provenance(candidate: dict[str, Any], sourced_name: Mapping[str,
         "admission": "NameService forced candidate; collision analysis applied, no name generated",
     }
     candidate["doc_sources"] = list(dict.fromkeys([*candidate["doc_sources"], *sourced_name["source_refs"]]))
+
+
+def _naming_receipt(resolution: Any, sourced_name: Mapping[str, Any] | None) -> dict[str, Any]:
+    """Return the naming receipt, marking a recovered-source name as admitted rather than generated."""
+    receipt = dict(resolution.naming_receipt())
+    if sourced_name:
+        receipt["selection_mode"] = "recovered_source"
+    return receipt
 
 
 def _resolve_person_name(naming: Any, registry: Any, request: Any, sourced_name: Mapping[str, Any] | None) -> Any:
@@ -380,7 +390,7 @@ def resolve_character_query(query: Mapping[str, Any], output_dir: Path, *, root:
         resolution = _resolve_person_name(naming, working_registry, name_request, sourced_name)
         name_duration = round((time.perf_counter() - name_started) * 1000, 3)
         post_digest = working_registry.digest
-        naming_receipt = resolution.naming_receipt()
+        naming_receipt = _naming_receipt(resolution, sourced_name)
         write_json(transaction_root / "receipts/naming_receipt.json", naming_receipt)
         naming_transaction = {
             "transaction_id": f"ace.transaction.naming.{query['query_id'].split('.')[-1]}",
