@@ -164,6 +164,29 @@ def _slug(value: str) -> str:
     return normalized or "character"
 
 
+def _sourced_text(value: Any, message: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ACEError(message, code="input_validation_failed")
+    return value.strip()
+
+
+def validate_sourced_name(value: Any) -> dict[str, Any]:
+    """Validate a recovered-source character name supplied with provenance (issue #143)."""
+    if not isinstance(value, Mapping):
+        raise ACEError(
+            "sourced_name must be an object with name, source_refs and basis", code="input_validation_failed"
+        )
+    refs = value.get("source_refs")
+    refs_message = "sourced_name.source_refs must be a non-empty array of strings"
+    if not isinstance(refs, list) or not refs:
+        raise ACEError(refs_message, code="input_validation_failed")
+    return {
+        "name": _sourced_text(value.get("name"), "sourced_name.name must be a non-empty string"),
+        "basis": _sourced_text(value.get("basis"), "sourced_name.basis must state where the name comes from"),
+        "source_refs": [_sourced_text(item, refs_message) for item in refs],
+    }
+
+
 def allocate_character_id(question: str, context: Mapping[str, Any], seed: int | str) -> str:
     material = {
         "question": question.strip(),
@@ -215,6 +238,8 @@ def compile_character_query(
     for field in ("role", "faction_id", "location_type"):
         if not isinstance(context.get(field), str) or not str(context[field]).strip():
             raise ACEError(f"character context requires non-empty {field}", code="input_validation_failed")
+    if context.get("sourced_name") is not None:
+        context = {**dict(context), "sourced_name": validate_sourced_name(context["sourced_name"])}
 
     baselines = repository_baselines(root)
     entity_id = allocate_character_id(question, context, seed)

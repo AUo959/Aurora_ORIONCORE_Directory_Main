@@ -274,6 +274,49 @@ def _assert_query(query: Mapping[str, Any], root: Path) -> None:
         )
 
 
+def _name_seed_hint(seed: int | str, entity_id: str) -> int:
+    """Return a NameService seed that differs per character for the same query seed."""
+    # Passing the bare query seed gave every character compiled with the default
+    # seed the same name (two Velar remnant characters both became "Zhar'syr of
+    # Ward Tal", issue #143). Mixing in the allocated entity id keeps resolution
+    # deterministic per character without collapsing distinct characters.
+    return int(semantic_sha256({"seed": str(seed), "entity_id": entity_id})[:15], 16)
+
+
+def _sourced_name_constraints(sourced_name: Mapping[str, Any] | None) -> dict[str, Any]:
+    if not sourced_name:
+        return {}
+    # Same admission rule as generic entities: a caller-supplied name is a
+    # forced NameService candidate, so collision and crowding analysis still run.
+    return {"candidate": str(sourced_name["name"]), "max_warnings": 128}
+
+
+def _apply_name_provenance(candidate: dict[str, Any], sourced_name: Mapping[str, Any] | None) -> None:
+    if not sourced_name:
+        return
+    candidate["name_provenance"] = {
+        "mode": "recovered_source",
+        "source_refs": list(sourced_name["source_refs"]),
+        "basis": sourced_name["basis"],
+        "admission": "NameService forced candidate; collision analysis applied, no name generated",
+    }
+    candidate["doc_sources"] = list(dict.fromkeys([*candidate["doc_sources"], *sourced_name["source_refs"]]))
+
+
+def _resolve_person_name(naming: Any, registry: Any, request: Any, sourced_name: Mapping[str, Any] | None) -> Any:
+    if not sourced_name:
+        return naming.NameService(registry).resolve(request)
+    try:
+        return naming.NameService(registry, max_attempts=8).resolve(request)
+    except (RuntimeError, ValueError) as exc:
+        findings = registry.evaluate(str(sourced_name["name"]))
+        raise ACEError(
+            f"recovered-source name {sourced_name['name']!r} collides in the CanonRec name registry: "
+            f"{json.dumps(findings, sort_keys=True)[:400]}; reconcile against the existing referent instead",
+            code="transaction_conflict",
+        ) from exc
+
+
 def resolve_character_query(query: Mapping[str, Any], output_dir: Path, *, root: Path = ROOT) -> dict[str, Any]:
     """Execute the specialist-first character completion into an atomic packet."""
     execution_started = time.perf_counter()
@@ -324,15 +367,17 @@ def resolve_character_query(query: Mapping[str, Any], output_dir: Path, *, root:
         working_registry = naming.NameRegistry(registry_entries)
         pre_digest = working_registry.digest
         name_started = time.perf_counter()
+        sourced_name = context.get("sourced_name")
         name_request = naming.NameRequest(
             entity_type=naming.NameEntityType.PERSON,
             entity_id=entity_id,
             faction_context=str(context["faction_id"]),
             region_context=str(context["location_type"]),
             register=naming.NameRegister.FORMAL,
-            seed_hint=int(seed),
+            constraints=_sourced_name_constraints(sourced_name),
+            seed_hint=_name_seed_hint(seed, entity_id),
         )
-        resolution = naming.NameService(working_registry).resolve(name_request)
+        resolution = _resolve_person_name(naming, working_registry, name_request, sourced_name)
         name_duration = round((time.perf_counter() - name_started) * 1000, 3)
         post_digest = working_registry.digest
         naming_receipt = resolution.naming_receipt()
@@ -394,6 +439,7 @@ def resolve_character_query(query: Mapping[str, Any], output_dir: Path, *, root:
             "ace_query_id": query["query_id"],
             "ace_capsule_ref": f"artifacts/charforge/{entity_id}",
         }
+        _apply_name_provenance(candidate, sourced_name)
         candidate_path = transaction_root / f"candidate/{entity_id}.json"
         write_json(candidate_path, candidate)
 
