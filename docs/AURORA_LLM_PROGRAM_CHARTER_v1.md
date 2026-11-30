@@ -15,7 +15,7 @@ covers four existing bodies of work, inventoried on 2026-11-28:
 | Track | What it is | Where it lives | State on 2026-11-28 |
 | --- | --- | --- | --- |
 | **T1 Model routing and catalog** | The provider LLMs Aurora runtimes call today (Claude, GPT) behind one routing interface | CloudBank `modules/ai_core/`, `scripts/validate_model_catalog.py`, weekly `model-catalog-validation.yml` | Live. Four available entries (Claude Opus 5, Claude Sonnet 5, GPT-6.1 Sol, GPT-6 Astra), all verified 2026-11-07/08. GPT-4 and GPT-4o disabled. Work orders #90 (GPT-6 role routing and eval gate) and #95 (delegated-agent state-delta contract) are open in the task queue. |
-| **T2 Aurora State Model (ASM)** | Aurora's own learned model: predicts simulated world and belief state, not prose | Root `catalog/contracts/aurora_state_model_contract_v0_1.json`, 4 schemas, fixtures, white paper, spec, implementation plan | Design-ready, not implemented. Root contract tests (G0) pass. No nested repo has adopted it. No dataset exists. Training is not authorized. |
+| **T2 Aurora State Model (ASM)** | Aurora's own learned model: predicts simulated world and belief state, not prose | Root `catalog/contracts/aurora_state_model_contract_v0_1.json`, 4 schemas, fixtures, white paper, spec, implementation plan | Design-ready, not implemented. Root contract tests (G0) pass. Root contract reviewed 2026-11-30 (approve-with-notes; receipt `reports/analysis/peer_reviews/pr-20261130-asm-root-contract-review.md`); five must-fix findings go to contract v0.2 before ASM-001. No nested repo has adopted it. No dataset exists. Training is not authorized. |
 | **T3 Native learner experiment program** | Phase 0 baseline, passive RiverCycle telemetry, and the learner design gate | Archived CloudBank issues #1466, #1467, #1468 (`catalog/backlog_archive/`) | Phase 0 (#1466) passed 2026-11-28: baseline CloudBank `main` `a436a5dd`, read-only preflight `ready: true`, tick 0, full suite 4374 passed / 0 failed. Receipt: `reports/analysis/aurora_llm/T3_PHASE0_BASELINE_RECEIPT__cloudbank-1466__2026-11-28.md`. #1467 is unblocked; #1468 waits on #1467. |
 | **T4 LLM-facing runtime surfaces** | Code that sends prompts to a model and consumes the output | CloudBank `modules/narrative_river/`, `modules/ai_core/rag_chat.py`, `prompt_safety.py`, `token_budget.py`, `services/nemo_service/`; root ACE sandbox | Present. Changes here route through T1 for model selection. |
 
@@ -41,7 +41,7 @@ The program advances by gates, never by intent. Each gate is evidence in Git.
 
 | Gate | Meaning | Unlocks | Current |
 | --- | --- | --- | --- |
-| G0 | Contract conformance (schemas, fixtures, authority rules) | Repo-local adapter work | Root passes (`tests/test_aurora_state_model_contract.py`) |
+| G0 | Contract conformance (schemas, fixtures, authority rules) | Repo-local adapter work | Root passes (`tests/test_aurora_state_model_contract.py`); independently re-verified 2026-11-30 |
 | G1 | Generator reproducibility | Dataset sealing | Not started |
 | G1.5 | Teacher sufficiency (entropy, trajectory spread, scenario-family count) | Adapter expansion or training proposal | Not started |
 | G2 | Dataset integrity (no split leakage, hashes, disclosure review) | Model training (with owner authorization) | Not started |
@@ -56,15 +56,16 @@ latency, tokens, cache use, and cost per successful task.
 
 ## 4. Ordered next work
 
-1. **ASM root contract review** (`aurora-llm-asm-root-contract-review`). Independent review of the design package under the peer review protocol. Moves root adoption from `proposal_committed` to `reviewed`.
+1. ~~**ASM root contract review** (`aurora-llm-asm-root-contract-review`).~~ Done 2026-11-30: approve-with-notes, root adoption `reviewed`. Receipt: `reports/analysis/peer_reviews/pr-20261130-asm-root-contract-review.md`.
 2. ~~**CloudBank Phase 0 baseline** (`gh-cloudbank-1466`).~~ Done 2026-11-28; see the T3 row in section 1.
 3. **ASM adapter discovery** (`aurora-llm-asm-adapter-discovery`). Read-only field maps for ASM-002 (GUMAS state) and ASM-003 (QSFE belief), and recorded decisions for D1 to D3 from the implementation plan.
 4. **T1 eval harness** (`gh-orioncore-90`). A small, representative Aurora task set scored across the available catalog models. Results go into a dated receipt before any routing default changes.
 5. **RiverCycle Phase 1** (`gh-cloudbank-1467`). Unblocked by step 2. Builds against the recorded Phase 0 baseline.
-6. **ASM-001 generator** in a clean integration branch, then G1.5. Stop after 12 episodes if G1.5 fails.
+   - **5a. ASM contract v0.2** (`aurora-llm-asm-contract-v0-2`). Fixes review findings f1, f2, f3, f6, f7: the G2 rule for a single-family slice, the #1468 learner constraints as contract invariants, full-length source revisions, classification on every record, and event field names. Floor-touching, so it needs mandatory Codex review. Required before step 6.
+6. **ASM-001 generator** in a clean integration branch, then G1.5. Stop generating after the 12 episodes if G1.5 fails. ASM-001 has one scenario family, so G1.5 is expected to fail on diversity; that routes to the ASM-002A scenario-family compiler (implementation plan section 9, step 8), not to a program stop.
 7. **Learner design gate** (`gh-cloudbank-1468`), mapped onto ASM per section 1.
 
-Steps 1 to 4 are independent and may run in parallel.
+Steps 3, 4, and 5a are independent and may run in parallel.
 
 ## 5. Who decides what
 
