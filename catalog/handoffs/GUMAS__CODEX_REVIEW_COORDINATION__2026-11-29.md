@@ -81,6 +81,11 @@ source-pinned review; the artifact URL was not accessible to this review tool.
 
 ## Completed return packet
 
+Shared review surface: draft root PR
+<https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/pull/149>.
+It contains both corpora, handoffs, independent findings and queue routing. It
+does not merge or approve runtime changes.
+
 - Review: `reports/analysis/peer_reviews/pr-20261129-gumas-class-kit-audit.{json,md}`.
 - Baseline/data: `reports/analysis/simulation_rebaseline_20261129/README.md`.
 - P1 criteria: `reports/analysis/simulation_rebaseline_20261129/P1_REVIEW_MATRIX.md`.
