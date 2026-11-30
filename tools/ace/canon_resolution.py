@@ -43,11 +43,12 @@ from .core import (
 )
 from .engine import _safe_output_path
 
-CANON_RESOLUTION_VERSION = "0.3.2"
+CANON_RESOLUTION_VERSION = "0.3.3"
 RETRIEVAL_CAPABILITY = "ace.capability.canonrec.retrieve.claims"
 DERIVATION_CAPABILITY = "ace.capability.canonrec.derive.claims"
 CONFLICT_POLICY_REF = "ace.policy.true-conflict.fail-closed.v1"
 DERIVATION_POLICY_REF = "ace.policy.canon-deterministic-derivation.v1"
+FIELD_COMPLETION_CAPABILITY = "ace.capability.canonrec.complete.field"
 ALLOWED_DERIVATION_RULES = frozenset({"sorted_unique_union"})
 DEFAULT_CANON_CERTAINTIES = ("CANON",)
 
@@ -388,6 +389,11 @@ def _claim_at_path(
     except KeyError:
         missing = {"source_ref": rel.as_posix(), "reason": f"missing claim_path {claim_path}"}
         return None, missing if is_primary else None
+    if value is None:
+        # A null field is an open item on an existing record, not a canonical
+        # value of "nothing"; it routes to field completion (issue #144).
+        reason = f"null value at claim_path {claim_path} (open field)"
+        return None, {"source_ref": rel.as_posix(), "reason": reason, "open_field": claim_path}
     record_path = _record_certainty_path(claim_path, scope.primary_path, scope.certainty_path)
     certainty = _optional_str(payload, record_path)
     if certainty is None:
@@ -453,6 +459,21 @@ def _no_claim_reason(field_excluded: list[dict[str, Any]]) -> str:
         named = ", ".join(f"{claim['claim_ref']} ({claim['field_certainty']})" for claim in field_excluded)
         reason += f" Field-level certainty markers excluded {named}."
     return reason
+
+
+def _no_claim_recovery(skipped: list[dict[str, Any]]) -> str:
+    existing = sorted(
+        {str(item["source_ref"]) for item in skipped if "open_field" in item or "missing claim_path" in item["reason"]}
+    )
+    if existing:
+        return (
+            f"The field is open on existing CanonRec record(s) {', '.join(existing)}: complete it from cited sources "
+            f"through {FIELD_COMPLETION_CAPABILITY} (tools/aurora_ace_field.py); do not invent a retrieved answer."
+        )
+    return (
+        "Route the unresolved field into the appropriate ACE completion/generation capability; "
+        "do not invent a retrieved answer."
+    )
 
 
 def _conflict_reason(count: int, field_path: str, conflict_paths: list[str]) -> str:
@@ -579,7 +600,7 @@ def resolve_canon_query(
                     "kind": "semantic_coverage_incomplete",
                     "capability_ref": RETRIEVAL_CAPABILITY,
                     "reason": _no_claim_reason(field_excluded),
-                    "recovery_action": "Route the unresolved field into the appropriate ACE completion/generation capability; do not invent a retrieved answer.",
+                    "recovery_action": _no_claim_recovery(skipped),
                 }
             )
             summary = "ACE found no authoritative committed claim for the requested field in the scoped evidence set."
