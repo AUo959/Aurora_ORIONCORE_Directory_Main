@@ -43,7 +43,7 @@ from .core import (
 )
 from .engine import _safe_output_path
 
-CANON_RESOLUTION_VERSION = "0.3.3"
+CANON_RESOLUTION_VERSION = "0.3.4"
 RETRIEVAL_CAPABILITY = "ace.capability.canonrec.retrieve.claims"
 DERIVATION_CAPABILITY = "ace.capability.canonrec.derive.claims"
 CONFLICT_POLICY_REF = "ace.policy.true-conflict.fail-closed.v1"
@@ -82,11 +82,20 @@ FIELD_CERTAINTY_SUFFIX = "_certainty"
 # query on one path also reads the others, so contradictory values surface as
 # TRUE_CONFLICT instead of each path retrieving its own "canon" (issue #145).
 # Callers may add pairs with ``context.equivalent_claim_paths``; they cannot
-# remove these defaults.
+# remove these defaults. An equivalent path is read only from a record that also
+# carries the primary path: the pairing states one entity's fact twice, so it
+# must not pull another entity's field into the answer (a class complement is
+# not a vessel's recovered crew string).
 DEFAULT_EQUIVALENT_CLAIM_PATHS: dict[str, tuple[str, ...]] = {
     "typical_complement": ("recovered_profile.crew_complement",),
     "recovered_profile.crew_complement": ("typical_complement",),
 }
+
+
+# Field markers that qualify a value's precision rather than its canon status.
+# ``crew_approx_certainty: APPROX`` says the committed number is approximate; it
+# does not demote the field, so the record-level certainty still governs.
+FIELD_PRECISION_QUALIFIERS = frozenset({"APPROX"})
 
 
 def _field_certainty_path(claim_path: str) -> str:
@@ -387,8 +396,7 @@ def _claim_at_path(
     try:
         value = _dot_get(payload, claim_path)
     except KeyError:
-        missing = {"source_ref": rel.as_posix(), "reason": f"missing claim_path {claim_path}"}
-        return None, missing if is_primary else None
+        return None, _missing_claim(payload, rel, claim_path) if is_primary else None
     if value is None:
         # A null field is an open item on an existing record, not a canonical
         # value of "nothing"; it routes to field completion (issue #144).
@@ -401,8 +409,7 @@ def _claim_at_path(
     marker_path, field_certainty = _field_marker(payload, claim_path, record_path)
     # A field-level marker can only narrow acceptance: a SUPERSEDED field in a
     # CANON record is not canon, whichever certainty path was passed (#146).
-    accepted = scope.canonical_values
-    canonical = certainty in accepted and (field_certainty is None or field_certainty in accepted)
+    canonical = certainty in scope.canonical_values and _field_marker_allows(field_certainty, scope.canonical_values)
     claim = {
         "claim_ref": f"CanonRec:{rel.as_posix()}#{claim_path}",
         "source_ref": rel.as_posix(),
@@ -421,6 +428,51 @@ def _claim_at_path(
     return claim, None
 
 
+def _field_marker_allows(field_certainty: str | None, accepted: frozenset[str]) -> bool:
+    """Return whether a field-level marker leaves the record-level certainty in force."""
+    return field_certainty is None or field_certainty in accepted or field_certainty in FIELD_PRECISION_QUALIFIERS
+
+
+def _mapping_list(container: Any, key: str) -> list[Mapping[str, Any]]:
+    """Return the mappings stored in ``container[key]``, ignoring malformed entries."""
+    items = container.get(key) if isinstance(container, Mapping) else None
+    return [item for item in items if isinstance(item, Mapping)] if isinstance(items, list) else []
+
+
+def _removes_field(change: Mapping[str, Any], field: str) -> bool:
+    """Return whether a revision change removed ``field`` from the record."""
+    return change.get("field") == field and change.get("value") is None and change.get("prior_value") is not None
+
+
+def _removing_ruling(payload: Any, claim_path: str) -> str | None:
+    """Return the ruling under which an ACE field revision removed ``claim_path``'s top-level field."""
+    field = claim_path.split(".", 1)[0]
+    for revision in reversed(_mapping_list(payload, "ace_field_revisions")):
+        if any(_removes_field(change, field) for change in _mapping_list(revision, "changes")):
+            return str(revision.get("ruling_ref") or revision.get("basis") or "an ACE field revision")
+    return None
+
+
+def _missing_claim(payload: Any, rel: Path, claim_path: str) -> dict[str, Any]:
+    """Describe a primary claim path that the record does not carry."""
+    entry: dict[str, Any] = {"source_ref": rel.as_posix(), "reason": f"missing claim_path {claim_path}"}
+    ruling = _removing_ruling(payload, claim_path)
+    if ruling is not None:
+        entry["reason"] += f" (removed by {ruling})"
+        entry["removed_by"] = ruling
+    return entry
+
+
+def _record_claim_paths(payload: Any, claim_paths: list[str]) -> list[str]:
+    """Return the claim paths to read from one record: equivalents only beside the primary."""
+    primary = claim_paths[0]
+    try:
+        _dot_get(payload, primary)
+    except KeyError:
+        return [primary]
+    return claim_paths
+
+
 def _load_claims(query: Mapping[str, Any], root: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     context = query["subject"]["context"]
     scope = _ClaimScope(
@@ -435,7 +487,7 @@ def _load_claims(query: Mapping[str, Any], root: Path) -> tuple[list[dict[str, A
 
     for ref in context["evidence_refs"]:
         rel, path, payload = _read_evidence(canon_root, ref)
-        for claim_path in claim_paths:
+        for claim_path in _record_claim_paths(payload, claim_paths):
             claim, skip = _claim_at_path(payload, (rel, path), claim_path, scope)
             if claim is not None:
                 claims.append(claim)
@@ -461,10 +513,23 @@ def _no_claim_reason(field_excluded: list[dict[str, Any]]) -> str:
     return reason
 
 
-def _no_claim_recovery(skipped: list[dict[str, Any]]) -> str:
-    existing = sorted(
-        {str(item["source_ref"]) for item in skipped if "open_field" in item or "missing claim_path" in item["reason"]}
-    )
+def _is_open_on_record(item: Mapping[str, Any], subject_ref: str) -> bool:
+    """Return whether a skipped entry is a field still open on the subject's own record."""
+    # Context records in the evidence set (a vessel cited for a class query)
+    # are not where the subject's field belongs, so they are never offered.
+    if "removed_by" in item or Path(str(item["source_ref"])).stem != subject_ref:
+        return False
+    return "open_field" in item or "missing claim_path" in str(item["reason"])
+
+
+def _no_claim_recovery(skipped: list[dict[str, Any]], subject_ref: str) -> str:
+    removed = sorted({f"{item['source_ref']} ({item['removed_by']})" for item in skipped if "removed_by" in item})
+    existing = sorted({str(item["source_ref"]) for item in skipped if _is_open_on_record(item, subject_ref)})
+    if removed and not existing:
+        return (
+            f"The field was removed from {', '.join(removed)}. Do not restore it there; query the record that "
+            "ruling moved it to, or route a new ruling through field completion."
+        )
     if existing:
         return (
             f"The field is open on existing CanonRec record(s) {', '.join(existing)}: complete it from cited sources "
@@ -600,7 +665,7 @@ def resolve_canon_query(
                     "kind": "semantic_coverage_incomplete",
                     "capability_ref": RETRIEVAL_CAPABILITY,
                     "reason": _no_claim_reason(field_excluded),
-                    "recovery_action": _no_claim_recovery(skipped),
+                    "recovery_action": _no_claim_recovery(skipped, str(query["subject"]["subject_ref"])),
                 }
             )
             summary = "ACE found no authoritative committed claim for the requested field in the scoped evidence set."

@@ -396,3 +396,114 @@ def test_null_field_on_existing_record_is_open_not_retrieved(
     recovery = receipt["blockers"][0]["recovery_action"]
     _expect(canon_resolution.FIELD_COMPLETION_CAPABILITY in recovery, "recovery must name field completion")
     _expect(ref in recovery, "recovery must name the open record")
+
+
+def test_equivalent_path_is_not_read_from_another_entity_record(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A vessel's recovered crew string must not answer a class complement query."""
+    _patch(monkeypatch)
+    refs = [
+        _write_record(
+            tmp_path,
+            "cls_test",
+            {"certainty": "CANON", "typical_complement": 2500, "typical_complement_certainty": "SUPERSEDED"},
+        ),
+        _write_record(
+            tmp_path,
+            "vessel_test",
+            {"certainty": "CANON", "recovered_profile": {"crew_complement": "3,500+ personnel"}},
+        ),
+    ]
+    query = _complement_query(tmp_path, refs, certainty_path="typical_complement_certainty")
+    receipt = canon_resolution.resolve_canon_query(query, tmp_path / "packet", root=tmp_path)
+
+    _expect(receipt["status"] == "EXECUTION_BLOCKED", "cross-record equivalent must not be retrieved")
+    claims = json.loads((tmp_path / "packet/evidence/canon_claims.json").read_text(encoding="utf-8"))["claims"]
+    _expect(all(claim["source_ref"] == refs[0] for claim in claims), "only the primary record may be read")
+
+
+def test_approx_field_marker_keeps_canon_value_retrievable(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """APPROX qualifies precision, not status: an owner-ruled ~12,000 stays canon."""
+    _patch(monkeypatch)
+    ref = _write_record(
+        tmp_path, "vessel_test", {"certainty": "CANON", "crew_approx": 12000, "crew_approx_certainty": "APPROX"}
+    )
+    query = canon_resolution.compile_canon_query(
+        "What is the vessel crew complement?",
+        {"evidence_refs": [ref], "layers": ["L2"]},
+        subject_ref="vessel_test",
+        field_path="ship.crew_complement",
+        claim_path="crew_approx",
+        root=tmp_path,
+    )
+    receipt = canon_resolution.resolve_canon_query(query, tmp_path / "packet", root=tmp_path)
+
+    _expect(receipt["status"] == "RETRIEVED_CANON", 'receipt["status"] == "RETRIEVED_CANON"')
+    _expect(receipt["answer"]["fields"][0]["value"] == 12000, 'receipt["answer"]["fields"][0]["value"] == 12000')
+    claims = json.loads((tmp_path / "packet/evidence/canon_claims.json").read_text(encoding="utf-8"))["claims"]
+    _expect(claims[0]["field_certainty"] == "APPROX", "the APPROX qualifier stays visible in the claim")
+
+
+def test_approx_field_marker_cannot_promote_non_canon_record(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _patch(monkeypatch)
+    ref = _write_record(
+        tmp_path,
+        "cls_test",
+        {"certainty": "STAGING", "typical_complement": 450, "typical_complement_certainty": "APPROX"},
+    )
+    receipt = canon_resolution.resolve_canon_query(
+        _complement_query(tmp_path, [ref]), tmp_path / "packet", root=tmp_path
+    )
+
+    _expect(receipt["status"] == "EXECUTION_BLOCKED", 'receipt["status"] == "EXECUTION_BLOCKED"')
+
+
+def test_field_removed_by_ruling_is_not_offered_for_restoration(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A field an owner ruling moved off a record must not be routed back onto it."""
+    _patch(monkeypatch)
+    revision = {
+        "ruling_ref": "RULING-TEST-SPLIT",
+        "changes": [{"field": "recovered_profile", "prior_value": {"crew_complement": "40"}, "value": None}],
+    }
+    ref = _write_record(
+        tmp_path, "cls_test", {"certainty": "CANON", "typical_complement": 450, "ace_field_revisions": [revision]}
+    )
+    query = canon_resolution.compile_canon_query(
+        "What is the recovered profile crew?",
+        {"evidence_refs": [ref], "layers": ["L2"]},
+        subject_ref="cls_test",
+        field_path="ship.crew_complement",
+        claim_path="recovered_profile.crew_complement",
+        root=tmp_path,
+    )
+    receipt = canon_resolution.resolve_canon_query(query, tmp_path / "packet", root=tmp_path)
+
+    _expect(receipt["status"] == "EXECUTION_BLOCKED", 'receipt["status"] == "EXECUTION_BLOCKED"')
+    recovery = receipt["blockers"][0]["recovery_action"]
+    _expect("RULING-TEST-SPLIT" in recovery, "recovery must name the removing ruling")
+    _expect("Do not restore" in recovery, "recovery must not offer to restore the field")
+
+
+def test_completion_route_names_only_the_subject_record(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A context record cited for a class query is not where the class field belongs."""
+    _patch(monkeypatch)
+    refs = [
+        _write_record(tmp_path, "cls_test", {"certainty": "CANON", "typical_complement": None}),
+        _write_record(tmp_path, "vessel_test", {"certainty": "CANON", "crew_approx": 12000}),
+    ]
+    receipt = canon_resolution.resolve_canon_query(
+        _complement_query(tmp_path, refs), tmp_path / "packet", root=tmp_path
+    )
+
+    recovery = receipt["blockers"][0]["recovery_action"]
+    _expect(refs[0] in recovery, "recovery must name the subject record")
+    _expect(refs[1] not in recovery, "recovery must not name a context record")
