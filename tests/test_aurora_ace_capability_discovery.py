@@ -29,7 +29,7 @@ def test_committed_manifest_catalog_is_valid_unique_and_deterministic() -> None:
 
     assert first_ids == sorted(first_ids)
     assert first_ids == second_ids
-    assert len(first_ids) == len(set(first_ids)) == 20
+    assert len(first_ids) == len(set(first_ids)) == 22
     assert {
         "ace.capability.invoke.character.retrieve",
         "ace.capability.invoke.character.complete",

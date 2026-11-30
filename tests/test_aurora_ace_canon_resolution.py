@@ -374,3 +374,25 @@ def test_equivalent_claim_paths_rejects_invalid_entries(tmp_path: Path, monkeypa
             claim_path="role",
             root=tmp_path,
         )
+
+
+def test_null_field_on_existing_record_is_open_not_retrieved(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Issue #144: class_id null was retrieved as canon; it is an open field."""
+    _patch(monkeypatch)
+    ref = _write_record(tmp_path, "vessel_test", {"certainty": "CANON", "class_id": None})
+    query = canon_resolution.compile_canon_query(
+        "What class is the vessel?",
+        {"evidence_refs": [ref], "layers": ["L2"]},
+        subject_ref="vessel_test",
+        field_path="ship.class_id",
+        claim_path="class_id",
+        root=tmp_path,
+    )
+    receipt = canon_resolution.resolve_canon_query(query, tmp_path / "packet", root=tmp_path)
+
+    _expect(receipt["status"] == "EXECUTION_BLOCKED", "null field must not be retrieved as canon")
+    recovery = receipt["blockers"][0]["recovery_action"]
+    _expect(canon_resolution.FIELD_COMPLETION_CAPABILITY in recovery, "recovery must name field completion")
+    _expect(ref in recovery, "recovery must name the open record")
