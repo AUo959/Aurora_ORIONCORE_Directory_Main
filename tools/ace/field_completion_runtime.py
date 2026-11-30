@@ -158,11 +158,19 @@ def _rollback(repo: Path, state: Mapping[str, Any], old_bytes: bytes, sidecar: P
         sidecar.unlink(missing_ok=True)
 
 
-def _in_record_order(published: Mapping[str, Any], original: Mapping[str, Any]) -> dict[str, Any]:
-    """Return ``published`` with the target record's own key order; new keys follow."""
-    ordered = {key: published[key] for key in original if key in published}
-    ordered.update((key, value) for key, value in published.items() if key not in ordered)
-    return ordered
+def _ordered_keys(published: Mapping[str, Any], original: Mapping[str, Any]) -> list[str]:
+    return [key for key in original if key in published] + [key for key in published if key not in original]
+
+
+def _in_record_order(published: Any, original: Any) -> Any:
+    """Return ``published`` laid out in the target record's own key order, at every depth; new keys follow."""
+    # The packet stores the candidate with sorted keys, so the target's order is restored here.
+    if isinstance(published, Mapping) and isinstance(original, Mapping):
+        return {key: _in_record_order(published[key], original.get(key)) for key in _ordered_keys(published, original)}
+    if isinstance(published, list) and isinstance(original, list):
+        padded = original + [None] * max(0, len(published) - len(original))
+        return [_in_record_order(item, padded[index]) for index, item in enumerate(published)]
+    return published
 
 
 def _write_record(path: Path, record: Mapping[str, Any]) -> None:

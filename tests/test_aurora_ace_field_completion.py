@@ -222,7 +222,7 @@ def test_materialization_keeps_record_layout_and_records_sources(
 ) -> None:
     canonrec = workspace / core.CANONREC_REL
     vessel = canonrec / VESSEL_REL
-    record = _vessel(name="G.U.S. Tést — one")
+    record = _vessel(name="G.U.S. Tést — one", naming={"type": "recovered", "reason": "kept", "authority": "a"})
     vessel.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     _git(canonrec, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-am", "unicode name")
     baselines = [
@@ -251,4 +251,5 @@ def test_materialization_keeps_record_layout_and_records_sources(
     original_keys = [key for key in record if key != "class_open_item"]
     _expect(list(published)[: len(original_keys)] == original_keys, "original key order is kept")
     _expect(list(published)[-2:] == ["ace_field_revisions", "updated_at"], "new keys follow the original ones")
+    _expect(list(published["naming"]) == ["type", "reason", "authority"], "nested key order is kept")
     _expect("test:ship_registry_v1#5.1" in published["doc_sources"], "source refs join doc_sources")
