@@ -178,7 +178,11 @@ class ReportTests(unittest.TestCase):
 
     def test_next_adoption_step_never_skips_unevidenced_steps(self) -> None:
         contract = _load(REPO_ROOT / status.CONTRACT_PATH)
+        root = contract["repository_roles"]["Aurora_ORIONCORE_Directory_Main"]
+        root["adoption_status"] = "proposal_committed"
         self.assertEqual(status._next_adoption_step(contract), "review_root_contract")
+        root["adoption_status"] = "reviewed"
+        self.assertEqual(status._next_adoption_step(contract), "map_world_state_adapter")
         for repo in contract["repository_roles"].values():
             repo["adoption_status"] = "adopted"
         step = status._next_adoption_step(contract)
