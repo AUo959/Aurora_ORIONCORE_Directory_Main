@@ -1,0 +1,90 @@
+{
+  "author_platform": "claude-code",
+  "findings": [
+    {
+      "description": "Finding 3 overstates unused capability paths. Carrier projection reaches an observation and carrier_ops scoring; endurance reaches initial armor and hull. Missing executable aircraft, resupply and repair remain valid gaps. Correct the summary and preserve or deliberately migrate existing consumers in later packets.",
+      "disposition": "must-fix",
+      "evidence": "CloudBank cc65c919 simulation/runtime/gumas_battle_orchestrator/live_observation.py:138-143,192,541; gumas_command_policy/coefficients.py:313,327; calibration physical_equations armor/hull; constructor.py:233-243; audit_probes.json",
+      "id": "f1",
+      "severity": "blocking"
+    },
+    {
+      "description": "Hunter profile attribution conflicts with a promoted Phantom alias ruling and affects six current capability values. Umbra-specific 40-person Sentinel strength is unproven. Marshal and naval Vanguard display-name overlap has no demonstrated ID equivalence. Disposition these exact sources; do not silently retag canon.",
+      "disposition": "accepted-with-note",
+      "evidence": "CanonRec dc629a56 ARCHIVE_MINING_ADDENDUM__2026-07-20.md:62-67 vs cls_sentinel.json recovered_profile; Marshal_Starship_Classes.csv row Vanguard-Class Battleship vs cls_vanguard.json division=frigate; audit_probes.json",
+      "id": "f2",
+      "severity": "note"
+    },
+    {
+      "description": "P1 must distinguish class templates from explicit named vessel instances, retain repeated classes, prevent silent duplicate canonical vessel placement and preserve field-level certainty. The 12,000/45 complement ratio is not a canonical displacement-to-durability equation.",
+      "disposition": "accepted-with-note",
+      "evidence": "P1_REVIEW_MATRIX.md; control baseline mirrored class roster; vessel_gu_001.json selected_architecture_promotions, specifications and recovered_profile; cls_judicator.json typical_complement_certainty",
+      "id": "f3",
+      "severity": "note"
+    },
+    {
+      "description": "Full matrix and detailed boarding state machine remain external-only for this review. Commit their exact versions/source references for independent review. No approval of those inaccessible details is issued.",
+      "disposition": "accepted-with-note",
+      "evidence": "Root committed audit reply links https://claude.ai/artifact/7m5HZ5avgj4dtM5Mj3LaMt; retrieval unavailable; only 90-line committed reply independently accessible",
+      "id": "f4",
+      "severity": "note"
+    },
+    {
+      "description": "Same numeric seed across source revisions does not preserve child random draws. Treat before/after outcomes as revision comparisons, not isolated causal estimates of heat/regeneration. Report conditional casualty medians with censored survivors and separate capital/flagship rows.",
+      "disposition": "accepted-with-note",
+      "evidence": "CloudBank cc65c919 simulation/runtime/gumas_sensing_weapons/kernel.py _child_draw includes source_sha256; P1_REVIEW_MATRIX.md interpretation limits",
+      "id": "f5",
+      "severity": "note"
+    }
+  ],
+  "not_verified": [
+    "Full external Claude artifact and detailed coordinated boarding design.",
+    "A P1 candidate implementation, which was not open at the latest GitHub refresh.",
+    "Canon promotion, correct numerical balance, real physical performance or population-level outcome probabilities.",
+    "Complete Phase-10 export and formal Phase-11 recertification; observer baseline identity checks are narrower."
+  ],
+  "reverified_gates": [
+    {
+      "command": "GUMAS_CANONREC_ROOT=<pinned CanonRec> python -m pytest --noconftest tests/test_gumas_sustained_fire.py tests/test_gumas_shield_regen.py tests/test_gumas_battle_controls.py -q --no-header",
+      "evidence": "42 passed, two focused-environment pytest config warnings; no runtime source modifications.",
+      "gate": "focused heat, shield and control contracts",
+      "result": "pass"
+    },
+    {
+      "command": "GUMAS_CLOUDBANK_ROOT=<cc65c919 checkout> GUMAS_CANONREC_ROOT=<dc629a56 checkout> python reports/analysis/simulation_rebaseline_20261129/verify_audit.py",
+      "evidence": "audit_probes.json: carrier capability 0/1000 produces opportunity 0/1000; endurance changes armor and hull; recovered Sentinel profile changes six axes; hull ratio 1.7861 and Peregrine/Judicator firepower ratio 0.7541.",
+      "gate": "independent capability consumer probes",
+      "result": "pass"
+    },
+    {
+      "command": "run_campaign.py control; analyze_campaign.py",
+      "evidence": "Independent cc65c919 control matches committed Run-0 final-state, ledger-chain and terminal outcome. 308 steps, rebel rout, 22.8333 minutes from first fire. Replay and remaining variants are recorded in the final re-baseline inventory.",
+      "gate": "baseline observer reproduction",
+      "result": "pass"
+    },
+    {
+      "command": "GUMAS_CAMPAIGN_OUT=<new results> python reports/analysis/simulation_rebaseline_20261129/analyze_details.py",
+      "evidence": "Control median first delivered hit to first destroyed/disabled is 130 seconds among 33 out-of-action ships. Flagships 190/920 seconds; peak firing focus three. Eleven friendly fired salvos at an in-flight friendly boarding objective on steps strictly after launch.",
+      "gate": "survivability metric reconstruction",
+      "result": "pass"
+    }
+  ],
+  "review_id": "pr-20261129-gumas-class-kit-audit",
+  "reviewed_at": "2026-11-30T00:49:03.532070+00:00",
+  "reviewer_platform": "codex",
+  "schema_version": 1,
+  "summary": "The vessel-aware fidelity direction is supported. Correct the committed audit claim that carrier projection and endurance are unread: numeric policy and initial material consumers exist. Record attribution conflicts and instance/field-certainty boundaries before P1. This verdict covers the committed audit summary, not an implementation patch or inaccessible external design.",
+  "target": {
+    "canonrec_source": "dc629a566b2f42fa1c652140b9eef72a4fb0d58a",
+    "change_class": "mechanical",
+    "cloudbank_source": "cc65c919a181077c5e71d8f645d0b4b29dbc808f",
+    "commits": [
+      "e795b6fac55fe0744f3615a37abf5630aa1ed23c"
+    ],
+    "diff_base": "8b8c2e39b7d56f4da909df962a509cf0e872c196",
+    "domain": "gumas-class-kit-audit-summary",
+    "repository": "AUo959/Aurora_ORIONCORE_Directory_Main"
+  },
+  "verdict": "changes-requested",
+  "warrant_level": "artifact"
+}
