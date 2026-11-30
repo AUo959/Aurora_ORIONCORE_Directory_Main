@@ -11,8 +11,9 @@ TOOLS = REPO_ROOT / "tools"
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
-from ace import core, field_completion  # noqa: E402
+from ace import core, field_completion, field_completion_runtime  # noqa: E402
 from ace.core import ACEError  # noqa: E402
+from ace.generic_entity import VALIDATOR_REL  # noqa: E402
 from ace.materialize import _git  # noqa: E402
 
 VESSEL_REL = "canon/L2/entities/mobile_assets/vessel_test.json"
@@ -43,7 +44,7 @@ def _vessel(**overrides: object) -> dict[str, object]:
 @pytest.fixture
 def workspace(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     """A root with the real validator and schemas plus a throwaway CanonRec repo."""
-    for rel in (field_completion.VALIDATOR_REL, field_completion.DETERMINATION_SCHEMA_REL):
+    for rel in (field_completion_runtime.DETERMINATION_SCHEMA_REL, VALIDATOR_REL):
         target = tmp_path / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes((REPO_ROOT / rel).read_bytes())
@@ -92,7 +93,7 @@ def _context(**overrides: object) -> dict[str, object]:
 
 def _resolve(root: Path, context: dict[str, object], name: str = "packet") -> dict[str, object]:
     query = field_completion.compile_field_completion_query("Fill the vessel class", context, root=root)
-    return field_completion.resolve_field_completion_query(query, root / name, root=root)
+    return field_completion_runtime.resolve_field_completion_query(query, root / name, root=root)
 
 
 def test_null_field_completion_is_commit_ready_and_records_prior_value(workspace: Path) -> None:
@@ -116,7 +117,7 @@ def test_materialization_is_compare_and_swap_and_ends_in_canon_revision(workspac
     _resolve(workspace, _context())
     canonrec = workspace / core.CANONREC_REL
     _git(canonrec, "checkout", "-q", "-b", "ace/field-test")
-    final = field_completion.materialize_field_revision_packet(
+    final = field_completion_runtime.materialize_field_revision_packet(
         workspace / "packet",
         canonrec,
         authority_mode="owner_gated_materialize",
@@ -213,4 +214,4 @@ def test_target_change_after_compile_requires_recompile(workspace: Path) -> None
     vessel = workspace / core.CANONREC_REL / VESSEL_REL
     vessel.write_text(json.dumps(_vessel(status="active")), encoding="utf-8")
     with pytest.raises(ACEError, match="recompile"):
-        field_completion.resolve_field_completion_query(query, workspace / "packet", root=workspace)
+        field_completion_runtime.resolve_field_completion_query(query, workspace / "packet", root=workspace)

@@ -12,6 +12,7 @@ also came back as `RETRIEVED_CANON` with value `null`.
 | Canon retrieval (`tools/ace/canon_resolution.py` 0.3.3) | A `null` claim is an open field, not a canonical value. The query blocks with `semantic_coverage_incomplete`, and the recovery action names `ace.capability.canonrec.complete.field` and the open record(s). |
 | Field completion resolver (`ace.capability.canonrec.complete.field`) | Takes one committed CANON record under `canon/L2/entities/**`, the top-level `updates`, the `source_refs` the values come from, and a `basis`. Optional inputs: `remove_fields`, `resolve_undetermined`, `field_certainties`, `ruling_ref`. Produces a commit-ready packet, or `TRUE_CONFLICT`. |
 | Field revision materializer (`ace.capability.canonrec.materialize.field_revision`) | Writes the packet as a compare-and-swap single-file CanonRec commit. The final determination is `CANON_REVISION`. |
+| Code layout | `tools/ace/field_completion.py` holds the request contract (validation, conflict checks, candidate build). `tools/ace/field_completion_receipts.py` builds determination receipts. `tools/ace/field_completion_runtime.py` holds the resolve and materialize entrypoints and the preview/commit token gate. |
 | Operator CLI | `python3 tools/aurora_ace_field.py compile / resolve / preview / commit` (two-phase token gate, the same as generic entities). |
 
 ## Rules

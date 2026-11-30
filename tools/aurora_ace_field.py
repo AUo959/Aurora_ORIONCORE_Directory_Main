@@ -8,8 +8,8 @@ import json
 from pathlib import Path
 
 from ace.core import ROOT, write_json
-from ace.field_completion import (
-    compile_field_completion_query,
+from ace.field_completion import compile_field_completion_query
+from ace.field_completion_runtime import (
     field_revision_commit,
     field_revision_preview,
     resolve_field_completion_query,
@@ -26,6 +26,7 @@ def _load_json(path: str) -> dict:
 
 
 def parser() -> argparse.ArgumentParser:
+    """Build the CLI argument parser."""
     p = argparse.ArgumentParser(description="ACE existing-record field completion operator")
     sub = p.add_subparsers(dest="command", required=True)
 
@@ -52,6 +53,7 @@ def parser() -> argparse.ArgumentParser:
 
 
 def main() -> None:
+    """Run one field-completion CLI command."""
     args = parser().parse_args()
     RUNTIME_ROOT.mkdir(parents=True, exist_ok=True)
     if args.command == "compile":
