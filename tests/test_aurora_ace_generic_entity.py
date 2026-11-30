@@ -141,3 +141,15 @@ def test_generic_entity_end_to_end_commit_and_replay_refusal(tmp_path: Path) -> 
         ace_git(canonrec, "reset", "--hard", baseline)
         ace_git(canonrec, "clean", "-fd")
         ace_git(canonrec, "checkout", "-B", "main")
+
+
+@pytest.mark.parametrize(
+    ("kind", "expected"),
+    [
+        ("ship_class", "canon/L2/entities/ship_classes/cls_x.json"),
+        ("mobile_asset", "canon/L2/entities/mobile_assets/cls_x.json"),
+        ("anomaly", "canon/L2/entities/cls_x.json"),
+    ],
+)
+def test_generic_target_path_uses_kind_folder(kind: str, expected: str) -> None:
+    _expect(generic_entity.generic_target_path(kind, "cls_x") == expected, f"{kind} target must be {expected}")
