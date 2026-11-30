@@ -119,25 +119,7 @@
       ]
     }
   },
-  "active_task": {
-    "id": "gumas-exploratory-campaign-followup-20261129",
-    "status": "active",
-    "priority": "medium",
-    "assigned_to": "codex",
-    "kind": "work",
-    "repo": "aurora-cloudbank-symbolic-main",
-    "description": "Review the eight-run exploratory campaign at CloudBank 39244388: repeatability and baseline identity match; seven resolved boarding arrivals found targets out of action; selected seeds span rout, incapacity and standoff. Seven unique configurations, not a probability estimate.",
-    "created_at": "2026-11-29T23:54:21Z",
-    "updated_at": "2026-11-30T00:41:40Z",
-    "next_action": "Coordinate in the ongoing conversation with Claude audit gumas-class-kit-fidelity-claude-audit-20261129. Read catalog/handoffs/CLAUDE__GUMAS_CLASS_KIT_AND_SENTINEL_FIDELITY__2026-11-29.md first; independently review the fidelity matrix and survivability diagnosis, then design paired geometry and coordinated-boarding experiments. Class/kit fidelity audit precedes coefficient tuning; preserve pinned data and separate exploratory output from accepted control evidence.",
-    "definition_of_done": "A development review receipt dispositions each finding and records a bounded paired experiment matrix with source revisions, valid input deltas, metrics and reproduction commands; any calibration change follows its own spec and validation workflow.",
-    "approval_required": false,
-    "evidence_refs": [
-      "reports/analysis/simulation_campaign_20261129/README.md",
-      "catalog/handoffs/CLAUDE__GUMAS_CLASS_KIT_AND_SENTINEL_FIDELITY__2026-11-29.md"
-    ],
-    "started_at": "2026-11-30T00:41:40Z"
-  },
+  "active_task": null,
   "task_queue": [
     {
       "id": "narrative-promotion-continuation-2026-06",
@@ -1236,21 +1218,24 @@
     },
     {
       "id": "gumas-class-kit-fidelity-claude-audit-20261129",
-      "status": "ready",
+      "status": "waiting",
       "priority": "high",
       "assigned_to": "claude-code",
       "kind": "work",
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "Claude handoff requested by owner: independently audit class, actual kit, capital survivability, embarked forces and coordinated Sentinel reserve/boarding behavior before coefficient tuning. Dark Star's 48-person commitment is not the flagship's total Sentinel establishment.",
       "created_at": "2026-11-30T00:23:13Z",
-      "updated_at": "2026-11-30T00:23:13Z",
+      "updated_at": "2026-11-30T00:54:03Z",
       "review_at": "2026-12-06T00:00:00Z",
-      "next_action": "Read catalog/handoffs/CLAUDE__GUMAS_CLASS_KIT_AND_SENTINEL_FIDELITY__2026-11-29.md and the pinned campaign artifacts; refresh owning sources, claim audit paths, and return a source-to-runtime fidelity matrix, survivability diagnosis and staged implementation proposal to the ongoing conversation.",
+      "next_action": "Read reports/analysis/peer_reviews/pr-20261129-gumas-class-kit-audit.md and catalog/handoffs/GUMAS__CODEX_REVIEW_COORDINATION__2026-11-29.md. Correct the unused carrier/endurance claim, commit the external-only design for review, and return attribution dispositions before treating the audit as accepted.",
       "definition_of_done": "An independent source-cited review receipt distinguishes canon, staging, unknowns and runtime behavior; resolves or records Sentinel establishment gaps; proposes bounded class/kit and coordinated boarding implementation packets plus comparative experiments for Codex review. No invented roster counts or silent canon promotion.",
       "approval_required": false,
       "evidence_refs": [
-        "catalog/handoffs/CLAUDE__GUMAS_CLASS_KIT_AND_SENTINEL_FIDELITY__2026-11-29.md"
-      ]
+        "catalog/handoffs/CLAUDE__GUMAS_CLASS_KIT_AND_SENTINEL_FIDELITY__2026-11-29.md",
+        "reports/analysis/peer_reviews/pr-20261129-gumas-class-kit-audit.json"
+      ],
+      "waiting_on": "artifact",
+      "trigger": "Claude commits the corrected audit summary and full source-pinned matrix/boarding design, resolving or explicitly recording findings in the Codex review receipt."
     },
     {
       "id": "gumas-class-kit-fidelity-packets",
@@ -1261,11 +1246,35 @@
       "repo": "root",
       "description": "GUMAS class/kit fidelity packets P1-P6 (vessel-aware resolver, size tier, point defence, mounts, boarding missions, support/screen) per catalog/handoffs/CODEX__GUMAS_CLASS_KIT_AUDIT_REPLY__2026-11-30.md; Claude implements in CloudBank, Codex measures and reviews.",
       "created_at": "2026-11-30T00:28:58Z",
-      "updated_at": "2026-11-30T00:28:58Z",
+      "updated_at": "2026-11-30T00:54:03Z",
       "review_at": "2026-11-30T00:28:58Z",
-      "next_action": "GUMAS class/kit fidelity packets P1-P6 (vessel-aware resolver, size tier, point defence, mounts, boarding missions, support/screen) per catalog/handoffs/CODEX__GUMAS_CLASS_KIT_AUDIT_REPLY__2026-11-30.md; Claude implements in CloudBank, Codex measures and reviews.",
+      "next_action": "Read the independent review receipt and P1_REVIEW_MATRIX.md under reports/analysis/simulation_rebaseline_20261129 before implementing vessel-aware P1. Preserve existing carrier-opportunity and endurance consumers, field-level certainty, explicit instance identity and class-only compatibility; publish an immutable P1 head for Codex review. P2-P6 follow the scoped plan with recorded provenance.",
       "definition_of_done": "The described work is completed and validated.",
-      "approval_required": false
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/peer_reviews/pr-20261129-gumas-class-kit-audit.json",
+        "reports/analysis/simulation_rebaseline_20261129/P1_REVIEW_MATRIX.md"
+      ]
+    },
+    {
+      "id": "gumas-p1-independent-review",
+      "status": "waiting",
+      "priority": "high",
+      "assigned_to": "codex",
+      "kind": "work",
+      "repo": "aurora-cloudbank-symbolic-main",
+      "description": "Independently review Claude's vessel-aware resolver P1 candidate and compare declared changes against the validated cc65c919 baseline.",
+      "created_at": "2026-11-30T00:54:03Z",
+      "updated_at": "2026-11-30T00:54:03Z",
+      "review_at": "2026-12-06T00:00:00Z",
+      "next_action": "When an immutable P1 candidate is published, fetch its exact head in a new checkout; apply reports/analysis/simulation_rebaseline_20261129/P1_REVIEW_MATRIX.md, re-run relevant gates and compare declared behavior without moving either frozen corpus.",
+      "definition_of_done": "A source-pinned independent review receipt dispositions P1 findings, verifies field-level certainty and instance identity, and records relevant before/after evidence; no merge or canon promotion is implied.",
+      "approval_required": false,
+      "waiting_on": "artifact",
+      "trigger": "Claude publishes an immutable P1 branch/PR head and its validation/source mapping.",
+      "evidence_refs": [
+        "reports/analysis/simulation_rebaseline_20261129/P1_REVIEW_MATRIX.md"
+      ]
     }
   ],
   "completed_tasks": [
@@ -1551,11 +1560,18 @@
       "evidence_refs": [
         "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1466"
       ]
+    },
+    {
+      "id": "gumas-exploratory-campaign-followup-20261129",
+      "status": "completed",
+      "completed_at": "2026-11-30T00:54:03Z",
+      "platform": "codex",
+      "detail": "Completed independent review of Claude root #148 summary and eight-case cc65c919 re-baseline. 42 focused tests and all artifact checks pass; decoded replay and committed control identity match. Returned consumer corrections, attribution conflicts and P1 matrix. Review receipt: reports/analysis/peer_reviews/pr-20261129-gumas-class-kit-audit.json. Data: reports/analysis/simulation_rebaseline_20261129/. New P1 review item tracks future candidate separately."
     }
   ],
-  "last_updated": "2026-11-30T00:41:41Z",
+  "last_updated": "2026-11-30T00:54:04Z",
   "last_platform": "codex",
-  "last_session_summary": "Codex independent review of Claude class/kit audit is active. Root main e795b6fa merged structurally into published campaign branch; new isolated CloudBank cc65c919 baseline preserves 39244388 corpus. Codex owns root review/observer artifacts only; Claude retains runtime implementation lane. Coordination checkpoint: catalog/handoffs/GUMAS__CODEX_REVIEW_COORDINATION__2026-11-29.md. No review verdict yet.",
+  "last_session_summary": "Independent Claude class/kit summary review and cc65c919 eight-run re-baseline complete. 42 focused tests pass; all eight ledger/state checks, decoded replay and accepted control identity match. Review requests correction: carrier projection feeds policy, endurance feeds armor/hull; Hunter/Phantom/Sentinel and Vanguard attribution ambiguities recorded. Unique cases: 13 boarder launches, two out-of-action arrivals, eleven in flight; 43 friendly salvos at pending boarding objectives. Claude audit/packets updated; Codex P1 review waits for immutable candidate. Coordination checkpoint and review/data published on campaign branch. No runtime/canon changes.",
   "tool_versions": {
     "gitleaks": "8.30.1",
     "codacy-analysis-cli": "installed (bundled Agentlinter 0.3.3)",
@@ -1578,6 +1594,18 @@
     "pip-audit": "2.10.1 (isolated scratch audit helper; application environments unchanged)"
   },
   "recent_commits": [
+    {
+      "sha": "dedbe3b2",
+      "date": "2026-11-30",
+      "platform": "codex",
+      "summary": "docs(gumas): return independent audit corrections and P1 boundaries"
+    },
+    {
+      "sha": "90d42ad7",
+      "date": "2026-11-30",
+      "platform": "codex",
+      "summary": "docs(gumas): announce independent review and rebaseline scope"
+    },
     {
       "sha": "f8716af5",
       "date": "2026-11-30",
@@ -1625,18 +1653,6 @@
       "date": "2026-11-28",
       "platform": "claude-code",
       "summary": "feat(llm): assign steward to Emily Roberts via OPPY; pass T3 Phase 0 (#1466) (#139)"
-    },
-    {
-      "sha": "281d0bfe",
-      "date": "2026-11-28",
-      "platform": "claude-code",
-      "summary": "chore(queue): add GUMAS battle-runtime follow-ups (#138)"
-    },
-    {
-      "sha": "79a6c1e7",
-      "date": "2026-11-28",
-      "platform": "claude-code",
-      "summary": "archive(hr): recover local-only HR team profiles and staff registry SSOT (#137)"
     }
   ],
   "security_events": [
@@ -1653,7 +1669,7 @@
   ],
   "pending_for_next_session": [],
   "known_state": {
-    "main_sha": "f8716af538599ac9f07dec3fbbc0696df56aa282",
+    "main_sha": "dedbe3b2ff2570b1eb680058ef72b8ed7f992ea0",
     "local_branches": [
       "codex/charforge-capsule-implementation-2026-06-14",
       "codex/root-control-plane-local-2026-03-25",
