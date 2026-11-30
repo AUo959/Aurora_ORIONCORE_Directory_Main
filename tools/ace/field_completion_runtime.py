@@ -1,11 +1,9 @@
-"""
-Resolve and publish ACE existing-record field revisions (issue #144).
+"""Resolve and publish ACE existing-record field revisions (issue #144)."""
 
-Resolution writes an atomic packet (query, candidate, validation, receipt).
-Publication is a compare-and-swap single-file CanonRec commit that ends in a
-``CANON_REVISION`` determination, behind the same two-phase token gate as
-generic entities.
-"""
+# Resolution writes an atomic packet (query, candidate, validation, receipt).
+# Publication is a compare-and-swap single-file CanonRec commit that ends in a
+# ``CANON_REVISION`` determination, behind the same two-phase token gate as
+# generic entities.
 
 from __future__ import annotations
 

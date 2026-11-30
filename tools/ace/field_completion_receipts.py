@@ -1,9 +1,7 @@
-"""
-Determination receipts for ACE existing-record field completion (issue #144).
+"""Determination receipts for ACE existing-record field completion (issue #144)."""
 
-Builders only: no file or repository access. ``field_completion_runtime``
-writes the packets and calls these to describe them.
-"""
+# Builders only: no file or repository access. ``field_completion_runtime``
+# writes the packets and calls these to describe them.
 
 from __future__ import annotations
 

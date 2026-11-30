@@ -1,16 +1,14 @@
-"""
-Existing-record field completion and revision for ACE (issue #144).
+"""Existing-record field completion and revision for ACE (issue #144)."""
 
-Generic entity completion is new-entity-only and canon retrieval is read-only,
-so a gap in a record that already exists (for example ``class_id: null`` on a
-committed vessel) had no executable route. This module holds the request
-contract, the conflict and reference checks, and the patched candidate record.
-``field_completion_runtime`` resolves and publishes; ``field_completion_receipts``
-builds the determination receipts.
-
-ACE never invents the values here. They arrive with provenance, and the
-candidate records the prior value of every field it changes.
-"""
+# Generic entity completion is new-entity-only and canon retrieval is read-only,
+# so a gap in a record that already exists (for example ``class_id: null`` on a
+# committed vessel) had no executable route. This module holds the request
+# contract, the conflict and reference checks, and the patched candidate record.
+# ``field_completion_runtime`` resolves and publishes; ``field_completion_receipts``
+# builds the determination receipts.
+#
+# ACE never invents the values here. They arrive with provenance, and the
+# candidate records the prior value of every field it changes.
 
 from __future__ import annotations
 
