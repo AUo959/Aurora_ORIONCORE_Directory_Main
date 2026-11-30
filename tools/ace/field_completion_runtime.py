@@ -158,6 +158,28 @@ def _rollback(repo: Path, state: Mapping[str, Any], old_bytes: bytes, sidecar: P
         sidecar.unlink(missing_ok=True)
 
 
+def _ordered_keys(published: Mapping[str, Any], original: Mapping[str, Any]) -> list[str]:
+    return [key for key in original if key in published] + [key for key in published if key not in original]
+
+
+def _in_record_order(published: Any, original: Any) -> Any:
+    """Return ``published`` laid out in the target record's own key order, at every depth; new keys follow."""
+    # The packet stores the candidate with sorted keys, so the target's order is restored here.
+    if isinstance(published, Mapping) and isinstance(original, Mapping):
+        return {key: _in_record_order(published[key], original.get(key)) for key in _ordered_keys(published, original)}
+    if isinstance(published, list) and isinstance(original, list):
+        padded = original + [None] * max(0, len(published) - len(original))
+        return [_in_record_order(item, padded[index]) for index, item in enumerate(published)]
+    return published
+
+
+def _write_record(path: Path, record: Mapping[str, Any]) -> None:
+    """Write a CanonRec record the way CanonRec stores it: two-space indent, UTF-8, no key sort."""
+    temp = path.with_name(f".ace-field-{path.name}")
+    temp.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    os.replace(temp, path)
+
+
 def materialize_field_revision_packet(
     packet_dir: Path,
     target_repo: Path,
@@ -179,7 +201,7 @@ def materialize_field_revision_packet(
     started = time.perf_counter()
     sidecar = packet / "determination_receipt.materialized.json"
     try:
-        _write_json_atomic(target, published)
+        _write_record(target, _in_record_order(published, state["record"]))
         entity = state["record"].get("entity_id", target.stem)
         commit_sha = _commit(
             repo, state["target_rel"], commit_message or f"feat(canon): ACE field revision on {entity}"

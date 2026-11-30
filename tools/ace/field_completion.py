@@ -376,6 +376,8 @@ def candidate_record(record: Mapping[str, Any], context: Mapping[str, Any], quer
     candidate = copy.deepcopy(dict(record))
     changes = _apply_updates(candidate, context) + _apply_removals(candidate, context["remove_fields"])
     _resolve_undetermined(candidate, context["resolve_undetermined"])
+    if isinstance(candidate.get("doc_sources"), list):
+        candidate["doc_sources"] = list(dict.fromkeys([*candidate["doc_sources"], *context["source_refs"]]))
     candidate[REVISION_LOG_FIELD] = [
         *list(record.get(REVISION_LOG_FIELD) or []),
         {
