@@ -215,3 +215,40 @@ def test_target_change_after_compile_requires_recompile(workspace: Path) -> None
     vessel.write_text(json.dumps(_vessel(status="active")), encoding="utf-8")
     with pytest.raises(ACEError, match="recompile"):
         field_completion_runtime.resolve_field_completion_query(query, workspace / "packet", root=workspace)
+
+
+def test_materialization_keeps_record_layout_and_records_sources(
+    workspace: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    canonrec = workspace / core.CANONREC_REL
+    vessel = canonrec / VESSEL_REL
+    record = _vessel(name="G.U.S. Tést — one")
+    vessel.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    _git(canonrec, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-am", "unicode name")
+    baselines = [
+        {"repository": "root", "path": ".", "commit_sha": "a" * 40, "authority_role": "control_plane"},
+        {
+            "repository": "CanonRec",
+            "path": core.CANONREC_REL.as_posix(),
+            "commit_sha": _git(canonrec, "rev-parse", "HEAD"),
+            "authority_role": "canon",
+        },
+    ]
+    monkeypatch.setattr(field_completion, "repository_baselines", lambda _root: baselines)
+    _resolve(workspace, _context())
+    _git(canonrec, "checkout", "-q", "-b", "ace/field-layout")
+    field_completion_runtime.materialize_field_revision_packet(
+        workspace / "packet",
+        canonrec,
+        authority_mode="owner_gated_materialize",
+        authority_ref="test:owner",
+        ledger_dir=workspace / "ledger",
+        root=workspace,
+    )
+    text = vessel.read_text(encoding="utf-8")
+    published = json.loads(text)
+    _expect("Tést — one" in text, "non-ASCII text is written as-is")
+    original_keys = [key for key in record if key != "class_open_item"]
+    _expect(list(published)[: len(original_keys)] == original_keys, "original key order is kept")
+    _expect(list(published)[-2:] == ["ace_field_revisions", "updated_at"], "new keys follow the original ones")
+    _expect("test:ship_registry_v1#5.1" in published["doc_sources"], "source refs join doc_sources")
