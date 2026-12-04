@@ -271,21 +271,6 @@
       "approval_required": false
     },
     {
-      "id": "ci-dynamic-registry-pins-branch",
-      "status": "ready",
-      "assigned_to": "either",
-      "priority": "low",
-      "kind": "work",
-      "repo": "root",
-      "description": "Pre-existing branch fix/ci-dynamic-registry-pins (commit b3bb45c 'ci: read nested-repo pins dynamically from catalog/repo_registry.yaml') is unpublished and overlaps the registry-sync tooling added 2026-07-21 (tools/registry_sync_heads.py + make registry-sync + Stop-hook advisory). Review whether that branch is superseded, complementary (CI-side vs local-side), or should be merged/retired. Flagged by the landing ledger as unpublished_branch.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-09-26T20:06:05Z",
-      "next_action": "[migrated] Pre-existing branch fix/ci-dynamic-registry-pins (commit b3bb45c 'ci: read nested-repo pins dynamically from catalog/repo_registry.yaml') is unpublished and overlaps the registry-sync tooling added 2026-07-21 (tools/registry_sync_heads.py + make registry-sync + Stop-hook advisory).",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false
-    },
-    {
       "id": "naming-gate-owner-records",
       "status": "waiting",
       "assigned_to": "owner",
@@ -1545,10 +1530,17 @@
         "catalog/contracts/aurora_state_model_contract_v0_1.json",
         "docs/AURORA_STATE_MODEL_IMPLEMENTATION_PLAN_v0_1.md"
       ]
+    },
+    {
+      "id": "ci-dynamic-registry-pins-branch",
+      "status": "completed",
+      "completed_at": "2026-12-04T05:31:40Z",
+      "platform": "codex",
+      "detail": "Superseded by behavior already on ORIONCORE main f75e2e22: CI consumes both registered SHAs and branch names. Executed the checked-in selector against real and alternate inputs; both passed. Historical commit b3bb45c remains unmerged and preserved. Evidence: reports/analysis/CI_DYNAMIC_REGISTRY_PINS_RECONCILIATION_2026-12-04.md."
     }
   ],
-  "last_updated": "2026-11-30T12:55:37Z",
-  "last_platform": "claude-code",
+  "last_updated": "2026-12-04T05:31:40Z",
+  "last_platform": "codex",
   "last_session_summary": "Aurora LLM steward weekly check-in 2026-11-30: independent review of the ASM root contract (approve-with-notes, 9 findings). Root adoption_status -> reviewed; must-fix findings routed to aurora-llm-asm-contract-v0-2; validator requirements to aurora-llm-asm-canonrec-validator-requirements.",
   "tool_versions": {
     "gitleaks": "8.30.1",
