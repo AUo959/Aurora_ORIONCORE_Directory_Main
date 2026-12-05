@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""
-Offline PAT deliberation experiment for the Orion Station queue case.
+"""Offline PAT deliberation experiment for the Orion Station queue case."""
 
-Actors get only scoped evidence and delivered messages. Actions are proposals,
-not filesystem, GitHub, canon, or runtime operations.
-"""
+# Actors get only scoped evidence and delivered messages. Actions are proposals,
+# not filesystem, GitHub, canon, or runtime operations.
 
 import argparse
 from copy import deepcopy
@@ -76,21 +74,34 @@ def fixture_decision(inbox):
     }
 
 
+def fixture_initial_action(view, kind, claim):
+    """Send a proposal or challenge only once and only with local evidence."""
+    sent = {msg["kind"] for msg in view["outbox"]}
+    if kind not in sent and REQUIRED_EVIDENCE[kind] <= view["evidence"].keys():
+        return [fixture_sender(kind, claim)]
+    return []
+
+
+def fixture_engineering_action(view, inbox):
+    """Send a finding when the delivered challenge has a complete warrant."""
+    sent = {msg["kind"] for msg in view["outbox"]}
+    if "challenge" in inbox and "finding" not in sent:
+        if REQUIRED_EVIDENCE["finding"] <= view["evidence"].keys():
+            return [fixture_finding(view, inbox)]
+    return []
+
+
 def fixture_actor(view):
     """Apply deterministic fixture policy to one actor's view."""
     role = view["actor"]
+    if role == "oppy":
+        return fixture_initial_action(view, "proposal", "patch_available")
+    if role == "liora":
+        return fixture_initial_action(view, "challenge", "verify_coverage")
     inbox = {msg["kind"]: msg for msg in view["inbox"]}
-    sent = {msg["kind"] for msg in view["outbox"]}
-    visible = set(view["evidence"])
-    simple = {"oppy": ("proposal", "patch_available"), "liora": ("challenge", "verify_coverage")}
-    if role in simple:
-        kind, claim = simple[role]
-        if kind not in sent and REQUIRED_EVIDENCE[kind] <= visible:
-            return [fixture_sender(kind, claim)]
-    elif role == "tanaka" and "challenge" in inbox and "finding" not in sent:
-        if REQUIRED_EVIDENCE["finding"] <= visible:
-            return [fixture_finding(view, inbox)]
-    elif role == "shepard" and DECISION_WARRANTS <= inbox.keys():
+    if role == "tanaka":
+        return fixture_engineering_action(view, inbox)
+    if role == "shepard" and DECISION_WARRANTS <= inbox.keys():
         return [fixture_decision(inbox)]
     return []
 
@@ -210,14 +221,19 @@ def validate_reply(reply, kind, inbox, role):
         raise ValueError("finding must reference a delivered challenge")
 
 
+def has_delivered_warrants(citations, inbox):
+    """Check that citations reference the required types of delivered messages."""
+    if not string_list(citations) or len(citations) != 2:
+        return False
+    if any(ref not in inbox for ref in citations):
+        return False
+    return {inbox[ref]["kind"] for ref in citations} == DECISION_WARRANTS
+
+
 def validate_disposition(action, role, inbox):
     """Require the authorized role, neutral option and valid delivered warrants."""
     value, citations = action.get("value"), action.get("citations")
-    if role != "shepard" or value not in DISPOSITIONS or not string_list(citations):
-        raise ValueError(f"unsupported disposition from {role}")
-    if len(citations) != 2 or any(ref not in inbox for ref in citations):
-        raise ValueError(f"unsupported disposition from {role}")
-    if {inbox[ref]["kind"] for ref in citations} != DECISION_WARRANTS:
+    if role != "shepard" or value not in DISPOSITIONS or not has_delivered_warrants(citations, inbox):
         raise ValueError(f"unsupported disposition from {role}")
     return value, citations
 
@@ -226,6 +242,7 @@ class Watch:
     """The offline broker owns time, delivery, and the audit ledger."""
 
     def __init__(self, evidence, relief, challenge_delay):
+        """Create an independent watch with its own evidence and PAT ledgers."""
         self.evidence = deepcopy(EVIDENCE if evidence is None else evidence)
         self.relief = relief
         self.challenge_delay = challenge_delay
