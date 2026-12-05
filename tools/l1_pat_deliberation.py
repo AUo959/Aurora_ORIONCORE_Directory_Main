@@ -23,22 +23,31 @@ ROLES = {
 
 EVIDENCE = {
     "old_patch": {"owner": "oppy", "fact": "Historical patch intended dynamic CI pin selection."},
-    "current_wiring": {"owner": "liora", "fact": "Current workflow consumes registry pin outputs."},
-    "selector_replay": {"owner": "tanaka", "fact": "Both input sets emitted the expected pins."},
+    "current_wiring": {
+        "owner": "liora",
+        "fact": {"required_inputs": ["baseline", "alternate_registry"]},
+    },
+    "selector_replay": {
+        "owner": "tanaka",
+        "fact": {"observed_inputs": ["baseline", "alternate_registry"]},
+    },
 }
 
 # Delivery rights and required provenance are institution rules, not a script
 # for who must speak when. A role may send nothing or defer.
 CHANNELS = {
-    "proposal": ("oppy", "shepard", "carry_forward"),
-    "challenge": ("liora", "tanaka", "already_wired"),
-    "finding": ("tanaka", "shepard", "superseded"),
+    "proposal": ("oppy", "shepard", ("patch_available",)),
+    "challenge": ("liora", "tanaka", ("verify_coverage",)),
+    "finding": ("tanaka", "shepard", ("coverage_matches", "coverage_gap")),
 }
 REQUIRED_EVIDENCE = {
     "proposal": {"old_patch"},
     "challenge": {"current_wiring"},
     "finding": {"current_wiring", "selector_replay"},
 }
+
+
+DISPOSITIONS = ("recommend_superseded", "recommend_continue_patch")
 
 
 def fixture_actor(view):
@@ -48,27 +57,33 @@ def fixture_actor(view):
     sent = {msg["kind"] for msg in view["outbox"]}
     visible = set(view["evidence"])
 
-    def send(kind, refs, reply_to=None):
-        _, recipient, claim = CHANNELS[kind]
+    def send(kind, refs, claim, reply_to=None):
+        _, recipient, _ = CHANNELS[kind]
         return {
             "type": "send", "kind": kind, "to": recipient, "claim": claim,
             "evidence": refs, "reply_to": reply_to,
         }
 
     if role == "oppy" and "old_patch" in visible and "proposal" not in sent:
-        return [send("proposal", ["old_patch"])]
+        return [send("proposal", ["old_patch"], "patch_available")]
     if role == "liora" and "current_wiring" in visible and "challenge" not in sent:
-        return [send("challenge", ["current_wiring"])]
+        return [send("challenge", ["current_wiring"], "verify_coverage")]
     if (
         role == "tanaka"
         and "challenge" in inbox
         and "finding" not in sent
         and REQUIRED_EVIDENCE["finding"] <= visible
     ):
-        return [send("finding", sorted(REQUIRED_EVIDENCE["finding"]), inbox["challenge"]["id"])]
+        facts = view["evidence"]
+        required = set(facts["current_wiring"]["required_inputs"])
+        observed = set(facts["selector_replay"]["observed_inputs"])
+        claim = "coverage_matches" if required <= observed else "coverage_gap"
+        return [send("finding", sorted(REQUIRED_EVIDENCE["finding"]), claim, inbox["challenge"]["id"])]
     if role == "shepard" and {"proposal", "finding"} <= inbox.keys():
+        agrees = inbox["finding"]["claim"] == "coverage_matches"
+        value = "recommend_superseded" if agrees else "recommend_continue_patch"
         return [{
-            "type": "disposition", "value": "recommend_superseded",
+            "type": "disposition", "value": value,
             "citations": [inbox["proposal"]["id"], inbox["finding"]["id"]],
         }]
     return []
@@ -92,14 +107,15 @@ def actor_messages(messages):
 
 def authorities(role):
     allowed = [
-        {"type": "send", "kind": kind, "to": target, "claim": claim,
-         "evidence_required": sorted(REQUIRED_EVIDENCE[kind])}
-        for kind, (sender, target, claim) in CHANNELS.items()
+        {"type": "send", "kind": kind, "to": target, "claims": list(claims),
+         "evidence_required": sorted(REQUIRED_EVIDENCE[kind]),
+         "reply_required_kind": "challenge" if kind == "finding" else None}
+        for kind, (sender, target, claims) in CHANNELS.items()
         if sender == role
     ]
     if role == "shepard":
         allowed.append({
-            "type": "disposition", "value": "recommend_superseded",
+            "type": "disposition", "values": list(DISPOSITIONS),
             "requires_delivered_kinds": ["proposal", "finding"],
         })
     return allowed
@@ -141,7 +157,8 @@ def run_watch(invoke, *, challenge_delay=0, relief=3, evidence=None):
                     kind = action.get("kind")
                     if not isinstance(kind, str):
                         raise ValueError("invalid PAT kind")
-                    if CHANNELS.get(kind) != (role, action.get("to"), action.get("claim")):
+                    sender, target, claims = CHANNELS.get(kind, (None, None, ()))
+                    if (sender, target) != (role, action.get("to")) or action.get("claim") not in claims:
                         raise ValueError(f"route or claim not permitted for {role}")
                     refs = action.get("evidence")
                     if not isinstance(refs, list) or any(not isinstance(x, str) for x in refs):
@@ -173,7 +190,7 @@ def run_watch(invoke, *, challenge_delay=0, relief=3, evidence=None):
                     citations = action.get("citations")
                     if (
                         role != "shepard"
-                        or action.get("value") != "recommend_superseded"
+                        or action.get("value") not in DISPOSITIONS
                         or not isinstance(citations, list)
                         or len(citations) != 2
                         or any(not isinstance(x, str) or x not in inbox[role] for x in citations)
@@ -197,6 +214,7 @@ def main():
     parser.add_argument("--fixture-actor", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--challenge-delay", type=int, default=0)
     parser.add_argument("--relief", type=int, default=3)
+    parser.add_argument("--evidence-file", type=Path, help="JSON evidence for a disposable watch")
     parser.add_argument(
         "--actor-command", metavar="JSON_ARGV",
         help="trusted JSON argv or actor-to-argv map; receives one view on stdin",
@@ -216,9 +234,12 @@ def main():
         for argv in commands.values()
     ):
         parser.error("--actor-command must be a nonempty JSON argv or a complete role-to-argv map")
+    evidence = None
+    if args.evidence_file is not None:
+        evidence = json.loads(args.evidence_file.read_text(encoding="utf-8"))
     result = run_watch(
         lambda view: actor_process(commands[view["actor"]], view),
-        challenge_delay=args.challenge_delay, relief=args.relief,
+        challenge_delay=args.challenge_delay, relief=args.relief, evidence=evidence,
     )
     print(json.dumps(result, indent=2))
 

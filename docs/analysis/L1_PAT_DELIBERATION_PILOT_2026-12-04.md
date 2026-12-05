@@ -1,8 +1,9 @@
 # L1 PAT deliberation pilot
 
 This offline pilot tests one narrow claim: a change in who receives evidence
-before watch relief can change the institution's disposition, without a narrator
-writing both sides or choosing the result. It does not modify the live mesh,
+before watch relief can change the institution's disposition in a scripted
+regression. A paired counterfactual also verifies that the same broker accepts
+opposite evidence-supported fixture decisions. It does not modify the live mesh,
 station clock, canon, deployment, or GitHub from inside the simulation.
 
 ## Reproduce
@@ -25,7 +26,8 @@ contains each send, delivery, reply reference, and disposition citation.
 The broker launches a fresh process per turn. Its stdin JSON is one person's
 role, clock, own outbox, delivered inbox, visible evidence, and permitted
 actions. It does not include other inboxes, the broker's delivery plans, or the
-expected outcome. Aurora is represented by the clock, routing, and authorization
+scoring answer. Both finding claims and both affirmative dispositions are exposed
+regardless of the evidence. A role can wait by returning no action. Aurora is represented by the clock, routing, and authorization
 rules. She does not generate participants' actions.
 
 The default subprocess uses deterministic fixture policies. To run separate
@@ -37,10 +39,30 @@ each role a separate session, supply only its stdin view, and not share model
 memory between roles.
 
 The adapter emits a JSON list on stdout. An empty list means no action. A
-`send` action uses the permitted `kind`, `to`, `claim`, and `evidence` IDs;
-`reply_to` is a delivered PAT ID or null. A `disposition` uses the permitted
-`value` and cites the two supporting message IDs from that actor's inbox.
-The broker rejects missing warrants and cannot execute repo operations.
+`send` action uses the permitted `kind`, `to`, one `claim` from the advertised
+`claims`, and the required `evidence` IDs. `reply_to` may be null except for a
+`finding`, which must name a `challenge` already delivered to that actor.
+A `disposition` uses one of the advertised `values` and cites the proposal and
+finding from that actor's inbox. The broker checks provenance and authority,
+not semantic correctness, and cannot execute repo operations.
+
+## Paired coverage control
+
+`--evidence-file` accepts a JSON map of evidence IDs to `{"owner": "...",
+"fact": ...}` records with the same IDs as the default case. The fixture compares
+`current_wiring.fact.required_inputs` to `selector_replay.fact.observed_inputs`.
+The test suite holds the patch and audit fixed (push and schedule supported by
+the patch; push observed without it), then changes the required scope from push
+only to push plus schedule. It checks opposite recommendations and verifies that
+delaying the requirement message leaves each case open at relief.
+
+For model evaluation, use fresh, unrelated cases and isolated sessions with no
+access to the fixture policy or scorer. Set scoring expectations outside the
+broker before execution. Pair timely and delayed delivery, and keep all other
+inputs fixed. Record outcomes, delivered citations, and incomplete turns. A
+full-evidence baseline checks whether the case is solvable; an unstructured
+comparison with the same evidence and message budget tests whether the rules add
+value. Do not count the paired fixture output as a model result.
 
 ## What this establishes
 

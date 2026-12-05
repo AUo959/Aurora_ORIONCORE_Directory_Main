@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 
 
@@ -41,6 +42,57 @@ class PatDeliberationTests(unittest.TestCase):
         self.assertNotIn("pat-tanaka-1", {row.get("id") for row in delayed["ledger"]})
         self.assertEqual([row["id"] for row in delayed["pending"]], ["pat-liora-1"])
 
+    def test_actor_choices_do_not_reveal_case_outcome(self):
+        expected = {
+            "oppy": {"patch_available"},
+            "liora": {"verify_coverage"},
+            "tanaka": {"coverage_matches", "coverage_gap"},
+            "shepard": {"recommend_superseded", "recommend_continue_patch"},
+        }
+        for role, choices in expected.items():
+            action, = pat.authorities(role)
+            self.assertEqual(set(action.get("claims", action.get("values"))), choices)
+
+    def test_cli_blind_pair_changes_evidence_and_delay_only(self):
+        evidence = {
+            "old_patch": {"owner": "oppy", "fact": "Patch covers push and schedule."},
+            "selector_replay": {"owner": "tanaka", "fact": {"observed_inputs": ["push"]}},
+            "current_wiring": {"owner": "liora", "fact": {}},
+        }
+        with TemporaryDirectory() as scratch:
+            case = Path(scratch) / "evidence.json"
+            for required, expected in (
+                (["push"], "recommend_superseded"),
+                (["push", "schedule"], "recommend_continue_patch"),
+            ):
+                evidence["current_wiring"]["fact"]["required_inputs"] = required
+                case.write_text(json.dumps(evidence), encoding="utf-8")
+                for delay, goal in ((0, expected), (3, "handoff_open")):
+                    with self.subTest(required=required, delay=delay):
+                        result = subprocess.run(
+                            [sys.executable, str(RUNNER), "--evidence-file", str(case),
+                             "--challenge-delay", str(delay)],
+                            capture_output=True, text=True, check=True,
+                        )
+                        trace = json.loads(result.stdout)
+                        self.assertEqual(trace["outcome"], goal)
+                        if delay:
+                            self.assertEqual([row["id"] for row in trace["pending"]], ["pat-liora-1"])
+                        else:
+                            self.assertEqual(trace["ledger"][-1]["citations"], [
+                                "pat-oppy-1", "pat-tanaka-1",
+                            ])
+
+    def test_finding_must_reply_to_a_delivered_challenge(self):
+        def invalid(view):
+            actions = pat.fixture_actor(view)
+            if view["actor"] == "tanaka" and actions:
+                actions[0]["reply_to"] = None
+            return actions
+
+        with self.assertRaisesRegex(ValueError, "finding must reference a delivered challenge"):
+            pat.run_watch(invalid)
+
     def test_missing_independent_replay_keeps_handoff_open(self):
         evidence = {k: v for k, v in pat.EVIDENCE.items() if k != "selector_replay"}
         result = pat.run_watch(pat.fixture_actor, evidence=evidence)
@@ -64,7 +116,7 @@ class PatDeliberationTests(unittest.TestCase):
         def invalid(view):
             if view["actor"] == "tanaka" and view["tick"] == 0:
                 return [{
-                    "type": "send", "kind": "finding", "to": "shepard", "claim": "superseded",
+                    "type": "send", "kind": "finding", "to": "shepard", "claim": "coverage_matches",
                     "evidence": ["current_wiring", "selector_replay"], "reply_to": "pat-liora-1",
                 }]
             return pat.fixture_actor(view)
