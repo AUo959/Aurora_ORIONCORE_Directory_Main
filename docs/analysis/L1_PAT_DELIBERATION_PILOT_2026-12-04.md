@@ -23,22 +23,23 @@ contains each send, delivery, reply reference, and disposition citation.
 
 ## Actor contract
 
-The broker launches a fresh process per turn. Its stdin JSON is one person's
+The broker spawns a fresh Python worker per turn. Its input is one person's
 role, clock, own outbox, delivered inbox, visible evidence, and permitted
 actions. It does not include other inboxes, the broker's delivery plans, or the
 scoring answer. Both finding claims and both affirmative dispositions are exposed
 regardless of the evidence. A role can wait by returning no action. Aurora is represented by the clock, routing, and authorization
 rules. She does not generate participants' actions.
 
-The default subprocess uses deterministic fixture policies. To run separate
-decision backends, pass a local executable with `--actor-command '["..."]'`, or
-a complete JSON map from `oppy`, `liora`, `tanaka`, and `shepard` to
-argument arrays. No shell is used. The executable must be trusted: subprocess
-context separation is not an OS sandbox. A model-backed adapter should give
-each role a separate session, supply only its stdin view, and not share model
-memory between roles.
+The CLI's `--adapter fixture` selects a deterministic adapter. New adapters
+require source review and an explicit registry entry; the CLI and evidence
+files cannot supply executable paths or code. An adapter is a trusted Python
+callable that takes a scoped view and returns a JSON-serializable list. Each
+worker has a deadline and returns a size-bounded JSON message to the broker.
+Process separation here scopes context; it is not an OS sandbox for hostile
+adapters. A model-backed adapter should use separate role sessions, supply only
+the role view, and not share model memory between roles.
 
-The adapter emits a JSON list on stdout. An empty list means no action. A
+An empty action list means no action. A
 `send` action uses the permitted `kind`, `to`, one `claim` from the advertised
 `claims`, and the required `evidence` IDs. `reply_to` may be null except for a
 `finding`, which must name a `challenge` already delivered to that actor.

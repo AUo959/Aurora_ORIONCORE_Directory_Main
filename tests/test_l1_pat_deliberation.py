@@ -1,19 +1,20 @@
 """Institutional communication should cause the disposition, not decorate it."""
 
-import importlib.util
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 import json
 from pathlib import Path
-import subprocess
-import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
+
+from tools import l1_pat_deliberation as pat
 
 
-RUNNER = Path(__file__).resolve().parents[1] / "tools" / "l1_pat_deliberation.py"
-SPEC = importlib.util.spec_from_file_location("l1_pat_deliberation", RUNNER)
-assert SPEC is not None and SPEC.loader is not None
-pat = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(pat)
+def run_cli(*args):
+    with redirect_stdout(StringIO()) as stdout:
+        pat.main(list(args))
+    return json.loads(stdout.getvalue())
 
 
 class PatDeliberationTests(unittest.TestCase):
@@ -69,12 +70,9 @@ class PatDeliberationTests(unittest.TestCase):
                 case.write_text(json.dumps(evidence), encoding="utf-8")
                 for delay, goal in ((0, expected), (3, "handoff_open")):
                     with self.subTest(required=required, delay=delay):
-                        result = subprocess.run(
-                            [sys.executable, str(RUNNER), "--evidence-file", str(case),
-                             "--challenge-delay", str(delay)],
-                            capture_output=True, text=True, check=True,
+                        trace = run_cli(
+                            "--evidence-file", str(case), "--challenge-delay", str(delay),
                         )
-                        trace = json.loads(result.stdout)
                         self.assertEqual(trace["outcome"], goal)
                         if delay:
                             self.assertEqual([row["id"] for row in trace["pending"]], ["pat-liora-1"])
@@ -146,11 +144,35 @@ class PatDeliberationTests(unittest.TestCase):
         result = pat.run_watch(modify)
         self.assertEqual(result, pat.run_watch(pat.fixture_actor))
 
-    def test_cli_runs_external_actor_processes_and_matches_fixture(self):
-        result = subprocess.run(
-            [sys.executable, str(RUNNER)], capture_output=True, text=True, check=True,
-        )
-        self.assertEqual(json.loads(result.stdout), pat.run_watch(pat.fixture_actor))
+    def test_cli_runs_registered_workers_and_matches_fixture(self):
+        self.assertEqual(run_cli("--adapter", "fixture"), pat.run_watch(pat.fixture_actor))
+
+    def test_cli_only_accepts_source_registered_adapters(self):
+        with patch.object(pat, "adapter_process") as invoke, redirect_stderr(StringIO()):
+            for args in (("--adapter", "unregistered"), ("--actor-command", "python")):
+                with self.subTest(args=args), self.assertRaises(SystemExit) as exc:
+                    pat.main(args)
+                self.assertEqual(exc.exception.code, 2)
+            invoke.assert_not_called()
+
+    def test_rejects_unauthorized_pat_route(self):
+        with self.assertRaisesRegex(ValueError, "route or claim not permitted"):
+            pat.validate_route({"kind": "proposal", "to": "tanaka", "claim": "patch_available"}, "oppy")
+
+    def test_rejects_duplicate_warrants(self):
+        action = {"value": "recommend_superseded", "citations": ["pat-oppy-1", "pat-oppy-1"]}
+        inbox = {"pat-oppy-1": {"kind": "proposal"}}
+        with self.assertRaisesRegex(ValueError, "unsupported disposition"):
+            pat.validate_disposition(action, "shepard", inbox)
+
+    def test_broker_does_not_override_authorized_actor_judgment(self):
+        def disagree(view):
+            actions = pat.fixture_actor(view)
+            if view["actor"] == "shepard" and actions:
+                actions[0]["value"] = "recommend_continue_patch"
+            return actions
+
+        self.assertEqual(pat.run_watch(disagree)["outcome"], "recommend_continue_patch")
 
 
 if __name__ == "__main__":
