@@ -1101,25 +1101,6 @@
       ]
     },
     {
-      "id": "aurora-llm-asm-adapter-discovery",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "Aurora LLM program T2, ASM-002 (GUMAS state adapter) and ASM-003 (QSFE epistemic export) as READ-ONLY adapter discovery in CloudBank, plus process-routed resolution of implementation-plan decisions D1-D3 (dataset home, world-state boundary, belief-trace granularity). No CloudBank code changes in this item.",
-      "created_at": "2026-11-28T02:07:03Z",
-      "updated_at": "2026-11-30T13:40:00Z",
-      "review_at": "2026-12-12T00:00:00Z",
-      "next_action": "Inventory the GUMAS world-state surface and the QSFE belief surface in CloudBank, map each to the root episode/epistemic-trace schemas field by field, and record gaps in a discovery receipt under reports/analysis/.",
-      "definition_of_done": "Discovery receipt committed with a field map for both adapters and a recorded decision for D1-D3 that cites the implementation-plan recommendation it adopts or rejects. The D2 decision states whether the learner reads full world_state_before (privileged observer) and the D3 decision defines how belief_delta_summary is derived from the epistemic trace (root review findings f9 and f5).",
-      "approval_required": false,
-      "evidence_refs": [
-        "docs/AURORA_STATE_MODEL_IMPLEMENTATION_PLAN_v0_1.md",
-        "reports/analysis/peer_reviews/pr-20261130-asm-root-contract-review.json"
-      ]
-    },
-    {
       "id": "gh-cloudbank-1711-provenance",
       "status": "ready",
       "priority": "medium",
@@ -1233,6 +1214,43 @@
       "approval_required": false,
       "evidence_refs": [
         "reports/analysis/peer_reviews/pr-20261130-asm-root-contract-review.json"
+      ]
+    },
+    {
+      "id": "aurora-llm-asm-002-gumas-adapter",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "claude-code",
+      "kind": "work",
+      "repo": "Aurora_ORIONCORE_Directory_Main",
+      "description": "Aurora LLM program T2, ASM-002: GUMAS world-state adapter beside the engine in GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS (advanced engine). Implements the field map and D2 slice in reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md section 3: slice snapshot, snapshot-diff state_delta (increment/set/add/remove, 6 dp), event mapping (gumas.<type>, asm.event ids), requested-vs-realized seed assertion (gap G-W2: init_scenario(state=...) reseeds from state.seed), RNG-state fingerprint and timestamp-free canonical serialization (G-W3), and an unsupported-surface record for scenario-family parameters (G-W1). No engine behaviour change.",
+      "created_at": "2026-12-07T12:54:47Z",
+      "updated_at": "2026-12-07T12:54:47Z",
+      "review_at": "2026-12-21T00:00:00Z",
+      "next_action": "Write the adapter module and tests on a branch; validate one 20-turn seed-42 episode stream against catalog/schemas/aurora_state_episode_v1.schema.json and assert byte-stable replay.",
+      "definition_of_done": "Adapter plus tests merged; emitted records validate against the v1 episode schema and root fixtures; replay classified byte_stable; unsupported-surface record committed.",
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md",
+        "docs/AURORA_STATE_MODEL_IMPLEMENTATION_PLAN_v0_1.md"
+      ]
+    },
+    {
+      "id": "aurora-llm-asm-003-qsfe-export",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "either",
+      "kind": "work",
+      "repo": "aurora-cloudbank-symbolic-main",
+      "description": "Aurora LLM program T2, ASM-003: QSFE epistemic export in CloudBank modules/qgia per reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md section 4: split seed scopes for population, network and noise and stop noise RNG carrying across run_forecast calls (G-Q1); export per-round belief history as division:archetype aggregate snapshots (G-Q2); network hash (G-Q3); component version string (G-Q5); structured echo/dissent/polarization and plain-float output (G-Q6); and the GUMAS visible-state to evidence-fragment rule (G-Q4). Additive: existing ForecastOutput unchanged.",
+      "created_at": "2026-12-07T12:54:48Z",
+      "updated_at": "2026-12-07T12:54:48Z",
+      "review_at": "2026-12-21T00:00:00Z",
+      "next_action": "Add an opt-in epistemic export path to QGIAForecastEngine with tests proving two calls on one engine and two fresh engines give identical traces; validate output against catalog/schemas/aurora_epistemic_trace_v1.schema.json from the root repo.",
+      "definition_of_done": "CloudBank PR merged with the export path and tests; a sample trace validates against the v1 epistemic trace schema; replay classified byte_stable; existing QGIA tests still pass.",
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md"
       ]
     }
   ],
@@ -1537,11 +1555,22 @@
       "completed_at": "2026-12-04T05:31:40Z",
       "platform": "codex",
       "detail": "Superseded by behavior already on ORIONCORE main f75e2e22: CI consumes both registered SHAs and branch names. Executed the checked-in selector against real and alternate inputs; both passed. Historical commit b3bb45c remains unmerged and preserved. Evidence: reports/analysis/CI_DYNAMIC_REGISTRY_PINS_RECONCILIATION_2026-12-04.md."
+    },
+    {
+      "id": "aurora-llm-asm-adapter-discovery",
+      "status": "completed",
+      "completed_at": "2026-12-07T12:54:47Z",
+      "platform": "claude-code",
+      "detail": "Discovery receipt reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md (+ .json). Field maps for ASM-002 (root GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS advanced engine) and ASM-003 (CloudBank QSFE) cover every required v1 field. D1 adopted; D2 adopted with minimal slice and privileged-observer rule (f9); D3 aggregate_only for ASM-001 with belief_delta_summary derivation (f5). Gaps G-W1..3 and G-Q1..6 routed to aurora-llm-asm-002-gumas-adapter and aurora-llm-asm-003-qsfe-export.",
+      "evidence_refs": [
+        "docs/AURORA_STATE_MODEL_IMPLEMENTATION_PLAN_v0_1.md",
+        "reports/analysis/peer_reviews/pr-20261130-asm-root-contract-review.json"
+      ]
     }
   ],
-  "last_updated": "2026-12-04T05:31:40Z",
-  "last_platform": "codex",
-  "last_session_summary": "Aurora LLM steward weekly check-in 2026-11-30: independent review of the ASM root contract (approve-with-notes, 9 findings). Root adoption_status -> reviewed; must-fix findings routed to aurora-llm-asm-contract-v0-2; validator requirements to aurora-llm-asm-canonrec-validator-requirements.",
+  "last_updated": "2026-12-07T12:54:57Z",
+  "last_platform": "claude-code",
+  "last_session_summary": "Weekly Aurora LLM steward run 2026-12-07: status tool exit 0; charter step 3 ASM adapter discovery completed (receipt reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md); D1-D3 recorded; adapter items aurora-llm-asm-002-gumas-adapter and aurora-llm-asm-003-qsfe-export queued.",
   "tool_versions": {
     "gitleaks": "8.30.1",
     "codacy-analysis-cli": "installed (bundled Agentlinter 0.3.3)",
@@ -1565,64 +1594,64 @@
   },
   "recent_commits": [
     {
-      "sha": "81ada200",
+      "sha": "7a64481",
+      "date": "2026-12-07",
+      "platform": "codex",
+      "summary": "Merge pull request #165 from AUo959/codex/december-executive-brief"
+    },
+    {
+      "sha": "a753501",
+      "date": "2026-12-07",
+      "platform": "codex",
+      "summary": "docs(ops): publish December executive decision brief"
+    },
+    {
+      "sha": "ee7e53d",
+      "date": "2026-12-06",
+      "platform": "codex",
+      "summary": "Merge pull request #163 from AUo959/codex/l1-pat-deliberation"
+    },
+    {
+      "sha": "60da0e1",
+      "date": "2026-12-05",
+      "platform": "codex",
+      "summary": "refactor(l1): simplify fixture dispatch and disposition warrants"
+    },
+    {
+      "sha": "64b6cc7",
+      "date": "2026-12-05",
+      "platform": "codex",
+      "summary": "refactor(l1): register trusted PAT adapters and split broker validation"
+    },
+    {
+      "sha": "2c10dba",
+      "date": "2026-12-05",
+      "platform": "codex",
+      "summary": "fix(l1): hide expected verdict from PAT actors"
+    },
+    {
+      "sha": "52778c2",
+      "date": "2026-12-04",
+      "platform": "codex",
+      "summary": "feat(l1): pilot isolated PAT deliberation and message-delay replay"
+    },
+    {
+      "sha": "75bbf35",
+      "date": "2026-12-04",
+      "platform": "codex",
+      "summary": "chore(queue): reconcile superseded CI registry-pin work (#162)"
+    },
+    {
+      "sha": "f75e2e2",
       "date": "2026-11-30",
       "platform": "claude-code",
-      "summary": "chore(registry): repin CanonRec to 509d577f (owner rulings: Vanguard battleship, Sentinel hunter, GSB/UIB sequence; CanonRec #19) (#157)"
+      "summary": "fix(ace): sourced character identity and per-kind generic entity folders (#161)"
     },
     {
-      "sha": "963c8829",
+      "sha": "eff5d3d",
       "date": "2026-11-30",
       "platform": "claude-code",
-      "summary": "fix(ace): field revisions keep CanonRec record layout; repin CanonRec (#155)"
-    },
-    {
-      "sha": "9f9f6c8a",
-      "date": "2026-11-30",
-      "platform": "claude-code",
-      "summary": "feat(ace): sourced character names and per-character NameService seeds (#154)"
-    },
-    {
-      "sha": "88a09d63",
-      "date": "2026-11-30",
-      "platform": "claude-code",
-      "summary": "feat(ace): existing-record field completion with CANON_REVISION publication (#153)"
-    },
-    {
-      "sha": "bc3a4625",
-      "date": "2026-11-30",
-      "platform": "claude-code",
-      "summary": "fix(ace): honor field certainty markers and detect cross-field canon conflicts (#152)"
-    },
-    {
-      "sha": "86068a0f",
-      "date": "2026-11-30",
-      "platform": "claude-code",
-      "summary": "chore(registry): sync CanonRec pin to 70452ae so ACE runs against current canon (#151)"
-    },
-    {
-      "sha": "fe69fb90",
-      "date": "2026-11-30",
-      "platform": "claude-code",
-      "summary": "docs(handoff): commit full GUMAS class/kit audit with Codex review corrections (#150)"
-    },
-    {
-      "sha": "e795b6fa",
-      "date": "2026-11-30",
-      "platform": "claude-code",
-      "summary": "docs(handoff): Claude reply on GUMAS class/kit/Sentinel fidelity audit (#148)"
-    },
-    {
-      "sha": "8b8c2e39",
-      "date": "2026-11-28",
-      "platform": "claude-code",
-      "summary": "archive: land the remaining local-only batches from the 2026-11-28 sweep (#142)"
-    },
-    {
-      "sha": "d5079fba",
-      "date": "2026-11-28",
-      "platform": "claude-code",
-      "summary": "archive(ace): recover the local-only Jorenon Morrowen ACE promotion-review packet (#140)"
+      "summary": "fix(ace): keep APPROX canon retrievable and scope equivalents to one record (#159)"
     }
   ],
   "security_events": [
@@ -1639,7 +1668,7 @@
   ],
   "pending_for_next_session": [],
   "known_state": {
-    "main_sha": "81ada2001130197c2969b2cb07748e24162f1b29",
+    "main_sha": "7a6448105e305c582a8828490f4055dbe1707c8b",
     "local_branches": [
       "codex/charforge-capsule-implementation-2026-06-14",
       "codex/root-control-plane-local-2026-03-25",
