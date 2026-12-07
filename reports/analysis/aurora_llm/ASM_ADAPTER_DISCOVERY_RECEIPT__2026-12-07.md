@@ -58,14 +58,23 @@ not under `catalog/contracts/`, so the contract/runtime split holds.
 
 Nondeterminism sources are wall-clock only: `GUMASState.to_dict()["timestamp"]`,
 `TickResult.timestamp`, `AdvancedTickResult.timestamp`, and
-`export_timestamp`. With those stripped, replay is byte-stable. Base RNG is
-`random.Random(state.seed)`; the v3 extension uses `random.Random(seed + 1000)`.
-No module-level `random` or numpy RNG calls exist in the engine files.
+`export_timestamp`. With those stripped, replay is byte-stable. There is one
+RNG: `random.Random(state.seed)`, created in `init_scenario()` and passed as
+`rng=self._rng` to every v3 phase in `engine_advanced.py` (lines 181 to 282).
+The `random.Random(seed + 1000)` stream exists only in the unused
+`FORGE__GUMAS_v3.0__2026-02-19/engine_v3_patch.GUMASEngineV3`, not in the
+selected engine. No module-level `random` or numpy RNG calls exist in the
+engine files.
 
 ### 3.2 Episode schema fields → GUMAS source
 
 | Episode field | Source or derivation rule |
 | --- | --- |
+| `schema_version` / `record_type` | Constants `1` / `aurora_state_episode`. |
+| `episode_id` | `asm.episode.<episode_key>`, where `episode_key` = `<scenario_id>.w<world_seed>.e<epistemic_seed>.<mask_id>.t<turn_index, 2 digits>`. One record per turn, as the schema's `turn_index` implies. |
+| `authority` | Constant `simulation`. |
+| `classification` | Constant `internal_simulation` (D1/D5: internal only). |
+| `created_at` | UTC write time of the record. It is the only wall-clock field kept, and it is excluded from the replay comparison hash, so `deterministic_replay` stays `byte_stable` over all other content. |
 | `provenance.source_revisions` | 40-char SHAs of the root repo (engine) and CloudBank (QSFE). Per review f3. |
 | `provenance.generator_versions` | `GUMASState.version` ("1.0.0"), `anchor`, advanced-engine module path; QSFE has no version string (gap G-Q5). |
 | `provenance.config_hash` | SHA-256 of canonical JSON of the resolved generator config (scenario id, turns, intervention spec, mask id, seed bundle). |
@@ -75,7 +84,7 @@ No module-level `random` or numpy RNG calls exist in the engine files.
 | `requested_seed_bundle.serialization` | Generator input. Serialization is sorted-key canonical JSON, so the seed has no effect; record it and assert realized = requested. |
 | `realized_seed_bundle.world` | `engine.get_state().seed` after `init_scenario()`. Gap G-W2: `init_scenario(state=prebuilt)` reseeds from `state.seed` and ignores the constructor seed, so the adapter must assert `engine._seed == state.seed == requested`. |
 | `realized_seed_bundle.epistemic` | `QGIAForecastEngine.seed`. |
-| `post_initialization_rng_state_fingerprint` | SHA-256 of `repr(engine._rng.getstate())` plus the v3 RNG state, plus `QGIAForecastEngine._rng.bit_generator.state`. Needs a read accessor (gap G-W3); today these are private attributes. |
+| `post_initialization_rng_state_fingerprint` | SHA-256 of canonical JSON of two states: the single shared GUMAS RNG (`repr(engine._rng.getstate())`, also used by all v3 phases) and the QSFE noise RNG (`QGIAForecastEngine._rng.bit_generator.state`). Needs a read accessor (gap G-W3); today both are private attributes. |
 | `scenario.scenario_id` / `scenario_version` | `GUMASState.scenario_id` (`gumas_canonical_v1`) / `GUMASState.version`. |
 | `scenario.scenario_family` | Constant `gumas_canonical_v1`. `build_default_scenario` builds one fixed world: no knob except seed, and the seed does not change the initial world. Recorded as an unsupported surface (gap G-W1); routes to ASM-002A, as plan section 9 step 8 expects. |
 | `scenario.turn_index` / `total_turns` | `GUMASState.turn` after `step()` / generator config (20). |
@@ -85,14 +94,17 @@ No module-level `random` or numpy RNG calls exist in the engine files.
 | `input.constraint_refs` | Contract invariant ids plus slice bounds (`[0,1]` on strength, trust, stability fields). |
 | `teacher.world_state_after` | Same slice after `step()`. |
 | `teacher.state_delta` | Snapshot diff of the slice, not `TickResult.state_changes` (those are typed narrative records with mixed keys). Numeric change → `increment`; enum or string change → `set`; new conflict or treaty → `add`; removed → `remove`. `link`/`unlink` are unused by GUMAS. Floats rounded to 6 dp before diffing. |
-| `teacher.events` | `TickResult.events_processed` + `events_generated` + v3 `v3_events`, in engine order. `event_type` = `gumas.<EventType value>` or `gumas.v3.<type>`; `event_id` = `asm.event.<episode_id>.t<turn>.<n>`. |
+| `teacher.events` | `TickResult.events_processed` + `events_generated` + v3 `v3_events`, in engine order. `event_type` = `gumas.<EventType value>` or `gumas.v3.<type>`; `event_id` = `asm.event.<episode_key>.<n>`. |
 | `teacher.epistemic_trace_ref` | `trace_id` of the QSFE trace for that turn. |
 | `targets.state_delta` | Copy of `teacher.state_delta` (review f4 cross-check belongs to the CanonRec validator item). |
 | `targets.event_labels` | Distinct `teacher.events[].event_type`, sorted. |
 | `targets.belief_delta_summary` | D3 rule, section 6. |
 | `targets.probability_targets` | QSFE tier probabilities: `target_id` = `qsfe.tier<k>.<scenario_id>`. |
-| `validation.*` | Generator replay (run twice, compare canonical hashes) → `byte_stable` expected; seed assertion result; constraint check list. |
-| `promotion` | Fixed `eligible: false`, reason "simulation authority". |
+| `validation.schema_valid` | Result of validating the record against `aurora_state_episode_v1.schema.json` before write. |
+| `validation.deterministic_replay` | Generator runs the episode twice and compares canonical hashes (`created_at` excluded) → `byte_stable` expected. |
+| `validation.seed_consistency` / `seed_validation_detail` | Seed assertion result (`matched` expected) / text naming each requested and realized seed. |
+| `validation.constraint_violations` / `validator_refs` | Slice-bound and invariant check results / schema `$id` plus adapter validator ids. |
+| `promotion` | Fixed `eligible: false`; `reason` = `simulation authority; ineligible by default (ASM authority_model)`. |
 
 ## 4. ASM-003 QSFE epistemic field map
 
@@ -118,7 +130,11 @@ not isolated" risk in plan section 7.
 
 | Trace field | Source or derivation rule |
 | --- | --- |
-| `trace_id` / `episode_id` | Generator: `asm.trace.<episode_id>.turn-<nn>`. |
+| `schema_version` / `record_type` | Constants `1` / `aurora_epistemic_trace`. |
+| `trace_id` | `asm.trace.<episode_key>` (same key as the parent episode, section 3.2). |
+| `episode_id` | The parent episode record's `episode_id` (`asm.episode.<episode_key>`), so the trace links back to the record whose `teacher.epistemic_trace_ref` names it. |
+| `authority` | Constant `simulation`. |
+| `created_at` | UTC write time; excluded from the replay comparison hash, as in section 3.2. |
 | `producer.component` / `version` | `modules.qgia.forecast_engine.QGIAForecastEngine` / no version string today (gap G-Q5; use CloudBank SHA until one exists). |
 | `producer.repository_revision` | CloudBank 40-char SHA. |
 | `producer.seed` | `QGIAForecastEngine.seed`. |
@@ -128,14 +144,16 @@ not isolated" risk in plan section 7.
 | `observation_mask.mask_id` / `evidence_refs` | Generator mask id; refs of the fragments passed in `ScenarioInput.evidence_fragments`. |
 | `observation_mask.hidden_state_paths` | Slice paths not in the mask's `visible_state`. |
 | `storage.granularity` | `aggregate_only` for ASM-001 (D3). |
-| `snapshots[].round` / `aggregate_beliefs[]` | From `belief_history` returned by `_propagate_beliefs`. It is computed inside `run_forecast` and dropped (only used for `temporal_stability`): the export gap the plan names (gap G-Q2). Groups: `division:archetype`; `member_count`, member-weighted `belief_mean`, `belief_variance`; `confidence_mean` = composite tier-1 confidence (QSFE has no per-agent confidence). |
+| `snapshots[].round` / `aggregate_beliefs[]` | From `belief_history` returned by `_propagate_beliefs`. It is computed inside `run_forecast` and dropped (only used for `temporal_stability`): the export gap the plan names (gap G-Q2). `group_id` = `<division>:<archetype>` (e.g. `IID:Institutionalist`); `member_count`, member-weighted `belief_mean`, `belief_variance`; `confidence_mean` = composite tier-1 confidence (QSFE has no per-agent confidence). |
 | `dynamics.dissent_score` | `dissent_count / cell_size`. |
 | `dynamics.echo_risk` | Today only human-readable strings in `echo_chamber_warnings`. Rule: share of cell members inside flagged echo components; needs structured export (gap G-Q6). |
 | `dynamics.polarization_score` | Not computed. Rule: member-weighted variance of group means divided by 0.25 (max variance on [0,1]), clipped to [0,1]. |
 | `forecast.outcomes[]` | `tier_assessments[]`: `label` = `tier<k>:<label>`, `probability` = tier probability. |
 | `forecast.confidence_components` | Tier-1 `confidence_components`, cast to float. `methodological_rigor` is a constant 0.85 and carries no signal; keep it but flag it in the G1.5 entropy check. |
-| `validation.replay_classification` | `byte_stable` once one fresh engine is used per call and `forecast_id`, `timestamp`, `processing_ms` are excluded. |
-| `promotion` | Fixed `eligible: false`. |
+| `validation.schema_valid` | Result of validating the trace against `aurora_epistemic_trace_v1.schema.json` before write. |
+| `validation.replay_classification` | `byte_stable` once one fresh engine is used per call and `forecast_id`, `timestamp`, `processing_ms`, `created_at` are excluded. |
+| `validation.validator_refs` | Trace schema `$id` plus the QSFE export validator id (at least one entry, as the schema requires). |
+| `promotion` | Fixed `eligible: false`; `reason` = `simulation authority; ineligible by default (ASM authority_model)`. |
 
 There is no coupling today between GUMAS state and QSFE input. The QSFE belief
 is one scalar per analyst (support for the primary scenario). The generator
@@ -195,10 +213,14 @@ the observer model (review f9).**
   "preserve full latent traces when permitted" applies from then.
 - `belief_delta_summary` derivation (review f5): for the turn's trace, take the
   first and last snapshot. For each group `g`, emit
-  `<g>.belief_mean_delta` = last minus first member-weighted `belief_mean`, and
-  `<g>.belief_variance_delta` likewise. Also emit `all.belief_mean_delta` and
-  `all.belief_variance_delta` across all groups, weighted by `member_count`.
-  Round to 4 dp. Keys sorted. Weighting is by `member_count`, not QSFE grade
+  `<g>.belief_mean_delta` = last minus first `belief_mean`, and
+  `<g>.belief_variance_delta` = last minus first `belief_variance`. Also emit
+  `all.belief_mean_delta` and `all.belief_variance_delta` over all members.
+  At each snapshot, with `w_g = member_count_g / sum(member_count)`:
+  `overall_mean = sum_g w_g * belief_mean_g` and pooled
+  `overall_variance = sum_g w_g * (belief_variance_g + (belief_mean_g - overall_mean)^2)`
+  (law of total variance, so movement between group means counts). Each
+  `all.*` delta is last minus first of those values. Round to 4 dp. Keys sorted. Weighting is by `member_count`, not QSFE grade
   weights, because grade weights are not in the trace and the target must be
   reproducible from the trace alone.
 

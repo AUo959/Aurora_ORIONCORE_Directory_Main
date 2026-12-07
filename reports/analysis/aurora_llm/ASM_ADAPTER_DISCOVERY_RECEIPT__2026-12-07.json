@@ -160,7 +160,7 @@
       "disposition": "modify",
       "plan_recommendation": "preserve full latent traces in internal shards when permitted; always publish aggregate summaries",
       "detail": "aggregate_only for ASM-001 until contract v0.2 adds trace classification (f6)",
-      "belief_delta_summary_rule": "for each group g (division:archetype) and for 'all': <g>.belief_mean_delta and <g>.belief_variance_delta = last minus first snapshot, member_count weighted, rounded to 4 dp, keys sorted",
+      "belief_delta_summary_rule": "per group g (division:archetype): <g>.belief_mean_delta and <g>.belief_variance_delta = last minus first snapshot; all.belief_mean_delta and all.belief_variance_delta use, per snapshot, w_g = member_count_g/total, overall_mean = sum w_g*mean_g, pooled overall_variance = sum w_g*(var_g + (mean_g - overall_mean)^2), then last minus first; rounded to 4 dp, keys sorted",
       "addresses_review_finding": "f5"
     }
   },
@@ -181,5 +181,32 @@
     "repository adoption_status values",
     "first_slice.model_training_authorized"
   ],
-  "markdown": "reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md"
+  "markdown": "reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md",
+  "identifiers": {
+    "episode_key": "<scenario_id>.w<world_seed>.e<epistemic_seed>.<mask_id>.t<turn_index:02d>",
+    "episode_id": "asm.episode.<episode_key>",
+    "trace_id": "asm.trace.<episode_key>",
+    "trace_episode_id": "parent episode_id",
+    "event_id": "asm.event.<episode_key>.<n>"
+  },
+  "constant_fields": {
+    "authority": "simulation",
+    "classification": "internal_simulation",
+    "promotion": {
+      "eligible": false,
+      "reason": "simulation authority; ineligible by default (ASM authority_model)"
+    },
+    "created_at": "UTC write time, excluded from replay comparison hash"
+  },
+  "rng": {
+    "gumas": "single random.Random(state.seed) shared by base and v3 phases (engine_advanced.py 181-282); seed+1000 stream only in unused engine_v3_patch.GUMASEngineV3",
+    "fingerprint": "sha256 of canonical JSON of GUMAS engine._rng.getstate() and QSFE _rng.bit_generator.state"
+  },
+  "review_fixes": [
+    "codex r4825668188 pooled variance",
+    "copilot r4825743275 missing required fields",
+    "copilot r4825743378 shared GUMAS RNG",
+    "copilot r4825743457 trace/episode id derivation",
+    "copilot r4825743518 pooled variance"
+  ]
 }
