@@ -36,7 +36,9 @@ A deferral may record a receipt only at the final command tick. Receipt state, o
 and scope are checked before recording the handoff. The deadline is exclusive:
 delivery at the expiry tick is too late. Failed and expired records are terminal
 in this prototype; it neither retries nor orders the underlying review again.
-A handoff does not close the case.
+A handoff does not close the case. The audit still ends an open watch with the
+ordinary `watch_relief` event. A finding due exactly at relief is not available
+to the outgoing watch.
 
 The CLI returns a diagnostic operator audit, including undisclosed transport data;
 it must not be used as an actor input. Only the scoped actor view is for actors.

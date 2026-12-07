@@ -139,6 +139,8 @@ def run_watch(invoke, *, case="archive", relief=5, finding_delay=0, ttl=8,
         watch.deliver(tick)
         for role in pat.ROLES:
             outcome = watch.turn(invoke, role, tick)
+            if outcome == "handoff_open":
+                break  # Record the same relief marker as an unfiled watch.
             if outcome is not None:
                 return watch.result(outcome)
     watch.ledger.append({"event": "watch_relief", "tick": relief, "outcome": "handoff_open"})

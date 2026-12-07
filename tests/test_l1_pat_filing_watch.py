@@ -154,6 +154,18 @@ class FilingWatchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "at cutoff"):
             filing.run_watch(attempt, finding_delay=8)
 
+    def test_finding_must_arrive_before_relief(self):
+        timely = filing.run_watch(filing.fixture_actor, relief=5, finding_delay=2)
+        late = filing.run_watch(filing.fixture_actor, relief=5, finding_delay=3)
+        self.assertEqual(timely["outcome"], "recommend_superseded")
+        self.assertEqual(events(timely, "disposition")[0]["tick"], 4)
+        self.assertEqual(late["outcome"], "handoff_open")
+        self.assertEqual(late["pending"][0]["deliver_at"], 5)
+        self.assertEqual(late["ledger"][-1], {
+            "event": "watch_relief", "tick": 5, "outcome": "handoff_open",
+        })
+        self.assertEqual(late["ledger"][-2]["event"], "coordination_handoff")
+
     def test_cli_reports_all_four_delivery_states(self):
         script = Path(__file__).resolve().parents[1] / "tools/l1_pat_filing_watch.py"
         for args, state in (([], "delivered"), (["--finding-delay", "8"], "pending"),
