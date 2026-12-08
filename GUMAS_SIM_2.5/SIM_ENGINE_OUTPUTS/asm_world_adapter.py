@@ -270,15 +270,15 @@ class InterventionSpec:
         }
 
     def as_event(self) -> SimulationEvent:
-        """Return the SimulationEvent injected through engine.inject_event."""
+        """Return the injected SimulationEvent, with the same 6 dp values the record and config hash carry."""
         return SimulationEvent(
             event_id=self.intervention_id,
             event_type=self.event_type,
             turn=self.turn,
             source_faction=self.source_faction,
             target_faction=self.target_faction,
-            parameters=dict(self.parameters),
-            severity=self.severity,
+            parameters=round_floats(dict(self.parameters)),
+            severity=round_floats(self.severity),
             description=f"ASM intervention {self.intervention_id}",
         )
 

@@ -270,3 +270,29 @@ def test_unsupported_surface_record_lists_world_gaps() -> None:
         'record["adapter_version"] == adapter.ADAPTER_VERSION',
     )
     _expect(record["engine_behaviour_changed"] is False, 'record["engine_behaviour_changed"] is False')
+
+
+def _shock_config(severity: float) -> adapter.WorldRunConfig:
+    shock = adapter.InterventionSpec(
+        intervention_id="asm-001.shock.t01",
+        turn=1,
+        event_type=EventType.ECONOMIC_SHOCK,
+        target_faction="velar_imperium",
+        severity=severity,
+    )
+    return adapter.WorldRunConfig(
+        world_seed=0,
+        epistemic_seed=2201,
+        intervention_seed=3301,
+        serialization_seed=4401,
+        mask=MASK,
+        interventions=(shock,),
+    )
+
+
+def test_recorded_intervention_precision_is_the_injected_precision() -> None:
+    low, high = _shock_config(0.6000001), _shock_config(0.6000004)
+    _expect(low.config_hash() == high.config_hash(), "both severities round to the same recorded value")
+    low_digests = [adapter.world_turn_digest(t) for t in adapter.iter_world_turns(adapter.start_world(low))]
+    high_digests = [adapter.world_turn_digest(t) for t in adapter.iter_world_turns(adapter.start_world(high))]
+    _expect(low_digests == high_digests, "equal config hashes must reproduce the same world trajectory")
