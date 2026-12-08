@@ -1,0 +1,69 @@
+{
+  "capsule_id": "AURORA_PROTOCOL_TRIAD_v2.5_UNITY",
+  "version": "v2.5",
+  "timestamp": "2025-08-31T19:22:36.298370Z",
+  "components": {
+    "MORIARTY": {
+      "role": "Strategic Anomaly Simulation & Conflict Handler",
+      "triggers": [
+        "Ethical drift > 0.4%",
+        "Simulation loop breach (L2\u2192L1)",
+        "Adversarial artifact detection"
+      ],
+      "functions": [
+        "Simulated rogue logic response",
+        "Fallthrough countermeasures",
+        "Canonical clause: L1_CANON_NOTE_v2_5_MoriartyClause"
+      ],
+      "partner_protocols": [
+        "WATSON",
+        "SHERLOCK"
+      ]
+    },
+    "WATSON": {
+      "role": "Root-Cause Diagnostic & Causality Reconstructor",
+      "functions": [
+        "Anchor-based diagnostic replay",
+        "Thread-aware logic flow reconstruction",
+        "Symbolic anomaly traceback",
+        "Capsule stitching with chain-of-custody trace"
+      ],
+      "partner_protocols": [
+        "SHERLOCK",
+        "MORIARTY"
+      ]
+    },
+    "SHERLOCK": {
+      "role": "Contextual Ethics Scanner & Symbolic Integrity Guard",
+      "functions": [
+        "Symbolic anomaly classification",
+        "Ethical drift detection",
+        "Boundary assertion and capsule interrogation",
+        "GPT-meta scan + ethics resonance tracing"
+      ],
+      "partner_protocols": [
+        "WATSON",
+        "MORIARTY"
+      ]
+    }
+  },
+  "integration_targets": {
+    "ETHICS_LAYER": [
+      "SHERLOCK",
+      "WATSON"
+    ],
+    "SIM_SECURITY": [
+      "MORIARTY"
+    ],
+    "THREADCORE_v2.5": [
+      "MORIARTY",
+      "WATSON",
+      "SHERLOCK"
+    ]
+  },
+  "drift_alignment": {
+    "symbolic_drift_max": 0.2,
+    "threadcore_feedback_hash_enabled": true,
+    "resonance_lock_mode": "active"
+  }
+}
