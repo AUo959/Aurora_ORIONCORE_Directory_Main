@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23070b14%27/%3E%3Cpath d=%27M6 26 L16 6 L26 26%27 fill=%27none%27 stroke=%27%234fd8eb%27 stroke-width=%273%27/%3E%3Ccircle cx=%2716%27 cy=%2721%27 r=%273%27 fill=%27%23ffb54d%27/%3E%3C/svg%3E">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Forecast That Confesses — Aurora / ORIONCORE</title>
+<meta name="description" content="A forecasting system that publicly refuses to claim accuracy it hasn't earned. Real probabilistic forecasts, a live calibration confession, and the production engine running its own test suite in your browser.">
+<meta property="og:title" content="The Forecast That Confesses">
+<meta property="og:description" content="Ask a forecasting agency how accurate it is. Watch it refuse to lie. Exhibit 02 of the Aurora / ORIONCORE demonstration complex.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #070b14; --panel: #0d1524; --panel2: #101a2c;
+    --line: #1e3a52; --line-hi: #2c5878;
+    --cyan: #4fd8eb; --cyan-dim: #2b8fa3;
+    --amber: #ffb54d; --red: #ff5a68; --green: #6ee7a0;
+    --text: #cdd6e6; --text-hi: #eef3fb; --text-lo: #5b6b85;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.7; }
+  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 999;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.013) 0 1px, transparent 1px 3px); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 22px 90px; }
+  ::selection { background: rgba(79,216,235,0.3); }
+  .clip { clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+
+  .hud { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--cyan);
+    padding: 16px 0 12px; border-bottom: 1px solid var(--line); }
+  .hud a { color: var(--text-lo); text-decoration: none; margin-left: 14px; }
+  .hud a:hover, .hud a.on { color: var(--cyan); }
+  .hud .blink::after { content: "▮"; animation: blink 1.1s steps(1) infinite; margin-left: 4px; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero { text-align: center; padding: 66px 10px 46px; position: relative; }
+  .hero .jp { font-family: var(--mono); font-size: 12px; letter-spacing: 8px; color: var(--text-lo); margin-bottom: 14px; }
+  .hero .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 4px; color: var(--amber); margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(28px, 5vw, 48px); color: var(--text-hi); font-weight: 700; line-height: 1.12;
+    letter-spacing: 1px; text-shadow: 0 0 24px rgba(79,216,235,0.35); }
+  .hero .sub { margin: 20px auto 0; font-size: 16px; color: var(--text); max-width: 590px; }
+
+  .stripe { height: 7px; background: repeating-linear-gradient(45deg, var(--amber) 0 11px, transparent 11px 22px); opacity: .45; margin: 8px 0; }
+  .mod-label { font-family: var(--mono); font-size: 11px; letter-spacing: 5px; color: var(--amber); margin: 70px 0 6px; text-align: center; }
+  .mod-label::before, .mod-label::after { content: "—"; color: var(--line-hi); margin: 0 12px; }
+  h2 { font-size: 25px; color: var(--text-hi); font-weight: 700; text-align: center; margin-bottom: 24px; letter-spacing: 1px;
+    text-shadow: 0 0 14px rgba(79,216,235,0.25); }
+  p.lead { font-size: 15.5px; margin-bottom: 15px; }
+  p.note { font-size: 13px; color: var(--text-lo); }
+  a { color: var(--cyan); }
+
+  /* Scenario board */
+  .board { background: var(--panel); border: 1px solid var(--line); padding: 24px 26px; margin: 26px 0; position: relative; }
+  .board::before { content: attr(data-tag); position: absolute; top: -9px; left: 22px; background: var(--bg);
+    padding: 0 10px; font-family: var(--mono); font-size: 10px; letter-spacing: 3px; color: var(--cyan-dim); }
+  .scn { margin: 14px 0; cursor: pointer; }
+  .scn .row { display: flex; justify-content: space-between; gap: 10px; font-family: var(--mono); font-size: 12px; flex-wrap: wrap; }
+  .scn .row .lbl { color: var(--text-hi); }
+  .scn .row .pv { color: var(--amber); font-weight: 700; }
+  .bar { height: 14px; background: var(--bg); border: 1px solid var(--line); margin-top: 5px; position: relative; }
+  .bar .fill { position: absolute; inset: 1px auto 1px 1px; background: linear-gradient(90deg, var(--cyan-dim), var(--cyan)); width: 0; transition: width 1s ease; }
+  .scn .detail { display: none; padding: 12px 14px; margin-top: 8px; background: var(--bg); border: 1px dashed var(--line); font-size: 13px; }
+  .scn.open .detail { display: block; }
+  .gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 10px 0; }
+  .gauge { font-family: var(--mono); font-size: 10px; letter-spacing: 1px; color: var(--text-lo); }
+  .gauge .gbar { height: 6px; background: var(--panel2); border: 1px solid var(--line); margin-top: 3px; }
+  .gauge .gfill { height: 100%; background: var(--green); }
+  .masscheck { font-family: var(--mono); font-size: 11.5px; letter-spacing: 2px; color: var(--green); text-align: right; margin-top: 8px; }
+
+  /* Confession */
+  .bigask { text-align: center; margin: 26px 0; }
+  .btn { background: var(--amber); color: #14100a; border: none; font-family: var(--mono); font-size: 13px; font-weight: 700;
+    letter-spacing: 1px; padding: 14px 28px; cursor: pointer;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+  .btn:hover { background: #ffc670; box-shadow: 0 0 18px rgba(255,181,77,0.4); }
+  .confession { display: none; animation: slideIn .4s ease; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .twolayer { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin: 22px 0; }
+  .layercard { border: 1px solid var(--line); padding: 20px 22px; background: var(--panel); }
+  .layercard.fiction { border-top: 3px solid var(--red); }
+  .layercard.machine { border-top: 3px solid var(--green); }
+  .layercard .tag { font-family: var(--mono); font-size: 10px; letter-spacing: 3px; }
+  .layercard.fiction .tag { color: var(--red); }
+  .layercard.machine .tag { color: var(--green); }
+  .layercard h4 { color: var(--text-hi); font-size: 16px; margin: 10px 0 8px; }
+  .layercard p { font-size: 13.5px; }
+  .layercard pre { font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-word;
+    background: var(--bg); border: 1px solid var(--line); padding: 12px; margin-top: 10px; color: var(--text); }
+
+  /* Analyst game */
+  .game { background: var(--panel2); border: 1px solid var(--line-hi); padding: 26px; margin: 26px 0;
+    box-shadow: 0 0 30px rgba(79,216,235,0.07); }
+  .game .console-head { font-family: var(--mono); font-size: 11px; color: var(--red); letter-spacing: 2px; margin-bottom: 8px; }
+  .game h3 { color: var(--text-hi); font-size: 19px; margin-bottom: 10px; }
+  .commit { font-family: var(--mono); font-size: 10.5px; color: var(--amber); background: rgba(255,181,77,0.07);
+    border: 1px dashed rgba(255,181,77,0.3); padding: 8px 12px; margin: 12px 0; word-break: break-all; }
+  .evidence-card { display: none; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--cyan);
+    padding: 16px 18px; margin: 14px 0; animation: slideIn .3s ease; }
+  .evidence-card.show { display: block; }
+  .evidence-card .etag { font-family: var(--mono); font-size: 10px; letter-spacing: 2px; color: var(--cyan); }
+  .evidence-card p { font-size: 14px; margin-top: 6px; }
+  .sliderow { display: flex; align-items: center; gap: 14px; margin: 16px 0; flex-wrap: wrap; }
+  .sliderow input[type=range] { flex: 1; min-width: 200px; accent-color: #4fd8eb; }
+  .sliderow .pval { font-family: var(--mono); font-size: 18px; color: var(--amber); font-weight: 700; min-width: 64px; }
+  .game .result { display: none; text-align: center; padding: 20px; border: 1px solid rgba(255,181,77,0.5);
+    background: rgba(255,181,77,0.06); margin-top: 16px; animation: slideIn .4s ease; }
+  .game .result .big { font-size: 18px; color: var(--amber); font-weight: 700; }
+  .game .result p { font-size: 13.5px; margin-top: 8px; }
+  .brierline { font-family: var(--mono); font-size: 12px; color: var(--cyan); margin-top: 8px; }
+
+  /* Engine */
+  .testgrid { display: grid; gap: 5px; margin: 16px 0; }
+  .trow { display: flex; gap: 10px; font-family: var(--mono); font-size: 11.5px; padding: 7px 12px;
+    background: var(--panel); border: 1px solid var(--line); align-items: baseline; }
+  .trow .st { min-width: 46px; font-weight: 700; }
+  .trow.pass .st { color: var(--green); }
+  .trow.fail .st { color: var(--red); }
+  .enginesrc { font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-word;
+    background: var(--bg); border: 1px solid var(--line); padding: 16px; margin: 12px 0; color: var(--text);
+    max-height: 340px; overflow: auto; }
+  .playground { background: var(--panel); border: 1px solid var(--line); padding: 20px 22px; margin: 18px 0; }
+  .playground .sliderow .pval { color: var(--cyan); font-size: 14px; }
+  #trend { width: 100%; height: 160px; background: var(--bg); border: 1px solid var(--line); margin-top: 12px; }
+  .legend { font-family: var(--mono); font-size: 10px; letter-spacing: 1px; color: var(--text-lo); margin-top: 6px; }
+  .legend b.c1 { color: var(--cyan); } .legend b.c2 { color: var(--amber); } .legend b.c3 { color: var(--green); }
+
+  .policy { background: var(--panel2); border: 1px solid var(--line); padding: 24px 28px; margin: 30px 0; }
+  .policy h4 { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--cyan); margin-bottom: 14px; }
+  .policy ul { margin-left: 18px; font-size: 13.5px; }
+  .policy li { margin-bottom: 8px; }
+  .policy b { color: var(--text-hi); }
+  .manifest { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  .manifest td { font-family: var(--mono); font-size: 11px; padding: 8px 10px; border-bottom: 1px solid var(--line); word-break: break-all; }
+  .manifest .h { color: var(--amber); }
+  .manifest a { text-decoration: none; }
+  .divider { text-align: center; color: var(--cyan-dim); font-family: var(--mono); font-size: 13px; letter-spacing: 14px; margin: 56px 0 0; }
+  .footer-note { text-align: center; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; color: var(--text-lo);
+    margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hud">
+    <span>AURORA // ORIONCORE — EXHIBIT 02 <span class="blink"></span></span>
+    <span><a href="index.html">HUB</a><a href="canon.html">EXHIBIT 01</a><a class="on" href="forecast.html">EXHIBIT 02</a></span>
+  </div>
+
+  <div class="hero">
+    <div class="jp">告白する予報機関</div>
+    <div class="kicker">QGIA · QUANTUM GEOPOLITICAL INTELLIGENCE AGENCY · FORECAST WING</div>
+    <h1>THE FORECAST<br>THAT CONFESSES</h1>
+    <div class="sub">A forecasting operation with real probabilistic scenarios on the board — and a rule it cannot break: it is forbidden, by its own machinery, from claiming accuracy it hasn't earned.</div>
+  </div>
+  <div class="stripe"></div>
+
+  <!-- MODULE A -->
+  <div class="mod-label">MODULE A · シナリオ盤</div>
+  <h2>THE SCENARIO BOARD</h2>
+  <p class="lead">These are real entries from the QGIA forecast ledger, dated 2026-06-08 — shown verbatim, probabilities and all. Each carries a decomposed confidence score: how good is the data, how reliable the sources, how rigorous the method, how stable the situation. Click a scenario to open its confidence panel.</p>
+
+  <div class="board clip" data-tag="THEATER: IRAN — REGIME TRAJECTORY, 12-MONTH WINDOW" id="board-irn"></div>
+  <div class="masscheck" id="masscheck"></div>
+  <div class="board clip" data-tag="SINGLE-EVENT FORECASTS" id="board-bin"></div>
+  <p class="note">Iran's four scenarios are a complete hypothesis set — the probability mass sums to exactly 1.00, verified live by this page from the embedded ledger data. <a href="https://auroraexhibitsite.vercel.app/sources/forecast-ledger.html">Read the full ledger →</a></p>
+
+  <!-- MODULE B -->
+  <div class="mod-label">MODULE B · 告白</div>
+  <h2>ASK THE OBVIOUS QUESTION</h2>
+  <p class="lead">Every forecasting shop on earth will tell you its track record. Most will tell you a flattering one. So ask this one:</p>
+  <div class="bigask"><button class="btn" onclick="confess()">&ldquo;HOW ACCURATE IS THIS AGENCY?&rdquo;</button></div>
+
+  <div class="confession" id="confession">
+    <div class="twolayer">
+      <div class="layercard fiction clip">
+        <div class="tag">◤ THE FICTION LAYER SAYS</div>
+        <h4>&ldquo;84.7% accuracy for 12-month forecasts&rdquo;</h4>
+        <p>The QGIA is an agency inside the Aurora fictional universe — 551 personnel, a $2.847B budget. Its in-world README boasts a track record, as fictional institutions do:</p>
+        <pre>"…QGIA maintains 84.7% accuracy for 12-month
+forecasts with 127-day early warning lead times."
+— qgia-knowledge-spine/README.md (fiction-layer flavor)</pre>
+      </div>
+      <div class="layercard machine clip">
+        <div class="tag">◢ THE MACHINE LAYER ANSWERS</div>
+        <h4>&ldquo;Score withheld. Nothing has resolved yet.&rdquo;</h4>
+        <p>Underneath the fiction sits a real calibration pipeline. Asked the same question, it returns this — verbatim:</p>
+        <pre>"resolved_forecast_count": 0,
+"team_brier_score": null,
+"expected_calibration_error": null,
+"recommendations": [
+  "Bootstrap state: no resolved forecasts
+   have been scored yet."
+]</pre>
+      </div>
+    </div>
+    <p class="lead">That's the exhibit. The fiction is allowed to brag; <b>the machinery is not</b>. A Brier score — the standard measure of forecast accuracy — can only exist after forecasts resolve and are scored against reality. None have. So the system returns <span style="font-family:var(--mono); color:var(--green);">null</span>, publicly, instead of a number. The 84.7% stays quarantined in the fiction layer, exactly like the conflicting station altitude in <a href="canon.html">Exhibit 01</a>: recorded, labeled, and denied entry into the record of fact.</p>
+    <p class="note">The repo's own README is equally careful in its non-fiction sentences — it calls its runtime binding &ldquo;user-declared … rather than … independently verified,&rdquo; and its integration &ldquo;not a claim that the full cross-repo learning loop is already live.&rdquo; <a href="https://auroraexhibitsite.vercel.app/sources/calibration-report.html">Read the full calibration report →</a></p>
+  </div>
+
+  <!-- MODULE C -->
+  <div class="mod-label">MODULE C · 分析官訓練</div>
+  <h2>BECOME THE ANALYST</h2>
+  <p class="lead">Forecasting is a skill with a score. Here's the method QGIA's ledger uses — priors, evidence, updates — turned into a 90-second exercise. A scenario from the Aurora universe; the outcome was decided before you arrived, and sealed with the same fingerprint technique as Exhibit 01, so we can't change the answer after you commit.</p>
+
+  <div class="game clip">
+    <div class="console-head">// ANALYST TRAINING SIM — FICTIONAL SCENARIO — SCORING IS REAL</div>
+    <h3>Simulation Run 527: Orion Station's crew detects an entropy cascade in the GUMAS engine. Will they contain it before turn 12?</h3>
+    <div class="commit">OUTCOME SEALED BEFORE YOU STARTED · SHA-1 COMMITMENT: <span id="commitHash">ee9d2919f9e59928ed8fa41b2c11b06e9109874c</span></div>
+
+    <p class="note" style="margin-bottom:6px;">STEP 1 — Set your prior: how likely is containment, knowing nothing else? Then submit.</p>
+    <div class="sliderow">
+      <input type="range" id="pSlider" min="1" max="99" value="50">
+      <span class="pval" id="pVal">50%</span>
+      <button class="btn" id="commitBtn" onclick="commitP()">COMMIT</button>
+    </div>
+
+    <div class="evidence-card" id="ev1">
+      <div class="etag">EVIDENCE 1 / 3 — TELEMETRY</div>
+      <p>Cascade growth is <b>linear, not exponential</b> — the drift governor is partially absorbing it. Historical runs with linear growth were contained more often than not. Update your probability, then commit again.</p>
+    </div>
+    <div class="evidence-card" id="ev2">
+      <div class="etag">EVIDENCE 2 / 3 — CREW STATUS</div>
+      <p>Lt. Cmdr. Shepard has taken direct coordination — but <b>two of five containment nodes report degraded sync</b>. Mixed signal: strong command, weakened tooling. Update and commit.</p>
+    </div>
+    <div class="evidence-card" id="ev3">
+      <div class="etag">EVIDENCE 3 / 3 — ENGINE LOG</div>
+      <p>At turn 7, the engine's own forecast module projects <b>entropy plateau by turn 10 ± 2</b> under current absorption rates. Final update — then commit your last answer.</p>
+    </div>
+
+    <div class="result" id="gameResult">
+      <div class="big" id="outcomeText"></div>
+      <p id="commitVerify"></p>
+      <div class="brierline" id="brierLine"></div>
+      <p class="note" id="brierExplain"></p>
+    </div>
+  </div>
+
+  <!-- MODULE D -->
+  <div class="mod-label">MODULE D · 稼働中エンジン</div>
+  <h2>THE ENGINE, RUNNING, NOW</h2>
+  <p class="lead">This is the project's <span style="font-family:var(--mono); font-size:13.5px;">symbolic-forecast-engine.js</span> — 45 lines, no dependencies — shown verbatim below and <b>executing in your browser right now</b>, together with its actual 17-test suite from the repository. The checkmarks you see are real assertions passing, not decoration.</p>
+
+    <div class="board clip" data-tag="TEST SUITE — tests/core/test_symbolic_forecast_engine.js — LIVE RESULTS">
+    <div class="testgrid" id="testgrid"></div>
+    <p class="note" id="testsummary"></p>
+  </div>
+
+  <div class="board clip" data-tag="ENGINE SOURCE — core/symbolic-forecast-engine.js — VERBATIM">
+    <pre class="enginesrc">// Symbolic Forecast Engine
+// Projects system state into future symbolic configurations
+
+export class SymbolicForecastEngine {
+  constructor(anchorFn, deltaFn) {
+    this.anchorFn = anchorFn;
+    this.deltaFn = deltaFn;
+    this.history = [];
+  }
+
+  forecast(currentState, horizon = 3) {
+    const forecastStates = [];
+    let state = { ...currentState };
+
+    for (let i = 0; i &lt; horizon; i++) {
+      const delta = this.deltaFn(state);
+      state = this.applyDelta(state, delta);
+      forecastStates.push({
+        step: i + 1,
+        state: { ...state },
+        anchor: this.anchorFn(state),
+      });
+    }
+
+    return forecastStates;
+  }
+
+  applyDelta(state, delta) {
+    return Object.keys(delta).reduce((newState, key) =&gt; {
+      newState[key] = delta[key];
+      return newState;
+    }, { ...state });
+  }
+
+  record(state) {
+    this.history.push({ time: Date.now(), state });
+  }
+
+  lastForecast() {
+    return this.history[this.history.length - 1];
+  }
+}
+
+// Usage:
+// const engine = new SymbolicForecastEngine(getAnchor, evolveDelta);
+// const futures = engine.forecast(currentState, 5);</pre>
+    <p class="note">For in-browser execution, module <span style="font-family:var(--mono)">import/export</span> statements are removed and Node's test runner is replaced by a 12-line shim — those are the only changes, and the shim is visible in this page's source. <a href="https://auroraexhibitsite.vercel.app/sources/forecast-engine.html">Engine + full test file →</a></p>
+  </div>
+
+  <div class="playground clip">
+    <div class="etag" style="font-family:var(--mono); font-size:10px; letter-spacing:2px; color:var(--cyan);">PLAYGROUND — PROJECT A SYSTEM STATE FORWARD</div>
+    <p class="note" style="margin:8px 0;">The engine projects any state through a delta function over a horizon. This uses the quantum-symbolic delta from the repository's own test suite. Drag the horizon.</p>
+    <div class="sliderow">
+      <span class="pval" style="font-size:12px; color:var(--text-lo); min-width:auto;">HORIZON</span>
+      <input type="range" id="hSlider" min="2" max="16" value="8">
+      <span class="pval" id="hVal" style="color:var(--cyan); font-size:14px;">8</span>
+    </div>
+    <canvas id="trend"></canvas>
+    <div class="legend">— <b class="c1">QUANTUM PHASE</b> · <b class="c2">SYMBOLIC DRIFT</b> · <b class="c3">ENTANGLEMENT</b> (delta fn verbatim from test: phase +0.157/step, drift +0.02/step, entanglement ×0.95/step)</div>
+  </div>
+
+  <!-- POLICY -->
+  <div class="divider">✦ ✦ ✦</div>
+  <div id="sources">
+    <div class="policy clip">
+      <h4>CLAIMS POLICY — EXHIBIT 02</h4>
+      <ul>
+        <li><b>The ledger entries, calibration report, engine, and tests are real project files</b>, published in full with git blob fingerprints. Quoted excerpts are verbatim (elisions marked with &hellip;).</li>
+        <li><b>The 84.7% figure is fiction-layer flavor and is presented only as fiction.</b> The machine layer's actual answer — no score until forecasts resolve — is the point of this exhibit.</li>
+        <li><b>The geopolitical scenarios are analytical probability estimates</b>, not predictions endorsed by anyone; they demonstrate the method and its bookkeeping, and their accuracy is — as the calibration report insists — not yet established.</li>
+        <li><b>Module C's scenario is fictional and labeled as such;</b> its probability scoring (Brier) and its hash commitment are real computations performed in your browser.</li>
+        <li><b>Module D executes the engine and tests with only the disclosed loader changes</b> (imports/exports removed, Node test runner shimmed).</li>
+      </ul>
+    </div>
+    <div class="board clip" data-tag="SOURCE MANIFEST — PUBLISHED IN FULL, WITH FINGERPRINTS">
+      <table class="manifest">
+        <tr><td class="h">DOCUMENT</td><td class="h">GIT BLOB SHA-1</td></tr>
+        <tr><td><a href="https://auroraexhibitsite.vercel.app/sources/forecast-ledger.html">qgia-knowledge-spine/data/forecast-ledger.jsonl</a></td><td>bcad326c8399be526744689757861e4e164cb146</td></tr>
+        <tr><td><a href="https://auroraexhibitsite.vercel.app/sources/calibration-report.html">qgia-knowledge-spine/data/calibration/calibration-report.json</a></td><td>48af69af1fb0f79eb1a031939a7bf80c20f1b704</td></tr>
+        <tr><td><a href="https://auroraexhibitsite.vercel.app/sources/forecast-engine.html">core/symbolic-forecast-engine.js + tests (aurora-cloudbank-symbolic)</a></td><td>46d424ab3dbc80a3b078ec4a5177fe4458879fed · 04111951076a326306d63bc4eb121117db904547</td></tr>
+        <tr><td><a href="https://auroraexhibitsite.vercel.app/sources/spine-readme.html">qgia-knowledge-spine/README.md (fiction-layer 84.7% + honesty clauses)</a></td><td>251e4305f8f57a0add3c156c4668a82351b13ebe</td></tr>
+      </table>
+    </div>
+    <div class="footer-note">AURORA / ORIONCORE — AN INDEPENDENT, OWNER-GOVERNED PROJECT · EXHIBIT 02 ASSEMBLED 2026-07-08 FROM PROJECT RECORDS AS THEY EXISTED ON THAT DATE</div>
+  </div>
+</div>
+
+<script>
+var LEDGER = [{"timestamp": "2026-06-08T15:33:00Z", "theater": "Iran", "scenario_id": "IRN_REGIME_H1_HARDLINE_SURVIVAL", "scenario_label": "Hardline survival \u2014 Khamenei successor consolidates", "window": "12m", "probability": 0.42, "previous_probability": 0.42, "delta_probability": 0.0, "distribution_type": "dirichlet_component", "distribution_params": "{\"concentration\": 4.2}", "confidence_score": 0.769, "data_quality": 0.78, "source_reliability": 0.74, "methodological_rigor": 0.82, "temporal_stability": 0.71, "notes": "Baseline initialisation from Iran Dirichlet template. IRGC structural cohesion remains primary stabilising variable. Hardline bloc retains institutional control of security apparatus. Khamenei health signals ambiguous but succession planning proceeding. Tier I scenario at current probability mass."}, {"timestamp": "2026-06-08T15:33:00Z", "theater": "Iran", "scenario_id": "IRN_REGIME_H2_MANAGED_TRANSITION", "scenario_label": "Managed transition \u2014 pragmatist faction negotiates succession", "window": "12m", "probability": 0.28, "previous_probability": 0.28, "delta_probability": 0.0, "distribution_type": "dirichlet_component", "distribution_params": "{\"concentration\": 2.8}", "confidence_score": 0.769, "data_quality": 0.78, "source_reliability": 0.74, "methodological_rigor": 0.82, "temporal_stability": 0.71, "notes": "Baseline initialisation. Pragmatist-IRGC tension persists but controlled. Rouhani-era technocrat networks partially intact. Probability mass depressed by hardliner veto power. Tier I scenario. Dirichlet set H1+H2+H3+H4 sums to 1.00."}, {"timestamp": "2026-06-08T15:33:00Z", "theater": "Iran", "scenario_id": "IRN_REGIME_H3_REVOLUTIONARY_COLLAPSE", "scenario_label": "Revolutionary collapse \u2014 mass uprising unseats regime", "window": "12m", "probability": 0.18, "previous_probability": 0.18, "delta_probability": 0.0, "distribution_type": "dirichlet_component", "distribution_params": "{\"concentration\": 1.8}", "confidence_score": 0.769, "data_quality": 0.78, "source_reliability": 0.74, "methodological_rigor": 0.82, "temporal_stability": 0.71, "notes": "Baseline initialisation. Economic pressure (rial at historic lows, youth unemployment 28%), Mahsa Amini movement residual mobilisation capacity, and 2024 protest suppression fatigue elevate this above prior base rate. IRGC fracture required for collapse \u2014 not currently indicated. Tier II scenario."}, {"timestamp": "2026-06-08T15:33:00Z", "theater": "Iran", "scenario_id": "IRN_REGIME_H4_FRAGMENTED_AUTHORITY", "scenario_label": "Fragmented authority \u2014 parallel power centres emerge", "window": "12m", "probability": 0.12, "previous_probability": 0.12, "delta_probability": 0.0, "distribution_type": "dirichlet_component", "distribution_params": "{\"concentration\": 1.2}", "confidence_score": 0.769, "data_quality": 0.78, "source_reliability": 0.74, "methodological_rigor": 0.82, "temporal_stability": 0.71, "notes": "Baseline initialisation. Least likely but consequential \u2014 IRGC factional split produces competing authority nodes (analogous to post-Gaddafi Libya dynamic). Probability mass held low by institutional inertia. Tier II at lower bound. Dirichlet sum check: 0.42+0.28+0.18+0.12 = 1.00. VERIFIED."}, {"timestamp": "2026-06-08T15:33:00Z", "theater": "Ukraine", "scenario_id": "UKR_FRONTLINE_RUS_ADVANCE_DONBAS_90D", "scenario_label": "Russian tactical advance in Donbas within 90 days", "window": "0-90d", "probability": 0.61, "previous_probability": 0.61, "delta_probability": 0.0, "distribution_type": "beta", "distribution_params": "{\"alpha\": 6.1, \"beta\": 3.9}", "confidence_score": 0.7535, "data_quality": 0.76, "source_reliability": 0.77, "methodological_rigor": 0.8, "temporal_stability": 0.68, "notes": "Baseline initialisation. Russian force generation rate (approx 30k/month recruitment) sustaining attritional pressure on Pokrovsk and Toretsk axes. Ukrainian manpower constraint remains binding. US aid flow uncertainty (reactive Trump model applied: treat as stochastic, not committed) introduces TS penalty. Lanchester square law application: at current force ratio R\u22481.4:1 Russian advantage, breakpoint probability within 90d is elevated. Tier I scenario."}, {"timestamp": "2026-06-08T15:33:00Z", "theater": "Venezuela", "scenario_id": "VEN_STABILITY_MADURO_SUCCESSOR_CONSOLIDATES_180D", "scenario_label": "Maduro successor consolidates authority within 180 days", "window": "0-180d", "probability": 0.44, "previous_probability": 0.44, "delta_probability": 0.0, "distribution_type": "beta", "distribution_params": "{\"alpha\": 4.4, \"beta\": 5.6}", "confidence_score": 0.724, "data_quality": 0.7, "source_reliability": 0.72, "methodological_rigor": 0.78, "temporal_stability": 0.68, "notes": "Baseline initialisation. PSUV institutional structure intact but Maduro patronage network personalised \u2014 transfer risk elevated. Diosdado Cabello faction and FANB (military) represent competing succession vectors. Cuban security advisory presence stabilising but exogenous. Opposition fragmentation limits democratic transition scenario probability. Economic collapse (GDP -80% since 2013) creates instability pressure but also co-option leverage for successor. Tier I scenario at near-even probability. Data quality penalised for source access constraints (limited HUMINT in Caracas)."}];
+var ENGINE_B64 = "Ly8gU3ltYm9saWMgRm9yZWNhc3QgRW5naW5lCi8vIFByb2plY3RzIHN5c3RlbSBzdGF0ZSBpbnRvIGZ1dHVyZSBzeW1ib2xpYyBjb25maWd1cmF0aW9ucwoKZXhwb3J0IGNsYXNzIFN5bWJvbGljRm9yZWNhc3RFbmdpbmUgewogIGNvbnN0cnVjdG9yKGFuY2hvckZuLCBkZWx0YUZuKSB7CiAgICB0aGlzLmFuY2hvckZuID0gYW5jaG9yRm47CiAgICB0aGlzLmRlbHRhRm4gPSBkZWx0YUZuOwogICAgdGhpcy5oaXN0b3J5ID0gW107CiAgfQoKICBmb3JlY2FzdChjdXJyZW50U3RhdGUsIGhvcml6b24gPSAzKSB7CiAgICBjb25zdCBmb3JlY2FzdFN0YXRlcyA9IFtdOwogICAgbGV0IHN0YXRlID0geyAuLi5jdXJyZW50U3RhdGUgfTsKCiAgICBmb3IgKGxldCBpID0gMDsgaSA8IGhvcml6b247IGkrKykgewogICAgICBjb25zdCBkZWx0YSA9IHRoaXMuZGVsdGFGbihzdGF0ZSk7CiAgICAgIHN0YXRlID0gdGhpcy5hcHBseURlbHRhKHN0YXRlLCBkZWx0YSk7CiAgICAgIGZvcmVjYXN0U3RhdGVzLnB1c2goewogICAgICAgIHN0ZXA6IGkgKyAxLAogICAgICAgIHN0YXRlOiB7IC4uLnN0YXRlIH0sCiAgICAgICAgYW5jaG9yOiB0aGlzLmFuY2hvckZuKHN0YXRlKSwKICAgICAgfSk7CiAgICB9CgogICAgcmV0dXJuIGZvcmVjYXN0U3RhdGVzOwogIH0KCiAgYXBwbHlEZWx0YShzdGF0ZSwgZGVsdGEpIHsKICAgIHJldHVybiBPYmplY3Qua2V5cyhkZWx0YSkucmVkdWNlKChuZXdTdGF0ZSwga2V5KSA9PiB7CiAgICAgIG5ld1N0YXRlW2tleV0gPSBkZWx0YVtrZXldOwogICAgICByZXR1cm4gbmV3U3RhdGU7CiAgICB9LCB7IC4uLnN0YXRlIH0pOwogIH0KCiAgcmVjb3JkKHN0YXRlKSB7CiAgICB0aGlzLmhpc3RvcnkucHVzaCh7IHRpbWU6IERhdGUubm93KCksIHN0YXRlIH0pOwogIH0KCiAgbGFzdEZvcmVjYXN0KCkgewogICAgcmV0dXJuIHRoaXMuaGlzdG9yeVt0aGlzLmhpc3RvcnkubGVuZ3RoIC0gMV07CiAgfQp9CgovLyBVc2FnZToKLy8gY29uc3QgZW5naW5lID0gbmV3IFN5bWJvbGljRm9yZWNhc3RFbmdpbmUoZ2V0QW5jaG9yLCBldm9sdmVEZWx0YSk7Ci8vIGNvbnN0IGZ1dHVyZXMgPSBlbmdpbmUuZm9yZWNhc3QoY3VycmVudFN0YXRlLCA1KTs=";
+var TESTS_B64 = "Ly8gVGVzdCBTdWl0ZTogU3ltYm9saWMgRm9yZWNhc3QgRW5naW5lCi8vIFZhbGlkYXRlcyBwcmVkaWN0aXZlIHN5bWJvbGljIHN0YXRlIG1vZGVsaW5nIGFuZCBxdWFudHVtLXN5bWJvbGljIGJyaWRnZSBpbnRlZ3JhdGlvbgoKaW1wb3J0IGFzc2VydCBmcm9tICdub2RlOmFzc2VydC9zdHJpY3QnOwppbXBvcnQgeyBiZWZvcmVFYWNoLCBkZXNjcmliZSwgaXQgfSBmcm9tICdub2RlOnRlc3QnOwppbXBvcnQgeyBTeW1ib2xpY0ZvcmVjYXN0RW5naW5lIH0gZnJvbSAnLi4vLi4vY29yZS9zeW1ib2xpYy1mb3JlY2FzdC1lbmdpbmUuanMnOwoKZGVzY3JpYmUoJ1N5bWJvbGljRm9yZWNhc3RFbmdpbmUgLSBQcmVkaWN0aXZlIFN0YXRlIE1vZGVsaW5nJywgKCkgPT4gewogIGxldCBlbmdpbmU7CiAgbGV0IGFuY2hvckZuOwogIGxldCBkZWx0YUZuOwoKICBiZWZvcmVFYWNoKCgpID0+IHsKICAgIGFuY2hvckZuID0gKHN0YXRlKSA9PiBgQU5DSE9SXyR7c3RhdGUuZW50cm9weSB8fCAwfWA7CiAgICBkZWx0YUZuID0gKHN0YXRlKSA9PiAoewogICAgICBlbnRyb3B5OiAoc3RhdGUuZW50cm9weSB8fCAwKSArIDAuMSwKICAgICAgc3RlcDogKHN0YXRlLnN0ZXAgfHwgMCkgKyAxLAogICAgfSk7CiAgICBlbmdpbmUgPSBuZXcgU3ltYm9saWNGb3JlY2FzdEVuZ2luZShhbmNob3JGbiwgZGVsdGFGbik7CiAgfSk7CgogIGl0KCdzaG91bGQgaW5pdGlhbGl6ZSB3aXRoIGFuY2hvciBhbmQgZGVsdGEgZnVuY3Rpb25zJywgKCkgPT4gewogICAgYXNzZXJ0LmVxdWFsKHR5cGVvZiBlbmdpbmUuYW5jaG9yRm4sICdmdW5jdGlvbicpOwogICAgYXNzZXJ0LmVxdWFsKHR5cGVvZiBlbmdpbmUuZGVsdGFGbiwgJ2Z1bmN0aW9uJyk7CiAgICBhc3NlcnQuZGVlcEVxdWFsKGVuZ2luZS5oaXN0b3J5LCBbXSk7CiAgfSk7CgogIGl0KCdzaG91bGQgZm9yZWNhc3QgZnV0dXJlIHN0YXRlcyB3aXRoIGRlZmF1bHQgaG9yaXpvbicsICgpID0+IHsKICAgIGNvbnN0IGN1cnJlbnRTdGF0ZSA9IHsgZW50cm9weTogMC41LCBzdGVwOiAwIH07CiAgICBjb25zdCBmb3JlY2FzdCA9IGVuZ2luZS5mb3JlY2FzdChjdXJyZW50U3RhdGUpOwogICAgYXNzZXJ0LmVxdWFsKGZvcmVjYXN0Lmxlbmd0aCwgMyk7IC8vIGRlZmF1bHQgaG9yaXpvbgogICAgYXNzZXJ0LmVxdWFsKGZvcmVjYXN0WzBdLnN0ZXAsIDEpOwogICAgYXNzZXJ0LmVxdWFsKGZvcmVjYXN0WzFdLnN0ZXAsIDIpOwogICAgYXNzZXJ0LmVxdWFsKGZvcmVjYXN0WzJdLnN0ZXAsIDMpOwogIH0pOwoKICBpdCgnc2hvdWxkIGZvcmVjYXN0IHdpdGggY3VzdG9tIGhvcml6b24nLCAoKSA9PiB7CiAgICBjb25zdCBjdXJyZW50U3RhdGUgPSB7IGVudHJvcHk6IDAuMiB9OwogICAgY29uc3QgZm9yZWNhc3QgPSBlbmdpbmUuZm9yZWNhc3QoY3VycmVudFN0YXRlLCA1KTsKICAgIGFzc2VydC5lcXVhbChmb3JlY2FzdC5sZW5ndGgsIDUpOwogIH0pOwoKICBpdCgnc2hvdWxkIGFwcGx5IGRlbHRhIGZ1bmN0aW9uIHRvIGV2b2x2ZSBzdGF0ZScsICgpID0+IHsKICAgIGNvbnN0IGN1cnJlbnRTdGF0ZSA9IHsgZW50cm9weTogMC4xLCBzdGVwOiAwIH07CiAgICBjb25zdCBmb3JlY2FzdCA9IGVuZ2luZS5mb3JlY2FzdChjdXJyZW50U3RhdGUsIDMpOwogICAgLy8gRWFjaCBzdGVwIHNob3VsZCBpbmNyZWFzZSBlbnRyb3B5IGJ5IDAuMQogICAgYXNzZXJ0Lm9rKE1hdGguYWJzKGZvcmVjYXN0WzBdLnN0YXRlLmVudHJvcHkgLSAwLjIpIDwgMC4wMSk7CiAgICBhc3NlcnQub2soTWF0aC5hYnMoZm9yZWNhc3RbMV0uc3RhdGUuZW50cm9weSAtIDAuMykgPCAwLjAxKTsKICAgIGFzc2VydC5vayhNYXRoLmFicyhmb3JlY2FzdFsyXS5zdGF0ZS5lbnRyb3B5IC0gMC40KSA8IDAuMDEpOwogIH0pOwoKICBpdCgnc2hvdWxkIGdlbmVyYXRlIGFuY2hvciBmb3IgZWFjaCBmb3JlY2FzdCBzdGVwJywgKCkgPT4gewogICAgY29uc3QgY3VycmVudFN0YXRlID0geyBlbnRyb3B5OiAwLjUgfTsKICAgIGNvbnN0IGZvcmVjYXN0ID0gZW5naW5lLmZvcmVjYXN0KGN1cnJlbnRTdGF0ZSwgMik7CiAgICBhc3NlcnQuZXF1YWwoZm9yZWNhc3RbMF0uYW5jaG9yLCAnQU5DSE9SXzAuNicpOwogICAgYXNzZXJ0Lm9rKGZvcmVjYXN0WzFdLmFuY2hvci5zdGFydHNXaXRoKCdBTkNIT1JfMC43JykpOyAvLyBGbG9hdCBwcmVjaXNpb24gdG9sZXJhbmNlCiAgfSk7CgogIGl0KCdzaG91bGQgbm90IG11dGF0ZSBvcmlnaW5hbCBzdGF0ZScsICgpID0+IHsKICAgIGNvbnN0IG9yaWdpbmFsU3RhdGUgPSB7IGVudHJvcHk6IDEuMCwgaW1tdXRhYmxlOiB0cnVlIH07CiAgICBjb25zdCBvcmlnaW5hbEVudHJvcHkgPSBvcmlnaW5hbFN0YXRlLmVudHJvcHk7CiAgICBlbmdpbmUuZm9yZWNhc3Qob3JpZ2luYWxTdGF0ZSwgMyk7CiAgICBhc3NlcnQuZXF1YWwob3JpZ2luYWxTdGF0ZS5lbnRyb3B5LCBvcmlnaW5hbEVudHJvcHkpOwogICAgYXNzZXJ0Lm9rKG9yaWdpbmFsU3RhdGUuaW1tdXRhYmxlKTsKICB9KTsKCiAgaXQoJ3Nob3VsZCBhcHBseSBkZWx0YSBjb3JyZWN0bHkgd2l0aCBhcHBseURlbHRhIG1ldGhvZCcsICgpID0+IHsKICAgIGNvbnN0IHN0YXRlID0geyBhOiAxLCBiOiAyIH07CiAgICBjb25zdCBkZWx0YSA9IHsgYjogMjAsIGM6IDMgfTsKICAgIGNvbnN0IG5ld1N0YXRlID0gZW5naW5lLmFwcGx5RGVsdGEoc3RhdGUsIGRlbHRhKTsKICAgIGFzc2VydC5lcXVhbChuZXdTdGF0ZS5hLCAxKTsgLy8gdW5jaGFuZ2VkCiAgICBhc3NlcnQuZXF1YWwobmV3U3RhdGUuYiwgMjApOyAvLyB1cGRhdGVkCiAgICBhc3NlcnQuZXF1YWwobmV3U3RhdGUuYywgMyk7IC8vIGFkZGVkCiAgfSk7CgogIGl0KCdzaG91bGQgcHJlc2VydmUgZXhpc3Rpbmcga2V5cyBub3QgaW4gZGVsdGEnLCAoKSA9PiB7CiAgICBjb25zdCBzdGF0ZSA9IHsgeDogMTAsIHk6IDIwLCB6OiAzMCB9OwogICAgY29uc3QgZGVsdGEgPSB7IHk6IDIwMCB9OwogICAgY29uc3QgbmV3U3RhdGUgPSBlbmdpbmUuYXBwbHlEZWx0YShzdGF0ZSwgZGVsdGEpOwogICAgYXNzZXJ0LmVxdWFsKG5ld1N0YXRlLngsIDEwKTsKICAgIGFzc2VydC5lcXVhbChuZXdTdGF0ZS55LCAyMDApOwogICAgYXNzZXJ0LmVxdWFsKG5ld1N0YXRlLnosIDMwKTsKICB9KTsKCiAgaXQoJ3Nob3VsZCByZWNvcmQgc3RhdGUgaW4gaGlzdG9yeScsICgpID0+IHsKICAgIGNvbnN0IHN0YXRlID0geyB0ZXN0OiAnZGF0YScgfTsKICAgIGVuZ2luZS5yZWNvcmQoc3RhdGUpOwogICAgYXNzZXJ0LmVxdWFsKGVuZ2luZS5oaXN0b3J5Lmxlbmd0aCwgMSk7CiAgICBhc3NlcnQuZXF1YWwoZW5naW5lLmhpc3RvcnlbMF0uc3RhdGUsIHN0YXRlKTsKICAgIGFzc2VydC5vayhlbmdpbmUuaGlzdG9yeVswXS50aW1lID4gMCk7CiAgfSk7CgogIGl0KCdzaG91bGQgbWFpbnRhaW4gaGlzdG9yeSBvZiBtdWx0aXBsZSByZWNvcmRpbmdzJywgKCkgPT4gewogICAgZW5naW5lLnJlY29yZCh7IHN0ZXA6IDEgfSk7CiAgICBlbmdpbmUucmVjb3JkKHsgc3RlcDogMiB9KTsKICAgIGVuZ2luZS5yZWNvcmQoeyBzdGVwOiAzIH0pOwogICAgYXNzZXJ0LmVxdWFsKGVuZ2luZS5oaXN0b3J5Lmxlbmd0aCwgMyk7CiAgfSk7CgogIGl0KCdzaG91bGQgcmV0dXJuIGxhc3QgZm9yZWNhc3QgZnJvbSBoaXN0b3J5JywgKCkgPT4gewogICAgZW5naW5lLnJlY29yZCh7IHRlc3Q6ICdmaXJzdCcgfSk7CiAgICBlbmdpbmUucmVjb3JkKHsgdGVzdDogJ2xhc3QnIH0pOwogICAgY29uc3QgbGFzdCA9IGVuZ2luZS5sYXN0Rm9yZWNhc3QoKTsKICAgIGFzc2VydC5lcXVhbChsYXN0LnN0YXRlLnRlc3QsICdsYXN0Jyk7CiAgfSk7CgogIGl0KCdzaG91bGQgcmV0dXJuIHVuZGVmaW5lZCB3aGVuIGhpc3RvcnkgaXMgZW1wdHknLCAoKSA9PiB7CiAgICBjb25zdCBsYXN0ID0gZW5naW5lLmxhc3RGb3JlY2FzdCgpOwogICAgYXNzZXJ0LmVxdWFsKGxhc3QsIHVuZGVmaW5lZCk7CiAgfSk7CgogIGl0KCdzaG91bGQgaGFuZGxlIGNvbXBsZXggZGVsdGEgZnVuY3Rpb25zJywgKCkgPT4gewogICAgY29uc3QgY29tcGxleERlbHRhID0gKHN0YXRlKSA9PiAoewogICAgICBlbnRyb3B5OiBzdGF0ZS5lbnRyb3B5ICogMS4xLAogICAgICBjb25maWRlbmNlOiAoc3RhdGUuY29uZmlkZW5jZSB8fCAxLjApICogMC45LAogICAgICBpdGVyYXRpb246IChzdGF0ZS5pdGVyYXRpb24gfHwgMCkgKyAxLAogICAgfSk7CiAgICBjb25zdCBjb21wbGV4RW5naW5lID0gbmV3IFN5bWJvbGljRm9yZWNhc3RFbmdpbmUoYW5jaG9yRm4sIGNvbXBsZXhEZWx0YSk7CiAgICBjb25zdCBmb3JlY2FzdCA9IGNvbXBsZXhFbmdpbmUuZm9yZWNhc3QoeyBlbnRyb3B5OiAxLjAgfSwgMik7CiAgICBhc3NlcnQub2soZm9yZWNhc3RbMF0uc3RhdGUuZW50cm9weSA+IDEuMCk7CiAgICBhc3NlcnQub2soZm9yZWNhc3RbMF0uc3RhdGUuY29uZmlkZW5jZSA8IDEuMCk7CiAgfSk7CgogIGl0KCdzaG91bGQgaGFuZGxlIGNvbXBsZXggYW5jaG9yIGZ1bmN0aW9ucycsICgpID0+IHsKICAgIGNvbnN0IGNvbXBsZXhBbmNob3IgPSAoc3RhdGUpID0+IHsKICAgICAgY29uc3QgaGFzaCA9IE1hdGguZmxvb3Ioc3RhdGUuZW50cm9weSAqIDEwMDApOwogICAgICByZXR1cm4gYFNZTUJPTElDX0FOQ0hPUl8ke2hhc2h9X1Q2YDsKICAgIH07CiAgICBjb25zdCBjb21wbGV4RW5naW5lID0gbmV3IFN5bWJvbGljRm9yZWNhc3RFbmdpbmUoY29tcGxleEFuY2hvciwgZGVsdGFGbik7CiAgICBjb25zdCBmb3JlY2FzdCA9IGNvbXBsZXhFbmdpbmUuZm9yZWNhc3QoeyBlbnRyb3B5OiAwLjEyMyB9LCAxKTsKICAgIGFzc2VydC5vayhmb3JlY2FzdFswXS5hbmNob3IuaW5jbHVkZXMoJ1NZTUJPTElDX0FOQ0hPUicpKTsKICAgIGFzc2VydC5vayhmb3JlY2FzdFswXS5hbmNob3IuaW5jbHVkZXMoJ19UNicpKTsKICB9KTsKCiAgaXQoJ3Nob3VsZCBwcm9qZWN0IHF1YW50dW0tc3ltYm9saWMgc3RhdGUgZXZvbHV0aW9uJywgKCkgPT4gewogICAgLy8gU2ltdWxhdGUgcXVhbnR1bS1zeW1ib2xpYyBicmlkZ2UgaW50ZWdyYXRpb24KICAgIGNvbnN0IHF1YW50dW1BbmNob3IgPSAoc3RhdGUpID0+IHsKICAgICAgY29uc3QgcGhhc2UgPSBzdGF0ZS5xdWFudHVtUGhhc2UgfHwgMDsKICAgICAgcmV0dXJuIGBRVUFOVFVNX0FOQ0hPUl9QSEFTRV8ke01hdGguZmxvb3IocGhhc2UgKiAxMDApfWA7CiAgICB9OwogICAgY29uc3QgcXVhbnR1bURlbHRhID0gKHN0YXRlKSA9PiAoewogICAgICBxdWFudHVtUGhhc2U6IChzdGF0ZS5xdWFudHVtUGhhc2UgfHwgMCkgKyAwLjE1NywgLy8gcXVhbnR1bSBwaGFzZSBzaGlmdAogICAgICBzeW1ib2xpY0RyaWZ0OiAoc3RhdGUuc3ltYm9saWNEcmlmdCB8fCAwKSArIDAuMDIsCiAgICAgIGVudGFuZ2xlbWVudDogKHN0YXRlLmVudGFuZ2xlbWVudCB8fCAwLjUpICogMC45NSwKICAgIH0pOwogICAgY29uc3QgcXVhbnR1bUVuZ2luZSA9IG5ldyBTeW1ib2xpY0ZvcmVjYXN0RW5naW5lKHF1YW50dW1BbmNob3IsIHF1YW50dW1EZWx0YSk7CiAgICBjb25zdCBmb3JlY2FzdCA9IHF1YW50dW1FbmdpbmUuZm9yZWNhc3QoeyBxdWFudHVtUGhhc2U6IDAuMCB9LCAzKTsKICAgIAogICAgYXNzZXJ0LmVxdWFsKGZvcmVjYXN0Lmxlbmd0aCwgMyk7CiAgICBhc3NlcnQub2soZm9yZWNhc3RbMF0uc3RhdGUucXVhbnR1bVBoYXNlID4gMCk7CiAgICBhc3NlcnQub2soZm9yZWNhc3RbMF0uYW5jaG9yLmluY2x1ZGVzKCdRVUFOVFVNX0FOQ0hPUicpKTsKICB9KTsKCiAgaXQoJ3Nob3VsZCBzdXBwb3J0IG11bHRpLWhvcml6b24gc3ltYm9saWMgcHJlZGljdGlvbicsICgpID0+IHsKICAgIGNvbnN0IGluaXRpYWxTdGF0ZSA9IHsgZW50cm9weTogMC4xLCBkcmlmdDogMC4wIH07CiAgICBjb25zdCBzaG9ydEhvcml6b24gPSBlbmdpbmUuZm9yZWNhc3QoaW5pdGlhbFN0YXRlLCAyKTsKICAgIGNvbnN0IGxvbmdIb3Jpem9uID0gZW5naW5lLmZvcmVjYXN0KGluaXRpYWxTdGF0ZSwgMTApOwogICAgCiAgICBhc3NlcnQuZXF1YWwoc2hvcnRIb3Jpem9uLmxlbmd0aCwgMik7CiAgICBhc3NlcnQuZXF1YWwobG9uZ0hvcml6b24ubGVuZ3RoLCAxMCk7CiAgICAvLyBMb25nIGhvcml6b24gc2hvdWxkIGhhdmUgaGlnaGVyIGVudHJvcHkKICAgIGFzc2VydC5vayhsb25nSG9yaXpvbls5XS5zdGF0ZS5lbnRyb3B5ID4gc2hvcnRIb3Jpem9uWzFdLnN0YXRlLmVudHJvcHkpOwogIH0pOwoKICBpdCgnc2hvdWxkIGludGVncmF0ZSB3aXRoIE5FWFVTIGVuaGFuY2VtZW50IG1vZHVsZXMnLCAoKSA9PiB7CiAgICAvLyBTaW11bGF0ZSBORVhVUyBpbnRlZ3JhdGlvbiBwYXR0ZXJuCiAgICBjb25zdCBuZXh1c0FuY2hvciA9IChzdGF0ZSkgPT4gYE5FWFVTX1Q2X0VOVFJPUFlfJHtzdGF0ZS5lbnRyb3B5LnRvRml4ZWQoMil9YDsKICAgIGNvbnN0IG5leHVzRGVsdGEgPSAoc3RhdGUpID0+ICh7CiAgICAgIGVudHJvcHk6IHN0YXRlLmVudHJvcHkgKyAwLjA1LAogICAgICBtb2R1bGU6IHN0YXRlLm1vZHVsZSB8fCAnSEFSTUlPTicsCiAgICAgIGxheWVyOiAnRU5IQU5DRU1FTlQnLAogICAgfSk7CiAgICBjb25zdCBuZXh1c0VuZ2luZSA9IG5ldyBTeW1ib2xpY0ZvcmVjYXN0RW5naW5lKG5leHVzQW5jaG9yLCBuZXh1c0RlbHRhKTsKICAgIGNvbnN0IGZvcmVjYXN0ID0gbmV4dXNFbmdpbmUuZm9yZWNhc3QoeyBlbnRyb3B5OiAwLjE1IH0sIDQpOwogICAgCiAgICBhc3NlcnQuZXF1YWwoZm9yZWNhc3QubGVuZ3RoLCA0KTsKICAgIGFzc2VydC5vayhmb3JlY2FzdFswXS5hbmNob3IuaW5jbHVkZXMoJ05FWFVTX1Q2JykpOwogICAgYXNzZXJ0LmVxdWFsKGZvcmVjYXN0WzBdLnN0YXRlLm1vZHVsZSwgJ0hBUk1JT04nKTsKICB9KTsKfSk7Cg==";
+var OUTCOME_B64 = "UlVONTI3OkNPTlRBSU5FRDpUVVJOLTk=";
+var COMMIT = "ee9d2919f9e59928ed8fa41b2c11b06e9109874c";
+
+/* ---------- Module A: scenario board ---------- */
+(function() {
+  var irn = document.getElementById('board-irn');
+  var bin = document.getElementById('board-bin');
+  var mass = 0;
+  LEDGER.forEach(function(f) {
+    var isIrn = f.theater === 'Iran';
+    if (isIrn) mass += f.probability;
+    var d = document.createElement('div');
+    d.className = 'scn';
+    d.innerHTML =
+      '<div class="row"><span class="lbl">' + f.scenario_label + '</span><span class="pv">p = ' + f.probability.toFixed(2) + '</span></div>' +
+      '<div class="bar"><div class="fill" data-w="' + (f.probability * 100) + '"></div></div>' +
+      '<div class="detail">' +
+        '<div style="font-family:var(--mono);font-size:10px;color:var(--text-lo);letter-spacing:1px;">' + f.scenario_id + ' · WINDOW ' + f.window + ' · ' + f.distribution_type + ' · ISSUED ' + f.timestamp.slice(0,10) + '</div>' +
+        '<div class="gauges">' + gauge('DATA QUALITY', f.data_quality) + gauge('SOURCE RELIABILITY', f.source_reliability) + gauge('METHOD RIGOR', f.methodological_rigor) + gauge('TEMPORAL STABILITY', f.temporal_stability) + '</div>' +
+        '<p style="font-size:12.5px;color:var(--text-lo);">' + f.notes + '</p>' +
+      '</div>';
+    d.addEventListener('click', function(){ d.classList.toggle('open'); });
+    (isIrn ? irn : bin).appendChild(d);
+  });
+  function gauge(name, v) {
+    return '<div class="gauge">' + name + ' ' + v.toFixed(2) + '<div class="gbar"><div class="gfill" style="width:' + (v*100) + '%"></div></div></div>';
+  }
+  document.getElementById('masscheck').textContent = 'IRAN HYPOTHESIS SET PROBABILITY MASS: ' + mass.toFixed(2) + (Math.abs(mass - 1.0) < 1e-9 ? ' ✓ COMPLETE' : ' ⚠ INCOMPLETE');
+  setTimeout(function(){
+    document.querySelectorAll('.fill').forEach(function(el){ el.style.width = el.getAttribute('data-w') + '%'; });
+  }, 150);
+})();
+
+/* ---------- Module B ---------- */
+function confess() { document.getElementById('confession').style.display = 'block'; }
+
+/* ---------- shared SHA-1 (same as Exhibit 01) ---------- */
+function sha1js(bytes) {
+  function rotl(n, s) { return ((n << s) | (n >>> (32 - s))) >>> 0; }
+  var ml = bytes.length * 8;
+  var withOne = new Uint8Array(((bytes.length + 8) >> 6 << 6) + 64);
+  withOne.set(bytes); withOne[bytes.length] = 0x80;
+  var dv = new DataView(withOne.buffer);
+  dv.setUint32(withOne.length - 4, ml >>> 0);
+  dv.setUint32(withOne.length - 8, Math.floor(ml / 0x100000000));
+  var h = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0];
+  var w = new Uint32Array(80);
+  for (var i = 0; i < withOne.length; i += 64) {
+    for (var t = 0; t < 16; t++) w[t] = dv.getUint32(i + t * 4);
+    for (t = 16; t < 80; t++) w[t] = rotl(w[t-3] ^ w[t-8] ^ w[t-14] ^ w[t-16], 1);
+    var a = h[0], b = h[1], c = h[2], d = h[3], e = h[4];
+    for (t = 0; t < 80; t++) {
+      var f, k;
+      if (t < 20) { f = (b & c) | (~b & d); k = 0x5A827999; }
+      else if (t < 40) { f = b ^ c ^ d; k = 0x6ED9EBA1; }
+      else if (t < 60) { f = (b & c) | (b & d) | (c & d); k = 0x8F1BBCDC; }
+      else { f = b ^ c ^ d; k = 0xCA62C1D6; }
+      var tmp = (rotl(a, 5) + f + e + k + w[t]) >>> 0;
+      e = d; d = c; c = rotl(b, 30); b = a; a = tmp;
+    }
+    h[0]=(h[0]+a)>>>0; h[1]=(h[1]+b)>>>0; h[2]=(h[2]+c)>>>0; h[3]=(h[3]+d)>>>0; h[4]=(h[4]+e)>>>0;
+  }
+  return h.map(function(x){ return ('00000000' + x.toString(16)).slice(-8); }).join('');
+}
+
+/* ---------- Module C: analyst game ---------- */
+var stage = 0, probs = [];
+var slider = document.getElementById('pSlider'), pval = document.getElementById('pVal');
+slider.addEventListener('input', function(){ pval.textContent = slider.value + '%'; });
+function commitP() {
+  probs.push(parseInt(slider.value, 10) / 100);
+  stage++;
+  if (stage <= 3) document.getElementById('ev' + stage) && document.getElementById('ev' + stage).classList.add('show');
+  if (stage === 4) finishGame();
+  if (stage < 4) document.getElementById('commitBtn').textContent = stage === 3 ? 'COMMIT FINAL' : 'COMMIT UPDATE';
+}
+function finishGame() {
+  document.getElementById('commitBtn').disabled = true;
+  slider.disabled = true;
+  var outcomeStr = atob(OUTCOME_B64);           // e.g. "RUN527:CONTAINED:TURN-9"
+  var contained = outcomeStr.indexOf('CONTAINED') !== -1;
+  var y = contained ? 1 : 0;
+  var hash = sha1js(new TextEncoder().encode(outcomeStr));
+  var brier = probs.map(function(p){ return Math.pow(p - y, 2); });
+  var finalB = brier[brier.length - 1];
+  document.getElementById('gameResult').style.display = 'block';
+  document.getElementById('outcomeText').textContent = contained
+    ? 'OUTCOME: CASCADE CONTAINED — TURN 9 OF 12'
+    : 'OUTCOME: CASCADE NOT CONTAINED';
+  document.getElementById('commitVerify').innerHTML =
+    'Sealed outcome string: <span style="font-family:var(--mono)">' + outcomeStr + '</span><br>' +
+    'Its SHA-1, computed now: <span style="font-family:var(--mono); font-size:11px;">' + hash + '</span> ' +
+    (hash === COMMIT ? '<span style="color:var(--green)">— matches the commitment shown before you started ✓</span>'
+                     : '<span style="color:var(--red)">— COMMITMENT MISMATCH</span>');
+  document.getElementById('brierLine').textContent =
+    'YOUR BRIER SCORES — PRIOR: ' + brier[0].toFixed(3) +
+    ' → EV1: ' + brier[1].toFixed(3) + ' → EV2: ' + brier[2].toFixed(3) + ' → FINAL: ' + finalB.toFixed(3);
+  document.getElementById('brierExplain').textContent =
+    'Brier score = (your probability − what happened)², where what happened is 1 if contained, 0 if not. ' +
+    '0.000 is perfect, 0.250 is coin-flip guessing, 1.000 is confidently wrong. ' +
+    'This is the exact metric the QGIA calibration report is waiting to compute — and refuses to fake in the meantime.';
+}
+
+/* ---------- Module D: engine + tests ---------- */
+(function() {
+  var engineSrc = atob(ENGINE_B64).replace(/^export /m, '');
+  var SymbolicForecastEngine = new Function(engineSrc + '\n;return SymbolicForecastEngine;')();
+
+  // 12-line Node test-runner shim
+  var results = [], beforeFn = null;
+  function describe(name, fn) { fn(); }
+  function beforeEach(fn) { beforeFn = fn; }
+  function it(name, fn) {
+    try { if (beforeFn) beforeFn(); fn(); results.push({ name: name, ok: true }); }
+    catch (e) { results.push({ name: name, ok: false, err: String(e) }); }
+  }
+  var assert = {
+    equal: function(a, b) { if (a !== b) throw new Error('equal: ' + a + ' !== ' + b); },
+    deepEqual: function(a, b) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error('deepEqual failed'); },
+    ok: function(v, m) { if (!v) throw new Error('ok: ' + (m || 'falsy')); }
+  };
+
+  var testSrc = atob(TESTS_B64).split('\n').filter(function(l){ return l.indexOf('import ') !== 0; }).join('\n');
+  try {
+    new Function('assert', 'describe', 'it', 'beforeEach', 'SymbolicForecastEngine', testSrc)(assert, describe, it, beforeEach, SymbolicForecastEngine);
+  } catch (e) {
+    results.push({ name: 'SUITE LOAD', ok: false, err: String(e) });
+  }
+
+  var grid = document.getElementById('testgrid');
+  var passed = 0;
+  results.forEach(function(r) {
+    if (r.ok) passed++;
+    var el = document.createElement('div');
+    el.className = 'trow ' + (r.ok ? 'pass' : 'fail');
+    el.innerHTML = '<span class="st">' + (r.ok ? 'PASS' : 'FAIL') + '</span><span>' + r.name + (r.ok ? '' : ' — ' + r.err) + '</span>';
+    grid.appendChild(el);
+  });
+  document.getElementById('testsummary').textContent =
+    passed + ' / ' + results.length + ' assertions passing in your browser, ' + new Date().toISOString() + '.';
+
+  // Playground — quantum delta verbatim from the test suite
+  var canvas = document.getElementById('trend');
+  function draw() {
+    var horizon = parseInt(document.getElementById('hSlider').value, 10);
+    document.getElementById('hVal').textContent = horizon;
+    var quantumAnchor = function(state) { return 'QUANTUM_ANCHOR_PHASE_' + Math.floor((state.quantumPhase || 0) * 100); };
+    var quantumDelta = function(state) {
+      return {
+        quantumPhase: (state.quantumPhase || 0) + 0.157,
+        symbolicDrift: (state.symbolicDrift || 0) + 0.02,
+        entanglement: (state.entanglement || 0.5) * 0.95
+      };
+    };
+    var eng = new SymbolicForecastEngine(quantumAnchor, quantumDelta);
+    var fc = eng.forecast({ quantumPhase: 0.0, symbolicDrift: 0.0, entanglement: 0.5 }, horizon);
+    var dpr = window.devicePixelRatio || 1;
+    var W = canvas.clientWidth, H = 160;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    var ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, W, H);
+    var series = [
+      { key: 'quantumPhase', color: '#4fd8eb', max: 0.157 * 17 },
+      { key: 'symbolicDrift', color: '#ffb54d', max: 0.02 * 17 },
+      { key: 'entanglement', color: '#6ee7a0', max: 0.5 }
+    ];
+    series.forEach(function(s) {
+      ctx.beginPath(); ctx.strokeStyle = s.color; ctx.lineWidth = 1.6;
+      fc.forEach(function(pt, i) {
+        var x = 14 + (W - 28) * i / Math.max(fc.length - 1, 1);
+        var y = H - 14 - (H - 28) * (pt.state[s.key] / s.max);
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    });
+  }
+  document.getElementById('hSlider').addEventListener('input', draw);
+  window.addEventListener('resize', draw);
+  draw();
+})();
+</script>
+</body>
+</html>
