@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://aurora.local/schemas/aurora_epistemic_trace_v1.schema.json",
-  "title": "Aurora Epistemic Trace v1",
+  "$id": "https://aurora.local/schemas/aurora_epistemic_trace_v2.schema.json",
+  "title": "Aurora Epistemic Trace v2",
   "description": "Replayable belief, dissent, echo, forecast, and confidence trace linked to an ASM episode.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
-    "schema_version": {"const": 1},
+    "schema_version": {"const": 2},
     "record_type": {"const": "aurora_epistemic_trace"},
     "trace_id": {
       "type": "string",
@@ -19,6 +19,13 @@
     "authority": {
       "enum": ["simulation", "evaluation", "synthetic_fixture"]
     },
+    "classification": {
+      "enum": [
+        "internal_simulation",
+        "restricted_simulation",
+        "synthetic_test_fixture"
+      ]
+    },
     "created_at": {"type": "string", "format": "date-time"},
     "producer": {
       "type": "object",
@@ -28,7 +35,7 @@
         "version": {"type": "string", "minLength": 1},
         "repository_revision": {
           "type": "string",
-          "pattern": "^[a-f0-9]{7,40}$"
+          "pattern": "^[a-f0-9]{40}$"
         },
         "seed": {"type": "integer", "minimum": 0}
       },
@@ -109,6 +116,7 @@
                 },
                 "belief_variance": {"type": "number", "minimum": 0},
                 "confidence_mean": {
+                  "description": "Optional. Only a value computable from rounds 0..round of this trace (ASM-INV-014). A forecast-level confidence belongs in forecast.confidence_components, never here.",
                   "type": "number",
                   "minimum": 0,
                   "maximum": 1
@@ -118,8 +126,7 @@
                 "group_id",
                 "member_count",
                 "belief_mean",
-                "belief_variance",
-                "confidence_mean"
+                "belief_variance"
               ]
             }
           }
@@ -223,6 +230,7 @@
     "trace_id",
     "episode_id",
     "authority",
+    "classification",
     "created_at",
     "producer",
     "network",

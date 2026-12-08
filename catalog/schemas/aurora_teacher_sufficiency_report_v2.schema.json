@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://aurora.local/schemas/aurora_teacher_sufficiency_report_v1.schema.json",
-  "title": "Aurora Teacher Sufficiency Report v1",
+  "$id": "https://aurora.local/schemas/aurora_teacher_sufficiency_report_v2.schema.json",
+  "title": "Aurora Teacher Sufficiency Report v2",
   "description": "Evidence record for deciding whether generated Aurora state contains enough conditional information and scenario diversity to justify adapter expansion or training.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
-    "schema_version": {"const": 1},
+    "schema_version": {"const": 2},
     "record_type": {"const": "aurora_teacher_sufficiency_report"},
     "report_id": {
       "type": "string",
@@ -14,6 +14,13 @@
     },
     "authority": {
       "enum": ["simulation", "evaluation", "synthetic_fixture"]
+    },
+    "classification": {
+      "enum": [
+        "internal_simulation",
+        "restricted_simulation",
+        "synthetic_test_fixture"
+      ]
     },
     "created_at": {"type": "string", "format": "date-time"},
     "source": {
@@ -230,6 +237,7 @@
     "record_type",
     "report_id",
     "authority",
+    "classification",
     "created_at",
     "source",
     "planned_generation_grid",

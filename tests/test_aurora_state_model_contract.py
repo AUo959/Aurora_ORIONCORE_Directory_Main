@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import unittest
 from copy import deepcopy
@@ -22,7 +23,7 @@ FormatChecker = jsonschema.FormatChecker
 ValidationError = jsonschema.ValidationError
 
 ROOT = Path(__file__).resolve().parents[1]
-CONTRACT_PATH = ROOT / "catalog/contracts/aurora_state_model_contract_v0_1.json"
+CONTRACT_PATH = ROOT / "catalog/contracts/aurora_state_model_contract_v0_2.json"
 WHITE_PAPER_PATH = ROOT / "docs/AURORA_STATE_MODEL_WHITE_PAPER_v0_1.md"
 SYSTEM_SPEC_PATH = ROOT / "docs/AURORA_STATE_MODEL_SYSTEM_SPEC_v0_1.md"
 PLAN_PATH = ROOT / "docs/AURORA_STATE_MODEL_IMPLEMENTATION_PLAN_v0_1.md"
@@ -182,6 +183,135 @@ class AuroraStateModelContractTests(unittest.TestCase):
             self.validators["aurora_teacher_sufficiency_report"].validate(
                 premature_pass
             )
+
+    def test_contract_is_v0_2_and_records_review_findings(self) -> None:
+        self.assertEqual(self.contract["version"], "0.2")
+        findings = {change["finding"] for change in self.contract["changes_from_v0_1"]}
+        self.assertTrue({"f1", "f2", "f3", "f6", "f7", "confidence-leak"} <= findings)
+        for schema in self.schemas.values():
+            self.assertEqual(schema["properties"]["schema_version"], {"const": 2})
+        for fixture in self.fixtures.values():
+            self.assertEqual(fixture["schema_version"], 2)
+
+    def test_learner_constraints_are_invariants(self) -> None:
+        invariants = {item["id"]: item for item in self.contract["invariants"]}
+        for number in range(9, 15):
+            self.assertIn(f"ASM-INV-{number:03d}", invariants)
+        joined = " ".join(item["rule"] for item in invariants.values())
+        for term in ("reward", "online", "memory", "Telemetry", "Picard_Delta_3"):
+            self.assertIn(term, joined)
+        governance = self.fixtures["aurora_dataset_manifest"]["governance"]
+        self.assertEqual(governance["training_mode"], "offline_frozen_manifest")
+        self.assertEqual(governance["telemetry_role"], "observation_only")
+        bad = deepcopy(self.fixtures["aurora_dataset_manifest"])
+        bad["governance"]["telemetry_role"] = "reward_signal"
+        with self.assertRaises(ValidationError):
+            self.validators["aurora_dataset_manifest"].validate(bad)
+
+    def test_g2_cannot_pass_without_a_passed_leakage_check(self) -> None:
+        manifest = deepcopy(self.fixtures["aurora_dataset_manifest"])
+        g2 = next(gate for gate in manifest["quality_gates"] if gate["id"] == "G2")
+        g2["status"] = "passed"
+        with self.assertRaises(ValidationError):
+            self.validators["aurora_dataset_manifest"].validate(manifest)
+        manifest["split_policy"]["leakage_check"] = "passed"
+        with self.assertRaises(ValidationError):
+            self.validators["aurora_dataset_manifest"].validate(manifest)
+        manifest["scenario_families"].append("station-resilience")
+        self.validators["aurora_dataset_manifest"].validate(manifest)
+
+    def test_first_slice_does_not_require_g2(self) -> None:
+        first_slice = self.contract["first_slice"]
+        self.assertEqual(first_slice["required_gates"], ["G0", "G1"])
+        self.assertEqual(
+            [(gate["id"], gate["expected_status"]) for gate in first_slice["not_applicable_gates"]],
+            [("G2", "not_run")],
+        )
+        self.assertFalse(first_slice["model_training_authorized"])
+
+    def test_source_revisions_require_full_sha(self) -> None:
+        short = "046fc1d3"
+        cases = [
+            ("aurora_state_episode", ["provenance", "source_revisions", "Aurora_ORIONCORE_Directory_Main"]),
+            ("aurora_epistemic_trace", ["producer", "repository_revision"]),
+            ("aurora_dataset_manifest", ["source_repositories", 0, "inspected_revision"]),
+            ("aurora_dataset_manifest", ["source_repositories", 0, "github_head_revision"]),
+        ]
+        for artifact_id, path in cases:
+            record = deepcopy(self.fixtures[artifact_id])
+            target = record
+            for key in path[:-1]:
+                target = target[key]
+            target[path[-1]] = short
+            with self.assertRaises(ValidationError, msg=f"{artifact_id} {path}"):
+                self.validators[artifact_id].validate(record)
+
+    def test_every_learning_record_requires_classification(self) -> None:
+        for artifact_id in ("aurora_state_episode", "aurora_epistemic_trace", "aurora_teacher_sufficiency_report"):
+            self.assertIn("classification", self.schemas[artifact_id]["required"])
+            record = deepcopy(self.fixtures[artifact_id])
+            del record["classification"]
+            with self.assertRaises(ValidationError, msg=artifact_id):
+                self.validators[artifact_id].validate(record)
+        self.assertIn(
+            "classification",
+            self.schemas["aurora_dataset_manifest"]["properties"]["governance"]["required"],
+        )
+
+    def test_event_payloads_name_episode_fields(self) -> None:
+        events = {event["name"]: event for event in self.contract["event_contract"]}
+        episode = self.fixtures["aurora_state_episode"]
+        generated = set(events["asm.episode.generated"]["minimum_payload_keys"])
+        available = set(episode) | set(episode["provenance"]) | set(episode["scenario"])
+        self.assertEqual(set(), generated - available)
+        validated = set(events["asm.episode.validated"]["minimum_payload_keys"]) - {"episode_id"}
+        self.assertEqual(set(), validated - set(episode["validation"]))
+        self.assertIn("replay_classification", self.fixtures["aurora_epistemic_trace"]["validation"])
+
+    def test_episode_content_hash_follows_the_stated_rule(self) -> None:
+        episode = self.fixtures["aurora_state_episode"]
+        body = {key: value for key, value in episode.items() if key not in ("created_at", "content_hash")}
+        canonical = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+        expected = "sha256:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+        self.assertEqual(episode["content_hash"], expected)
+
+    def test_belief_delta_summary_follows_d3_rule(self) -> None:
+        snapshots = self.fixtures["aurora_epistemic_trace"]["snapshots"]
+        first, last = snapshots[0]["aggregate_beliefs"], snapshots[-1]["aggregate_beliefs"]
+
+        def pooled(groups: list) -> tuple:
+            total = sum(group["member_count"] for group in groups)
+            mean = sum(group["member_count"] / total * group["belief_mean"] for group in groups)
+            variance = sum(
+                group["member_count"] / total * (group["belief_variance"] + (group["belief_mean"] - mean) ** 2)
+                for group in groups
+            )
+            return mean, variance
+
+        expected = {}
+        before = {group["group_id"]: group for group in first}
+        for group in last:
+            start = before[group["group_id"]]
+            expected[f"{group['group_id']}.belief_mean_delta"] = round(group["belief_mean"] - start["belief_mean"], 4)
+            expected[f"{group['group_id']}.belief_variance_delta"] = round(
+                group["belief_variance"] - start["belief_variance"], 4
+            )
+        (mean0, var0), (mean1, var1) = pooled(first), pooled(last)
+        expected["all.belief_mean_delta"] = round(mean1 - mean0, 4)
+        expected["all.belief_variance_delta"] = round(var1 - var0, 4)
+        summary = self.fixtures["aurora_state_episode"]["targets"]["belief_delta_summary"]
+        self.assertEqual(summary, expected)
+        self.assertEqual(list(summary), sorted(summary))
+
+    def test_snapshot_confidence_is_optional_and_round_scoped(self) -> None:
+        aggregate = self.schemas["aurora_epistemic_trace"]["properties"]["snapshots"]["items"]["properties"][
+            "aggregate_beliefs"
+        ]["items"]
+        self.assertNotIn("confidence_mean", aggregate["required"])
+        self.assertIn("ASM-INV-014", aggregate["properties"]["confidence_mean"]["description"])
+        for snapshot in self.fixtures["aurora_epistemic_trace"]["snapshots"]:
+            for group in snapshot["aggregate_beliefs"]:
+                self.assertNotIn("confidence_mean", group)
 
     def test_documents_state_the_non_active_boundary(self) -> None:
         white_paper = WHITE_PAPER_PATH.read_text(encoding="utf-8")
