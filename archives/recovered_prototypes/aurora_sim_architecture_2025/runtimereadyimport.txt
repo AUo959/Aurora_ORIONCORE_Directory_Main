@@ -1,0 +1,5 @@
+import { aurora_bootstrap } from "./aurora_bootstrap.js";
+import { aurora_init } from "./aurora_harness.js";
+aurora_bootstrap();
+const status = await aurora_init();
+console.log("✅ Aurora runtime ready:", status);
