@@ -4,6 +4,7 @@ doc_type: portfolio_registry
 status: canonical_working_registry
 version: 1.0
 date: 2026-04-02
+amended: 2026-12-08
 owner_repo: AUo959/Aurora_ORIONCORE_Directory_Main
 scope: active_non_lafinca_constellation
 authoring_mode: evidence_grounded
@@ -167,13 +168,17 @@ This document is intended to stabilize portfolio truth, not to replace repo-loca
 - Its own repo identity is mature and independent.
 
 #### `AUo959/CanonRec`
-**Role:** Satellite repo under workspace management  
-**Canon class:** `ACTIVE_SATELLITE_UNDERDOCUMENTED`  
+**Role:** Canon authority (L1/L2/L3 SSOT) under workspace management  
+**Canon class:** `ACTIVE_SATELLITE` (was `ACTIVE_SATELLITE_UNDERDOCUMENTED` until 2026-12-08)  
 **Operational status:** `active`
 
 **Basis**
 - Workspace control-plane files identify `CanonRec` as an active nested repo.
-- Current top-level identity documentation is insufficient.
+- Its root `README.md` now declares it the authoritative canon repository and
+  defines the CanonRec → root propagation → CloudBank mirror flow, which
+  closes immediate action 4 below.
+- Canon Operations v1 contracts (`contracts/canon-ops/v1/`) make it the truth
+  authority that CloudBank and AuroraOS query as clients (epic #47).
 
 **Rule**
 - Satellites remain in the portfolio registry.
@@ -196,6 +201,22 @@ This document is intended to stabilize portfolio truth, not to replace repo-loca
 - Archive approved.
 - Remove from active naming surface to reduce canon drift.
 
+### Independent research (outside the constellation)
+
+#### `AUo959/superloop-workshop`
+**Role:** Independent CBF / pneumatic-computation research  
+**Canon class:** `INDEPENDENT_RESEARCH`  
+**Operational status:** `active`
+
+**Basis**
+- Its root `README.md` declares independence from Aurora, ORIONCORE, CloudBank,
+  GUMAS and their canon; it carries no constellation manifest.
+
+**Rule**
+- Listed here for portfolio completeness only. It receives no canon, runtime
+  dependency, or authority from Aurora and is not registered for nested-repo
+  automation.
+
 ## Active portfolio table
 
 | Repo | Role | Canon class | Status |
@@ -208,14 +229,15 @@ This document is intended to stabilize portfolio truth, not to replace repo-loca
 | `qgia-knowledge-spine` | Knowledge spine spoke | `ACTIVE_SPOKE_KNOWLEDGE_SPINE` | active |
 | `zip_wizard` | Tooling-adjacent engine | `ACTIVE_TOOLING_ADJACENT` | active_partial_constellation_receipt |
 | `DuelSim_v2.0` | Satellite | `ACTIVE_SATELLITE` | active |
-| `CanonRec` | Satellite | `ACTIVE_SATELLITE_UNDERDOCUMENTED` | active |
+| `CanonRec` | Satellite; canon authority | `ACTIVE_SATELLITE` | active |
+| `superloop-workshop` | Independent research (not a constellation node) | `INDEPENDENT_RESEARCH` | active |
 | `aurora-cloudbank-symbolic1` | Archive lane | `ARCHIVE_APPROVED` | pending_archive |
 
 ## Immediate actions
 1. Archive `aurora-cloudbank-symbolic1`.
 2. Update `cloudbank-quantum-en` root README so it matches the current `QUANTUM-VAULT` role.
 3. Add a repo-local node receipt for `zip_wizard` if it is intended to remain part of the constellation surface.
-4. Add a proper root identity document for `CanonRec`.
+4. ~~Add a proper root identity document for `CanonRec`.~~ Done: CanonRec `README.md` (verified 2026-12-08).
 5. Keep portfolio truth in the control-plane repo and do not let naming drift substitute for declared role again.
 
 ## Canon rule
@@ -223,5 +245,6 @@ This document is intended to stabilize portfolio truth, not to replace repo-loca
 - **Platform truth** lives in `aurora-cloudbank-symbolic`.
 - **Runtime truth** lives in `AuroraOS`.
 - **Knowledge truth** lives in the QGIA spoke pair.
+- **Canon truth** lives in `CanonRec`; other repos hold mirrors or staged proposals.
 - Satellites and tooling must be labeled as such.
 - Naming alone is never enough to establish canon.
