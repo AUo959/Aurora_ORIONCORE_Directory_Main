@@ -296,3 +296,32 @@ def test_recorded_intervention_precision_is_the_injected_precision() -> None:
     low_digests = [adapter.world_turn_digest(t) for t in adapter.iter_world_turns(adapter.start_world(low))]
     high_digests = [adapter.world_turn_digest(t) for t in adapter.iter_world_turns(adapter.start_world(high))]
     _expect(low_digests == high_digests, "equal config hashes must reproduce the same world trajectory")
+
+
+def test_episode_key_differs_when_only_intervention_values_differ() -> None:
+    mild, harsh = _shock_config(0.2), _shock_config(0.8)
+    _expect(mild.config_hash() != harsh.config_hash(), "different severities must change the config hash")
+    _expect(mild.episode_key(1) != harsh.episode_key(1), "distinct configs must not share episode keys")
+
+
+def test_duplicate_intervention_turns_are_rejected() -> None:
+    second = adapter.InterventionSpec(
+        intervention_id="asm-001.shock.t05",
+        turn=5,
+        event_type=EventType.ECONOMIC_SHOCK,
+        target_faction="velar_imperium",
+    )
+    with pytest.raises(ValueError, match="duplicate turns"):
+        adapter.WorldRunConfig(
+            world_seed=42,
+            epistemic_seed=2201,
+            intervention_seed=3301,
+            serialization_seed=4401,
+            mask=MASK,
+            interventions=(INTERVENTION, second),
+        )
+
+
+def test_scenario_family_is_the_fixed_canonical_family(episodes: list) -> None:
+    families = {record["scenario"]["scenario_family"] for record in episodes}
+    _expect(families == {"gumas_canonical_v1"}, "scenario_family must stay gumas_canonical_v1 (receipt section 3)")

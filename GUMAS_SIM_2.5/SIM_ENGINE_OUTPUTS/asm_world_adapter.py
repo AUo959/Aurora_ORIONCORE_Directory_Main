@@ -27,6 +27,9 @@ from models import EventType, GUMASState, SimulationEvent
 ADAPTER_VERSION = "asm-002-gumas-world-adapter/0.1.0"
 EPISODE_SCHEMA_ID = "https://aurora.local/schemas/aurora_state_episode_v2.schema.json"
 FLOAT_DP = 6
+# Receipt section 3: one fixed world exists, so the family is constant until distinct families do (G-W1).
+SCENARIO_FAMILY = "gumas_canonical_v1"
+CONFIG_TAG_LEN = 12
 
 # D2 slice for ASM-001. Leader internals and the v3 extension stay out and are
 # named as excluded paths in constraint_refs so a later versioned slice can add them.
@@ -324,9 +327,22 @@ class WorldRunConfig:
             }
         )
 
+    def __post_init__(self) -> None:
+        """Reject configs the stream cannot execute as written (one intervention per turn)."""
+        turns = [spec.turn for spec in self.interventions]
+        duplicates = sorted({turn for turn in turns if turns.count(turn) > 1})
+        if duplicates:
+            raise ValueError(f"at most one intervention per turn; duplicate turns {duplicates}")
+
     def episode_key(self, turn: int) -> str:
-        """Return the episode key shared by the episode and its trace."""
-        return f"{self.scenario_id}.w{self.world_seed}.e{self.epistemic_seed}.{self.mask.mask_id}.t{turn:02d}"
+        """Return the episode key shared by the episode and its trace, unique per resolved config."""
+        # Receipt section 3 key plus a config-hash segment, so runs that differ only in
+        # intervention values never reuse episode, event or trace ids.
+        config_tag = self.config_hash()[len("sha256:"):][:CONFIG_TAG_LEN]
+        return (
+            f"{self.scenario_id}.w{self.world_seed}.e{self.epistemic_seed}."
+            f"{self.mask.mask_id}.c{config_tag}.t{turn:02d}"
+        )
 
 
 @dataclass
@@ -446,7 +462,7 @@ def _scenario_section(stream: WorldStream, turn: WorldTurn) -> Dict[str, Any]:
     return {
         "scenario_id": stream.state.scenario_id,
         "scenario_version": stream.state.version,
-        "scenario_family": stream.state.scenario_id,
+        "scenario_family": SCENARIO_FAMILY,
         "turn_index": turn.turn_index,
         "total_turns": stream.config.total_turns,
     }
