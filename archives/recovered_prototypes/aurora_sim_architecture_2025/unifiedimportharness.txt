@@ -1,0 +1,128 @@
+/**
+ * AURORA Unified Import Harness – v2.4.9-rc → v2.5-ready
+ * Loads ethics, command router, relay capsules, and L3 oversight (SHADOWFAX + Moriarty).
+ * Assumes aurora_bootstrap() has already anchored THREADCORE and verified the lockpoint bundle.
+ *
+ * Node ≥18 recommended. ESM module format.
+ */
+
+import fs from "fs/promises";
+import path from "path";
+import url from "url";
+
+// 1) Resolve project root + helpers
+const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
+const R = (p) => path.resolve(__dirname, p);
+
+const FILES = {
+  ethics: R("./ethics_layer.js"),
+  commandNode: R("./command_node.js"),
+  moriarty: R("./MORIARTY_PROTOCOL_v1.json"),
+  shadowfax: R("./SRB_SHADOWFAX_Stillness_v1.0.json"),
+  gates: {
+    translate: R("./translation_gate_L3_to_L2.json"),
+    reality: R("./reality_gate_L2_to_L1.json"),
+  },
+  relays: [
+    R("./ARCHY_LIVE_RELAY_v1.json.txt"),
+    R("./OPPY_LIVE_RELAY_v1.json"),
+    R("./LIORA_LIVE_RELAY_v1.json"),
+    R("./RIVERTHREAD_808_LIVE_RELAY_v1.json"),
+    R("./STARLING_AU_LIVE_RELAY_v1.json"),
+  ],
+  anchor: R("./halo-anchor.json"),
+  thermax: R("./GUMAS_Memory_Ethics_Doctrine_Thermax.json"),
+};
+
+// 2) Hard assertions (fail fast, don’t boot partially)
+async function mustExist(file) {
+  try { await fs.access(file); }
+  catch { throw new Error(`❌ Missing required file: ${path.basename(file)}`); }
+}
+
+async function verifyPrereqs() {
+  await Promise.all([
+    mustExist(FILES.ethics),
+    mustExist(FILES.commandNode),
+    mustExist(FILES.moriarty),
+    mustExist(FILES.shadowfax),
+    mustExist(FILES.gates.translate),
+    mustExist(FILES.gates.reality),
+    mustExist(FILES.anchor),
+    mustExist(FILES.thermax),
+    ...FILES.relays.map(mustExist),
+  ]);
+  if (!global.THREADCORE?.checkpoint?.id?.includes("AURORA_v2.4.9-rc")) {
+    throw new Error("❌ THREADCORE lockpoint not loaded. Call aurora_bootstrap() first.");
+  }
+}
+
+// 3) Load JSON helpers
+async function readJSON(p) {
+  return JSON.parse(await fs.readFile(p, "utf8"));
+}
+
+// 4) Main init (idempotent)
+export async function aurora_init() {
+  await verifyPrereqs();
+
+  // Load L3 oversight + policy
+  const moriarty = await readJSON(FILES.moriarty);
+  const shadowfax = await readJSON(FILES.shadowfax);
+  const translateGate = await readJSON(FILES.gates.translate);
+  const realityGate = await readJSON(FILES.gates.reality);
+  const anchorCapsule = await readJSON(FILES.anchor);
+  const thermax = await readJSON(FILES.thermax);
+
+  // Dynamic import: ethics + command router
+  const ethics = (await import(url.pathToFileURL(FILES.ethics))).default ?? (await import(url.pathToFileURL(FILES.ethics)));
+  const commandNode = (await import(url.pathToFileURL(FILES.commandNode))).default ?? (await import(url.pathToFileURL(FILES.commandNode)));
+
+  // Register anchor + doctrine into command layer
+  const anchorId = anchorCapsule?.id ?? "HALO_CONTINUITY_GRAFT_005";
+  commandNode.registerAnchor({ id: anchorId, seed: "EOS_SEED_ORION" });
+  commandNode.registerEthics({
+    protocol: "Picard_Delta_3",
+    doctrine: thermax,
+    evaluator: ethics?.evaluate ?? ((op) => ({ allowed: true, reason: "stub" })),
+  });
+
+  // Wire SHADOWFAX + Moriarty (L3 supervision)
+  commandNode.registerSupervisor({
+    name: "SHADOWFAX",
+    bundle: shadowfax,
+    protocol: moriarty,
+    onAnomaly: (evt) => commandNode.quarantine(evt, { lane: "moriarty_review_only" }),
+  });
+
+  // Install firewall gates
+  commandNode.installGate("L3→L2.translate", translateGate);
+  commandNode.installGate("L2→L1.reality", realityGate);
+
+  // Bring up relays (READY → ACTIVE gate handled by your activation playbook)
+  const relayCaps = await Promise.all(FILES.relays.map(readJSON));
+  for (const cap of relayCaps) {
+    commandNode.registerRelay(cap);
+  }
+
+  // Set drift targets from THREADCORE
+  commandNode.setDriftPolicy({
+    targetDelta: 0.0,
+    alertThreshold: 0.2,
+    rollback: "HALO_rollback_on_violation",
+  });
+
+  // Return a status snapshot (for your editor logs)
+  return {
+    anchored: global.THREADCORE?.checkpoint?.id,
+    relays: commandNode.listRelays(),
+    gates: commandNode.listGates(),
+    supervisor: "SHADOWFAX (Moriarty v1, review-only)",
+    ethics: "Picard_Delta_3 (Thermax receipts enabled)",
+  };
+}
+
+/* Optional convenience: one-shot boot
+   import { aurora_bootstrap } from "./aurora_bootstrap.js";
+   (async () => { aurora_bootstrap(); console.log(await aurora_init()); })();
+*/

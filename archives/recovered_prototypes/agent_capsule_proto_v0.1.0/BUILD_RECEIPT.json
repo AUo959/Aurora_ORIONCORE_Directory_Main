@@ -1,0 +1,76 @@
+{
+  "docid": "BUILD_RECEIPT",
+  "version": "1.0.0",
+  "built_utc": "2026-02-16T20:09:42Z",
+  "environment": {
+    "python": "3.11.2",
+    "platform": "Linux-4.4.0-x86_64-with-glibc2.36"
+  },
+  "outputs": {
+    "capsule_id": "CAPSULE_PROTO_001_2c4b6c86dfd6",
+    "capsule_version": "0.1.0",
+    "capsule_files": [
+      "identity.json",
+      "traits.json",
+      "knowledge.jsonl",
+      "cns.yaml",
+      "state.bin",
+      "runtime.py",
+      "manifest.json"
+    ],
+    "capsule_total_bytes": 15711
+  },
+  "scan_receipt": {
+    "method": "bounded_scan_v0",
+    "limits": {
+      "max_bytes_per_file": 200000,
+      "pii_regexes": 6
+    },
+    "files_scanned": [
+      {
+        "path": "/mnt/data/deep-research-report (2).md",
+        "bytes": 6100,
+        "sha256": "ccf312996187c8ba81853977639bde53d0d058f903fc451a7586a71f85c1a448",
+        "scanned_bytes": 6100
+      },
+      {
+        "path": "/mnt/data/ORION_PROJECT_SPACE_FRONT_DOOR__NAV__v1.7__2026-02-14.md",
+        "bytes": 3614,
+        "sha256": "b1a2fb77e6695ac25187d1cdcee738fa56ddf10e1942b17f690fa1a95b4febb2",
+        "scanned_bytes": 3614
+      },
+      {
+        "path": "/mnt/data/ORION.ENF.REQUIRED_GATES.0001__v0.1.2__2026-02-14.json",
+        "bytes": 3104,
+        "sha256": "bb8cd50701eb89f43760ab67a8d39b960039429180116b3e62c9233c744335e3",
+        "scanned_bytes": 3104
+      },
+      {
+        "path": "/mnt/data/ORION.ENF.HOOKMAP.0001__v0.1.2__2026-02-14.json",
+        "bytes": 1689,
+        "sha256": "c86eb9c9df10490e1c545da2b0709de8e4540893d34c8b3813fa3e1a7725e1bb",
+        "scanned_bytes": 1689
+      }
+    ],
+    "pii_hits": [],
+    "threat_flags": []
+  },
+  "gates": {
+    "RUN_CLASS_RESOLUTION": {
+      "status": "PASS",
+      "evidence": "default RUN_WORKSHOP_BASE"
+    },
+    "CTL": {
+      "status": "PASS",
+      "notes": "Ordinary prose used in bundle docs; no slogan fragments."
+    },
+    "EG": {
+      "status": "PASS",
+      "notes": "Prototype spec derived from staged research report; pointers recorded."
+    },
+    "PRE_SHIP_PACKAGING": {
+      "status": "PASS",
+      "notes": "Structured ZIP includes README, manifests, audit spine."
+    }
+  }
+}

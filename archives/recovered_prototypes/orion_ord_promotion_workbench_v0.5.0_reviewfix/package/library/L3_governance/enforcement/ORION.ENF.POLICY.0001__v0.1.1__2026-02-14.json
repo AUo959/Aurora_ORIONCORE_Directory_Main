@@ -1,0 +1,146 @@
+{
+  "anchor_seed": "EOS_SEED_ORION",
+  "docid": "ORION.ENF.POLICY.0001",
+  "doctype": "enforcement_policy",
+  "ethics_protocol": "Picard_Delta_3",
+  "hooks": [
+    {
+      "actions": [
+        {
+          "action": "resolve_run_class_from_staged_inputs",
+          "gate_docid": "ORION.L3.WORKSHOPGATES.0001"
+        },
+        {
+          "action": "emit_phase_header_before_output",
+          "gate_docid": "ORION.L3.WORKSHOPGATES.0001"
+        }
+      ],
+      "fail_mode": "HARD_FAIL",
+      "hook_id": "RUN_CLASS_RESOLUTION",
+      "required": true,
+      "when": "before_any_output_generation"
+    },
+    {
+      "actions": [
+        {
+          "action": "lint_and_rewrite_if_needed",
+          "gate_docid": "ORION.L3.NARRSTYLE.CTL.0001"
+        },
+        {
+          "action": "log_rewrite_fail_escalate_with_hashes",
+          "gate_docid": "ORION.L3.NARRSTYLE.CTL.0001"
+        },
+        {
+          "action": "validate_evidence_discipline_and_rewrite_if_needed",
+          "gate_docid": "ORION.L3.EVIDENCE.GATE.0001"
+        }
+      ],
+      "fail_mode": "HARD_FAIL",
+      "hook_id": "POST_DRAFT_PRE_DISPLAY",
+      "required": true,
+      "when": "after_draft_generation_before_display_save_or_promote"
+    },
+    {
+      "actions": [
+        {
+          "action": "block_ship_if_release_linter_missing",
+          "gate_docid": "ORION.L3.WORKSHOPGATES.0001"
+        },
+        {
+          "action": "require_receipts_run_lock_build_receipt_audit_spine",
+          "gate_docid": "ORION.L3.WORKSHOPGATES.0001"
+        }
+      ],
+      "fail_mode": "HARD_FAIL",
+      "hook_id": "PRE_SHIP_PACKAGING",
+      "required": true,
+      "when": "before_packaging_structured_zip_or_publishing_outputs"
+    }
+  ],
+  "install_paths": [
+    "library/L3_governance/enforcement/ORION.ENF.POLICY.0001*.json",
+    "enforcement/ORION.ENF.POLICY.0001*.json"
+  ],
+  "lastupdated": "2026-02-14",
+  "locks": {
+    "ctl_md_sha256": "1002477943a6ab9bb1172e0672b739be93259ff176280cfb8465ac88e6bf3f83",
+    "ctl_rules_sha256": "4073f4a00a4211c24b664e0a277eaefce98eeeb239a9dd79e7741a11fed6ff08",
+    "evidence_gate_md_sha256": "5b2ee1d97ded2c6da29d228bf4bff27a2607b796862d2dc9ba506140b5b51dc7",
+    "evidence_gate_rules_sha256": "e77fe6851f7f564d6b65354f8454108f204381fa5a008ffb8f19844ab33dde1a",
+    "workshopgates_html_sha256": "b44a30fab9f00d5cd757e8fb23047489361f4e895ae69cd678e7908e016f4d01",
+    "workshopgates_md_sha256": "8b134207db6ae17d406dd4640dadf59a6d1d1fc0fb88d0eb7490167c6454b2ed"
+  },
+  "policy": {
+    "allow_alternative_artifacts": true,
+    "hard_fail_on_hash_mismatch": true,
+    "hard_fail_on_missing_gate": true,
+    "hard_fail_on_missing_hook": true,
+    "notes": "Loader MUST enforce required gates as must-run hooks. If any required gate cannot be resolved and verified, abort shipping/promotion."
+  },
+  "required_gates": [
+    {
+      "artifacts": {
+        "all_of": [
+          {
+            "path_hint": "library/L3_governance/rules/ORION.L3.NARRSTYLE.CTL.0001__v0.2.2__2026-02-14.rules.json",
+            "sha256": "4073f4a00a4211c24b664e0a277eaefce98eeeb239a9dd79e7741a11fed6ff08",
+            "type": "rules_json"
+          },
+          {
+            "path_hint": "library/L3_governance/modules/ORION.L3.NARRSTYLE.CTL.0001__v0.2.2__2026-02-14.md",
+            "sha256": "1002477943a6ab9bb1172e0672b739be93259ff176280cfb8465ac88e6bf3f83",
+            "type": "module_md"
+          }
+        ]
+      },
+      "docid": "ORION.L3.NARRSTYLE.CTL.0001",
+      "mandatory_hook": "POST_DRAFT_PRE_DISPLAY",
+      "must_run": true,
+      "name": "Cadence & Tone Linter (CTL)",
+      "version": "0.2.2"
+    },
+    {
+      "artifacts": {
+        "any_of": [
+          {
+            "path_hint": "library/L3_governance/protocols/ORION.L3.WORKSHOPGATES.0001__v1.0.1__2026-02-13.md",
+            "sha256": "8b134207db6ae17d406dd4640dadf59a6d1d1fc0fb88d0eb7490167c6454b2ed",
+            "type": "protocol_md"
+          },
+          {
+            "path_hint": "ORION_L3_WORKSHOPGATES_0001__v1.0.1__2026-02-13.html",
+            "sha256": "b44a30fab9f00d5cd757e8fb23047489361f4e895ae69cd678e7908e016f4d01",
+            "type": "protocol_html"
+          }
+        ]
+      },
+      "docid": "ORION.L3.WORKSHOPGATES.0001",
+      "mandatory_hook": "RUN_CLASS_RESOLUTION",
+      "must_run": true,
+      "name": "Workshop + Forge Run Gates",
+      "version": "1.0.1"
+    },
+    {
+      "artifacts": {
+        "all_of": [
+          {
+            "path_hint": "library/L3_governance/rules/ORION.L3.EVIDENCE.GATE.0001__v0.1.0__2026-02-14.rules.json",
+            "sha256": "e77fe6851f7f564d6b65354f8454108f204381fa5a008ffb8f19844ab33dde1a",
+            "type": "rules_json"
+          },
+          {
+            "path_hint": "library/L3_governance/modules/ORION.L3.EVIDENCE.GATE.0001__v0.1.0__2026-02-14.md",
+            "sha256": "5b2ee1d97ded2c6da29d228bf4bff27a2607b796862d2dc9ba506140b5b51dc7",
+            "type": "module_md"
+          }
+        ]
+      },
+      "docid": "ORION.L3.EVIDENCE.GATE.0001",
+      "mandatory_hook": "POST_DRAFT_PRE_DISPLAY",
+      "must_run": true,
+      "name": "Evidence Gate (EG)",
+      "version": "0.1.0"
+    }
+  ],
+  "version": "0.1.1"
+}
