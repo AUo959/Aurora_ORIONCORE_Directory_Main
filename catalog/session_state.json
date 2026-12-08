@@ -1211,25 +1211,6 @@
       ]
     },
     {
-      "id": "aurora-llm-asm-002-gumas-adapter",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "claude-code",
-      "kind": "work",
-      "repo": "Aurora_ORIONCORE_Directory_Main",
-      "description": "Aurora LLM program T2, ASM-002: GUMAS world-state adapter beside the engine in GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS (advanced engine). Implements the field map and D2 slice in reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md section 3: slice snapshot, snapshot-diff state_delta (increment/set/add/remove, 6 dp), event mapping (gumas.<type>, asm.event ids), requested-vs-realized seed assertion (gap G-W2: init_scenario(state=...) reseeds from state.seed), RNG-state fingerprint and timestamp-free canonical serialization (G-W3), and an unsupported-surface record for scenario-family parameters (G-W1). No engine behaviour change.",
-      "created_at": "2026-12-07T12:54:47Z",
-      "updated_at": "2026-12-07T12:54:47Z",
-      "review_at": "2026-12-21T00:00:00Z",
-      "next_action": "Write the adapter module and tests on a branch; validate one 20-turn seed-42 episode stream against catalog/schemas/aurora_state_episode_v2.schema.json and assert byte-stable replay.",
-      "definition_of_done": "Adapter plus tests merged; emitted records validate against the v1 episode schema and root fixtures; replay classified byte_stable; unsupported-surface record committed.",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md",
-        "docs/AURORA_STATE_MODEL_IMPLEMENTATION_PLAN_v0_1.md"
-      ]
-    },
-    {
       "id": "aurora-llm-asm-003-qsfe-export",
       "status": "ready",
       "priority": "medium",
@@ -1571,9 +1552,20 @@
         "reports/analysis/peer_reviews/pr-20261130-asm-root-contract-review.json",
         "catalog/backlog_archive/cloudbank-1468.md"
       ]
+    },
+    {
+      "id": "aurora-llm-asm-002-gumas-adapter",
+      "status": "completed",
+      "completed_at": "2026-12-08T03:46:59Z",
+      "platform": "claude-code",
+      "detail": "ASM-002 adapter landed: GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_world_adapter.py + tests/test_asm_world_adapter.py. 20-turn seed-42 stream validates against the v2 episode schema (aurora_state_episode_v2; the DoD's 'v1' predates contract v0.2), replay byte_stable, seed assertion (G-W2) and RNG fingerprint (G-W3) in place, gap record reports/analysis/aurora_llm/ASM_002_UNSUPPORTED_SURFACES__2026-12-08.json (G-W1). No engine behaviour change. Next adoption step: map_qsfe_epistemic_adapter (ASM-003 follow-up), then wire real QSFE traces into EpistemicPart.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md",
+        "docs/AURORA_STATE_MODEL_IMPLEMENTATION_PLAN_v0_1.md"
+      ]
     }
   ],
-  "last_updated": "2026-12-08T03:34:03Z",
+  "last_updated": "2026-12-08T03:46:59Z",
   "last_platform": "claude-code",
   "last_session_summary": "Weekly Aurora LLM steward run 2026-12-07: status tool exit 0; charter step 3 ASM adapter discovery completed (receipt reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md); D1-D3 recorded; adapter items aurora-llm-asm-002-gumas-adapter and aurora-llm-asm-003-qsfe-export queued.",
   "tool_versions": {
