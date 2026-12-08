@@ -1,10 +1,11 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "record_type": "aurora_state_episode",
   "episode_id": "asm.episode.fixture-001.turn-07",
   "authority": "synthetic_fixture",
   "classification": "synthetic_test_fixture",
   "created_at": "2026-08-01T00:00:00Z",
+  "content_hash": "sha256:6cf84dae2f24da59f696c81a0e4cc6f8bed7ec01b8bfa92c3e039f82b1351d61",
   "provenance": {
     "source_revisions": {
       "Aurora_ORIONCORE_Directory_Main": "046fc1d3b9b0ebf00add28061b961b22ec028e49",
@@ -113,8 +114,12 @@
       "station.power.rerouted"
     ],
     "belief_delta_summary": {
-      "readiness_success_mean": 0.08,
-      "readiness_success_variance": -0.01
+      "all.belief_mean_delta": 0.085,
+      "all.belief_variance_delta": -0.0102,
+      "engineering.belief_mean_delta": 0.08,
+      "engineering.belief_variance_delta": -0.01,
+      "operations.belief_mean_delta": 0.09,
+      "operations.belief_variance_delta": -0.01
     },
     "probability_targets": [
       {
@@ -125,7 +130,7 @@
   },
   "validation": {
     "schema_valid": true,
-    "deterministic_replay": "byte_stable",
+    "replay_classification": "byte_stable",
     "seed_consistency": "matched",
     "seed_validation_detail": "Requested and realized fixture seeds are identical after teacher initialization.",
     "constraint_violations": [],

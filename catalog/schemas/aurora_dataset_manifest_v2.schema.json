@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://aurora.local/schemas/aurora_dataset_manifest_v1.schema.json",
-  "title": "Aurora State Model Dataset Manifest v1",
+  "$id": "https://aurora.local/schemas/aurora_dataset_manifest_v2.schema.json",
+  "title": "Aurora State Model Dataset Manifest v2",
   "description": "Immutable lineage, split, quality, and governance record for a set of ASM episodes.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
-    "schema_version": {"const": 1},
+    "schema_version": {"const": 2},
     "record_type": {"const": "aurora_dataset_manifest"},
     "dataset_id": {
       "type": "string",
@@ -39,11 +39,11 @@
           "repo": {"type": "string", "minLength": 1},
           "inspected_revision": {
             "type": "string",
-            "pattern": "^[a-f0-9]{7,40}$"
+            "pattern": "^[a-f0-9]{40}$"
           },
           "github_head_revision": {
             "type": "string",
-            "pattern": "^[a-f0-9]{7,40}$"
+            "pattern": "^[a-f0-9]{40}$"
           },
           "relation": {
             "enum": ["aligned", "inspected_behind", "github_unverified"]
@@ -174,6 +174,14 @@
           ]
         },
         "public_release_eligible": {"const": false},
+        "training_mode": {
+          "description": "ASM-INV-010: training reads only this frozen manifest, offline; no online, recursive, or self-modifying training.",
+          "const": "offline_frozen_manifest"
+        },
+        "telemetry_role": {
+          "description": "ASM-INV-009/012: telemetry is its own data class, used for observation and evaluation only, never as a reward for the run it measures.",
+          "const": "observation_only"
+        },
         "licenses_resolved": {"type": "boolean"},
         "review_refs": {
           "type": "array",
@@ -183,6 +191,8 @@
       "required": [
         "classification",
         "public_release_eligible",
+        "training_mode",
+        "telemetry_role",
         "licenses_resolved",
         "review_refs"
       ]
@@ -216,6 +226,30 @@
       "then": {
         "properties": {
           "scenario_families": {"minItems": 2}
+        }
+      }
+    },
+    {
+      "description": "G2 (dataset_integrity) includes no split leakage, so it cannot pass unless the leakage check passed (review finding f1).",
+      "if": {
+        "properties": {
+          "quality_gates": {
+            "contains": {
+              "properties": {
+                "id": {"const": "G2"},
+                "status": {"const": "passed"}
+              },
+              "required": ["id", "status"]
+            }
+          }
+        },
+        "required": ["quality_gates"]
+      },
+      "then": {
+        "properties": {
+          "split_policy": {
+            "properties": {"leakage_check": {"const": "passed"}}
+          }
         }
       }
     }

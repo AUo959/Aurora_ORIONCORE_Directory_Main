@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "record_type": "aurora_dataset_manifest",
   "dataset_id": "asm.dataset.synthetic-fixture-001",
   "version": "0.1.0",
@@ -7,8 +7,8 @@
   "authority": "synthetic_fixture",
   "created_at": "2026-08-01T00:00:00Z",
   "schemas": {
-    "episode": "catalog/schemas/aurora_state_episode_v1.schema.json",
-    "epistemic_trace": "catalog/schemas/aurora_epistemic_trace_v1.schema.json"
+    "episode": "catalog/schemas/aurora_state_episode_v2.schema.json",
+    "epistemic_trace": "catalog/schemas/aurora_epistemic_trace_v2.schema.json"
   },
   "source_repositories": [
     {
@@ -61,13 +61,13 @@
   },
   "artifacts": [
     {
-      "path": "tests/fixtures/aurora_state_model/episode_v1.json",
+      "path": "tests/fixtures/aurora_state_model/episode_v2.json",
       "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
       "media_type": "application/json",
       "record_count": 1
     },
     {
-      "path": "tests/fixtures/aurora_state_model/epistemic_trace_v1.json",
+      "path": "tests/fixtures/aurora_state_model/epistemic_trace_v2.json",
       "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
       "media_type": "application/json",
       "record_count": 1
@@ -100,6 +100,8 @@
   "governance": {
     "classification": "synthetic_test_fixture",
     "public_release_eligible": false,
+    "training_mode": "offline_frozen_manifest",
+    "telemetry_role": "observation_only",
     "licenses_resolved": false,
     "review_refs": [
       "catalog/contracts/aurora_state_model_contract_v0_1.json"

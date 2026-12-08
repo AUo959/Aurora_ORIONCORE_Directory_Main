@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://aurora.local/schemas/aurora_state_episode_v1.schema.json",
-  "title": "Aurora State Model Episode v1",
+  "$id": "https://aurora.local/schemas/aurora_state_episode_v2.schema.json",
+  "title": "Aurora State Model Episode v2",
   "description": "Governed simulation-authority transition record for ASM training and evaluation.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
-    "schema_version": {"const": 1},
+    "schema_version": {"const": 2},
     "record_type": {"const": "aurora_state_episode"},
     "episode_id": {
       "type": "string",
@@ -23,6 +23,11 @@
       ]
     },
     "created_at": {"type": "string", "format": "date-time"},
+    "content_hash": {
+      "description": "sha256 of the canonical JSON of this record with created_at and content_hash removed (keys sorted, separators ',' and ':', UTF-8). Carried by the asm.episode.generated event.",
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
     "provenance": {
       "type": "object",
       "additionalProperties": false,
@@ -32,7 +37,7 @@
           "minProperties": 1,
           "additionalProperties": {
             "type": "string",
-            "pattern": "^[a-f0-9]{7,40}$"
+            "pattern": "^[a-f0-9]{40}$"
           }
         },
         "generator_versions": {
@@ -204,7 +209,7 @@
       "additionalProperties": false,
       "properties": {
         "schema_valid": {"type": "boolean"},
-        "deterministic_replay": {
+        "replay_classification": {
           "enum": [
             "byte_stable",
             "structurally_stable",
@@ -228,7 +233,7 @@
       },
       "required": [
         "schema_valid",
-        "deterministic_replay",
+        "replay_classification",
         "seed_consistency",
         "seed_validation_detail",
         "constraint_violations",
@@ -280,6 +285,7 @@
     "authority",
     "classification",
     "created_at",
+    "content_hash",
     "provenance",
     "scenario",
     "input",
