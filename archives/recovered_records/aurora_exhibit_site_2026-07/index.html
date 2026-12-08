@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23070b14%27/%3E%3Cpath d=%27M6 26 L16 6 L26 26%27 fill=%27none%27 stroke=%27%234fd8eb%27 stroke-width=%273%27/%3E%3Ccircle cx=%2716%27 cy=%2721%27 r=%273%27 fill=%27%23ffb54d%27/%3E%3C/svg%3E">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurora / ORIONCORE — Demonstration Complex</title>
+<meta name="description" content="Two interactive exhibits from a project that builds systems engineered so they cannot overclaim: a universe that defends itself, and a forecast that confesses.">
+<meta property="og:title" content="Aurora / ORIONCORE — Demonstration Complex">
+<meta property="og:description" content="Try to corrupt a fictional universe. Ask a forecaster to confess. Two exhibits, every claim verifiable.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #070b14; --panel: #0d1524; --line: #1e3a52; --line-hi: #2c5878;
+    --cyan: #4fd8eb; --cyan-dim: #2b8fa3; --amber: #ffb54d; --green: #6ee7a0;
+    --text: #cdd6e6; --text-hi: #eef3fb; --text-lo: #5b6b85;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.7;
+    min-height: 100vh; display: flex; flex-direction: column; }
+  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 999;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.013) 0 1px, transparent 1px 3px); }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 22px 60px; flex: 1; display: flex; flex-direction: column; }
+  .hud { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--cyan);
+    padding: 16px 0 12px; border-bottom: 1px solid var(--line); }
+  .hud .sub { color: var(--text-lo); }
+  .hud .blink::after { content: "▮"; animation: blink 1.1s steps(1) infinite; margin-left: 4px; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero { text-align: center; padding: 84px 10px 50px; }
+  .hero .jp { font-family: var(--mono); font-size: 12px; letter-spacing: 8px; color: var(--text-lo); margin-bottom: 14px; }
+  .hero h1 { font-size: clamp(30px, 5.4vw, 54px); color: var(--text-hi); font-weight: 700; line-height: 1.1;
+    letter-spacing: 1px; text-shadow: 0 0 24px rgba(79,216,235,0.35); }
+  .hero .thesis { margin: 24px auto 0; font-size: 17px; color: var(--text); max-width: 600px; }
+  .hero .thesis b { color: var(--amber); }
+  .stripe { height: 7px; background: repeating-linear-gradient(45deg, var(--amber) 0 11px, transparent 11px 22px); opacity: .45; }
+  .wings { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin: 46px 0; }
+  .wing { display: block; text-decoration: none; background: var(--panel); border: 1px solid var(--line);
+    padding: 30px 30px 26px; position: relative; transition: all .2s;
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); }
+  .wing:hover { border-color: var(--cyan); box-shadow: 0 0 26px rgba(79,216,235,0.18); transform: translateY(-2px); }
+  .wing .num { font-family: var(--mono); font-size: 11px; letter-spacing: 4px; color: var(--amber); }
+  .wing h2 { font-size: 23px; color: var(--text-hi); margin: 12px 0 4px; font-weight: 700; letter-spacing: .5px; }
+  .wing .jp2 { font-family: var(--mono); font-size: 11px; letter-spacing: 4px; color: var(--cyan-dim); margin-bottom: 14px; }
+  .wing p { font-size: 14px; color: var(--text); }
+  .wing .cta { display: inline-block; margin-top: 16px; font-family: var(--mono); font-size: 11px;
+    letter-spacing: 2px; color: var(--cyan); border: 1px solid var(--line-hi); padding: 8px 16px; }
+  .wing:hover .cta { box-shadow: 0 0 12px rgba(79,216,235,0.3); }
+  .footer-note { text-align: center; font-family: var(--mono); font-size: 11px; letter-spacing: 1px;
+    color: var(--text-lo); padding: 22px 0; border-top: 1px solid var(--line); }
+  .footer-note a { color: var(--cyan-dim); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud">
+    <span>AURORA // ORIONCORE <span class="sub">— DEMONSTRATION COMPLEX</span></span>
+    <span class="sub">SYS://ENTRY <span class="blink"></span></span>
+  </div>
+  <div class="hero">
+    <div class="jp">誇張できないシステム</div>
+    <h1>SYSTEMS ENGINEERED SO THEY<br>CANNOT OVERCLAIM</h1>
+    <p class="thesis">A worldbuilding project run with the evidentiary discipline of a courtroom. Two interactive exhibits — <b>every displayed fact traceable to a published source, every fingerprint recomputable in your browser.</b></p>
+  </div>
+  <div class="stripe"></div>
+  <div class="wings">
+    <a class="wing" href="canon.html">
+      <div class="num">EXHIBIT 01</div>
+      <h2>THE UNIVERSE THAT DEFENDS ITSELF</h2>
+      <div class="jp2">自己防衛型世界 · CANON DEFENSE WING</div>
+      <p>You've been hired to corrupt a fictional universe of 41 characters. Four attacks are on the table. All of them fail against real, documented governance mechanisms — and then you learn none of the defenses were invented for the game.</p>
+      <span class="cta">ENTER AS SABOTEUR →</span>
+    </a>
+    <a class="wing" href="forecast.html">
+      <div class="num">EXHIBIT 02</div>
+      <h2>THE FORECAST THAT CONFESSES</h2>
+      <div class="jp2">告白する予報機関 · QGIA FORECAST WING</div>
+      <p>A forecasting operation with real probabilistic scenarios on its board — and machinery that refuses to state an accuracy it hasn't earned. Set your own probabilities, get Brier-scored, and watch the production engine pass its test suite live.</p>
+      <span class="cta">ENTER AS ANALYST →</span>
+    </a>
+  </div>
+  <div class="footer-note">AN INDEPENDENT, OWNER-GOVERNED PROJECT · ASSEMBLED 2026-07-08 FROM PROJECT RECORDS · ALL SOURCES PUBLISHED IN FULL WITH GIT BLOB FINGERPRINTS</div>
+</div>
+</body>
+</html>

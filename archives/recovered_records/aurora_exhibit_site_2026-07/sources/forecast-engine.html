@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23070b14%27/%3E%3Cpath d=%27M6 26 L16 6 L26 26%27 fill=%27none%27 stroke=%27%234fd8eb%27 stroke-width=%273%27/%3E%3Ccircle cx=%2716%27 cy=%2721%27 r=%273%27 fill=%27%23ffb54d%27/%3E%3C/svg%3E">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Symbolic Forecast Engine + full test suite — Aurora Exhibit Source</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background:#070b14; color:#cdd6e6; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; line-height:1.6; }
+body::after { content:""; position:fixed; inset:0; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0 1px, transparent 1px 3px); }
+.wrap { max-width: 900px; margin: 0 auto; padding: 32px 20px 80px; }
+.hud { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:11px; letter-spacing:2px; color:#4fd8eb; border-bottom:1px solid #1e3a52; padding-bottom:10px; margin-bottom:28px; }
+.hud .r { color:#5b6b85; }
+h1 { font-size:20px; color:#eef3fb; font-weight:600; letter-spacing:1px; margin-bottom:6px; text-shadow:0 0 12px rgba(79,216,235,0.35); }
+.meta { font-size:12px; color:#8fa0b8; margin-bottom:4px; word-break:break-all; }
+.meta b { color:#ffb54d; font-weight:600; }
+.stripe { height:6px; background:repeating-linear-gradient(45deg,#ffb54d 0 10px,transparent 10px 20px); opacity:.5; margin:18px 0; }
+pre { white-space:pre-wrap; word-break:break-word; font-size:12.5px; background:#0d1524; border:1px solid #1e3a52; padding:22px; color:#cdd6e6; clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px)); }
+a { color:#4fd8eb; text-decoration:none; }
+a:hover { text-shadow:0 0 8px rgba(79,216,235,0.6); }
+.back { display:inline-block; margin-bottom:22px; font-size:12px; letter-spacing:2px; border:1px solid #1e3a52; padding:8px 16px; }
+.note { font-size:11.5px; color:#5b6b85; margin-top:14px; }
+</style></head><body><div class="wrap">
+<div class="hud"><span>AURORA // ORIONCORE — SOURCE DOCUMENT</span><span class="r">EXHIBIT 01 // EVIDENCE ARCHIVE</span></div>
+<a class="back" href="../index.html">&larr; RETURN TO DEMONSTRATION COMPLEX</a>
+<h1>Symbolic Forecast Engine + full test suite</h1>
+<div class="meta">PATH &nbsp;<b>aurora-cloudbank-symbolic/core/symbolic-forecast-engine.js (+ tests)</b></div>
+<div class="meta">GIT BLOB SHA-1 &nbsp;<b>754967a822663cb8ef64f35820e7b5b3bff22a6b</b></div>
+<div class="meta">RETRIEVED &nbsp;<b>2026-07-08</b> — published verbatim, in full, unedited</div>
+<div class="stripe"></div>
+<pre>// Symbolic Forecast Engine
+// Projects system state into future symbolic configurations
+
+export class SymbolicForecastEngine {
+  constructor(anchorFn, deltaFn) {
+    this.anchorFn = anchorFn;
+    this.deltaFn = deltaFn;
+    this.history = [];
+  }
+
+  forecast(currentState, horizon = 3) {
+    const forecastStates = [];
+    let state = { ...currentState };
+
+    for (let i = 0; i &lt; horizon; i++) {
+      const delta = this.deltaFn(state);
+      state = this.applyDelta(state, delta);
+      forecastStates.push({
+        step: i + 1,
+        state: { ...state },
+        anchor: this.anchorFn(state),
+      });
+    }
+
+    return forecastStates;
+  }
+
+  applyDelta(state, delta) {
+    return Object.keys(delta).reduce((newState, key) =&gt; {
+      newState[key] = delta[key];
+      return newState;
+    }, { ...state });
+  }
+
+  record(state) {
+    this.history.push({ time: Date.now(), state });
+  }
+
+  lastForecast() {
+    return this.history[this.history.length - 1];
+  }
+}
+
+// Usage:
+// const engine = new SymbolicForecastEngine(getAnchor, evolveDelta);
+// const futures = engine.forecast(currentState, 5);
+
+/* ======== tests/core/test_symbolic_forecast_engine.js ======== */
+
+// Test Suite: Symbolic Forecast Engine
+// Validates predictive symbolic state modeling and quantum-symbolic bridge integration
+
+import assert from &#x27;node:assert/strict&#x27;;
+import { beforeEach, describe, it } from &#x27;node:test&#x27;;
+import { SymbolicForecastEngine } from &#x27;../../core/symbolic-forecast-engine.js&#x27;;
+
+describe(&#x27;SymbolicForecastEngine - Predictive State Modeling&#x27;, () =&gt; {
+  let engine;
+  let anchorFn;
+  let deltaFn;
+
+  beforeEach(() =&gt; {
+    anchorFn = (state) =&gt; `ANCHOR_${state.entropy || 0}`;
+    deltaFn = (state) =&gt; ({
+      entropy: (state.entropy || 0) + 0.1,
+      step: (state.step || 0) + 1,
+    });
+    engine = new SymbolicForecastEngine(anchorFn, deltaFn);
+  });
+
+  it(&#x27;should initialize with anchor and delta functions&#x27;, () =&gt; {
+    assert.equal(typeof engine.anchorFn, &#x27;function&#x27;);
+    assert.equal(typeof engine.deltaFn, &#x27;function&#x27;);
+    assert.deepEqual(engine.history, []);
+  });
+
+  it(&#x27;should forecast future states with default horizon&#x27;, () =&gt; {
+    const currentState = { entropy: 0.5, step: 0 };
+    const forecast = engine.forecast(currentState);
+    assert.equal(forecast.length, 3); // default horizon
+    assert.equal(forecast[0].step, 1);
+    assert.equal(forecast[1].step, 2);
+    assert.equal(forecast[2].step, 3);
+  });
+
+  it(&#x27;should forecast with custom horizon&#x27;, () =&gt; {
+    const currentState = { entropy: 0.2 };
+    const forecast = engine.forecast(currentState, 5);
+    assert.equal(forecast.length, 5);
+  });
+
+  it(&#x27;should apply delta function to evolve state&#x27;, () =&gt; {
+    const currentState = { entropy: 0.1, step: 0 };
+    const forecast = engine.forecast(currentState, 3);
+    // Each step should increase entropy by 0.1
+    assert.ok(Math.abs(forecast[0].state.entropy - 0.2) &lt; 0.01);
+    assert.ok(Math.abs(forecast[1].state.entropy - 0.3) &lt; 0.01);
+    assert.ok(Math.abs(forecast[2].state.entropy - 0.4) &lt; 0.01);
+  });
+
+  it(&#x27;should generate anchor for each forecast step&#x27;, () =&gt; {
+    const currentState = { entropy: 0.5 };
+    const forecast = engine.forecast(currentState, 2);
+    assert.equal(forecast[0].anchor, &#x27;ANCHOR_0.6&#x27;);
+    assert.ok(forecast[1].anchor.startsWith(&#x27;ANCHOR_0.7&#x27;)); // Float precision tolerance
+  });
+
+  it(&#x27;should not mutate original state&#x27;, () =&gt; {
+    const originalState = { entropy: 1.0, immutable: true };
+    const originalEntropy = originalState.entropy;
+    engine.forecast(originalState, 3);
+    assert.equal(originalState.entropy, originalEntropy);
+    assert.ok(originalState.immutable);
+  });
+
+  it(&#x27;should apply delta correctly with applyDelta method&#x27;, () =&gt; {
+    const state = { a: 1, b: 2 };
+    const delta = { b: 20, c: 3 };
+    const newState = engine.applyDelta(state, delta);
+    assert.equal(newState.a, 1); // unchanged
+    assert.equal(newState.b, 20); // updated
+    assert.equal(newState.c, 3); // added
+  });
+
+  it(&#x27;should preserve existing keys not in delta&#x27;, () =&gt; {
+    const state = { x: 10, y: 20, z: 30 };
+    const delta = { y: 200 };
+    const newState = engine.applyDelta(state, delta);
+    assert.equal(newState.x, 10);
+    assert.equal(newState.y, 200);
+    assert.equal(newState.z, 30);
+  });
+
+  it(&#x27;should record state in history&#x27;, () =&gt; {
+    const state = { test: &#x27;data&#x27; };
+    engine.record(state);
+    assert.equal(engine.history.length, 1);
+    assert.equal(engine.history[0].state, state);
+    assert.ok(engine.history[0].time &gt; 0);
+  });
+
+  it(&#x27;should maintain history of multiple recordings&#x27;, () =&gt; {
+    engine.record({ step: 1 });
+    engine.record({ step: 2 });
+    engine.record({ step: 3 });
+    assert.equal(engine.history.length, 3);
+  });
+
+  it(&#x27;should return last forecast from history&#x27;, () =&gt; {
+    engine.record({ test: &#x27;first&#x27; });
+    engine.record({ test: &#x27;last&#x27; });
+    const last = engine.lastForecast();
+    assert.equal(last.state.test, &#x27;last&#x27;);
+  });
+
+  it(&#x27;should return undefined when history is empty&#x27;, () =&gt; {
+    const last = engine.lastForecast();
+    assert.equal(last, undefined);
+  });
+
+  it(&#x27;should handle complex delta functions&#x27;, () =&gt; {
+    const complexDelta = (state) =&gt; ({
+      entropy: state.entropy * 1.1,
+      confidence: (state.confidence || 1.0) * 0.9,
+      iteration: (state.iteration || 0) + 1,
+    });
+    const complexEngine = new SymbolicForecastEngine(anchorFn, complexDelta);
+    const forecast = complexEngine.forecast({ entropy: 1.0 }, 2);
+    assert.ok(forecast[0].state.entropy &gt; 1.0);
+    assert.ok(forecast[0].state.confidence &lt; 1.0);
+  });
+
+  it(&#x27;should handle complex anchor functions&#x27;, () =&gt; {
+    const complexAnchor = (state) =&gt; {
+      const hash = Math.floor(state.entropy * 1000);
+      return `SYMBOLIC_ANCHOR_${hash}_T6`;
+    };
+    const complexEngine = new SymbolicForecastEngine(complexAnchor, deltaFn);
+    const forecast = complexEngine.forecast({ entropy: 0.123 }, 1);
+    assert.ok(forecast[0].anchor.includes(&#x27;SYMBOLIC_ANCHOR&#x27;));
+    assert.ok(forecast[0].anchor.includes(&#x27;_T6&#x27;));
+  });
+
+  it(&#x27;should project quantum-symbolic state evolution&#x27;, () =&gt; {
+    // Simulate quantum-symbolic bridge integration
+    const quantumAnchor = (state) =&gt; {
+      const phase = state.quantumPhase || 0;
+      return `QUANTUM_ANCHOR_PHASE_${Math.floor(phase * 100)}`;
+    };
+    const quantumDelta = (state) =&gt; ({
+      quantumPhase: (state.quantumPhase || 0) + 0.157, // quantum phase shift
+      symbolicDrift: (state.symbolicDrift || 0) + 0.02,
+      entanglement: (state.entanglement || 0.5) * 0.95,
+    });
+    const quantumEngine = new SymbolicForecastEngine(quantumAnchor, quantumDelta);
+    const forecast = quantumEngine.forecast({ quantumPhase: 0.0 }, 3);
+    
+    assert.equal(forecast.length, 3);
+    assert.ok(forecast[0].state.quantumPhase &gt; 0);
+    assert.ok(forecast[0].anchor.includes(&#x27;QUANTUM_ANCHOR&#x27;));
+  });
+
+  it(&#x27;should support multi-horizon symbolic prediction&#x27;, () =&gt; {
+    const initialState = { entropy: 0.1, drift: 0.0 };
+    const shortHorizon = engine.forecast(initialState, 2);
+    const longHorizon = engine.forecast(initialState, 10);
+    
+    assert.equal(shortHorizon.length, 2);
+    assert.equal(longHorizon.length, 10);
+    // Long horizon should have higher entropy
+    assert.ok(longHorizon[9].state.entropy &gt; shortHorizon[1].state.entropy);
+  });
+
+  it(&#x27;should integrate with NEXUS enhancement modules&#x27;, () =&gt; {
+    // Simulate NEXUS integration pattern
+    const nexusAnchor = (state) =&gt; `NEXUS_T6_ENTROPY_${state.entropy.toFixed(2)}`;
+    const nexusDelta = (state) =&gt; ({
+      entropy: state.entropy + 0.05,
+      module: state.module || &#x27;HARMION&#x27;,
+      layer: &#x27;ENHANCEMENT&#x27;,
+    });
+    const nexusEngine = new SymbolicForecastEngine(nexusAnchor, nexusDelta);
+    const forecast = nexusEngine.forecast({ entropy: 0.15 }, 4);
+    
+    assert.equal(forecast.length, 4);
+    assert.ok(forecast[0].anchor.includes(&#x27;NEXUS_T6&#x27;));
+    assert.equal(forecast[0].state.module, &#x27;HARMION&#x27;);
+  });
+});
+</pre>
+<p class="note">This document is reproduced byte-for-byte from the project working tree. You can independently
+verify the fingerprint: Git computes SHA-1 over the string "blob &lt;bytelength&gt;\\0" followed by the file bytes.</p>
+</div></body></html>

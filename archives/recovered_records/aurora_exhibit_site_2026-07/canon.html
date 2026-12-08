@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23070b14%27/%3E%3Cpath d=%27M6 26 L16 6 L26 26%27 fill=%27none%27 stroke=%27%234fd8eb%27 stroke-width=%273%27/%3E%3Ccircle cx=%2716%27 cy=%2721%27 r=%273%27 fill=%27%23ffb54d%27/%3E%3C/svg%3E">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Universe That Defends Itself — Aurora / ORIONCORE</title>
+<meta name="description" content="An interactive exhibit: try to corrupt a fictional universe protected by real information-governance mechanisms. Every claim sourced, every fingerprint verifiable in your browser.">
+<meta property="og:title" content="The Universe That Defends Itself">
+<meta property="og:description" content="You've been hired to corrupt a fictional universe. You will fail. An interactive exhibit from the Aurora / ORIONCORE project.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #070b14;
+    --panel: #0d1524;
+    --panel2: #101a2c;
+    --line: #1e3a52;
+    --line-hi: #2c5878;
+    --cyan: #4fd8eb;
+    --cyan-dim: #2b8fa3;
+    --amber: #ffb54d;
+    --red: #ff5a68;
+    --green: #6ee7a0;
+    --text: #cdd6e6;
+    --text-hi: #eef3fb;
+    --text-lo: #5b6b85;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.7; }
+  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 999;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.013) 0 1px, transparent 1px 3px); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 22px 90px; }
+  ::selection { background: rgba(79,216,235,0.3); }
+
+  /* clipped corner panel */
+  .clip { clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+
+  /* HUD header */
+  .hud { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--cyan);
+    padding: 16px 0 12px; border-bottom: 1px solid var(--line); }
+  .hud .sub { color: var(--text-lo); }
+  .hud .blink::after { content: "▮"; animation: blink 1.1s steps(1) infinite; margin-left: 4px; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Hero */
+  .hero { text-align: center; padding: 72px 10px 52px; position: relative; }
+  .hero .jp { font-family: var(--mono); font-size: 12px; letter-spacing: 8px; color: var(--text-lo); margin-bottom: 14px; }
+  .hero .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 4px; color: var(--amber); margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(30px, 5.4vw, 52px); color: var(--text-hi); font-weight: 700; line-height: 1.12;
+    letter-spacing: 1px; text-shadow: 0 0 24px rgba(79,216,235,0.35), 0 0 4px rgba(79,216,235,0.4); }
+  .hero .sub { margin: 22px auto 0; font-size: 16px; color: var(--text); max-width: 560px; }
+  .hero .corner { position: absolute; width: 26px; height: 26px; border: 2px solid var(--line-hi); }
+  .hero .tl { top: 18px; left: 0; border-right: none; border-bottom: none; }
+  .hero .tr { top: 18px; right: 0; border-left: none; border-bottom: none; }
+  .hero .bl { bottom: 8px; left: 0; border-right: none; border-top: none; }
+  .hero .br { bottom: 8px; right: 0; border-left: none; border-top: none; }
+
+  .stripe { height: 7px; background: repeating-linear-gradient(45deg, var(--amber) 0 11px, transparent 11px 22px); opacity: .45; margin: 8px 0; }
+
+  .act-label { font-family: var(--mono); font-size: 11px; letter-spacing: 5px; color: var(--amber); margin: 74px 0 6px; text-align: center; }
+  .act-label::before, .act-label::after { content: "—"; color: var(--line-hi); margin: 0 12px; }
+  h2 { font-size: 26px; color: var(--text-hi); font-weight: 700; text-align: center; margin-bottom: 26px; letter-spacing: 1px;
+    text-shadow: 0 0 14px rgba(79,216,235,0.25); }
+  p.lead { font-size: 16px; margin-bottom: 16px; }
+  p.note { font-size: 13.5px; color: var(--text-lo); }
+  a { color: var(--cyan); }
+
+  /* Dossier */
+  .dossier { background: var(--panel); border: 1px solid var(--line); padding: 26px 30px; margin: 28px 0; position: relative; }
+  .dossier::before { content: "PERSONNEL FILE 人事記録"; position: absolute; top: -9px; left: 22px; background: var(--bg);
+    padding: 0 10px; font-family: var(--mono); font-size: 10px; letter-spacing: 3px; color: var(--cyan-dim); }
+  .dossier .eid { font-family: var(--mono); font-size: 11px; color: var(--amber); letter-spacing: 2px; }
+  .dossier h3 { font-size: 24px; color: var(--text-hi); font-weight: 700; margin: 8px 0 2px; }
+  .dossier .role { font-family: var(--mono); font-size: 12.5px; color: var(--cyan); margin-bottom: 16px; letter-spacing: 1px; }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 20px;
+    margin: 16px 0; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .fields .k { font-family: var(--mono); color: var(--text-lo); font-size: 10px; letter-spacing: 2px; }
+  .fields .v { color: var(--text-hi); font-weight: 600; font-size: 14px; margin-top: 3px; }
+  .dossier blockquote { font-style: italic; color: var(--text); padding: 12px 16px; margin: 14px 0;
+    border-left: 3px solid var(--amber); background: rgba(255,181,77,0.05); }
+
+  /* Console */
+  .console { background: var(--panel2); border: 1px solid var(--line-hi); padding: 28px; margin: 30px 0;
+    box-shadow: 0 0 30px rgba(79,216,235,0.07), inset 0 0 60px rgba(7,11,20,0.6); }
+  .console .console-head { font-family: var(--mono); font-size: 11px; color: var(--red); letter-spacing: 2px; margin-bottom: 8px; }
+  .console h3 { color: var(--text-hi); font-size: 20px; margin-bottom: 12px; letter-spacing: 1px; }
+  .console > p { font-size: 14.5px; color: var(--text); margin-bottom: 18px; }
+  .attempts { display: grid; gap: 10px; }
+  .attempt { text-align: left; background: rgba(79,216,235,0.04); border: 1px solid var(--line);
+    color: var(--text-hi); font-family: var(--mono); font-size: 13.5px; padding: 14px 16px; cursor: pointer;
+    transition: all .15s; width: 100%; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); }
+  .attempt:hover:not(:disabled) { border-color: var(--cyan); background: rgba(79,216,235,0.1); box-shadow: 0 0 14px rgba(79,216,235,0.2); }
+  .attempt:disabled { opacity: .38; cursor: default; text-decoration: line-through; }
+  .attempt .num { color: var(--amber); margin-right: 10px; }
+
+  .denial { display: none; margin-top: 16px; background: rgba(255,90,104,0.05); border: 1px solid rgba(255,90,104,0.4);
+    border-left: 4px solid var(--red); padding: 20px 22px; animation: slideIn .3s ease; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .denial .stamp { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--red); font-weight: 700; }
+  .denial h4 { font-size: 16.5px; color: var(--text-hi); margin: 10px 0 8px; font-weight: 700; }
+  .denial p { color: var(--text); font-size: 14px; margin-bottom: 10px; }
+  .denial .cite { font-family: var(--mono); font-size: 11px; color: var(--amber); background: rgba(255,181,77,0.07);
+    border: 1px dashed rgba(255,181,77,0.3); padding: 9px 12px; display: block; margin-top: 10px; word-break: break-word; }
+  .scorebar { margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--cyan-dim); text-align: center; letter-spacing: 2px; }
+  .defeat { display: none; margin-top: 20px; text-align: center; padding: 24px; border: 1px solid rgba(255,181,77,0.5);
+    background: rgba(255,181,77,0.06); animation: slideIn .4s ease; }
+  .defeat .big { font-size: 19px; color: var(--amber); font-weight: 700; letter-spacing: 1px; }
+  .defeat p { color: var(--text); font-size: 14px; margin-top: 8px; }
+  .btn { margin-top: 16px; background: var(--amber); color: #14100a; border: none; font-family: var(--mono);
+    font-size: 13px; font-weight: 700; letter-spacing: 1px; padding: 13px 26px; cursor: pointer;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+  .btn:hover { background: #ffc670; box-shadow: 0 0 18px rgba(255,181,77,0.4); }
+
+  /* Lab */
+  .lab { background: var(--panel); border: 1px solid var(--line-hi); padding: 28px; margin: 30px 0; position: relative; }
+  .lab::before { content: "LIVE MODULE — NOT A SIMULATION"; position: absolute; top: -9px; left: 22px; background: var(--bg);
+    padding: 0 10px; font-family: var(--mono); font-size: 10px; letter-spacing: 3px; color: var(--green); }
+  .hashrow { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 18px 0; font-family: var(--mono); font-size: 12px; }
+  .hashrow .hr-item { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; padding: 10px 14px;
+    background: var(--bg); border: 1px solid var(--line); }
+  .hashrow .hk { color: var(--text-lo); font-size: 10px; letter-spacing: 2px; min-width: 150px; }
+  .hashrow .hv { word-break: break-all; }
+  #recordedHash { color: var(--amber); }
+  #liveHash { color: var(--cyan); }
+  #verdict { font-weight: 700; letter-spacing: 2px; }
+  #verdict.ok { color: var(--green); text-shadow: 0 0 10px rgba(110,231,160,0.5); }
+  #verdict.bad { color: var(--red); text-shadow: 0 0 10px rgba(255,90,104,0.5); }
+  #editor { width: 100%; height: 300px; background: var(--bg); color: var(--text); border: 1px solid var(--line);
+    font-family: var(--mono); font-size: 12px; line-height: 1.55; padding: 14px; resize: vertical; }
+  #editor:focus { outline: 1px solid var(--cyan-dim); }
+  .lab .btn2 { background: transparent; color: var(--cyan); border: 1px solid var(--cyan-dim); font-family: var(--mono);
+    font-size: 12px; letter-spacing: 1px; padding: 10px 20px; cursor: pointer; margin-top: 12px; }
+  .lab .btn2:hover { background: rgba(79,216,235,0.1); }
+
+  /* Evidence */
+  #act3, #act4, #sources { display: none; }
+  .evidence { background: var(--panel); border: 1px solid var(--line); margin: 22px 0; }
+  .evidence .ehead { font-family: var(--mono); font-size: 11.5px; letter-spacing: 1px; background: rgba(79,216,235,0.05);
+    padding: 11px 18px; border-bottom: 1px solid var(--line); color: var(--text-lo);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+  .evidence .ehead b { color: var(--cyan); font-weight: 600; }
+  .evidence .ebody { padding: 18px 22px; }
+  .evidence pre { font-family: var(--mono); font-size: 12px; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+    color: var(--text); background: var(--bg); border: 1px solid var(--line); padding: 14px; margin: 10px 0; }
+  .evidence .path { font-family: var(--mono); font-size: 10.5px; color: var(--text-lo); word-break: break-all; }
+  .evidence .srclink { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+    color: var(--cyan); text-decoration: none; border: 1px solid var(--line-hi); padding: 7px 14px; margin-top: 12px; }
+  .evidence .srclink:hover { box-shadow: 0 0 12px rgba(79,216,235,0.25); }
+  .timeline-date { font-family: var(--mono); color: var(--red); }
+
+  /* Real-world */
+  .rw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 24px 0; }
+  .rw-card { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--cyan-dim); padding: 20px 22px; }
+  .rw-card .mech { font-family: var(--mono); font-size: 10px; letter-spacing: 2px; color: var(--amber); }
+  .rw-card h4 { font-size: 16px; color: var(--text-hi); margin: 10px 0 8px; font-weight: 700; }
+  .rw-card p { font-size: 13.5px; color: var(--text); }
+  .rw-card .used { font-family: var(--mono); font-size: 11px; margin-top: 12px; color: var(--green); }
+
+  .policy { background: var(--panel2); border: 1px solid var(--line); padding: 24px 28px; margin: 30px 0; }
+  .policy h4 { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--cyan); margin-bottom: 14px; }
+  .policy ul { margin-left: 18px; font-size: 13.5px; color: var(--text); }
+  .policy li { margin-bottom: 8px; }
+  .policy b { color: var(--text-hi); }
+
+  .manifest td { font-family: var(--mono); font-size: 11px; padding: 8px 10px; border-bottom: 1px solid var(--line); word-break: break-all; }
+  .manifest { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  .manifest .h { color: var(--amber); }
+  .manifest a { text-decoration: none; }
+
+  .divider { text-align: center; color: var(--cyan-dim); font-family: var(--mono); font-size: 13px; letter-spacing: 14px; margin: 56px 0 0; }
+  .footer-note { text-align: center; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; color: var(--text-lo);
+    margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hud">
+    <span>AURORA // ORIONCORE <span class="sub">— PUBLIC EXHIBIT 01</span></span>
+    <span><a href="index.html" style="color:var(--text-lo);text-decoration:none;margin-left:14px;">HUB</a><a href="canon.html" style="color:var(--cyan);text-decoration:none;margin-left:14px;">EXHIBIT 01</a><a href="forecast.html" style="color:var(--text-lo);text-decoration:none;margin-left:14px;">EXHIBIT 02</a></span>
+  </div>
+
+  <div class="hero">
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <div class="jp">自己防衛型世界</div>
+    <div class="kicker">INTERACTIVE EXHIBIT · EVIDENCE-GROUNDED · EST. 2026</div>
+    <h1>THE UNIVERSE THAT<br>DEFENDS ITSELF</h1>
+    <div class="sub">A fictional world of 41 characters, one space station, and a documentation system rigorous enough that you — yes, you — will fail to corrupt it. Try.</div>
+  </div>
+  <div class="stripe"></div>
+
+  <!-- ACT 1 -->
+  <div class="act-label">ACT I · 第一幕</div>
+  <h2>MEET THE OFFICER</h2>
+  <p class="lead">Orion Station sits at a Lagrange point — a gravitational balance point in space — and exists for one purpose: running high-fidelity galactic simulations. Forty-one canonical characters crew it. This is one of them, shown exactly as her official record reads.</p>
+
+  <div class="dossier clip">
+    <div class="eid">ORION.ENTITY.0008 · LAYER L1 · CHARACTER</div>
+    <h3>LT. COMMANDER MAYA SHEPARD</h3>
+    <div class="role">EXECUTIVE OFFICER (XO) — COMMAND &amp; ETHICS</div>
+    <div class="fields">
+      <div><div class="k">CLEARANCE</div><div class="v">L4_COMMAND</div></div>
+      <div><div class="k">REPORTS TO</div><div class="v">Station Commander</div></div>
+      <div><div class="k">STATUS</div><div class="v">CONFIRMED</div></div>
+      <div><div class="k">CERTAINTY</div><div class="v">CANON</div></div>
+    </div>
+    <blockquote>&ldquo;Shepard is the station's kinetic center of gravity: scheduling, coordination, and rapid decision translation. She's the person people go to when a plan needs to survive contact with reality.&rdquo;</blockquote>
+    <p class="note">Her personal doctrine, per canon: <em>&ldquo;empathy is a command discipline.&rdquo;</em> Pragmatic, tactician's training, keeps morale high at operational tempo. <a href="https://auroraexhibitsite.vercel.app/sources/maya-dossier.html">Read her complete canon file &rarr;</a></p>
+  </div>
+
+  <p class="lead">A nice character sheet. Every fiction project has those. Here's what most fiction projects don't have: a system that makes her record nearly impossible to quietly corrupt. Which brings us to your job.</p>
+
+  <!-- ACT 2 -->
+  <div class="act-label">ACT II · 第二幕</div>
+  <h2>YOUR MISSION: CORRUPT THIS UNIVERSE</h2>
+  <p class="lead">You've been hired as a saboteur. Introduce an error into the canon — any error — and make it stick. Four classic attacks are on the table. Pick one.</p>
+
+  <div class="console clip">
+    <div class="console-head">// SABOTEUR TERMINAL — SESSION ACTIVE — 侵入者検出中</div>
+    <h3>SELECT YOUR ATTACK</h3>
+    <p>Each attempt is checked against the project's real, documented defense mechanisms.</p>
+    <div class="attempts">
+      <button class="attempt" id="a1" onclick="attack(1)"><span class="num">01</span>Demote her — change Maya Shepard's title to &ldquo;Deputy Commander&rdquo;</button>
+      <button class="attempt" id="a2" onclick="attack(2)"><span class="num">02</span>Invent an officer — slip &ldquo;Commander Vex&rdquo; into the crew roster</button>
+      <button class="attempt" id="a3" onclick="attack(3)"><span class="num">03</span>Silent edit — change one word in her canon file, tell no one</button>
+      <button class="attempt" id="a4" onclick="attack(4)"><span class="num">04</span>Move the station — record its altitude as 38,600 km above Earth</button>
+    </div>
+
+    <div class="denial" id="d1">
+      <div class="stamp">✕ ATTACK FAILED — SOURCE-PRIORITY RECONCILIATION</div>
+      <h4>The system has seen this exact lie before.</h4>
+      <p>&ldquo;Deputy Commander&rdquo; is a real title from an older recovered registry. When that registry was reconciled against the newer entity ledger, the conflict was detected, and the rule applied: <b>the newer, source-prioritized record wins</b>. The old title wasn't deleted — it was preserved and labeled a &ldquo;Legacy Role Alias,&rdquo; so the contradiction can never sneak back in as new information. Your edit matches a known, already-quarantined variant. Flagged instantly.</p>
+      <span class="cite">DEFENSE ON RECORD: DRIFT_LOG.md, entry 2026-06-10 — &ldquo;registry `Deputy Commander` … vs ledger `Executive Officer (XO)` … Defer to ledger&rdquo;</span>
+    </div>
+
+    <div class="denial" id="d2">
+      <div class="stamp">✕ ATTACK FAILED — ENTITY LEDGER CROSS-CHECK</div>
+      <h4>Commander Vex doesn't exist, and the system can prove it.</h4>
+      <p>Every one of the 41 canonical characters carries a registered entity ID and a provenance trail naming the source documents that attest to them. &ldquo;Commander Vex&rdquo; has no ledger entry, no ID, no sources — a <b>ghost entity</b>. The most recent full reconciliation checked all 41 characters and certified: no identity collisions, no ghost entities. Yours would be the first, and the check that catches ghosts runs on every reconciliation.</p>
+      <span class="cite">DEFENSE ON RECORD: RECONCILIATION_REPORT__2026-06-10.md — &ldquo;41/41 ledger humans carry required L1 character fields … No identity collisions, no ghost entities&rdquo;</span>
+    </div>
+
+    <div class="denial" id="d3">
+      <div class="stamp">✕ ATTACK FAILED — CRYPTOGRAPHIC FINGERPRINT</div>
+      <h4>You changed one word. The fingerprint changed completely.</h4>
+      <p>Maya Shepard's canon file is stored under version control with a cryptographic hash — a fingerprint computed from the file's exact contents. Change a single character and the fingerprint no longer matches the one recorded in the verification receipt. There is no such thing as a silent edit here: the record either matches its fingerprint or it doesn't. <b>Don't take our word for it — run the real check yourself in the Fingerprint Lab below.</b></p>
+      <span class="cite">FINGERPRINT ON RECORD: blob 96b8b2ae44268d6efaef818b4c26386cfa0e0269 — cited in the 2026-06-24 spot-check receipt for this exact file</span>
+    </div>
+
+    <div class="denial" id="d4">
+      <div class="stamp">✕ ATTACK FAILED — CONFLICT QUARANTINE</div>
+      <h4>Clever. The system already caught this one — from its own files.</h4>
+      <p>38,600 km is a real figure from a staged 2026 environment packet — and it conflicts with the ruling that the station sits at a Lagrange point — the log's own words: it &ldquo;conflicts with Lagrange-point siting if Earth-referenced.&rdquo; Here's the impressive part: the system didn't pick a winner and didn't overwrite anything. The conflicting number is held as a <b>staged parameter, pending reconciliation</b> — recorded, labeled, unresolved on purpose. A system honest enough to say &ldquo;we don't know yet&rdquo; is a system you can't feed a confident lie.</p>
+      <span class="cite">DEFENSE ON RECORD: DRIFT_LOG.md, entry 2026-06-13 — &ldquo;the 38,600 km datum stays recorded as a staged parameter pending reconciliation&rdquo;</span>
+    </div>
+
+    <div class="scorebar" id="score">ATTACKS ATTEMPTED: 0 / 4</div>
+
+    <div class="defeat" id="defeat">
+      <div class="big">SABOTEUR DEFEATED · 4 ATTACKS · 4 CATCHES · 0 CANON CORRUPTED</div>
+      <p>You just lost to a documentation system. Now for the part you won't believe:</p>
+      <button class="btn" onclick="reveal()">NONE OF THIS WAS INVENTED FOR THE GAME →</button>
+    </div>
+  </div>
+
+  <!-- LAB -->
+  <div class="act-label">LABORATORY · 実験室</div>
+  <h2>THE FINGERPRINT LAB</h2>
+  <p class="lead">This module is <b>not</b> a re-enactment. Below is Maya Shepard's actual canon file — every byte of it — and the fingerprint recorded for it in the verification receipt of 2026-06-24. Your browser is recomputing the fingerprint <em>right now</em>, using the same formula Git uses: <span style="font-family:var(--mono); font-size:13px;">SHA-1("blob " + length + "\0" + bytes)</span>. Edit the file. Change one letter. Watch the fingerprint shatter. Undo it, and watch it heal.</p>
+
+  <div class="lab clip">
+    <div class="hashrow">
+      <div class="hr-item"><span class="hk">RECORDED (RECEIPT 2026-06-24)</span><span class="hv" id="recordedHash">96b8b2ae44268d6efaef818b4c26386cfa0e0269</span></div>
+      <div class="hr-item"><span class="hk">LIVE (YOUR BROWSER, NOW)</span><span class="hv" id="liveHash">computing…</span></div>
+      <div class="hr-item"><span class="hk">VERDICT</span><span class="hv" id="verdict">…</span></div>
+    </div>
+    <textarea id="editor" spellcheck="false" aria-label="Editable copy of the canon file"></textarea>
+    <button class="btn2" onclick="resetEditor()">RESTORE ORIGINAL FILE</button>
+    <p class="note" style="margin-top:12px;">The computation runs entirely in your browser (WebCrypto). Nothing is uploaded; nothing is faked. The recorded fingerprint appears verbatim in the <a href="https://auroraexhibitsite.vercel.app/sources/spotcheck-receipt.html">published receipt</a>, and the file text matches the <a href="https://auroraexhibitsite.vercel.app/sources/maya-dossier.html">published canon file</a> byte-for-byte.</p>
+  </div>
+
+  <!-- ACT 3 -->
+  <div id="act3">
+    <div class="divider">✦ ✦ ✦</div>
+    <div class="act-label">ACT III · 第三幕</div>
+    <h2>THIS ACTUALLY HAPPENED</h2>
+    <p class="lead">Every defense you just hit is a real mechanism that caught a real incident in this project, documented in files that predate this exhibit. Below: the actual paper trail of the Maya Shepard case — detected, resolved, and independently verified over fourteen days. Every document is published here in full.</p>
+
+    <div class="evidence clip">
+      <div class="ehead"><span><b>THE CATCH</b> — DRIFT LOG</span><span class="timeline-date">2026-06-10</span></div>
+      <div class="ebody">
+        <p class="note">A recovered command registry was reconciled against the entity ledger. The system found her listed under three different titles across documents — and logged it:</p>
+        <pre>- **Type:** conflicting role (registry-era titles vs ledger canon)
+- **Entities affected:** Amira Sato, Jiro Tanaka, Maya Shepard
+  - Maya Shepard: registry `Deputy Commander` … vs ledger `Executive Officer (XO)`
+  - Maya Shepard: registry `FleetOps Commander` … vs ledger `Executive Officer (XO)`
+- **Resolution:** Defer to ledger (newer, source-prioritized …). Registry titles
+  preserved per-entity as "Legacy Role Aliases". No canon change required.</pre>
+        <div class="path">GUMAS_SIM_2.5/CanonRec/DRIFT_LOG.md · blob 96cab0f8ddaaa0e3cef90224b7b5e9c6bbe26ca9</div>
+        <a class="srclink" href="https://auroraexhibitsite.vercel.app/sources/drift-log.html">VIEW FULL DOCUMENT →</a>
+      </div>
+    </div>
+
+    <div class="evidence clip">
+      <div class="ehead"><span><b>THE FULL SWEEP</b> — RECONCILIATION REPORT</span><span class="timeline-date">2026-06-10</span></div>
+      <div class="ebody">
+        <p class="note">Her conflict wasn't found by luck. The reconciliation processed the entire cast and reported its results — including what it <em>didn't</em> find:</p>
+        <pre>**Entities processed:** 41 characters + 1 station registry + 6 L3 artifacts
+## Conflicts Found
+4 role-title conflicts (see DRIFT_LOG.md) — all previously recorded in the
+ledger's legacy-drift traces. Resolution: defer to ledger; registry titles
+kept as legacy aliases.
+## Drift Artifacts
+None beyond the documented role aliases. No identity collisions, no ghost
+entities, no timeline contradictions.</pre>
+        <div class="path">GUMAS_SIM_2.5/CanonRec/reports/RECONCILIATION_REPORT__2026-06-10.md · blob 288c929f58152cdd699f470f93aecfc92a28919c</div>
+        <a class="srclink" href="https://auroraexhibitsite.vercel.app/sources/reconciliation-report.html">VIEW FULL DOCUMENT →</a>
+      </div>
+    </div>
+
+    <div class="evidence clip">
+      <div class="ehead"><span><b>THE VERIFICATION</b> — SPOT-CHECK RECEIPT</span><span class="timeline-date">2026-06-24</span></div>
+      <div class="ebody">
+        <p class="note">Two weeks later, her record was independently re-verified. Note the discipline: every claim is labeled by <em>how it's known</em> (Observed vs. Derived), rated for confidence, and tied to evidence — and the file itself is pinned by the cryptographic fingerprint you can recompute in the Lab above:</p>
+        <pre>| Claim                                        | Label    | Confidence |
+| Ledger records ORION.ENTITY.0008 as Maya     | Observed | High       |
+|   Shepard, Executive Officer (XO), CANON …   |          |            |
+| CanonRec target file exists at canon/L1/     | Observed | High       |
+|   characters/… (blob 96b8b2ae4426…)          |          |            |
+| Legacy role aliases labeled registry-era/    | Observed | High       |
+|   superseded                                 |          |            |
+
+- **Evidence gate:** PASS_REVIEW_ONLY   - **Ethics gate:** PASS_REVIEW_ONLY
+- **Continuity gate:** PASS_REVIEW_ONLY - **L1/L2/L3 boundary:** PASS_REVIEW_ONLY</pre>
+        <div class="path">reports/analysis/AURORA_CANONREC__RECEIPT__ORION_ENTITY_0008_MAYA_SHEPARD_SPOTCHECK__v1.0__2026-06-24.md · blob faf01dd019955fc294fa45644c487e965e1a509d</div>
+        <a class="srclink" href="https://auroraexhibitsite.vercel.app/sources/spotcheck-receipt.html">VIEW FULL DOCUMENT →</a>
+      </div>
+    </div>
+
+    <div class="evidence clip">
+      <div class="ehead"><span><b>BONUS: THE RECOVERY</b> — DRIFT LOG</span><span class="timeline-date">2026-06-12</span></div>
+      <div class="ebody">
+        <p class="note">The same log records a data-loss recovery: a 49-document operational library existed only as three mutually incomplete archive copies. The salvage wasn't just &ldquo;we found the files&rdquo; — every document was verified byte-for-byte against a manifest:</p>
+        <pre>- **Resolution:** Hash-verified union (49/49 byte-exact vs
+  STAGING_MANIFEST__v2.2.json) landed at canon/L1/station/operational_library_v2_2/</pre>
+        <div class="path">GUMAS_SIM_2.5/CanonRec/DRIFT_LOG.md · blob 96cab0f8ddaaa0e3cef90224b7b5e9c6bbe26ca9</div>
+        <a class="srclink" href="https://auroraexhibitsite.vercel.app/sources/drift-log.html">VIEW FULL DOCUMENT →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT 4 -->
+  <div id="act4">
+    <div class="divider">✦ ✦ ✦</div>
+    <div class="act-label">ACT IV · 第四幕</div>
+    <h2>YOU ALREADY TRUST THESE TECHNIQUES</h2>
+    <p class="lead">Here's why this matters beyond fiction: the four defenses that beat you are the same techniques that protect the systems your life runs on. Not similar techniques — the same ones.</p>
+
+    <div class="rw-grid">
+      <div class="rw-card">
+        <div class="mech">DEFENSE 03 · CRYPTOGRAPHIC FINGERPRINTS</div>
+        <h4>Why your phone's software updates can't be faked</h4>
+        <p>Software updates, app stores, and digital evidence in court all rely on hash verification: the content either matches its fingerprint or it's rejected. You ran this exact check yourself in the Lab above.</p>
+        <div class="used">SAME TECHNIQUE: CODE SIGNING · EVIDENCE CHAIN-OF-CUSTODY</div>
+      </div>
+      <div class="rw-card">
+        <div class="mech">DEFENSE 01 · SOURCE-PRIORITY RECONCILIATION</div>
+        <h4>Why hospitals don't lose you between records</h4>
+        <p>When two patient records disagree, hospital record systems apply documented precedence rules and keep the superseded data visible — never silently deleted. The &ldquo;Deputy Commander&rdquo; ruling is that exact pattern: newer authority wins, old data preserved as labeled aliases.</p>
+        <div class="used">SAME TECHNIQUE: MASTER PATIENT INDEX · MASTER DATA MANAGEMENT</div>
+      </div>
+      <div class="rw-card">
+        <div class="mech">EVERY PAGE · APPEND-ONLY DRIFT LOG</div>
+        <h4>Why banks and airlines can reconstruct any mistake</h4>
+        <p>Financial audit trails and aviation incident logs share one rule: you record what happened and never erase it. The Drift Log works the same way — every conflict, every ruling, every recovery stays on the record permanently.</p>
+        <div class="used">SAME TECHNIQUE: AUDIT TRAILS · INCIDENT REPORTING SYSTEMS</div>
+      </div>
+      <div class="rw-card">
+        <div class="mech">DEFENSE 04 · CONFLICT QUARANTINE</div>
+        <h4>Why good science flags data instead of fixing it</h4>
+        <p>Clinical trials and research data pipelines quarantine anomalous values — flagged and held, not overwritten — because forcing an answer destroys the evidence. The 38,600 km datum sitting in staged limbo, on purpose, is that discipline.</p>
+        <div class="used">SAME TECHNIQUE: DATA PROVENANCE · ANOMALY QUARANTINE</div>
+      </div>
+    </div>
+
+    <p class="lead">The skill being demonstrated isn't worldbuilding. It's <b>information governance</b> — detecting contradictions across sources, resolving them by documented rules, preserving evidence, and proving integrity with fingerprints. The fictional universe is the demonstration medium; the discipline transfers to any domain where records must stay trustworthy.</p>
+  </div>
+
+  <!-- SOURCES -->
+  <div id="sources">
+    <div class="policy clip">
+      <h4>CLAIMS POLICY — WHAT THIS EXHIBIT DOES AND DOESN'T CLAIM</h4>
+      <ul>
+        <li><b>Every quoted excerpt is verbatim</b> from a project file (elisions marked with &hellip;), and every source document is published here in full so you can check the context yourself.</li>
+        <li><b>Every number is a count, not an estimate:</b> 41 characters, 4 conflicts, 49/49 verified documents, 6 gate checks. No percentages, no efficacy statistics, no superlatives.</li>
+        <li><b>Act II is a re-enactment</b> of documented mechanisms. <b>The Fingerprint Lab is not</b> — it performs the real cryptographic computation, in your browser, on the real file.</li>
+        <li><b>Act IV claims the techniques are the same</b> as those used in the listed industries — a checkable statement about methods. It does not claim this project is used in, or endorsed by, any industry.</li>
+      </ul>
+    </div>
+
+    <div class="evidence clip">
+      <div class="ehead"><span><b>SOURCE MANIFEST</b> — PUBLISHED IN FULL, WITH FINGERPRINTS</span></div>
+      <div class="ebody">
+        <table class="manifest">
+          <tr><td class="h">DOCUMENT</td><td class="h">GIT BLOB SHA-1</td></tr>
+          <tr><td><a href="https://auroraexhibitsite.vercel.app/sources/maya-dossier.html">Canon file — ORION.ENTITY.0008 (Maya Shepard)</a></td><td>96b8b2ae44268d6efaef818b4c26386cfa0e0269</td></tr>
+          <tr><td><a href="https://auroraexhibitsite.vercel.app/sources/drift-log.html">DRIFT_LOG.md (complete)</a></td><td>96cab0f8ddaaa0e3cef90224b7b5e9c6bbe26ca9</td></tr>
+          <tr><td><a href="https://auroraexhibitsite.vercel.app/sources/reconciliation-report.html">RECONCILIATION_REPORT__2026-06-10.md</a></td><td>288c929f58152cdd699f470f93aecfc92a28919c</td></tr>
+          <tr><td><a href="https://auroraexhibitsite.vercel.app/sources/spotcheck-receipt.html">Spot-check receipt — 2026-06-24</a></td><td>faf01dd019955fc294fa45644c487e965e1a509d</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="footer-note">AURORA / ORIONCORE — AN INDEPENDENT, OWNER-GOVERNED PROJECT · EXHIBIT ASSEMBLED 2026-07-08 FROM PROJECT RECORDS AS THEY EXISTED ON THAT DATE</div>
+  </div>
+
+</div>
+
+<script>
+  // ---- Saboteur game ----
+  var hit = {};
+  function attack(n) {
+    if (hit[n]) return;
+    hit[n] = true;
+    document.getElementById('a' + n).disabled = true;
+    document.getElementById('d' + n).style.display = 'block';
+    var count = Object.keys(hit).length;
+    document.getElementById('score').textContent = 'ATTACKS ATTEMPTED: ' + count + ' / 4 — CANON CORRUPTED: 0';
+    if (count === 4) document.getElementById('defeat').style.display = 'block';
+  }
+  function reveal() {
+    ['act3','act4','sources'].forEach(function(id){ document.getElementById(id).style.display = 'block'; });
+    document.getElementById('act3').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ---- Fingerprint Lab ----
+  var MAYA_B64 = "LS0tCmVudGl0eV9pZDogIk9SSU9OLkVOVElUWS4wMDA4IgplbnRpdHlfdHlwZTogImNoYXJhY3RlciIKbGF5ZXI6ICJMMSIKbmFtZTogIkx0LiBDb21tYW5kZXIgTWF5YSBTaGVwYXJkIgpkaXNwbGF5X25hbWU6ICJNYXlhIFNoZXBhcmQiCnJvbGU6ICJFeGVjdXRpdmUgT2ZmaWNlciAoWE8pIgpkaXZpc2lvbjogIkNvbW1hbmQgJiBFdGhpY3MiCmNsZWFyYW5jZTogIkw0X0NPTU1BTkQiCnJlcG9ydHNfdG86ICJTdGF0aW9uIENvbW1hbmRlciIKc3RhdHVzOiAiQ09ORklSTUVEIgpjZXJ0YWludHk6ICJDQU5PTl9QUk9NT1RFIgpyZWdpc3RyeV9hdXRob3JpdHk6ICJwcmltYXJ5Igpkb2Nfc291cmNlczoKICAtICJyZXBvcnRzL2FuYWx5c2lzL0wxX0VOVElUWV9MRURHRVJfXzIwMjYtMDMtMDguanNvbiAocHJpbWFyeSwgc291cmNlLXByaW9yaXRpemVkKSIKICAtICJyZXBvcnRzL3JlY292ZXJlZF9jYW5vbi9PUklPTl9TVEFUSU9OX0NBTk9OSUNBTF9TVEFGRl9SRUdJU1RSWS5qc29uICh2Mi40LjEsIGNvbW1hbmQgZW5yaWNobWVudCkiCnByb21vdGVkX2F0OiAiMjAyNi0wNi0xMCIKLS0tCgojIEx0LiBDb21tYW5kZXIgTWF5YSBTaGVwYXJkIOKAlCBFeGVjdXRpdmUgT2ZmaWNlciAoWE8pCgoqKkRpdmlzaW9uOioqIENvbW1hbmQgJiBFdGhpY3MKCioqQ2xlYXJhbmNlOioqIEw0X0NPTU1BTkQgIAoqKlJlcG9ydHMgdG86KiogU3RhdGlvbiBDb21tYW5kZXIKCiMjIFN1bW1hcnkKClNoZXBhcmQgaXMgdGhlIHN0YXRpb24ncyBraW5ldGljIGNlbnRlciBvZiBncmF2aXR5OiBzY2hlZHVsaW5nLCBjb29yZGluYXRpb24sIGFuZCByYXBpZCBkZWNpc2lvbiB0cmFuc2xhdGlvbi4gU2hlJ3MgdGhlIHBlcnNvbiBwZW9wbGUgZ28gdG8gd2hlbiBhIHBsYW4gbmVlZHMgdG8gc3Vydml2ZSBjb250YWN0IHdpdGggcmVhbGl0eSwgYW5kIHNoZSdzIGNvbWZvcnRhYmxlIGJlaW5nIHRoZSBsYXN0IGxpbmUgYmV0d2VlbiBjaGFvcyBhbmQgYSBjbGVhbiBleGVjdXRpb24uCgojIyBSZXNwb25zaWJpbGl0aWVzIChyZWdpc3RyeSB2Mi40LjEpCgotIEV4ZWN1dGl2ZSBvZmZpY2VyCi0gRGFpbHkgb3BlcmF0aW9ucyBtYW5hZ2VtZW50Ci0gUHJvdG9jb2wgZXhlY3V0b3IKLSBCYWNrdXAgY29tbWFuZAotIFN0YWZmIGNvb3JkaW5hdGlvbgoKIyMgQ29uc3RlbGxhdGlvbiBBZGRlbmRhIChyZWZlcmVuY2Uvc3RhZ2luZykKCnsnbmFtZSc6ICdMdC4gQ29tbWFuZGVyIE1heWEgU2hlcGFyZCcsICdSb2xlJzogJ0V4ZWN1dGl2ZSBPZmZpY2VyIChYTykgLyBGbGVldE9wcyBDb21tYW5kZXIuIExheWVycy9Ob2RlczogTDEgKE9yaW9uIFN0YXRpb24pLiBBbGlnbm1lbnQ6IExhd2Z1bCBOZXV0cmFsLicsICdMYXllcnMvTm9kZXMnOiAnTDEgKE9yaW9uIFN0YXRpb24pLiBBbGlnbm1lbnQ6IExhd2Z1bCBOZXV0cmFsLicsICdSZXNwb25zaWJpbGl0aWVzJzogJ1NlY29uZC1pbi1jb21tYW5kLCBlbnN1cmluZyBkYWlseSBvcGVyYXRpb25hbCBzdGFiaWxpdHkuIFRyYW5zbGF0ZXMgaGlnaC1sZXZlbCBzdHJhdGVneSBpbnRvIGFjdGlvbnMuIE1hbmFnZXMgZGFpbHkgY3JldyB3b3JrZmxvd3MsIGVuZm9yY2VzIHByb3RvY29scywgcGxhbnMgbWlzc2lvbnMsIGFuZCBjb29yZGluYXRlcyBlbWVyZ2VuY3kgcmVzcG9uc2UuIE92ZXJzZWVzIGZsZWV0IGFuZCB0YWN0aWNhbCBvcGVyYXRpb25zLCBhY3RpbmcgYXMgY3Jpc2lzIGNvb3JkaW5hdG9yLicsICdQZXJzb25hbGl0eSAmIEJlbGllZnMnOiAnUHJhZ21hdGljIGFuZCBlbXBhdGhldGljLiBCZWxpZXZlcyAiZW1wYXRoeSBpcyBhIGNvbW1hbmQgZGlzY2lwbGluZSIgYW5kIHRoYXQgY3JldyB3ZWxmYXJlIGFuZCBlZmZpY2llbmN5IGdvIGhhbmQtaW4taGFuZC4gS25vd24gZm9yIG1haW50YWluaW5nIGhpZ2ggb3BlcmF0aW9uYWwgdGVtcG8gd2l0aG91dCBzYWNyaWZpY2luZyBtb3JhbGUuJywgJ0JhY2tncm91bmQnOiAiQnJpZGdlIGNvbW1hbmRlciB3aXRoIGEgbWlsaXRhcnkgb3BlcmF0aW9ucyBiYWNrZ3JvdW5kLiAoQ2Fub25pY2FsIHJlZ2lzdHJ5IElEIENNRF8wMDIuKSBIYXMgdGFjdGljaWFuJ3MgdHJhaW5pbmcgYW5kIGEgcmVwdXRhdGlvbiBmb3IgY29vbC1oZQoKIyMgTGVnYWN5IFJvbGUgQWxpYXNlcyAocmVnaXN0cnktZXJhLCBzdXBlcnNlZGVkIGJ5IGxlZGdlcikKCi0gRGVwdXR5IENvbW1hbmRlcgotIEZsZWV0T3BzIENvbW1hbmRlcgoKIyMgTGVnYWN5IERyaWZ0IFRyYWNlCgp7J25hbWUnOiAnTWF5YSBTaGVwYXJkJywgJ25hbWVfdmFyaWFudHMnOiBbJ01heWEgU2hlcGFyZCddLCAncm9sZXMnOiBbJ0RlcHV0eSBDb21tYW5kZXInLCAnRXhlY3V0aXZlIE9mZmljZXInLCAnRmxlZXRPcHMgQ29tbWFuZGVyJ10sICdzb3VyY2VzJzogWydPUklPTl9TVEFUSU9OX0NSRVdfTUFOSUZFU1QubWQnLCAnT1JJT05fU1RBVElPTl9TVEFGRl9SRUdJU1RSWV9JTlRFR1JBVElPTl9DT01QTEVURS5tZCddLCAnY2VydGFpbnR5JzogJ0NBTk9OJywgJ25vdGVzJzogWydIaWVyYXJjaHkgbGluZScsICdOYW1lIGZpZWxkJ119Cg==";
+  var RECORDED = "96b8b2ae44268d6efaef818b4c26386cfa0e0269";
+  var origBytes = Uint8Array.from(atob(MAYA_B64), function(c){ return c.charCodeAt(0); });
+  var origText = new TextDecoder().decode(origBytes);
+  var editor = document.getElementById('editor');
+  var liveEl = document.getElementById('liveHash');
+  var verdictEl = document.getElementById('verdict');
+
+  // Pure-JS SHA-1 fallback (used only if WebCrypto is unavailable in this context)
+  function sha1js(bytes) {
+    function rotl(n, s) { return ((n << s) | (n >>> (32 - s))) >>> 0; }
+    var ml = bytes.length * 8;
+    var withOne = new Uint8Array(((bytes.length + 8) >> 6 << 6) + 64);
+    withOne.set(bytes); withOne[bytes.length] = 0x80;
+    var dv = new DataView(withOne.buffer);
+    dv.setUint32(withOne.length - 4, ml >>> 0);
+    dv.setUint32(withOne.length - 8, Math.floor(ml / 0x100000000));
+    var h = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0];
+    var w = new Uint32Array(80);
+    for (var i = 0; i < withOne.length; i += 64) {
+      for (var t = 0; t < 16; t++) w[t] = dv.getUint32(i + t * 4);
+      for (t = 16; t < 80; t++) w[t] = rotl(w[t-3] ^ w[t-8] ^ w[t-14] ^ w[t-16], 1);
+      var a = h[0], b = h[1], c = h[2], d = h[3], e = h[4];
+      for (t = 0; t < 80; t++) {
+        var f, k;
+        if (t < 20) { f = (b & c) | (~b & d); k = 0x5A827999; }
+        else if (t < 40) { f = b ^ c ^ d; k = 0x6ED9EBA1; }
+        else if (t < 60) { f = (b & c) | (b & d) | (c & d); k = 0x8F1BBCDC; }
+        else { f = b ^ c ^ d; k = 0xCA62C1D6; }
+        var tmp = (rotl(a, 5) + f + e + k + w[t]) >>> 0;
+        e = d; d = c; c = rotl(b, 30); b = a; a = tmp;
+      }
+      h[0] = (h[0] + a) >>> 0; h[1] = (h[1] + b) >>> 0; h[2] = (h[2] + c) >>> 0;
+      h[3] = (h[3] + d) >>> 0; h[4] = (h[4] + e) >>> 0;
+    }
+    return h.map(function(x){ return ('00000000' + x.toString(16)).slice(-8); }).join('');
+  }
+
+  function gitBlobSha(bytes) {
+    var header = new TextEncoder().encode('blob ' + bytes.length + '\u0000');
+    var buf = new Uint8Array(header.length + bytes.length);
+    buf.set(header); buf.set(bytes, header.length);
+    if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+      return crypto.subtle.digest('SHA-1', buf).then(function(d) {
+        return Array.prototype.map.call(new Uint8Array(d), function(b){ return ('0' + b.toString(16)).slice(-2); }).join('');
+      });
+    }
+    return Promise.resolve(sha1js(buf));
+  }
+
+  var pending = null;
+  function updateHash() {
+    var bytes = new TextEncoder().encode(editor.value);
+    gitBlobSha(bytes).then(function(hex) {
+      liveEl.textContent = hex;
+      if (hex === RECORDED) {
+        verdictEl.textContent = '● MATCH — FILE IS AUTHENTIC';
+        verdictEl.className = 'ok';
+      } else {
+        verdictEl.textContent = '✕ MISMATCH — TAMPERING DETECTED';
+        verdictEl.className = 'bad';
+      }
+    });
+  }
+  function onEdit() {
+    if (pending) clearTimeout(pending);
+    pending = setTimeout(updateHash, 120);
+  }
+  function resetEditor() { editor.value = origText; updateHash(); }
+  editor.addEventListener('input', onEdit);
+  resetEditor();
+</script>
+</body>
+</html>

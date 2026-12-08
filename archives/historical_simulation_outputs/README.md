@@ -22,3 +22,5 @@ restoration does not authorize runtime execution. The archive is outside the
 active generated-report area; no execution-context exemption was added.
 
 `run_seed42_turn201_20260320/` was added on 2026-11-28 from the owner's local workspace. It is not covered by `manifest.json`; see its own README and `MANIFEST_SHA256.txt`.
+
+`gumas_sim_2_5_outputs_2026-03/` was added on 2026-12-08 from the owner's local workspace (seed-99 run and seed-42 leftovers). It is not covered by `manifest.json`; see its own README and `MANIFEST_SHA256.txt`.
