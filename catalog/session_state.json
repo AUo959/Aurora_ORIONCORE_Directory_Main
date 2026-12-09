@@ -1211,21 +1211,39 @@
       ]
     },
     {
-      "id": "aurora-llm-asm-002-real-qsfe-traces",
+      "id": "aurora-llm-cloudbank-pin-asm-export",
       "status": "ready",
       "priority": "medium",
       "assigned_to": "claude-code",
       "kind": "work",
       "repo": "Aurora_ORIONCORE_Directory_Main",
-      "description": "Aurora LLM program T2: replace the ASM-002 GUMAS adapter's stubbed EpistemicPart with real QSFE traces from CloudBank (modules.qgia: evidence_fragments_from_visible_state, run_forecast_with_trace(observation_mask=...), build_epistemic_trace). Implement belief_delta_summary per receipt D3 and probability_targets qsfe.tier<k>.<scenario_id> from the v2 trace; end-to-end replay check across the three evidence masks.",
-      "created_at": "2026-12-09T03:25:16Z",
-      "updated_at": "2026-12-09T03:25:16Z",
+      "description": "ORIONCORE CI pins CloudBank at b68c4717, before the ASM-003 export, so the live ASM QSFE bridge tests skip in CI. Moving the pin also moves the ACE Orion progression owner binding (catalog/ace/policies/orion_progression_v0_13.json, tests/test_aurora_ace_orion_progression.py CLOUDBANK_SHA and owner blob).",
+      "created_at": "2026-12-09T04:05:18Z",
+      "updated_at": "2026-12-09T04:05:18Z",
       "review_at": "2026-12-23T00:00:00Z",
-      "next_action": "Decide the cross-repo call path (CloudBank checkout path argument, as the status tool does), wire EpistemicPart from build_epistemic_trace output, add an end-to-end test that validates episode + trace against the v2 schemas and checks G2 (no hidden path in evidence).",
-      "definition_of_done": "ORIONCORE PR merged; one episode per mask with a real trace validates against v2 schemas; replay classified byte_stable; queue item completed.",
+      "next_action": "Check whether the Orion progression owner blob changed between b68c4717 and current CloudBank main; repin registry + policy + test together in one PR and confirm py3.12 CI runs tests/test_asm_qsfe_bridge.py live.",
+      "definition_of_done": "Registry CloudBank pin at or after 33b78102 merged with Orion progression binding updated; CI py3.12 log shows test_asm_qsfe_bridge live tests passing, not skipped.",
       "approval_required": false,
       "evidence_refs": [
-        "reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md"
+        "reports/analysis/aurora_llm/ASM_002_QSFE_BRIDGE_RECEIPT__2026-12-09.md"
+      ]
+    },
+    {
+      "id": "aurora-llm-asm-g15-tier-saturation",
+      "status": "ready",
+      "priority": "low",
+      "assigned_to": "either",
+      "kind": "work",
+      "repo": "Aurora_ORIONCORE_Directory_Main",
+      "description": "G1.5 input: QSFE tier probabilities sit on the tier-bound corner (0.66/0.25/0.09) on every turn under mask-full and mask-factions, so probability_targets carry no per-turn signal there (finding F1 in the ASM-002 QSFE bridge receipt). Belief-delta targets do vary.",
+      "created_at": "2026-12-09T04:05:18Z",
+      "updated_at": "2026-12-09T04:05:18Z",
+      "review_at": "2026-12-23T00:00:00Z",
+      "next_action": "Measure in the ASM-001 G1.5 teacher-sufficiency report; if a QSFE change is warranted, route it to CloudBank as a forecast-changing change (QSFE major bump), not an adapter tweak.",
+      "definition_of_done": "G1.5 report states the probability-target entropy per mask and a routed decision (accept, drop the target, or CloudBank change).",
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/ASM_002_QSFE_BRIDGE_RECEIPT__2026-12-09.md"
       ]
     }
   ],
@@ -1573,9 +1591,19 @@
       "evidence_refs": [
         "reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md"
       ]
+    },
+    {
+      "id": "aurora-llm-asm-002-real-qsfe-traces",
+      "status": "completed",
+      "completed_at": "2026-12-09T04:05:18Z",
+      "platform": "claude-code",
+      "detail": "asm_qsfe_bridge.py wires real QSFE v2 traces (CloudBank 33b78102, QSFE 1.1.0) into the ASM-002 adapter: D3 belief_delta_summary, qsfe.tier<k> targets, G2 leak re-check. 3 masks x 20 turns: episodes+traces schema-valid, replay byte_stable. Receipt reports/analysis/aurora_llm/ASM_002_QSFE_BRIDGE_RECEIPT__2026-12-09.md.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md"
+      ]
     }
   ],
-  "last_updated": "2026-12-09T03:25:16Z",
+  "last_updated": "2026-12-09T04:05:18Z",
   "last_platform": "claude-code",
   "last_session_summary": "Weekly Aurora LLM steward run 2026-12-07: status tool exit 0; charter step 3 ASM adapter discovery completed (receipt reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md); D1-D3 recorded; adapter items aurora-llm-asm-002-gumas-adapter and aurora-llm-asm-003-qsfe-export queued.",
   "tool_versions": {
