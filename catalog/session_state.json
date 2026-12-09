@@ -1211,18 +1211,18 @@
       ]
     },
     {
-      "id": "aurora-llm-asm-003-qsfe-export",
+      "id": "aurora-llm-asm-002-real-qsfe-traces",
       "status": "ready",
       "priority": "medium",
-      "assigned_to": "either",
+      "assigned_to": "claude-code",
       "kind": "work",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "Aurora LLM program T2, ASM-003: QSFE epistemic export in CloudBank modules/qgia per reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md section 4: split seed scopes for population, network and noise and stop noise RNG carrying across run_forecast calls (G-Q1); export per-round belief history as division:archetype aggregate snapshots (G-Q2); network hash (G-Q3); component version string (G-Q5); structured echo/dissent/polarization and plain-float output (G-Q6); and the GUMAS visible-state to evidence-fragment rule (G-Q4). Additive: existing ForecastOutput unchanged.",
-      "created_at": "2026-12-07T12:54:48Z",
-      "updated_at": "2026-12-07T12:54:48Z",
-      "review_at": "2026-12-21T00:00:00Z",
-      "next_action": "CloudBank #1763 (merged e067abf, 2026-12-08) delivered the isolated epistemic RNG, aggregate-only division:archetype snapshots and the canonical network hash. Remaining: drop or round-scope ForecastBeliefTrace.confidence_mean per ASM-INV-014 (it currently repeats the final tier-1 confidence), observation-mask fields (mask_id, evidence_refs, hidden_state_paths; D2/G-Q4), a QSFE version string (G-Q5), structured echo/dissent/polarization and plain-float casts (G-Q6); then validate output against catalog/schemas/aurora_epistemic_trace_v2.schema.json from the root repo.",
-      "definition_of_done": "CloudBank PR merged with the export path and tests; a sample trace validates against the v1 epistemic trace schema; replay classified byte_stable; existing QGIA tests still pass.",
+      "repo": "Aurora_ORIONCORE_Directory_Main",
+      "description": "Aurora LLM program T2: replace the ASM-002 GUMAS adapter's stubbed EpistemicPart with real QSFE traces from CloudBank (modules.qgia: evidence_fragments_from_visible_state, run_forecast_with_trace(observation_mask=...), build_epistemic_trace). Implement belief_delta_summary per receipt D3 and probability_targets qsfe.tier<k>.<scenario_id> from the v2 trace; end-to-end replay check across the three evidence masks.",
+      "created_at": "2026-12-09T03:25:16Z",
+      "updated_at": "2026-12-09T03:25:16Z",
+      "review_at": "2026-12-23T00:00:00Z",
+      "next_action": "Decide the cross-repo call path (CloudBank checkout path argument, as the status tool does), wire EpistemicPart from build_epistemic_trace output, add an end-to-end test that validates episode + trace against the v2 schemas and checks G2 (no hidden path in evidence).",
+      "definition_of_done": "ORIONCORE PR merged; one episode per mask with a real trace validates against v2 schemas; replay classified byte_stable; queue item completed.",
       "approval_required": false,
       "evidence_refs": [
         "reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md"
@@ -1563,9 +1563,19 @@
         "reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md",
         "docs/AURORA_STATE_MODEL_IMPLEMENTATION_PLAN_v0_1.md"
       ]
+    },
+    {
+      "id": "aurora-llm-asm-003-qsfe-export",
+      "status": "completed",
+      "completed_at": "2026-12-09T03:25:16Z",
+      "platform": "claude-code",
+      "detail": "CloudBank #1780 squash-merged 2026-12-09 (33b78102): ObservationMask + evidence rule qsfe.evidence_rule.v1 (G-Q4/D2; masked fragments need matching paths/refs, no hidden overlap), QSFE_VERSION 1.1.0 (G-Q5), EpistemicDynamics + aggregate echo summaries (G-Q6), snapshot confidence_mean unset (ASM-INV-014), build_epistemic_trace() v2 record validated against pinned root schema mirror, byte-stable replay incl. across PYTHONHASHSEED. ForecastOutput byte-identical to main. Codex review clean on final head.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md"
+      ]
     }
   ],
-  "last_updated": "2026-12-08T08:10:31Z",
+  "last_updated": "2026-12-09T03:25:16Z",
   "last_platform": "claude-code",
   "last_session_summary": "Weekly Aurora LLM steward run 2026-12-07: status tool exit 0; charter step 3 ASM adapter discovery completed (receipt reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md); D1-D3 recorded; adapter items aurora-llm-asm-002-gumas-adapter and aurora-llm-asm-003-qsfe-export queued.",
   "tool_versions": {
