@@ -130,6 +130,10 @@ def test_committed_receipt_records_three_byte_stable_valid_masks() -> None:
     receipt = json.loads(text)
     _expect("/Users/" not in text and "/home/" not in text, "receipt must not carry home-folder paths")
     _expect(receipt["training_authorized"] is False, "training is not authorized")
+    revisions = receipt["source_revisions"]
+    _expect(revisions[bridge.CLOUDBANK_REPOSITORY] == receipt["cloudbank_revision"], "CloudBank revision")
+    _expect(len(revisions[bridge.ROOT_REPOSITORY]) == 40, "root revision is a full SHA (ASM-INV-005)")
+    _expect(receipt["generator_paths_clean"] is True, "receipt must come from committed generator code")
     _expect([item["mask_id"] for item in receipt["masks"]] == [m.mask_id for m in bridge.ASM_001_MASKS], "masks")
     for item in receipt["masks"]:
         _expect(item["replay_classification"] == "byte_stable", item["mask_id"])
@@ -167,7 +171,7 @@ def _config(mask: adapter.EvidenceMask, epistemic_seed: int = 2201) -> adapter.W
 
 def _options(api) -> bridge.StreamOptions:
     return bridge.StreamOptions(
-        source_revisions={"aurora-cloudbank-symbolic-main": api.revision},
+        source_revisions=bridge.source_revisions(api),
         created_at=CREATED_AT,
         episode_validator=lambda record: not _errors(EPISODE_SCHEMA, record),
         trace_validator=lambda record: not _errors(TRACE_SCHEMA, record),
@@ -193,6 +197,8 @@ def test_every_mask_yields_schema_valid_linked_records(api, streams: dict) -> No
             _expect(episode["teacher"]["epistemic_trace_ref"] == trace["trace_id"], "episode -> trace link")
             _expect(trace["episode_id"] == episode["episode_id"], "trace -> episode link")
             _expect(trace["producer"]["repository_revision"] == api.revision, "CloudBank revision recorded")
+            revisions = episode["provenance"]["source_revisions"]
+            _expect(set(revisions) == {bridge.ROOT_REPOSITORY, bridge.CLOUDBANK_REPOSITORY}, revisions)
             _expect(episode["provenance"]["generator_versions"]["qsfe"] == api.version, "QSFE version recorded")
 
 

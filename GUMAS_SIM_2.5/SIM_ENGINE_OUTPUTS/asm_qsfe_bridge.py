@@ -304,12 +304,20 @@ def _finish_trace(
     return finished
 
 
+def _digest_episode(episode: Dict[str, Any]) -> Dict[str, Any]:
+    # The root revision changes with every commit, including the one that records the
+    # digests, so source_revisions is recorded in the receipt and left out of the digest.
+    body = {key: value for key, value in episode.items() if key not in ("created_at", "content_hash")}
+    provenance = {key: value for key, value in body["provenance"].items() if key != "source_revisions"}
+    return dict(body, provenance=provenance)
+
+
 def stream_digest(pairs: Sequence[Tuple[Dict[str, Any], Dict[str, Any]]]) -> List[str]:
-    """Return per-turn canonical hashes of episode and trace, without created_at or content_hash."""
+    """Return per-turn canonical hashes of episode and trace, without created_at, content_hash or revisions."""
     digests = []
     for episode, trace in pairs:
         body = {
-            "episode": {key: value for key, value in episode.items() if key not in ("created_at", "content_hash")},
+            "episode": _digest_episode(episode),
             "trace": {key: value for key, value in trace.items() if key != "created_at"},
         }
         digests.append(adapter.sha256_ref(body))
@@ -384,10 +392,32 @@ def asm_001_config(mask: adapter.EvidenceMask, epistemic_seed: int = 2201) -> ad
     )
 
 
+ROOT_REPOSITORY = "Aurora_ORIONCORE_Directory_Main"
+CLOUDBANK_REPOSITORY = "aurora-cloudbank-symbolic-main"
+GENERATOR_PATHS = ("GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS", "GUMAS_SIM_2.5/FORGE__GUMAS_v3.0__2026-02-19")
+
+
+def source_revisions(api: QsfeApi, root: Path = REPO_ROOT) -> Dict[str, str]:
+    """Return the root (GUMAS engine and adapter) and CloudBank (QSFE) revisions (ASM-INV-005)."""
+    return {ROOT_REPOSITORY: git_revision(root), CLOUDBANK_REPOSITORY: api.revision}
+
+
+def generator_paths_clean(root: Path = REPO_ROOT) -> bool:
+    """Return True when the GUMAS engine, Forge and adapter paths have no uncommitted change."""
+    result = subprocess.run(
+        ["git", "-C", str(root), "status", "--porcelain", "--", *GENERATOR_PATHS],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return result.stdout.strip() == ""
+
+
 def build_receipt(api: QsfeApi, created_at: str) -> Dict[str, Any]:
     """Generate the classified stream for each ASM-001 mask and return the run receipt."""
+    revisions = source_revisions(api)
     options = StreamOptions(
-        source_revisions={"aurora-cloudbank-symbolic-main": api.revision},
+        source_revisions=revisions,
         created_at=created_at,
         episode_validator=schema_validator("aurora_state_episode_v2.schema.json"),
         trace_validator=schema_validator("aurora_epistemic_trace_v2.schema.json"),
@@ -401,6 +431,8 @@ def build_receipt(api: QsfeApi, created_at: str) -> Dict[str, Any]:
         "bridge_version": BRIDGE_VERSION,
         "adapter_version": adapter.ADAPTER_VERSION,
         "cloudbank_revision": api.revision,
+        "source_revisions": revisions,
+        "generator_paths_clean": generator_paths_clean(),
         "qsfe_version": api.version,
         "seed_bundle": asm_001_config(ASM_001_MASKS[0]).seed_bundle(),
         "intervention": ASM_001_INTERVENTION.as_record(),
