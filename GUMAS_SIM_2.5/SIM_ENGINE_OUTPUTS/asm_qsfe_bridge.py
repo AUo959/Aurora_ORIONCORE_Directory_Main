@@ -21,7 +21,8 @@ from __future__ import annotations
 import argparse
 import importlib
 import json
-import subprocess
+import shutil
+import subprocess  # nosec B404 - runs git with a fixed argv on local checkouts
 import sys
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -83,20 +84,26 @@ class QsfeApi:
     build_trace: Callable[..., Dict[str, Any]]
 
 
+def _git(root: Path, *args: str) -> str:
+    """Run git with a fixed argv against a local checkout and return stdout."""
+    executable = shutil.which("git")
+    if executable is None:
+        raise FileNotFoundError("git is not on PATH")
+    # Absolute git path, fixed arguments, no shell.
+    result = subprocess.run(  # nosemgrep  # noqa: S603  # nosec B603, B607
+        [executable, "-C", str(root), *args], check=True, capture_output=True, text=True
+    )
+    return result.stdout
+
+
 def git_revision(checkout: Path) -> str:
     """Return the 40-character HEAD SHA of a git checkout."""
-    result = subprocess.run(
-        ["git", "-C", str(checkout), "rev-parse", "HEAD"], check=True, capture_output=True, text=True
-    )
-    return result.stdout.strip()
+    return _git(checkout, "rev-parse", "HEAD").strip()
 
 
-def _import_from(root: Path, name: str) -> ModuleType:
-    if str(root) not in sys.path:
-        sys.path.append(str(root))
-    module = importlib.import_module(name)
+def _check_under(module: ModuleType, root: Path) -> ModuleType:
     if not Path(module.__file__).resolve().is_relative_to(root):
-        raise ImportError(f"{name} resolved to {module.__file__}, not under {root}")
+        raise ImportError(f"{module.__name__} resolved to {module.__file__}, not under {root}")
     return module
 
 
@@ -105,9 +112,11 @@ def load_qsfe(cloudbank: Path, revision: Optional[str] = None) -> QsfeApi:
     root = Path(cloudbank).resolve()
     if not (root / "modules/qgia/asm_trace.py").is_file():
         raise FileNotFoundError(f"{root} has no modules/qgia/asm_trace.py (needs CloudBank 33b78102 or later)")
-    trace_mod = _import_from(root, "modules.qgia.asm_trace")
-    engine_mod = _import_from(root, "modules.qgia.forecast_engine")
-    schemas = _import_from(root, "modules.qgia.schemas")
+    if str(root) not in sys.path:
+        sys.path.append(str(root))
+    trace_mod = _check_under(importlib.import_module("modules.qgia.asm_trace"), root)
+    engine_mod = _check_under(importlib.import_module("modules.qgia.forecast_engine"), root)
+    schemas = _check_under(importlib.import_module("modules.qgia.schemas"), root)
     if engine_mod.QSFE_VERSION.split(".")[0] != REQUIRED_QSFE_MAJOR:
         raise ImportError(f"QSFE {engine_mod.QSFE_VERSION} is not major version {REQUIRED_QSFE_MAJOR}")
     return QsfeApi(
@@ -404,13 +413,7 @@ def source_revisions(api: QsfeApi, root: Path = REPO_ROOT) -> Dict[str, str]:
 
 def generator_paths_clean(root: Path = REPO_ROOT) -> bool:
     """Return True when the GUMAS engine, Forge and adapter paths have no uncommitted change."""
-    result = subprocess.run(
-        ["git", "-C", str(root), "status", "--porcelain", "--", *GENERATOR_PATHS],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-    return result.stdout.strip() == ""
+    return _git(root, "status", "--porcelain", "--", *GENERATOR_PATHS).strip() == ""
 
 
 def build_receipt(api: QsfeApi, created_at: str) -> Dict[str, Any]:
