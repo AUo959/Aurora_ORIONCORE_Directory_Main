@@ -23,7 +23,7 @@ Queue item: `aurora-llm-asm-002-real-qsfe-traces`. Machine-readable run:
 
 The world adapter is unchanged. CloudBank is passed by checkout path.
 
-## Run (CloudBank 33b781029be0aa300065d9befb6940d83b4606b5, QSFE 1.1.0)
+## Run (root 230d8768e6a65f851691629494ddc9d25f90e90e, CloudBank 33b781029be0aa300065d9befb6940d83b4606b5, QSFE 1.1.0)
 
 World seed 42, epistemic seed 2201, 20 turns, one mediation intervention at turn 5.
 
@@ -33,8 +33,8 @@ World seed 42, epistemic seed 2201, 20 turns, one mediation intervention at turn
 | `mask-factions` | factions | 16 | 20/20 | 20/20 | byte_stable |
 | `mask-conflicts-treaties` | conflicts, treaties | 221 | 20/20 | 20/20 | byte_stable |
 
-Replay = two full generations on fresh GUMAS and QSFE engines, canonical hashes
-compared without `created_at` and `content_hash`.
+Each episode records both source revisions (ASM-INV-005). Replay = two full generations on fresh GUMAS and QSFE engines, canonical hashes
+compared without `created_at`, `content_hash` and `source_revisions` (the root SHA moves with every commit; the receipt records it).
 
 ## Generator choices (not canon)
 
