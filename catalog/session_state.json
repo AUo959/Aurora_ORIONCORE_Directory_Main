@@ -1211,25 +1211,6 @@
       ]
     },
     {
-      "id": "aurora-llm-asm-002-gumas-adapter",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "claude-code",
-      "kind": "work",
-      "repo": "Aurora_ORIONCORE_Directory_Main",
-      "description": "Aurora LLM program T2, ASM-002: GUMAS world-state adapter beside the engine in GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS (advanced engine). Implements the field map and D2 slice in reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md section 3: slice snapshot, snapshot-diff state_delta (increment/set/add/remove, 6 dp), event mapping (gumas.<type>, asm.event ids), requested-vs-realized seed assertion (gap G-W2: init_scenario(state=...) reseeds from state.seed), RNG-state fingerprint and timestamp-free canonical serialization (G-W3), and an unsupported-surface record for scenario-family parameters (G-W1). No engine behaviour change.",
-      "created_at": "2026-12-07T12:54:47Z",
-      "updated_at": "2026-12-07T12:54:47Z",
-      "review_at": "2026-12-21T00:00:00Z",
-      "next_action": "Write the adapter module and tests on a branch; validate one 20-turn seed-42 episode stream against catalog/schemas/aurora_state_episode_v2.schema.json and assert byte-stable replay.",
-      "definition_of_done": "Adapter plus tests merged; emitted records validate against the v1 episode schema and root fixtures; replay classified byte_stable; unsupported-surface record committed.",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md",
-        "docs/AURORA_STATE_MODEL_IMPLEMENTATION_PLAN_v0_1.md"
-      ]
-    },
-    {
       "id": "aurora-llm-asm-003-qsfe-export",
       "status": "ready",
       "priority": "medium",
@@ -1571,9 +1552,20 @@
         "reports/analysis/peer_reviews/pr-20261130-asm-root-contract-review.json",
         "catalog/backlog_archive/cloudbank-1468.md"
       ]
+    },
+    {
+      "id": "aurora-llm-asm-002-gumas-adapter",
+      "status": "completed",
+      "completed_at": "2026-12-08T03:46:59Z",
+      "platform": "claude-code",
+      "detail": "ASM-002 adapter landed: GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_world_adapter.py + tests/test_asm_world_adapter.py. 20-turn seed-42 stream validates against the v2 episode schema (aurora_state_episode_v2; the DoD's 'v1' predates contract v0.2), replay byte_stable, seed assertion (G-W2) and RNG fingerprint (G-W3) in place, gap record reports/analysis/aurora_llm/ASM_002_UNSUPPORTED_SURFACES__2026-12-08.json (G-W1). No engine behaviour change. Next adoption step: map_qsfe_epistemic_adapter (ASM-003 follow-up), then wire real QSFE traces into EpistemicPart.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md",
+        "docs/AURORA_STATE_MODEL_IMPLEMENTATION_PLAN_v0_1.md"
+      ]
     }
   ],
-  "last_updated": "2026-12-08T03:34:03Z",
+  "last_updated": "2026-12-08T08:10:31Z",
   "last_platform": "claude-code",
   "last_session_summary": "Weekly Aurora LLM steward run 2026-12-07: status tool exit 0; charter step 3 ASM adapter discovery completed (receipt reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md); D1-D3 recorded; adapter items aurora-llm-asm-002-gumas-adapter and aurora-llm-asm-003-qsfe-export queued.",
   "tool_versions": {
@@ -1599,64 +1591,64 @@
   },
   "recent_commits": [
     {
-      "sha": "7a64481",
-      "date": "2026-12-07",
+      "sha": "6cbc1da6",
+      "date": "2026-12-08",
       "platform": "codex",
-      "summary": "Merge pull request #165 from AUo959/codex/december-executive-brief"
+      "summary": "Merge remote-tracking branch 'origin/main' into claude/project-thread-hbge8v"
     },
     {
-      "sha": "a753501",
-      "date": "2026-12-07",
-      "platform": "codex",
-      "summary": "docs(ops): publish December executive decision brief"
-    },
-    {
-      "sha": "ee7e53d",
-      "date": "2026-12-06",
-      "platform": "codex",
-      "summary": "Merge pull request #163 from AUo959/codex/l1-pat-deliberation"
-    },
-    {
-      "sha": "60da0e1",
-      "date": "2026-12-05",
-      "platform": "codex",
-      "summary": "refactor(l1): simplify fixture dispatch and disposition warrants"
-    },
-    {
-      "sha": "64b6cc7",
-      "date": "2026-12-05",
-      "platform": "codex",
-      "summary": "refactor(l1): register trusted PAT adapters and split broker validation"
-    },
-    {
-      "sha": "2c10dba",
-      "date": "2026-12-05",
-      "platform": "codex",
-      "summary": "fix(l1): hide expected verdict from PAT actors"
-    },
-    {
-      "sha": "52778c2",
-      "date": "2026-12-04",
-      "platform": "codex",
-      "summary": "feat(l1): pilot isolated PAT deliberation and message-delay replay"
-    },
-    {
-      "sha": "75bbf35",
-      "date": "2026-12-04",
-      "platform": "codex",
-      "summary": "chore(queue): reconcile superseded CI registry-pin work (#162)"
-    },
-    {
-      "sha": "f75e2e2",
-      "date": "2026-11-30",
+      "sha": "84d126c5",
+      "date": "2026-12-08",
       "platform": "claude-code",
-      "summary": "fix(ace): sourced character identity and per-kind generic entity folders (#161)"
+      "summary": "fix(asm): unique episode keys, reject duplicate-turn interventions, fixed scenario family"
     },
     {
-      "sha": "eff5d3d",
-      "date": "2026-11-30",
+      "sha": "2643bdee",
+      "date": "2026-12-08",
       "platform": "claude-code",
-      "summary": "fix(ace): keep APPROX canon retrievable and scope equivalents to one record (#159)"
+      "summary": "fix(asm): inject intervention values at the recorded 6 dp precision"
+    },
+    {
+      "sha": "6b1a268b",
+      "date": "2026-12-08",
+      "platform": "claude-code",
+      "summary": "archive: local-only sweep batch 2 (QGIA, ORD workbench, 2025 sim architecture, DuelSim lineage, capsule, GUMAS 2.5 reports) (#172)"
+    },
+    {
+      "sha": "cbe22770",
+      "date": "2026-12-08",
+      "platform": "claude-code",
+      "summary": "feat(asm): ASM-002 GUMAS world-state adapter against contract v0.2"
+    },
+    {
+      "sha": "0c576069",
+      "date": "2026-12-08",
+      "platform": "claude-code",
+      "summary": "docs(portfolio): refresh stale constellation and platform records (#171)"
+    },
+    {
+      "sha": "5c663fc4",
+      "date": "2026-12-08",
+      "platform": "claude-code",
+      "summary": "feat(asm): contract v0.2 with review must-fixes and round-scoped confidence (#170)"
+    },
+    {
+      "sha": "2148f5ab",
+      "date": "2026-12-08",
+      "platform": "claude-code",
+      "summary": "archive: GUMAS 2.5 design docs, seed-99 run and exhibit site (local-only sweep #2) (#169)"
+    },
+    {
+      "sha": "27e36673",
+      "date": "2026-12-08",
+      "platform": "codex",
+      "summary": "feat(verify): report superseded L2 identities as warnings (#166)"
+    },
+    {
+      "sha": "0551cc8e",
+      "date": "2026-12-08",
+      "platform": "claude-code",
+      "summary": "docs(asm): adapter discovery for ASM-002/ASM-003 and D1-D3 decisions (#167)"
     }
   ],
   "security_events": [
@@ -1673,7 +1665,7 @@
   ],
   "pending_for_next_session": [],
   "known_state": {
-    "main_sha": "7a6448105e305c582a8828490f4055dbe1707c8b",
+    "main_sha": "6cbc1da601ef8184b77c7e921ec5d7947dd1b399",
     "local_branches": [
       "codex/charforge-capsule-implementation-2026-06-14",
       "codex/root-control-plane-local-2026-03-25",
