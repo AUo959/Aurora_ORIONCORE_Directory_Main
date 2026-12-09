@@ -107,16 +107,30 @@ def _check_under(module: ModuleType, root: Path) -> ModuleType:
     return module
 
 
+def _import_qsfe_modules(root: Path) -> Tuple[ModuleType, ModuleType, ModuleType]:
+    """Import the QSFE modules with the CloudBank root on sys.path only for the import itself."""
+    # CloudBank ships a regular `tools` package; ORIONCORE's `tools` is a namespace package, which loses
+    # to a regular package anywhere on sys.path. Leaving the CloudBank root there made later fresh
+    # `import tools.*` calls (spawned l1_pat_deliberation workers) resolve to CloudBank's package.
+    added = str(root) not in sys.path
+    if added:
+        sys.path.append(str(root))
+    try:
+        trace_mod = _check_under(importlib.import_module("modules.qgia.asm_trace"), root)
+        engine_mod = _check_under(importlib.import_module("modules.qgia.forecast_engine"), root)
+        schemas = _check_under(importlib.import_module("modules.qgia.schemas"), root)
+    finally:
+        if added:
+            sys.path.remove(str(root))
+    return trace_mod, engine_mod, schemas
+
+
 def load_qsfe(cloudbank: Path, revision: Optional[str] = None) -> QsfeApi:
     """Import the QSFE export (modules.qgia) from a CloudBank checkout and check its version."""
     root = Path(cloudbank).resolve()
     if not (root / "modules/qgia/asm_trace.py").is_file():
         raise FileNotFoundError(f"{root} has no modules/qgia/asm_trace.py (needs CloudBank 33b78102 or later)")
-    if str(root) not in sys.path:
-        sys.path.append(str(root))
-    trace_mod = _check_under(importlib.import_module("modules.qgia.asm_trace"), root)
-    engine_mod = _check_under(importlib.import_module("modules.qgia.forecast_engine"), root)
-    schemas = _check_under(importlib.import_module("modules.qgia.schemas"), root)
+    trace_mod, engine_mod, schemas = _import_qsfe_modules(root)
     if engine_mod.QSFE_VERSION.split(".")[0] != REQUIRED_QSFE_MAJOR:
         raise ImportError(f"QSFE {engine_mod.QSFE_VERSION} is not major version {REQUIRED_QSFE_MAJOR}")
     return QsfeApi(
