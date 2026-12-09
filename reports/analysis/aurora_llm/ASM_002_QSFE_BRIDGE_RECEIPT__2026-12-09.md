@@ -23,7 +23,7 @@ Queue item: `aurora-llm-asm-002-real-qsfe-traces`. Machine-readable run:
 
 The world adapter is unchanged. CloudBank is passed by checkout path.
 
-## Run (root 230d8768e6a65f851691629494ddc9d25f90e90e, CloudBank 33b781029be0aa300065d9befb6940d83b4606b5, QSFE 1.1.0)
+## Run (root d3759574da2634917e3b85e8a37ad616bc81b98e, CloudBank 33b781029be0aa300065d9befb6940d83b4606b5, QSFE 1.1.0)
 
 World seed 42, epistemic seed 2201, 20 turns, one mediation intervention at turn 5.
 
