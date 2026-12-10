@@ -79,8 +79,8 @@ def l1_name_index(root: Path) -> dict[str, list[str]]:
 def l1_boundary_matches(subject_ref: str | None, name_anchors: set[str], root: Path) -> list[str]:
     """Return the L1 entity ids a lookup names, by ORION.ENTITY ref or by name/alias."""
     matches: set[str] = set()
-    if subject_ref and subject_ref.casefold().startswith(L1_ENTITY_PREFIX):
-        matches.add(subject_ref)
+    if _is_l1_ref(subject_ref):
+        matches.add(str(subject_ref))
     index = l1_name_index(root) if name_anchors else {}
     for name in name_anchors:
         matches.update(index.get(name, []))
@@ -104,3 +104,49 @@ def l1_out_of_scope_outcome(query_id: str, l1_matches: list[str]) -> tuple[str, 
         "recovery_action": "Route this subject to Aurora's L1 path. Do not compile the ACE character completion flow.",
     }
     return summary, blocker, {"out_of_scope_layer": "L1", "l1_referents": l1_matches}
+
+
+Outcome = tuple[str, dict[str, Any], dict[str, Any]]
+
+
+def _cross_layer_outcome(query_id: str, l1_matches: list[str], l2_ids: list[str]) -> Outcome:
+    """Return the outcome for a name that matches both an L1 person and L2 characters."""
+    summary = (
+        "The lookup name matches both Orion Station (L1) personnel and L2 characters; ACE does not "
+        "pick a layer for an ambiguous name."
+    )
+    blocker = {
+        "blocker_id": (
+            f"ace.blocker.character.cross-layer-ambiguous.{semantic_sha256([query_id, l1_matches, l2_ids])[:12]}"
+        ),
+        "kind": "semantic_coverage_incomplete",
+        "capability_ref": None,
+        "reason": f"Name matches L1 referent(s) {', '.join(l1_matches)} and L2 character(s) {', '.join(l2_ids)}.",
+        "recovery_action": (
+            "Give an explicit L2 canonical id to retrieve the L2 character, or route the L1 person to Aurora."
+        ),
+    }
+    return summary, blocker, {"cross_layer_candidates": {"L1": l1_matches, "L2": l2_ids}}
+
+
+def _is_l1_ref(ref: str | None) -> bool:
+    """Return whether a subject ref names an L1 ORION.ENTITY record."""
+    return bool(ref) and str(ref).casefold().startswith(L1_ENTITY_PREFIX)
+
+
+def _has_id_match(direct: list[dict[str, Any]]) -> bool:
+    """Return whether any L2 candidate matched on an explicit canonical id."""
+    return any(item["match"]["canonical_id"] for item in direct)
+
+
+def l1_precheck(query_id: str, discovery: dict[str, Any]) -> Outcome | None:
+    """Return the L1 boundary outcome, if any, before ACE selects an L2 candidate."""
+    l1_matches = list(discovery["l1_boundary_matches"])
+    if not l1_matches:
+        return None
+    direct = list(discovery["direct_candidates"])
+    if _is_l1_ref(discovery["subject_ref"]) or not direct:
+        return l1_out_of_scope_outcome(query_id, l1_matches)
+    if _has_id_match(direct):
+        return None
+    return _cross_layer_outcome(query_id, l1_matches, [str(item["canonical_id"]) for item in direct])

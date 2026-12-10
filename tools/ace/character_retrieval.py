@@ -46,7 +46,7 @@ from .core import (
     write_json,
 )
 from .engine import _safe_output_path
-from .l1_boundary import l1_boundary_matches, l1_out_of_scope_outcome
+from .l1_boundary import l1_boundary_matches, l1_precheck
 
 CHARACTER_RETRIEVAL_VERSION = "0.5.0"
 RETRIEVAL_CAPABILITY = "ace.capability.canonrec.retrieve.character"
@@ -664,7 +664,11 @@ def resolve_existing_character_query(
         answer_fields: list[dict[str, Any]] = []
         summary: str
 
-        if selected is not None:
+        l1_outcome = l1_precheck(str(query["query_id"]), discovery)
+        if l1_outcome is not None:
+            summary, l1_blocker, answer_semantic = l1_outcome
+            blockers.append(l1_blocker)
+        elif selected is not None:
             record = _record_by_id(str(selected["canonical_id"]), root)
             traits, knowledge = _load_supporting_artifacts(record, root)
             source_refs = [record.identity_ref]
@@ -744,11 +748,6 @@ def resolve_existing_character_query(
                 }
             )
             answer_semantic = {"possible_existing_candidates": relation_only}
-        elif discovery["l1_boundary_matches"]:
-            summary, l1_blocker, answer_semantic = l1_out_of_scope_outcome(
-                str(query["query_id"]), list(discovery["l1_boundary_matches"])
-            )
-            blockers.append(l1_blocker)
         else:
             summary = "ACE found no existing canonical character matching the supplied lookup evidence; this retrieval query cannot itself generate a new character."
             blockers.append(

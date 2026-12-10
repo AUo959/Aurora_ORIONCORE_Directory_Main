@@ -136,3 +136,53 @@ def test_unknown_name_keeps_no_prior_record(tmp_path: Path, monkeypatch: pytest.
     receipt = character_retrieval.resolve_existing_character_query(query, tmp_path / "packet", root=tmp_path)
     _expect(receipt["blockers"][0]["kind"] == "semantic_coverage_incomplete", "non-L1 path unchanged")
     _expect(receipt["answer"]["no_prior_record"] is True, "non-L1 miss still reports no_prior_record")
+
+
+def _write_l2_capsule(root: Path, canonical_id: str, name: str) -> None:
+    capsule = root / core.CANONREC_REL / "canon/L2/entities" / canonical_id / "capsule"
+    capsule.mkdir(parents=True, exist_ok=True)
+    identity = {
+        "canonical_id": canonical_id,
+        "name": name,
+        "aliases": [],
+        "role": "Survey Officer",
+        "faction_id": "galactic_union",
+        "certainty": "CANON",
+        "status": "active",
+    }
+    (capsule / "identity.json").write_text(json.dumps(identity) + "\n", encoding="utf-8")
+
+
+def _resolve(root: Path, context: dict[str, object]) -> dict[str, object]:
+    query = _lookup(root, context)
+    _expect(query is not None, "lookup must compile a retrieval query")
+    return character_retrieval.resolve_existing_character_query(query, root / "packet", root=root)
+
+
+def test_explicit_l1_ref_wins_over_same_name_l2(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _setup(tmp_path, monkeypatch)
+    _write_l2_capsule(tmp_path, "char_julian_markov", "Julian Markov")
+    receipt = _resolve(
+        tmp_path,
+        {"subject_ref": "ORION.ENTITY.0020", "name": "Julian Markov", "existence_status": "known"},
+    )
+    _expect(receipt["status"] == "EXECUTION_BLOCKED", f"explicit L1 ref resolved to L2: {receipt['status']}")
+    _expect(receipt["blockers"][0]["kind"] == "out_of_scope_layer", f"blocker {receipt['blockers'][0]}")
+
+
+def test_name_in_both_layers_blocks_as_cross_layer(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _setup(tmp_path, monkeypatch)
+    _write_l2_capsule(tmp_path, "char_julian_markov", "Julian Markov")
+    receipt = _resolve(tmp_path, {"name": "Julian Markov", "existence_status": "known"})
+    _expect(receipt["status"] == "EXECUTION_BLOCKED", "a name in both layers must not silently pick L2")
+    _expect("cross-layer" in receipt["blockers"][0]["blocker_id"], f"blocker {receipt['blockers'][0]}")
+
+
+def test_explicit_l2_id_still_resolves(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _setup(tmp_path, monkeypatch)
+    _write_l2_capsule(tmp_path, "char_julian_markov", "Julian Markov")
+    receipt = _resolve(
+        tmp_path,
+        {"subject_ref": "char_julian_markov", "name": "Julian Markov", "existence_status": "known"},
+    )
+    _expect(receipt["status"] == "RETRIEVED_CANON", f"explicit L2 id should resolve: {receipt['status']}")
