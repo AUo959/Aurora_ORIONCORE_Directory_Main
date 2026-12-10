@@ -31,23 +31,34 @@ def _front_matter(text: str) -> list[str]:
     return []
 
 
-def _record_names(lines: Iterable[str]) -> tuple[str | None, set[str]]:
-    """Return the entity id and every name/display_name/alias in front matter."""
-    entity_id: str | None = None
-    names: set[str] = set()
+def _scalar_fields(lines: Iterable[str]) -> dict[str, str]:
+    """Return entity_id, name and display_name scalars from front matter."""
+    fields: dict[str, str] = {}
+    for line in lines:
+        match = _SCALAR.match(line)
+        if match:
+            fields[match.group(1)] = match.group(2)
+    return fields
+
+
+def _aliases(lines: Iterable[str]) -> list[str]:
+    """Return the items of the front-matter ``aliases:`` list."""
+    aliases: list[str] = []
     in_aliases = False
     for line in lines:
-        scalar = _SCALAR.match(line)
         item = _LIST_ITEM.match(line)
         if in_aliases and item:
-            names.add(item.group(1))
+            aliases.append(item.group(1))
             continue
         in_aliases = line.startswith("aliases:")
-        if scalar and scalar.group(1) == "entity_id":
-            entity_id = scalar.group(2)
-        elif scalar:
-            names.add(scalar.group(2))
-    return entity_id, {normalize_name(name) for name in names if name.strip()}
+    return aliases
+
+
+def _record_names(lines: list[str]) -> tuple[str | None, set[str]]:
+    """Return the entity id and every name/display_name/alias in front matter."""
+    fields = _scalar_fields(lines)
+    names = [fields.get("name", ""), fields.get("display_name", ""), *_aliases(lines)]
+    return fields.get("entity_id"), {normalize_name(name) for name in names if name.strip()}
 
 
 def l1_name_index(root: Path) -> dict[str, list[str]]:
