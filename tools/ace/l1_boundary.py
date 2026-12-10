@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Iterable, Mapping
 
 from .core import CANONREC_REL, normalize_name, semantic_sha256
 
@@ -85,6 +85,34 @@ def l1_boundary_matches(subject_ref: str | None, name_anchors: set[str], root: P
     for name in name_anchors:
         matches.update(index.get(name, []))
     return sorted(matches)
+
+
+L1_CONTEXT_MARKER = "L1:explicit-layer-context"
+
+
+def _sourced_name_anchors(context: Mapping[str, Any]) -> set[str]:
+    """Return normalized sourced_name.name and sourced_name.aliases values."""
+    sourced = context.get("sourced_name")
+    if not isinstance(sourced, Mapping):
+        return set()
+    raw = [sourced.get("name"), *(sourced.get("aliases") or [])]
+    return {normalize_name(item) for item in raw if isinstance(item, str) and item.strip()}
+
+
+def _explicit_l1_layer(context: Mapping[str, Any]) -> bool:
+    """Return whether the caller explicitly scoped the lookup to L1."""
+    layers = context.get("layers")
+    return isinstance(layers, list) and "L1" in layers
+
+
+def l1_matches_for_context(
+    context: Mapping[str, Any], subject_ref: str | None, name_anchors: set[str], root: Path
+) -> list[str]:
+    """Return L1 matches from refs, names, sourced names and explicit L1 layer context."""
+    matches = l1_boundary_matches(subject_ref, name_anchors | _sourced_name_anchors(context), root)
+    if not matches and _explicit_l1_layer(context):
+        return [L1_CONTEXT_MARKER]
+    return matches
 
 
 def l1_out_of_scope_outcome(query_id: str, l1_matches: list[str]) -> tuple[str, dict[str, Any], dict[str, Any]]:

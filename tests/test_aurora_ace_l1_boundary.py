@@ -186,3 +186,27 @@ def test_explicit_l2_id_still_resolves(tmp_path: Path, monkeypatch: pytest.Monke
         {"subject_ref": "char_julian_markov", "name": "Julian Markov", "existence_status": "known"},
     )
     _expect(receipt["status"] == "RETRIEVED_CANON", f"explicit L2 id should resolve: {receipt['status']}")
+
+
+def test_sourced_name_in_l1_index_cannot_reach_completion(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _setup(tmp_path, monkeypatch)
+    context = {
+        "sourced_name": {"name": "Julian Markov", "source_refs": ["test"], "basis": "test"},
+        "existence_status": "confirmed_unrecorded",
+    }
+    query = _lookup(tmp_path, context)
+    _expect(query is not None, "sourced L1 name must route through retrieval, not completion")
+    receipt = character_retrieval.resolve_existing_character_query(query, tmp_path / "packet", root=tmp_path)
+    _expect(receipt["blockers"][0]["kind"] == "out_of_scope_layer", f"blocker {receipt['blockers'][0]}")
+
+
+def test_explicit_l1_layer_routes_unindexed_name(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _setup(tmp_path, monkeypatch)
+    for existence in ("unknown", "confirmed_unrecorded"):
+        query = _lookup(tmp_path, {"name": "Unindexed Crew", "layers": ["L1"], "existence_status": existence})
+        _expect(query is not None, f"explicit L1 context must compile retrieval ({existence})")
+        receipt = character_retrieval.resolve_existing_character_query(
+            query, tmp_path / f"packet_{existence}", root=tmp_path
+        )
+        _expect(receipt["blockers"][0]["kind"] == "out_of_scope_layer", f"{existence}: {receipt['blockers'][0]}")
+        _expect(receipt["answer"]["no_prior_record"] is False, f"{existence}: must not report no_prior_record")

@@ -46,7 +46,7 @@ from .core import (
     write_json,
 )
 from .engine import _safe_output_path
-from .l1_boundary import l1_boundary_matches, l1_precheck
+from .l1_boundary import l1_matches_for_context, l1_precheck
 
 CHARACTER_RETRIEVAL_VERSION = "0.5.0"
 RETRIEVAL_CAPABILITY = "ace.capability.canonrec.retrieve.character"
@@ -388,7 +388,7 @@ def discover_character_candidates(context: Mapping[str, Any], root: Path = ROOT)
         "normalized_name_anchors": sorted(name_anchors),
         "direct_candidates": direct,
         "relation_only_candidates": relation_only,
-        "l1_boundary_matches": l1_boundary_matches(subject_ref, name_anchors, root),
+        "l1_boundary_matches": l1_matches_for_context(context, subject_ref, name_anchors, root),
         "candidate_digest": semantic_sha256({"direct": direct, "relation_only": relation_only}),
     }
 
