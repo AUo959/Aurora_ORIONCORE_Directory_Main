@@ -1,0 +1,95 @@
+"""Read-only L1 boundary guard for ACE character retrieval (RULING-ACE-SCOPE-L1)."""
+
+# ACE is not meant for L1: Orion Station personnel are Aurora's prerogative
+# (CanonRec DRIFT_LOG, RULING-ACE-SCOPE-L1, 2026-12-10). This module never
+# retrieves or materializes L1 records. It only recognises that a lookup names
+# an L1 referent, so ACE can route it out of scope instead of reporting
+# ``no_prior_record`` and inviting a duplicate L2 character (ORIONCORE #181).
+from __future__ import annotations
+
+import re
+from pathlib import Path
+from typing import Any, Iterable
+
+from .core import CANONREC_REL, normalize_name, semantic_sha256
+
+L1_CHARACTERS_REL = Path("canon/L1/characters")
+L1_SCOPE_RULING_REF = "CanonRec:DRIFT_LOG.md#RULING-ACE-SCOPE-L1"
+L1_ENTITY_PREFIX = "orion.entity."
+_SCALAR = re.compile(r'^(entity_id|name|display_name):\s*"?(.*?)"?\s*$')
+_LIST_ITEM = re.compile(r'^\s+-\s*"?(.*?)"?\s*$')
+
+
+def _front_matter(text: str) -> list[str]:
+    """Return the YAML front-matter lines of a markdown record."""
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return []
+    for index, line in enumerate(lines[1:], start=1):
+        if line.strip() == "---":
+            return lines[1:index]
+    return []
+
+
+def _record_names(lines: Iterable[str]) -> tuple[str | None, set[str]]:
+    """Return the entity id and every name/display_name/alias in front matter."""
+    entity_id: str | None = None
+    names: set[str] = set()
+    in_aliases = False
+    for line in lines:
+        scalar = _SCALAR.match(line)
+        item = _LIST_ITEM.match(line)
+        if in_aliases and item:
+            names.add(item.group(1))
+            continue
+        in_aliases = line.startswith("aliases:")
+        if scalar and scalar.group(1) == "entity_id":
+            entity_id = scalar.group(2)
+        elif scalar:
+            names.add(scalar.group(2))
+    return entity_id, {normalize_name(name) for name in names if name.strip()}
+
+
+def l1_name_index(root: Path) -> dict[str, list[str]]:
+    """Map each normalized L1 name or alias to the L1 entity ids that carry it."""
+    index: dict[str, set[str]] = {}
+    folder = root / CANONREC_REL / L1_CHARACTERS_REL
+    if not folder.is_dir():
+        return {}
+    for path in sorted(folder.glob("*.md")):
+        entity_id, names = _record_names(_front_matter(path.read_text(encoding="utf-8")))
+        if not entity_id:
+            continue
+        for name in names - {""}:
+            index.setdefault(name, set()).add(entity_id)
+    return {name: sorted(ids) for name, ids in index.items()}
+
+
+def l1_boundary_matches(subject_ref: str | None, name_anchors: set[str], root: Path) -> list[str]:
+    """Return the L1 entity ids a lookup names, by ORION.ENTITY ref or by name/alias."""
+    matches: set[str] = set()
+    if subject_ref and subject_ref.casefold().startswith(L1_ENTITY_PREFIX):
+        matches.add(subject_ref)
+    index = l1_name_index(root) if name_anchors else {}
+    for name in name_anchors:
+        matches.update(index.get(name, []))
+    return sorted(matches)
+
+
+def l1_out_of_scope_outcome(query_id: str, l1_matches: list[str]) -> tuple[str, dict[str, Any], dict[str, Any]]:
+    """Return the summary, blocker and semantic answer for an L1 referent."""
+    summary = (
+        "The lookup names Orion Station (L1) personnel. L1 is outside ACE's scope by design and "
+        "is Aurora's prerogative; ACE neither retrieved nor will generate this person."
+    )
+    blocker = {
+        "blocker_id": f"ace.blocker.character.l1-out-of-scope.{semantic_sha256([query_id, l1_matches])[:12]}",
+        "kind": "out_of_scope_layer",
+        "capability_ref": None,
+        "reason": (
+            f"Lookup matches L1 referent(s) {', '.join(l1_matches)}; "
+            f"per {L1_SCOPE_RULING_REF} ACE does not own L1."
+        ),
+        "recovery_action": "Route this subject to Aurora's L1 path. Do not compile the ACE character completion flow.",
+    }
+    return summary, blocker, {"out_of_scope_layer": "L1", "l1_referents": l1_matches}
