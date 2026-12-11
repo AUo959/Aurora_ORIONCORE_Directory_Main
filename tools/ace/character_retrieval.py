@@ -46,8 +46,9 @@ from .core import (
     write_json,
 )
 from .engine import _safe_output_path
+from .l1_boundary import l1_matches_for_context, l1_precheck
 
-CHARACTER_RETRIEVAL_VERSION = "0.4.0"
+CHARACTER_RETRIEVAL_VERSION = "0.5.0"
 RETRIEVAL_CAPABILITY = "ace.capability.canonrec.retrieve.character"
 RELATION_CAPABILITY = "ace.capability.canonrec.enrich.character_relations"
 RETRIEVAL_POLICY_REF = "ace.policy.character-retrieval-first.v1"
@@ -387,6 +388,7 @@ def discover_character_candidates(context: Mapping[str, Any], root: Path = ROOT)
         "normalized_name_anchors": sorted(name_anchors),
         "direct_candidates": direct,
         "relation_only_candidates": relation_only,
+        "l1_boundary_matches": l1_matches_for_context(context, subject_ref, name_anchors, root),
         "candidate_digest": semantic_sha256({"direct": direct, "relation_only": relation_only}),
     }
 
@@ -394,6 +396,10 @@ def discover_character_candidates(context: Mapping[str, Any], root: Path = ROOT)
 def _retrieval_is_applicable(context: Mapping[str, Any], discovery: Mapping[str, Any]) -> bool:
     existence = str(context.get("existence_status", "confirmed_unrecorded"))
     if discovery["direct_candidates"] or discovery["relation_only_candidates"]:
+        return True
+    if discovery.get("l1_boundary_matches"):
+        # L1 referents always route through retrieval so the boundary guard fires
+        # instead of the completion flow minting an L2 duplicate (ORIONCORE #181).
         return True
     if discovery["identity_anchor_present"]:
         # An explicit identity/name lookup that found nothing should report that
@@ -658,7 +664,11 @@ def resolve_existing_character_query(
         answer_fields: list[dict[str, Any]] = []
         summary: str
 
-        if selected is not None:
+        l1_outcome = l1_precheck(str(query["query_id"]), discovery)
+        if l1_outcome is not None:
+            summary, l1_blocker, answer_semantic = l1_outcome
+            blockers.append(l1_blocker)
+        elif selected is not None:
             record = _record_by_id(str(selected["canonical_id"]), root)
             traits, knowledge = _load_supporting_artifacts(record, root)
             source_refs = [record.identity_ref]
@@ -773,7 +783,7 @@ def resolve_existing_character_query(
         answer = {
             "summary": summary,
             "fields": answer_fields,
-            "no_prior_record": not bool(direct or relation_only),
+            "no_prior_record": not bool(direct or relation_only or discovery["l1_boundary_matches"]),
             "supersedes_determination_refs": [],
         }
         baselines = [
