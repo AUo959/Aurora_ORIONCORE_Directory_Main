@@ -103,7 +103,28 @@ def project(report, now, current_queue_updated):
     }
 
 
-def integrate(base, queue_report, manifest, current_state, now, mission):
+def receipt_projection(receipt, now, verifier):
+    """Reverify the original portable receipt at projection time."""
+    if receipt is None:
+        return [], "not_supplied"
+    if verifier is None:
+        raise ValueError("receipt verifier required")
+    checked = verifier(receipt, now)
+    if checked["worktree_freshness"] != "fresh_at_evaluation":
+        return [inbox_item("receipt-refresh", "Portable worktree observation is stale or future-dated",
+                           "P2", "Request a new observation from its source; do not infer clearance.")], "stale_or_unverified"
+    rows = receipt["payload"]["repositories"]
+    temporary = sum(row["temporary_dirty"] for row in rows)
+    zero_unique = sum(row["dirty_zero_unique"] for row in rows)
+    if not temporary and not zero_unique:
+        return [], "fresh_observation_only"
+    title = f"Fragile work observed: {temporary} temporary dirty; {zero_unique} dirty zero-unique"
+    action = ("Ask the observer to inspect and preserve the reported work through its existing claim workflow. "
+              "Counts may overlap; no task ownership, paths, or mutation authorization are established.")
+    return [inbox_item("fragile-work", title, "P2", action)], "fresh_observation_only"
+
+
+def integrate(base, queue_report, manifest, current_state, now, mission, receipt=None, verifier=None):
     if (base.get("schema_version") != 1 or base.get("tool") != "aurora_mission_control"
             or base.get("run_mode") != "read_only" or base.get("mutation_posture") != "advisory_only"
             or base.get("nested_repo_mutation") is not False):
@@ -119,6 +140,12 @@ def integrate(base, queue_report, manifest, current_state, now, mission):
     observed = {(item["task_id"], item["queue_status"]) for item in queue_report["items"]}
     matching = current == observed and len(current) == len(items)
     rows, source = project(queue_report, now, current_state.get("last_updated") if matching else None)
+    receipt_rows, receipt_status = receipt_projection(receipt, now, verifier)
+    rows.extend(receipt_rows)
+    source["receipt_reverification"] = receipt_status
+    source["candidate_count"] = len(rows)
+    if rows:
+        source["status"] = "attention"
     source["projected_at"] = now.isoformat()
     source["base_report_freshness"] = "fresh" if fresh(base["generated_at"], now) else "stale_or_unknown"
     existing = base["operator_inbox"]
@@ -147,12 +174,17 @@ def main():
     parser.add_argument("--reconciliation", required=True)
     parser.add_argument("--state", required=True)
     parser.add_argument("--manifest", required=True)
+    parser.add_argument("--receipt", help="Original portable receipt, requires #192 verifier")
     args = parser.parse_args()
     try:
         base, state = load(args.mission_report), load(args.state)
+        receipt, verifier = None, None
+        if args.receipt:
+            from coordination_observation_receipt import inspect
+            receipt, verifier = load(args.receipt), inspect
         result = integrate(base, load(args.reconciliation), load(args.manifest),
-                           state, datetime.now(timezone.utc), mission)
-    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+                           state, datetime.now(timezone.utc), mission, receipt, verifier)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, ImportError) as exc:
         parser.exit(2, f"Invalid input: {type(exc).__name__}\n")
     print(json.dumps(result, indent=2))
     return 0
