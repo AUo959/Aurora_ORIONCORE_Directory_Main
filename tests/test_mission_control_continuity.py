@@ -95,6 +95,22 @@ class ContinuityTests(unittest.TestCase):
         self.assertNotIn("/private/person", json.dumps(result))
         self.assertEqual(result["source_reports"][SOURCE]["local_claim_coverage"], "not_checked")
 
+    def test_fresh_fragile_receipt_changes_inbox_without_authority(self):
+        from mission_control_continuity import receipt_projection
+        receipt = {"payload": {"repositories": [{"temporary_dirty": 1, "dirty_zero_unique": 1}]}}
+        verifier = lambda *_: {"worktree_freshness": "fresh_at_evaluation"}
+        rows, status = receipt_projection(receipt, NOW, verifier)
+        self.assertEqual(status, "fresh_observation_only")
+        self.assertEqual(rows[0]["item_id"], "mission-p2-continuity-fragile-work")
+        self.assertFalse(rows[0]["blocking"])
+        self.assertEqual(rows[0]["mutation_posture"], "advisory_only")
+
+    def test_stale_receipt_suppresses_fragile_advice(self):
+        from mission_control_continuity import receipt_projection
+        rows, status = receipt_projection({}, NOW, lambda *_: {"worktree_freshness": "stale"})
+        self.assertEqual(status, "stale_or_unverified")
+        self.assertEqual(rows[0]["item_id"], "mission-p2-continuity-receipt-refresh")
+
     def test_malformed_and_duplicate_overlay_fail(self):
         q = queue()
         q["summary"]["protected_in_flight"] = 8
