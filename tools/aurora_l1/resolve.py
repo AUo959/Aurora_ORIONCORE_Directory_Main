@@ -1,23 +1,23 @@
-"""Resolve an L1 lookup to committed CanonRec evidence and build a receipt.
+"""Resolve an L1 lookup to committed CanonRec evidence and build a receipt."""
 
-This is the "Aurora's L1 path" that ACE routes L1 subjects to
-(RULING-ACE-SCOPE-L1, CanonRec DRIFT_LOG 2026-12-10). It retrieves only.
-It never creates, edits or promotes an L1 record: L1 changes rest on owner
-rulings recorded in CanonRec ``DRIFT_LOG.md``. See
-``docs/AURORA_L1_PATH__CONTRACT__v0.1__2026-12-11.md``.
-"""
+# This is the "Aurora's L1 path" that ACE routes L1 subjects to
+# (RULING-ACE-SCOPE-L1, CanonRec DRIFT_LOG 2026-12-10). It retrieves only. It
+# never creates, edits or promotes an L1 record: L1 changes rest on owner
+# rulings recorded in CanonRec DRIFT_LOG.md. See
+# docs/AURORA_L1_PATH__CONTRACT__v0.1__2026-12-11.md.
 
 from __future__ import annotations
 
 import hashlib
 import json
-import subprocess
+import re
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
 from .index import L1Entry, build_l1_index, normalize
 
+_SHA = re.compile(r"[0-9a-f]{40}")
 RECEIPT_TYPE = "aurora_l1_resolution_receipt"
 RECEIPT_VERSION = "0.1.0"
 CONTRACT_REF = "docs/AURORA_L1_PATH__CONTRACT__v0.1__2026-12-11.md"
@@ -36,20 +36,48 @@ NEXT_STEPS = {
 }
 
 
-def canonrec_commit(canonrec: Path) -> str | None:
-    """Return the CanonRec checkout's HEAD commit, or None outside a Git checkout."""
-    try:
-        result = subprocess.run(  # noqa: S603 - fixed read-only git argv
-            ["git", "-C", str(canonrec), "rev-parse", "HEAD"],  # noqa: S607 - git from PATH, as in ace.core
-            capture_output=True,
-            text=True,
-            check=False,
-            timeout=10,
-        )
-    except (OSError, subprocess.SubprocessError):
+def _git_dir(canonrec: Path) -> Path | None:
+    """Return the Git directory of a checkout, following a ``gitdir:`` file."""
+    dot_git = canonrec / ".git"
+    if dot_git.is_dir():
+        return dot_git
+    if dot_git.is_file():
+        pointer = dot_git.read_text(encoding="utf-8").strip()
+        if pointer.startswith("gitdir:"):
+            return (canonrec / pointer.split(":", 1)[1].strip()).resolve()
+    return None
+
+
+def _packed_ref(git_dir: Path, ref: str) -> str | None:
+    """Return a ref's commit from ``packed-refs``, if listed there."""
+    packed = git_dir / "packed-refs"
+    if not packed.is_file():
         return None
-    commit = result.stdout.strip()
-    return commit if result.returncode == 0 and commit else None
+    for line in packed.read_text(encoding="utf-8").splitlines():
+        parts = line.split(" ")
+        if len(parts) == 2 and parts[1] == ref:
+            return parts[0]
+    return None
+
+
+def canonrec_commit(canonrec: Path) -> str | None:
+    """Return the CanonRec checkout's HEAD commit by reading Git files, or None."""
+    git_dir = _git_dir(canonrec)
+    if git_dir is None or not (git_dir / "HEAD").is_file():
+        return None
+    head = (git_dir / "HEAD").read_text(encoding="utf-8").strip()
+    if not head.startswith("ref:"):
+        return head if _SHA.fullmatch(head) else None
+    commit = _resolve_ref(git_dir, head.split(":", 1)[1].strip())
+    return commit if commit and _SHA.fullmatch(commit) else None
+
+
+def _resolve_ref(git_dir: Path, ref: str) -> str | None:
+    """Return the commit a symbolic ref names, from loose refs or ``packed-refs``."""
+    common = git_dir / "commondir"
+    base = (git_dir / common.read_text(encoding="utf-8").strip()).resolve() if common.is_file() else git_dir
+    loose = base / ref
+    return loose.read_text(encoding="utf-8").strip() if loose.is_file() else _packed_ref(base, ref)
 
 
 def match_entries(query: str, entries: list[L1Entry]) -> list[L1Entry]:

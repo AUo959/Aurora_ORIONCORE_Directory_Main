@@ -1,5 +1,4 @@
 ---
-title: Aurora's L1 Path — read contract
 doc_type: contract
 status: DRAFT (operating contract; not canon)
 version: 0.1.0

@@ -144,3 +144,16 @@ def test_cli_writes_receipt_and_signals_status(tmp_path: Path) -> None:
     _expect(json.loads(out.read_text(encoding="utf-8"))["status"] == "RETRIEVED_L1", "receipt not written")
     missing = aurora_l1_resolve.main(["Nobody", "--canonrec", str(canonrec), "--out", str(out)])
     _expect(missing == 1, f"a miss must exit 1, got {missing}")
+
+
+def test_canonrec_commit_reads_git_files_without_subprocess(tmp_path: Path) -> None:
+    from aurora_l1.resolve import canonrec_commit
+
+    git_dir = tmp_path / ".git"
+    (git_dir / "refs/heads").mkdir(parents=True)
+    (git_dir / "HEAD").write_text("ref: refs/heads/main\n", encoding="utf-8")
+    (git_dir / "packed-refs").write_text(f"{'a' * 40} refs/heads/main\n", encoding="utf-8")
+    _expect(canonrec_commit(tmp_path) == "a" * 40, "packed ref not read")
+    (git_dir / "refs/heads/main").write_text(f"{'b' * 40}\n", encoding="utf-8")
+    _expect(canonrec_commit(tmp_path) == "b" * 40, "loose ref not read")
+    _expect(canonrec_commit(tmp_path / "missing") is None, "a non-checkout must give None")

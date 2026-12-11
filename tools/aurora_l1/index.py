@@ -1,15 +1,11 @@
-"""Index the committed CanonRec L1 sources that Aurora's L1 path reads.
+"""Index the committed CanonRec L1 sources that Aurora's L1 path reads."""
 
-Three source kinds are read, all under ``canon/L1``:
-
-- character records (``characters/*.md`` front matter);
-- station definitions (``station/*.md`` front matter with an ``entity_id``);
-- staff registry technical nodes (``station/ORION_STATION_CANONICAL_STAFF_REGISTRY.json``),
-  which is where Aurora itself (``aurora_core``) is recorded.
-
-Nothing here writes to CanonRec. A certainty is reported only when the record
-carries one; untagged sources say so in ``certainty_basis`` instead.
-"""
+# Three source kinds are read, all under canon/L1: character records
+# (characters/*.md front matter), station definitions (station/*.md front
+# matter with an entity_id), and the staff registry's technical nodes, which
+# is where Aurora itself (aurora_core) is recorded. Nothing here writes to
+# CanonRec. A certainty is reported only when the record carries one;
+# untagged sources say so in certainty_basis instead.
 
 from __future__ import annotations
 
