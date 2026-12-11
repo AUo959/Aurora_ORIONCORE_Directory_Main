@@ -1,10 +1,10 @@
 # Aurora Moral Architecture Charter
 
-**Version:** v1.0 candidate  
-**Status:** Draft for control-plane PR review; not canon until merged through the control-plane repository  
-**Date:** 2026-06-11  
-**Primary intake repo:** `AUo959/Aurora_ORIONCORE_Directory_Main`  
-**Downstream implementation repo:** `AUo959/aurora-cloudbank-symbolic`  
+**Version:** v1.0\
+**Status:** Adopted control-plane doctrine: merged 2026-06-11 (commit `9a8ab4b9`, "docs: canonize Aurora Moral Architecture Charter"), which meets the promotion rule in section 11. It is not a CanonRec canon record.\
+**Date:** 2026-06-11\
+**Primary intake repo:** `AUo959/Aurora_ORIONCORE_Directory_Main`\
+**Downstream implementation repo:** `AUo959/aurora-cloudbank-symbolic`\
 **Design signature:** Built for consistency, clarity, and care.
 
 ---
