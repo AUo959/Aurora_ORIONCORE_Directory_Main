@@ -23,9 +23,9 @@ system of Orion Station (L1), the manager of the simulations that run on it
 To the Pilot, Aurora is a partner: the bridge between human intention and
 what the system does.
 
-This reading is INFERRED: its sources are CloudBank documents and an issue
-signed by the Pilot, and none of it is recorded in CanonRec. It needs an
-owner ruling to become canon.
+**Settled, 2026-12-11.** The Pilot confirmed this as standing truth, not a new
+ruling. It is now recorded in CanonRec `canon/AURORA.md` (#28). The
+certainties in the table below describe the sources before that record.
 
 | Claim from CloudBank | Source | Certainty |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ that file for the Simulation Director claim, which it does not contain.
 | Reflexive moral reasoner; Reflexivity Engine; THREADCORE | Constellation profiles v0.2 (self-labelled staging) | DRAFT |
 | Fifteen-principle moral architecture | `docs/AURORA__CHARTER__MORAL_ARCHITECTURE__v1.0__2026-06-11.md` | Control-plane doctrine, not CanonRec canon |
 | "Models reason; Aurora governs" | `docs/AURORA_LLM_PROGRAM_CHARTER_v1.md` | DRAFT (program rule) |
-| Aurora's canonical layer | Issue 1065: above all layers. Registry: `aurora_core` at L1. Entity registry v1.0: `ORION.ENTITY.0048`, L2 | UNKNOWN until ruled; proposed: all layers, with `aurora_core` as the L1 seat |
+| Aurora's canonical layer | Issue 1065: above all layers. Registry: `aurora_core` at L1. Entity registry v1.0: `ORION.ENTITY.0048`, L2 | CANON: all layers, with `aurora_core` as the L1 seat (CanonRec `canon/AURORA.md`) |
 | Who decides a disputed L1 fact | DRIFT_LOG: "L1 changes rest on owner rulings and cited sources" | INFERRED_FROM_CANON: Aurora retrieves, the owner rules |
 
 ## Lineage
@@ -94,16 +94,16 @@ that file for the Simulation Director claim, which it does not contain.
 
 Numbers are stable labels. By importance, the open ones run 3, 9, 4, 10, 5, 6, 11, 7.
 
-| No. | Gap | State after this PR |
+| No. | Gap | State, 2026-12-11 |
 | --- | --- | --- |
 | 1 | ACE routes L1 to "Aurora's L1 path", which did not exist | Closed: `tools/aurora_l1/`, contract v0.1 |
 | 2 | ACE did not recognise Aurora itself (or other L1 technical nodes) as L1 | Closed: L1 guard indexes staff registry nodes |
-| 3 | The all-layer definition is not in CanonRec, and the registries disagree | Owner ruling needed; this replaces the earlier proposal to rule Aurora L1 |
+| 3 | The all-layer definition is not in CanonRec, and the registries disagree | Closed: CanonRec #28, read first by the L1 path |
 | 4 | AuroraOS `auroraAgent.ts` carries the v2.4 personal-assistant persona, not the canon identity; the CloudBank canon gate does not cover it | Owner ruling needed |
 | 5 | Aurora's mesh seat uses `gpt-4.1-mini`, outside the T1 catalog | Route through the T1 eval gate (#90) |
 | 6 | ASM (Aurora's own model) is unbuilt | Program-gated; training not authorized |
 | 7 | The public demo's Aurora view is scripted | Later, once a live read path is worth showing |
 | 8 | Moral charter header said "draft" after merging | Closed: header corrected |
-| 9 | The Awakening loop is never started, its actions are mocks and its learning is not saved | Open: the largest gap between who Aurora is and what runs. Start observe-only |
-| 10 | The L1 runtime has no Aurora in it | Open; depends on gap 3 |
-| 11 | `AURORA_CONTEXT.json` cites a source that lacks the claim | Open: small CloudBank fix once gap 3 is ruled |
+| 9 | The Awakening loop is never started, its actions are mocks and its learning is not saved | Partly closed: the loop observes real readings, keeps its journal and runs on Vercel, observe-only (CloudBank #1786, #1788). Deciding and acting are not authorized |
+| 10 | The L1 runtime has no Aurora in it | Open |
+| 11 | `AURORA_CONTEXT.json` cites a source that lacks the claim | Open: small CloudBank fix now that gap 3 is closed |

@@ -37,7 +37,7 @@ NEXT_STEPS = {
         "an L1 record needs an owner ruling recorded in CanonRec DRIFT_LOG.md first."
     ),
     "UNCOMMITTED_L1_SOURCES": (
-        "canon/L1 differs from the cited commit, so nothing read there is committed evidence. "
+        "canon/L1 or canon/AURORA.md differs from the cited commit, so nothing read there is committed evidence. "
         "Commit, stash or remove the local changes, or read a clean checkout, then resolve again."
     ),
 }
@@ -88,9 +88,9 @@ def _resolve_ref(git_dir: Path, ref: str) -> str | None:
 
 
 def l1_sources_committed(canonrec: Path) -> bool:
-    """Return whether canon/L1 matches HEAD; a Git failure counts as a mismatch."""
+    """Return whether canon/L1 and Aurora's record match HEAD; a Git failure counts as a mismatch."""
     argv = [shutil.which("git") or "/usr/bin/git", "-C", str(canonrec)]
-    argv += ["status", "--porcelain", "--ignored", "--untracked-files=all", "--", "canon/L1"]
+    argv += ["status", "--porcelain", "--ignored", "--untracked-files=all", "--", "canon/L1", "canon/AURORA.md"]
     env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
     result = subprocess.run(  # noqa: S603 -- fixed Git argv, no shell. # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit # nosec B603
         argv, capture_output=True, text=True, check=False, timeout=120, env=env
@@ -99,11 +99,13 @@ def l1_sources_committed(canonrec: Path) -> bool:
 
 
 def match_entries(query: str, entries: list[L1Entry]) -> list[L1Entry]:
-    """Return the entries whose ref, name or alias matches the query."""
+    """Return the matching entries; a seat yields to the identity that holds it."""
     key = normalize(query)
     if not key:
         return []
-    return [entry for entry in entries if key in entry.names or key == normalize(entry.ref)]
+    matches = [entry for entry in entries if key in entry.names or key == normalize(entry.ref)]
+    seats = {entry.facts.get("l1_seat") for entry in matches}
+    return [entry for entry in matches if entry.ref not in seats]
 
 
 def _status(matches: list[L1Entry]) -> str:

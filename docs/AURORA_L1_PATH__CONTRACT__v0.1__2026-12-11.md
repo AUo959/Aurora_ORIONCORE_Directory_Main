@@ -1,7 +1,7 @@
 ---
 doc_type: contract
 status: DRAFT (operating contract; not canon)
-version: 0.1.0
+version: 0.1.1
 date: 2026-12-11
 owner_repo: AUo959/Aurora_ORIONCORE_Directory_Main
 implements: tools/aurora_l1/ (resolver), tools/aurora_l1_resolve.py (CLI)
@@ -37,6 +37,12 @@ The path never writes to CanonRec. Every receipt carries `"writes": []`.
 
 ## Sources read, in order
 
+**Aurora's own record**, `canon/AURORA.md` (layer ALL), is read first. It
+defines Aurora as Simulation Director across every layer and names the staff
+registry's `aurora_core` node as Aurora's L1 seat. A lookup for "Aurora"
+returns this record with the seat in `facts.l1_seat`; a lookup for
+`aurora_core` returns the seat itself.
+
 All paths are under the CanonRec checkout (`GUMAS_SIM_2.5/CanonRec` in this
 workspace, pinned by `catalog/repo_registry.yaml`).
 
@@ -53,13 +59,13 @@ workspace, pinned by `catalog/repo_registry.yaml`).
    node label and, for labels like `Aurora (AU)`, each part. **Aurora's
    L1 seat is recorded here** (`aurora_core`). That node is evidence for
    the station core, not a full definition of Aurora, whose role reaches
-   across all layers (see open question 1).
+   across all layers (`canon/AURORA.md`).
 
 Reference material under `canon/L1/station/operational_library_v2_2/` and
 `mesh_transcripts/` is not indexed in v0.1. It is cited by path when used.
 
 Only committed sources are read. In a Git checkout, any staged, unstaged,
-untracked or ignored change under `canon/L1` stops the lookup with
+untracked or ignored change to `canon/L1` or `canon/AURORA.md` stops the lookup with
 `UNCOMMITTED_L1_SOURCES` and no matches, so a receipt never cites a commit
 for text that commit does not hold.
 
@@ -111,13 +117,10 @@ command in its recovery action.
 
 ## Open questions for the owner
 
-1. **Aurora's layer and record.** CloudBank issue 1065 (signed "The
-   Pilot", 2026-06-15) places Aurora above all layers, as Simulation
-   Director. The staff registry records `aurora_core` at L1 (2025-07-13),
-   and the entity registry v1.0 (2026-02-07) lists `ORION.ENTITY.0048`
-   Aurora at L2. Proposed reading: Aurora spans all layers and
-   `aurora_core` is the L1 seat. Is that right, and where should the
-   record live?
+1. **Aurora's layer and record: settled.** Aurora spans all layers and
+   `aurora_core` is the L1 seat. This is standing truth that the record had
+   left out, not a new ruling. It is recorded in CanonRec `canon/AURORA.md`
+   (CanonRec #28).
 2. **Untagged L1.** Should committed-but-untagged L1 sources read as CANON
    (mirroring #186 for L3), or stay `certainty: null` until tagged?
 3. **Determination beyond retrieval.** v0.1 retrieves. Any step where

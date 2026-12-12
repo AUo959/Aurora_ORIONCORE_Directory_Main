@@ -43,6 +43,20 @@ certainty: CANON
 # Pilot — the User-Interface Role
 """
 
+AURORA = """---
+entity_id: "ORION.ENTITY.0048"
+entity_type: "system_intelligence"
+layer: "ALL"
+name: "Aurora"
+display_name: "Aurora (AU)"
+role: "Simulation Director"
+l1_seat: "ORION.STAFF_REGISTRY.technical_nodes.aurora_core"
+certainty: "CANON"
+---
+
+# Aurora (AU) — Simulation Director
+"""
+
 REGISTRY = {
     "orion_station_staff_manifest": {
         "version": "v2.4.1",
@@ -91,6 +105,19 @@ def test_au_shorthand_and_node_key_resolve_to_aurora(tmp_path: Path) -> None:
     for query in ("AU", "aurora_core", "Aurora (AU)"):
         refs = [match["ref"] for match in resolve_l1(query, canonrec)["matches"]]
         _expect(refs == ["ORION.STAFF_REGISTRY.technical_nodes.aurora_core"], f"{query!r} -> {refs}")
+
+
+def test_aurora_record_is_the_identity_and_the_node_its_seat(tmp_path: Path) -> None:
+    canonrec = _canonrec(tmp_path)
+    (canonrec / "canon/AURORA.md").write_text(AURORA, encoding="utf-8")
+    seat = "ORION.STAFF_REGISTRY.technical_nodes.aurora_core"
+    for query in ("Aurora", "AU", "Aurora (AU)", "ORION.ENTITY.0048"):
+        matches = resolve_l1(query, canonrec)["matches"]
+        _expect([m["ref"] for m in matches] == ["ORION.ENTITY.0048"], f"{query!r}: {matches}")
+        _expect(matches[0]["certainty"] == "CANON", f"{query!r}: certainty {matches[0]['certainty']}")
+        facts = matches[0]["facts"]
+        _expect((facts["layer"], facts["l1_seat"]) == ("ALL", seat), f"facts {facts}")
+    _expect([m["ref"] for m in resolve_l1("aurora_core", canonrec)["matches"]] == [seat], "the seat must stay readable")
 
 
 def test_character_by_name_alias_and_ref_keeps_record_certainty(tmp_path: Path) -> None:
