@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import asm_eval_harness as harness  # noqa: E402
 import asm_episode_validator as validator  # noqa: E402
 
-DIAGNOSTICS_VERSION = "asm-run-diagnostics/0.1.0"
+DIAGNOSTICS_VERSION = "asm-run-diagnostics/0.1.1"
 TOP_GROUPS = 12
 
 Episode = Dict[str, Any]
@@ -65,6 +65,11 @@ def _numeric_errors(truth: Dict[str, Any], guess: Dict[str, Any]) -> Dict[str, f
     return errors
 
 
+def changed_leaves(before: Dict[str, Any], after: Dict[str, Any]) -> set:
+    """Return leaf paths whose value the true transition added or changed (subtree additions included)."""
+    return {path for path, value in after.items() if path not in before or before[path] != value}
+
+
 def _add_errors(tally: GroupTally, errors: Dict[str, float], changed_paths: set) -> None:
     weight = 1.0 / len(errors) if errors else 0.0
     for path, error in errors.items():
@@ -81,7 +86,7 @@ def tally_episode(tally: GroupTally, episode: Episode, prediction: Optional[Dict
     if truth is None or guess is None:
         tally.skipped += 1
         return
-    _add_errors(tally, _numeric_errors(truth, guess), {op["path"] for op in truth_ops})
+    _add_errors(tally, _numeric_errors(truth, guess), changed_leaves(harness.leaves(before), truth))
     tally.episodes += 1
     tally.true_ops += len(truth_ops)
     tally.predicted_ops += len((prediction or {}).get("state_delta", []))

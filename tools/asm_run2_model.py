@@ -134,13 +134,18 @@ def gated(increments: Dict[str, Any], labels: Dict[str, Any], gates: Dict[str, D
     return inc, lab
 
 
+def _true_after(episode: Episode) -> Dict[str, Any]:
+    before = episode["input"]["world_state_before"]
+    return harness.leaves(harness.validator.apply_delta(before, episode["targets"]["state_delta"]))
+
+
 def leaf_weights(split: Blocks, episodes: Dict[str, Episode]) -> Any:
-    """Return 1 / numeric leaf count per row, as state_mae weights each episode's leaves."""
+    """Return 1 / numeric leaf count of the true next state per row, as state_mae weights each episode."""
     np = run1._np()  # noqa: SLF001
     counts = []
     for episode_id in split.ids:
-        before = harness.leaves(episodes[episode_id]["input"]["world_state_before"])
-        counts.append(max(1, sum(1 for value in before.values() if feats._is_number(value))))  # noqa: SLF001
+        after = _true_after(episodes[episode_id])
+        counts.append(max(1, sum(1 for value in after.values() if feats._is_number(value))))  # noqa: SLF001
     return 1.0 / np.array(counts, dtype=float)
 
 

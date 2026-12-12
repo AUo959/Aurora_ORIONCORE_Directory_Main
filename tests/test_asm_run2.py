@@ -130,3 +130,11 @@ def test_config_points_at_the_sealed_asm_002b_manifest() -> None:
     _expect(harness.sha256_file(manifest) == config["dataset"]["manifest_sha256"], "config manifest hash is stale")
     _expect(json.loads(manifest.read_text(encoding="utf-8"))["status"] == "frozen", "manifest not frozen")
     _expect(config["selection_split"] == "validation" and config["gate_split"] == harness.GATE_SPLIT, config)
+
+
+def test_leaf_weights_follow_the_true_next_state() -> None:
+    episode = _episode("a", 1, 1)
+    episode["targets"]["state_delta"].append({"op": "add", "path": "/f/b", "value": {"count": 0.0, "noise": 0.1}})
+    split = model.Blocks((episode["episode_id"],), None, None, None, None, None)
+    weights = model.leaf_weights(split, {episode["episode_id"]: episode})
+    _expect(abs(float(weights[0]) - 0.25) < 1e-9, weights)

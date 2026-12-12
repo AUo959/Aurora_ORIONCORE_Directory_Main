@@ -51,3 +51,13 @@ def test_unappliable_prediction_is_skipped() -> None:
     tally = diag.GroupTally()
     diag.tally_episode(tally, _episode([]), {"state_delta": [_inc("/missing/leaf", 1.0)]})
     _expect(tally.skipped == 1 and tally.episodes == 0, tally)
+
+
+def test_added_subtree_leaves_count_as_changed() -> None:
+    """Treat every leaf of a subtree the teacher adds as changed, not unchanged."""
+    episode = _episode([{"op": "add", "path": "/factions/b", "value": {"power": 0.4}}])
+    tally = diag.GroupTally()
+    diag.tally_episode(tally, episode, {"state_delta": []})
+    summary = diag.summarize(tally)
+    _expect(summary["mae_from_unchanged_leaves"] == 0.0, summary)
+    _expect(abs(summary["mae_from_changed_leaves"] - 0.4 / 4) < 1e-6, summary)
