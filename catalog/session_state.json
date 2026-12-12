@@ -1227,6 +1227,42 @@
       "evidence_refs": [
         "reports/analysis/aurora_llm/ASM_002_QSFE_BRIDGE_RECEIPT__2026-12-09.md"
       ]
+    },
+    {
+      "id": "lost-intent-gamma-sweep-s1",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "either",
+      "kind": "work",
+      "repo": "Aurora_ORIONCORE_Directory_Main",
+      "description": "Build the Gamma Intent Sweep slice S1 (units G1 stale closure, G2 orphan PR, G3 fold chain) per docs/AURORA_GAMMA_INTENT_SWEEP_SPEC_v0.1.md. Operating label: Olivia Nguyen (non-canon).",
+      "created_at": "2026-12-12T02:23:13Z",
+      "updated_at": "2026-12-12T02:23:13Z",
+      "review_at": "2026-12-26T00:00:00Z",
+      "next_action": "Implement tools/aurora_intent_salvage_sweep.py with fixtures; emit reports/analysis/intent_salvage_report_latest.{json,md}",
+      "definition_of_done": "Deterministic read-only sweep merged with tests; report reproduces the 2026-12-12 inventory's G1-G3 findings",
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/lost_intent_inventory__2026-12-12.md"
+      ]
+    },
+    {
+      "id": "lost-intent-tier-b-revival",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "either",
+      "kind": "work",
+      "repo": "aurora-cloudbank-symbolic",
+      "description": "Revive or reject-with-evidence the Tier B lost capabilities in the 2026-12-12 inventory (B1 #1369 children, B3 ARC chain, B4 Probabilistic Query Nexus, B5 GPT-6 adoption, B6 OPAL2 roadmap, B7 unwired modules, B8 OrganizationalIntelligence, B9 #1622).",
+      "created_at": "2026-12-12T02:23:13Z",
+      "updated_at": "2026-12-12T02:23:13Z",
+      "review_at": "2026-12-26T00:00:00Z",
+      "next_action": "Archive each stale-closed issue to catalog/backlog_archive, then rank into the program queue",
+      "definition_of_done": "Each Tier B item has a backlog archive record and a queue item or an evidence-backed rejection",
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/lost_intent_inventory__2026-12-12.md"
+      ]
     }
   ],
   "completed_tasks": [
@@ -1595,7 +1631,7 @@
       ]
     }
   ],
-  "last_updated": "2026-12-09T04:35:09Z",
+  "last_updated": "2026-12-12T02:23:13Z",
   "last_platform": "claude-code",
   "last_session_summary": "Weekly Aurora LLM steward run 2026-12-07: status tool exit 0; charter step 3 ASM adapter discovery completed (receipt reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md); D1-D3 recorded; adapter items aurora-llm-asm-002-gumas-adapter and aurora-llm-asm-003-qsfe-export queued.",
   "tool_versions": {
