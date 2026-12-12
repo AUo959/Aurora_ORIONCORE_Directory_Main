@@ -130,6 +130,8 @@ class RegistryTests(unittest.TestCase):
             self.assertIn(gate["state"], {"met", "partial", "missing", "owner"})
             self.assertIn(f"| {gate['id']} |", receipt)
         self.assertEqual(readiness["gates"][-1]["state"], "owner")
+        g15 = next(gate for gate in readiness["gates"] if gate["contract_link"] == "G1.5")
+        self.assertIn("passed", g15["name"])
         clarification = program["owner_clarifications"][0]
         self.assertEqual(clarification["id"], "OC-2026-12-12")
         self.assertIn("explicit owner go", clarification["effect"])

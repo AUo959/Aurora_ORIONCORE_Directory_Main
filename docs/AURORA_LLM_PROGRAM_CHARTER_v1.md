@@ -62,7 +62,8 @@ The prerequisites are the training-readiness gates TR-01 to TR-13, listed with
 their state and evidence in
 `reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md`
 and mirrored in `catalog/aurora_llm_program.json → training_readiness`. They
-cover G0 to G2, the scenario-family compiler, the evaluation harness with
+cover G0 to G2 (with G1.5 **passed** on the dataset proposed for training, per implementation plan
+Phase 4 and system spec section 17; a failed G1.5 report does not close its gate), the scenario-family compiler, the evaluation harness with
 predeclared G3 thresholds, the dataset home, and a run-1 package.
 
 When every gate before TR-13 is met, the steward brings Travis the gate
