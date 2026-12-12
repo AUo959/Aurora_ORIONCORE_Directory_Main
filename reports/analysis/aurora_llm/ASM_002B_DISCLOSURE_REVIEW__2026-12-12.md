@@ -4,8 +4,8 @@ Station assignment: Emily Roberts (ORION.ENTITY.0013) via OPPY (ORION.ENTITY.004
 
 - Dataset: `asm.dataset.asm-002b` version 0.1.0 (grid `asm-002b`, run 2)
 - Prepared: 2026-12-12, Claude Code
-- **Status: AWAITING OWNER CONFIRMATION.** G2 stays `not_run` until the owner confirms section 4; the
-  generator is then re-run with `--licenses-ref` pointing at this file.
+- **Status: CONFIRMED by the owner, 2026-12-12 (RULING-2026-12-12-ASM-002B-LICENSE, section 5).**
+  The generator is re-run with `--licenses-ref` pointing at this file, which lets G2 pass.
 
 ## 1. What the dataset is made of
 
@@ -40,4 +40,9 @@ parameters. Public release of the data or of a model trained on it stays out of 
 
 ## 5. Owner confirmation
 
-Pending.
+RULING-2026-12-12-ASM-002B-LICENSE: Travis (AUo959) confirmed the section 4 conclusion for internal
+training on 2026-12-12 at 20:33:59 UTC. Source: his answer "Confirm license and go for run 2" on the
+decision card "Confirm the new data's license and go for Aurora LLM training run 2?" in the project
+thread "Get the Aurora LLM ready to train". Effect: licenses are resolved for internal training use of
+`asm.dataset.asm-002b` 0.1.0. Public release of the data or a derived model is not covered. The same
+answer is the go for run 2 (RULING-2026-12-12-ASM-RUN2-GO).
