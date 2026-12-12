@@ -1229,30 +1229,19 @@
       ]
     },
     {
-      "id": "aurora-llm-asm-run2-go",
-      "status": "waiting",
+      "id": "aurora-llm-asm-run2-execute",
+      "status": "ready",
       "priority": "high",
-      "assigned_to": "owner",
-      "kind": "decision",
-      "repo": "Aurora_ORIONCORE_Directory_Main",
-      "description": "Owner decision: confirm ASM-002B license review and go for ASM run 2 (gated residual on asm.dataset.asm-002b, Mac CPU, $0).",
-      "created_at": "2026-12-12T20:45:00Z",
-      "updated_at": "2026-12-12T20:45:00Z",
-      "review_at": "2026-12-19T12:00:00Z",
-      "next_action": "On go: record RULING, seal asm-002b with --licenses-ref, copy shards to the Mac, unlock PR (authorization + transient flag, Codex review), run once, commit receipts, relock.",
-      "definition_of_done": "Owner decision recorded; if go, run 2 receipts committed and flag back to false.",
-      "approval_required": true,
-      "waiting_on": "owner",
-      "trigger": "Owner taps the run-2 go card in the project thread",
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/ASM_RUN2_GO_REQUEST__2026-12-12.md",
-        "reports/analysis/aurora_llm/ASM_002B_DISCLOSURE_REVIEW__2026-12-12.md"
-      ],
-      "gate_scope": "authority_selection",
-      "decision_options": [
-        "Confirm license and go for run 2",
-        "Not yet"
-      ]
+      "assigned_to": "claude-code",
+      "kind": "work",
+      "repo": "root",
+      "description": "Execute authorized ASM run 2 once on the owner's Mac from the branch head, commit provenance + evaluation report to reports/analysis/aurora_llm/asm_run2/, relock the contract flag before merge (PR #214).",
+      "created_at": "2026-12-12T20:38:58Z",
+      "updated_at": "2026-12-12T20:38:58Z",
+      "review_at": "2026-12-12T20:38:58Z",
+      "next_action": "Execute authorized ASM run 2 once on the owner's Mac from the branch head, commit provenance + evaluation report to reports/analysis/aurora_llm/asm_run2/, relock the contract flag before merge (PR #214).",
+      "definition_of_done": "The described work is completed and validated.",
+      "approval_required": false
     }
   ],
   "completed_tasks": [
@@ -1709,9 +1698,27 @@
       "completed_at": "2026-12-12T20:33:18Z",
       "platform": "claude-code",
       "detail": "Diagnosis receipt reports/analysis/aurora_llm/asm_run1/ASM_RUN1_DIAGNOSIS__2026-12-12.md; run-2 package + asm-002b grid prepared; go request ASM_RUN2_GO_REQUEST__2026-12-12.md."
+    },
+    {
+      "id": "aurora-llm-asm-run2-go",
+      "status": "completed",
+      "completed_at": "2026-12-12T20:38:58Z",
+      "platform": "claude-code",
+      "detail": "Owner chose 'Confirm license and go for run 2'; asm-002b sealed (manifest c131a3f3...); authorization reports/analysis/aurora_llm/asm_run2/authorization.json.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/ASM_RUN2_GO_REQUEST__2026-12-12.md",
+        "reports/analysis/aurora_llm/ASM_002B_DISCLOSURE_REVIEW__2026-12-12.md"
+      ],
+      "gate_scope": "authority_selection",
+      "decision_options": [
+        "Confirm license and go for run 2",
+        "Not yet"
+      ],
+      "trigger": "Owner taps the run-2 go card in the project thread",
+      "approval_evidence": "decision card 2026-12-12T20:33:59Z (RULING-2026-12-12-ASM-RUN2-GO)"
     }
   ],
-  "last_updated": "2026-12-12T20:33:18Z",
+  "last_updated": "2026-12-12T20:38:58Z",
   "last_platform": "claude-code",
   "last_session_summary": "Weekly Aurora LLM steward run 2026-12-07: status tool exit 0; charter step 3 ASM adapter discovery completed (receipt reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md); D1-D3 recorded; adapter items aurora-llm-asm-002-gumas-adapter and aurora-llm-asm-003-qsfe-export queued.",
   "tool_versions": {
