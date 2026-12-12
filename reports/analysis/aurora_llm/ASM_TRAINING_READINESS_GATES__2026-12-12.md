@@ -30,10 +30,10 @@ State: **met**, **partial**, **missing**, or **owner** (only Travis can close it
 | TR-01 | Contract conformance | G0 | met | `tests/test_aurora_state_model_contract.py`; contract v0.2 (ORIONCORE #170) |
 | TR-02 | World teacher adapter | ASM-002 | met | `GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_world_adapter.py` (ORIONCORE #173) |
 | TR-03 | Epistemic teacher export and bridge | ASM-003 | met | CloudBank #1763, #1780; root `asm_qsfe_bridge.py` (#178); live CI tests after repin #180 |
-| TR-04 | Semantic episode validator (review finding f4) | ASM-005 | missing | Queue `aurora-llm-asm-canonrec-validator-requirements`. v2 schemas still accept an `after` state inconsistent with `before + delta`, targets that diverge from the teacher, and out-of-range turn indices |
-| TR-05 | ASM-001 generation: 12 episodes (2 world seeds × 2 epistemic seeds × 3 masks, 20 turns), traces, manifest, replay receipts, validation report | ASM-001, spec §16 | partial | Streams exist and validate for one world/epistemic seed pair (`ASM_002_QSFE_BRIDGE_RECEIPT__2026-12-09.md`). No full grid, manifest or validation report |
-| TR-06 | Generator reproducibility over the full grid | G1 | partial | Three masks replay `byte_stable` at world seed 42 / epistemic seed 2201 only |
-| TR-07 | Teacher sufficiency report | G1.5 | missing | Not generated. Expected to fail on diversity (one scenario family). Probability targets saturate under two masks (bridge receipt F1) |
+| TR-04 | Semantic episode validator (review finding f4) | ASM-005 | met | `tools/asm_episode_validator.py`, codes ASM-V001..V007 and V101..V102; 0 rejections on the ASM-001 grid (`ASM_001_GENERATION_RECEIPT__2026-12-12.md`). CanonRec adoption stays under ASM-005 |
+| TR-05 | ASM-001 generation: 12 episodes (2 world seeds × 2 epistemic seeds × 3 masks, 20 turns), traces, manifest, replay receipts, validation report | ASM-001, spec §16 | met | `asm_001_generator.py`; 240/240 episodes and traces schema-valid; manifest and receipts in `asm_001/` (`ASM_001_GENERATION_RECEIPT__2026-12-12.md`) |
+| TR-06 | Generator reproducibility over the full grid | G1 | met | 12/12 streams `byte_stable` (`ASM_001_GENERATION_RECEIPT__2026-12-12.md`) |
+| TR-07 | Teacher sufficiency report | G1.5 | partial | Report generated with predeclared thresholds. Event information passed; spread passed marginally (0.021 vs 0.02); diversity **failed** (1 family), which routes to TR-08 (`ASM_001_GENERATION_RECEIPT__2026-12-12.md`) |
 | TR-08 | At least two effective scenario families | ASM-002A | missing | No compiler. G2 cannot pass without it (contract `first_slice.not_applicable_gates`, finding f1) |
 | TR-09 | Dataset integrity: family-grouped split, hashes, classification and disclosure review, sealed frozen manifest | G2, ASM-006, ASM-INV-006/010 | missing | Needs TR-05 and TR-08 |
 | TR-10 | Dataset home and model workspace | D1, D4 | met | Travis chose option A on 2026-12-12: `~/dev/aurora-asm-data/` on the Mac, outside Git. Manifests and hashes are committed; shards and checkpoints are not |
@@ -45,8 +45,8 @@ State: **met**, **partial**, **missing**, or **owner** (only Travis can close it
 
 | Rank | Gates | Work | Why first | Effort | Needs from Travis |
 | --- | --- | --- | --- | --- | --- |
-| 1 | TR-05, TR-06, TR-07 | ASM-001 generator: full 12-episode grid, v2 manifest, replay receipt, validation report, G1.5 report | Every later gate reads this output. It also measures how far the teacher is from sufficient | Medium | Nothing |
-| 2 | TR-04 | Root semantic validator for episodes and traces (f4 checks), with stable rejection codes. CanonRec adoption follows | The generator and the sealed dataset need it. It is pure consistency checking and adds no canon | Small | Nothing |
+| 1 | TR-05, TR-06, TR-07 | **Done 2026-12-12** (G1 passed, G1.5 failed on diversity). ASM-001 generator: full 12-episode grid, v2 manifest, replay receipt, validation report, G1.5 report | Every later gate reads this output. It also measures how far the teacher is from sufficient | Medium | Nothing |
+| 2 | TR-04 | **Done 2026-12-12.** Root semantic validator for episodes and traces (f4 checks), with stable rejection codes. CanonRec adoption follows | The generator and the sealed dataset need it. It is pure consistency checking and adds no canon | Small | Nothing |
 | 3 | TR-08 | ASM-002A scenario-family compiler: a versioned numeric mapping from selected L2 seed cards (`catalog/l2_scenario_seed_catalog.json`) to GUMAS state and intervention parameters, giving at least two effective families | G2 and G1.5 diversity both depend on it. It is the largest item | Large | Nothing. The mapping is a labeled generator choice, not canon |
 | 4 | TR-11 | Evaluation harness: no-change and empirical-frequency baselines, predeclared metrics and G3 thresholds | Must exist before data is seen at scale, so thresholds can't drift toward the result | Small–medium | Nothing |
 | 5 | TR-09 | Seal the dataset: grouped split, hashes, classification `internal_simulation`, disclosure note | Gate required before training (G2) | Small, once 1–3 are done | Nothing |

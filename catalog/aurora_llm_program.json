@@ -74,7 +74,9 @@
         "tests/test_aurora_state_model_contract.py",
         "reports/analysis/peer_reviews/pr-20261130-asm-root-contract-review.md",
         "reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md",
-        "reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md"
+        "reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md",
+        "reports/analysis/aurora_llm/ASM_001_GENERATION_RECEIPT__2026-12-12.md",
+        "tools/asm_episode_validator.py"
       ],
       "task_ids": ["aurora-llm-asm-root-contract-review", "aurora-llm-asm-adapter-discovery", "aurora-llm-asm-contract-v0-2", "aurora-llm-asm-canonrec-validator-requirements", "aurora-llm-asm-002-gumas-adapter", "aurora-llm-asm-003-qsfe-export", "aurora-llm-asm-002-real-qsfe-traces", "aurora-llm-cloudbank-pin-asm-export", "aurora-llm-asm-g15-tier-saturation", "aurora-llm-asm-001-generator", "aurora-llm-asm-002a-scenario-families", "aurora-llm-asm-g2-dataset-seal", "aurora-llm-asm-007-eval-harness"]
     },
@@ -144,28 +146,28 @@
         "id": "TR-04",
         "name": "Semantic episode validator (finding f4)",
         "contract_link": "ASM-005",
-        "state": "missing",
+        "state": "met",
         "task_id": "aurora-llm-asm-canonrec-validator-requirements"
       },
       {
         "id": "TR-05",
         "name": "ASM-001 generation (12 episodes, manifest, replay receipts, validation report)",
         "contract_link": "ASM-001",
-        "state": "partial",
+        "state": "met",
         "task_id": "aurora-llm-asm-001-generator"
       },
       {
         "id": "TR-06",
         "name": "Generator reproducibility over the full grid",
         "contract_link": "G1",
-        "state": "partial",
+        "state": "met",
         "task_id": "aurora-llm-asm-001-generator"
       },
       {
         "id": "TR-07",
         "name": "Teacher sufficiency report",
         "contract_link": "G1.5",
-        "state": "missing",
+        "state": "partial",
         "task_id": "aurora-llm-asm-001-generator"
       },
       {

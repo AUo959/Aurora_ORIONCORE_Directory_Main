@@ -1193,24 +1193,6 @@
       "approval_required": false
     },
     {
-      "id": "aurora-llm-asm-canonrec-validator-requirements",
-      "status": "ready",
-      "priority": "low",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "Aurora_ORIONCORE_Directory_Main",
-      "description": "Aurora LLM program T2: carry root-review finding f4 into ASM adoption step implement_canonrec_episode_validator. The v1 schemas accept: world_state_after inconsistent with world_state_before plus state_delta; targets diverging from teacher delta/events; turn_index beyond total_turns; effective_family_count above declared_family_count; a G1.5 pass below its own predeclared thresholds.",
-      "created_at": "2026-11-30T12:53:37Z",
-      "updated_at": "2026-11-30T12:53:37Z",
-      "review_at": "2026-12-21T00:00:00Z",
-      "next_action": "When the CanonRec episode validator is specified, list these five checks as required rules and add a negative fixture for each to the root conformance tests.",
-      "definition_of_done": "Validator specification (or root conformance tests) covers all five f4 cases with failing negative fixtures.",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/peer_reviews/pr-20261130-asm-root-contract-review.json"
-      ]
-    },
-    {
       "id": "aurora-llm-asm-g15-tier-saturation",
       "status": "ready",
       "priority": "low",
@@ -1263,21 +1245,6 @@
       "evidence_refs": [
         "reports/analysis/lost_intent_inventory__2026-12-12.md"
       ]
-    },
-    {
-      "id": "aurora-llm-asm-001-generator",
-      "status": "ready",
-      "priority": "high",
-      "assigned_to": "claude-code",
-      "kind": "work",
-      "repo": "Aurora_ORIONCORE_Directory_Main",
-      "description": "Training-readiness TR-05/06/07: ASM-001 generator over the full grid (2 world seeds x 2 epistemic seeds x 3 masks, 20 turns) with v2 dataset manifest, replay receipt, validation report and G1.5 teacher-sufficiency report. See reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md.",
-      "created_at": "2026-12-12T16:09:09Z",
-      "updated_at": "2026-12-12T16:09:09Z",
-      "review_at": "2026-12-19T12:00:00Z",
-      "next_action": "Build GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_001_generator.py on asm_qsfe_bridge; write data outside Git, commit manifest and receipts.",
-      "definition_of_done": "12 schema-valid episodes; G1 passed (full-grid replay byte_stable); G2 recorded not_run; G1.5 report committed (may fail); merged with CI green.",
-      "approval_required": false
     },
     {
       "id": "aurora-llm-asm-002a-scenario-families",
@@ -1689,9 +1656,26 @@
       "evidence_refs": [
         "reports/analysis/aurora_llm/ASM_002_QSFE_BRIDGE_RECEIPT__2026-12-09.md"
       ]
+    },
+    {
+      "id": "aurora-llm-asm-001-generator",
+      "status": "completed",
+      "completed_at": "2026-12-12T16:17:16Z",
+      "platform": "claude-code",
+      "detail": "Generator + receipts landed (ORIONCORE PR 202): 12/12 streams byte_stable, 240/240 schema-valid, G1 passed, G1.5 failed on diversity (1 family). Receipt reports/analysis/aurora_llm/ASM_001_GENERATION_RECEIPT__2026-12-12.md."
+    },
+    {
+      "id": "aurora-llm-asm-canonrec-validator-requirements",
+      "status": "completed",
+      "completed_at": "2026-12-12T16:17:16Z",
+      "platform": "claude-code",
+      "detail": "Root semantic validator tools/asm_episode_validator.py covers every f4 case (ASM-V001..V007, V101..V102); 0 rejections on ASM-001. CanonRec adoption remains under ASM-005 (adoption_order implement_canonrec_episode_validator).",
+      "evidence_refs": [
+        "reports/analysis/peer_reviews/pr-20261130-asm-root-contract-review.json"
+      ]
     }
   ],
-  "last_updated": "2026-12-12T16:09:09Z",
+  "last_updated": "2026-12-12T16:17:16Z",
   "last_platform": "claude-code",
   "last_session_summary": "Weekly Aurora LLM steward run 2026-12-07: status tool exit 0; charter step 3 ASM adapter discovery completed (receipt reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md); D1-D3 recorded; adapter items aurora-llm-asm-002-gumas-adapter and aurora-llm-asm-003-qsfe-export queued.",
   "tool_versions": {

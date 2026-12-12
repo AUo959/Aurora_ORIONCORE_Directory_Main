@@ -46,7 +46,8 @@ def test_grid_is_the_spec_section_16_shape() -> None:
     _expect(len(configs) == 12, len(configs))
     keys = {(c.world_seed, c.epistemic_seed, c.mask.mask_id) for c in configs}
     _expect(len(keys) == 12, "grid streams are not distinct")
-    _expect({c.interventions for c in configs} == {(generator.bridge.ASM_001_INTERVENTION,)}, "one intervention family")
+    intervention_ids = {tuple(i.intervention_id for i in c.interventions) for c in configs}
+    _expect(intervention_ids == {("asm-001.mediation.t05",)}, intervention_ids)
 
 
 def test_constant_presence_has_zero_entropy() -> None:
