@@ -31,6 +31,7 @@ import json
 import re
 import sys
 from collections import defaultdict
+from dataclasses import dataclass, field
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -277,6 +278,152 @@ def run_day(start_hour: int, hours: int) -> dict:
     crew = load_crew()
     shifts = assign_shifts(crew, model)
     return simulate(shifts, crew, model, start_hour, hours)
+
+
+# Review-only station actions. No installed endpoints or grants are assumed.
+# Room vocabulary: CloudBank simulation/ORION_STATION_ARCHITECTURE.md
+# blob c0daafca6324b3ae277afd048a81fdb13e38b8c1.
+SOCIAL_ROOMS = frozenset({"Crew Lounge", "Mess Hall"})
+SOCIAL_ACTIVITIES = ("movie night", "coffee", "story swap")
+AVATARS = ("Liora the comet", "Liora the starling")
+
+
+@dataclass(frozen=True, eq=False)
+class Appearance:
+    endpoint: str
+    mode: str
+    avatar: str
+    activity: str
+    audience: object = field(repr=False)
+
+
+@dataclass
+class Display:
+    """Proposed port. The station adapter owns grants, state changes and render ACKs.
+
+    A light field is a fixed optical panel bank. Bounds are local viewing
+    coordinates, not avatar travel limits. No audio or tracking by default.
+    """
+    name: str
+    room: str
+    modes: frozenset[str]
+    audience: object = field(repr=False)  # None = room, otherwise opaque session capability
+    grants: frozenset[str]
+    bounds: tuple[tuple[float, float], ...] = ()
+    installed: bool = False
+    powered: bool = False
+    available: bool = False
+    _pending: Appearance | None = field(default=None, init=False, repr=False)
+    _active: Appearance | None = field(default=None, init=False, repr=False)
+
+    def supports(self, request: Appearance) -> bool:
+        private = self.audience is not None
+        return (
+            bool(self.name) and self.name == request.endpoint
+            and self.installed and self.powered and self.available
+            and request.audience is self.audience
+            and request.activity in self.grants
+            and request.avatar in AVATARS
+            and (request.activity == "talk" if private else
+                 self.room in SOCIAL_ROOMS and request.activity in SOCIAL_ACTIVITIES)
+            and request.mode in self.modes
+            and (request.mode == "screen" or (
+                not private and request.mode == "light-field" and len(self.bounds) == 3
+                and all(low < high for low, high in self.bounds)))
+        )
+
+    def request(self, proposal: Appearance) -> bool:
+        if self._active or self._pending or not self.supports(proposal):
+            return False
+        self._pending = proposal
+        return True
+
+    def acknowledge(self, proposal: Appearance, showing: bool) -> None:
+        if self._pending is proposal:
+            self._pending = None
+            if showing and self.supports(proposal):
+                self._active = proposal
+
+    def update(self, *, powered: bool, available: bool) -> None:
+        self.powered, self.available = powered, available
+        if not powered or not available:
+            self.end()
+
+    def end(self) -> None:
+        self._active = self._pending = None
+
+    @property
+    def occupied(self) -> bool:
+        if self._active and not self.supports(self._active):
+            self.end()
+        return self._active is not None
+
+    def view(self, *, session=None, room=None, position=()) -> Appearance | None:
+        """Called locally by the viewer. Never persist the viewpoint or viewer."""
+        if not self.occupied:
+            return None
+        if self.audience is not None:
+            return self._active if session is self.audience else None
+        if room != self.room:
+            return None
+        if self._active.mode == "light-field" and (
+            len(position) != 3 or not all(lo <= x <= hi for (lo, hi), x in zip(self.bounds, position, strict=True))
+        ):
+            return None
+        return self._active
+
+
+    def private_check_in(self, session, respond) -> None:
+        """Session owns all dialogue and response handling. Consume the offer once."""
+        if session is None or self.view(session=session) is None:
+            return
+        invitation = self._active
+        self.end()
+        respond(invitation)
+
+
+def liora_offer(watch, step, display, choose, *, session=None):
+    """Liora's chooser may pass. Only public watch time, never crew assessments."""
+    if session is not display.audience or display.occupied:
+        return None
+    activities = ("talk",) if session is not None else SOCIAL_ACTIVITIES
+    options = tuple(
+        proposal for activity in activities for avatar in AVATARS
+        for mode in ("screen", "light-field")
+        if display.supports(proposal := Appearance(display.name, mode, avatar, activity, session))
+    )
+    if not options or not 0 <= step < watch["hours"]:
+        return None
+    proposal = choose((watch["start_hour"] + step) % 24, options)
+    return proposal if proposal in options and display.request(proposal) else None
+
+
+def shared_activity(watch, step, occurred_at, room, activity, actors):
+    """Collect concurrent, voluntary actions from station-bound crew sessions.
+
+    An invitation is neither necessary nor sufficient. Sessions attest actual
+    participation here and now, including crew-initiated follow-ons. No RSVP
+    ledger, observer list, assessment or private channel reaches the chronicle.
+    """
+    if room not in SOCIAL_ROOMS or activity not in SOCIAL_ACTIVITIES or not 0 <= step < watch["hours"]:
+        return None
+    joined = set()
+    seen_sessions = set()
+    for name, actor in actors.items():
+        if name not in watch["state"] or id(actor) in seen_sessions:
+            continue
+        seen_sessions.add(id(actor))
+        hour = watch["state"][name]["hours"][step]
+        if hour["activity"] in ("personal", "recreation") and actor.present_for(
+            step, room, activity
+        ) is True:
+            joined.add(watch["by_name"][name]["entity_id"])
+    if len(joined) < 2:
+        return None
+    from station_chronicle import atom
+
+    return atom(occurred_at, "STAGING", "simulation", "shared_activity",
+                f"{activity} in {room}", [], "crew_life")
 
 
 def cmd_day(args) -> int:
