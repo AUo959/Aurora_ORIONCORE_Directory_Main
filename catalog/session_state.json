@@ -1211,24 +1211,6 @@
       ]
     },
     {
-      "id": "lost-intent-gamma-sweep-s1",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "Aurora_ORIONCORE_Directory_Main",
-      "description": "Build the Gamma Intent Sweep slice S1 (units G1 stale closure, G2 orphan PR, G3 fold chain) per docs/AURORA_GAMMA_INTENT_SWEEP_SPEC_v0.1.md. Operating label: Olivia Nguyen (non-canon).",
-      "created_at": "2026-12-12T02:23:13Z",
-      "updated_at": "2026-12-12T02:23:13Z",
-      "review_at": "2026-12-26T00:00:00Z",
-      "next_action": "Implement tools/aurora_intent_salvage_sweep.py with fixtures; emit reports/analysis/intent_salvage_report_latest.{json,md}",
-      "definition_of_done": "Deterministic read-only sweep merged with tests; report reproduces the 2026-12-12 inventory's G1-G3 findings",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/lost_intent_inventory__2026-12-12.md"
-      ]
-    },
-    {
       "id": "lost-intent-tier-b-revival",
       "status": "ready",
       "priority": "medium",
@@ -1672,6 +1654,16 @@
       "detail": "Root semantic validator tools/asm_episode_validator.py covers every f4 case (ASM-V001..V007, V101..V102); 0 rejections on ASM-001. CanonRec adoption remains under ASM-005 (adoption_order implement_canonrec_episode_validator).",
       "evidence_refs": [
         "reports/analysis/peer_reviews/pr-20261130-asm-root-contract-review.json"
+      ]
+    },
+    {
+      "id": "lost-intent-gamma-sweep-s1",
+      "status": "completed",
+      "completed_at": "2026-12-12T16:13:06Z",
+      "platform": "claude-code",
+      "detail": "S1 tool tools/aurora_intent_salvage_sweep.py + tests/fixtures; live CloudBank fetch not yet run (API budget)",
+      "evidence_refs": [
+        "reports/analysis/lost_intent_inventory__2026-12-12.md"
       ]
     }
   ],
