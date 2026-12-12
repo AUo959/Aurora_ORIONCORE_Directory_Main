@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -157,3 +158,28 @@ def test_canonrec_commit_reads_git_files_without_subprocess(tmp_path: Path) -> N
     (git_dir / "refs/heads/main").write_text(f"{'b' * 40}\n", encoding="utf-8")
     _expect(canonrec_commit(tmp_path) == "b" * 40, "loose ref not read")
     _expect(canonrec_commit(tmp_path / "missing") is None, "a non-checkout must give None")
+
+
+def _git(repo: Path, *args: str) -> None:
+    identity = ["-c", "user.name=test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false"]
+    argv = ["git", "-C", str(repo), *identity, *args]
+    subprocess.run(argv, check=True, capture_output=True)  # noqa: S603 -- fixed Git argv. # nosec B603
+
+
+def test_uncommitted_l1_sources_are_never_reported_as_committed(tmp_path: Path) -> None:
+    canonrec = _canonrec(tmp_path)
+    _git(canonrec, "init", "-q")
+    _git(canonrec, "add", "-A")
+    _git(canonrec, "commit", "-q", "-m", "canon")
+    clean = resolve_l1("Julian Markov", canonrec)
+    _expect(clean["status"] == "RETRIEVED_L1" and bool(clean["canonrec_commit"]), f"clean: {clean}")
+
+    record = canonrec / "canon/L1/characters/ORION.ENTITY.0020__julian-markov.md"
+    record.write_text(CHARACTER.replace("Chief Security Officer", "Unapproved Role"), encoding="utf-8")
+    edited = resolve_l1("Julian Markov", canonrec)
+    _expect(edited["status"] == "UNCOMMITTED_L1_SOURCES" and edited["matches"] == [], f"edited: {edited}")
+
+    record.write_text(CHARACTER, encoding="utf-8")
+    (record.parent / "ORION.ENTITY.0099__new.md").write_text(CHARACTER.replace("0020", "0099"), encoding="utf-8")
+    untracked = resolve_l1("ORION.ENTITY.0099", canonrec)
+    _expect(untracked["status"] == "UNCOMMITTED_L1_SOURCES", f"untracked: {untracked}")

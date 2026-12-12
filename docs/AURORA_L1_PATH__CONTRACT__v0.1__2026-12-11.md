@@ -50,12 +50,18 @@ workspace, pinned by `catalog/repo_registry.yaml`).
    `canon/L1/station/ORION_STATION_CANONICAL_STAFF_REGISTRY.json`,
    `orion_station_staff_manifest.technical_nodes`. Ref form:
    `ORION.STAFF_REGISTRY.technical_nodes.<key>`. Matched by the key, the
-   node label and, for labels like `Aurora (AU)`, each part. **Aurora
-   itself is recorded here** (`aurora_core`), because it has no
-   character record.
+   node label and, for labels like `Aurora (AU)`, each part. **Aurora's
+   L1 seat is recorded here** (`aurora_core`). That node is evidence for
+   the station core, not a full definition of Aurora, whose role reaches
+   across all layers (see open question 1).
 
 Reference material under `canon/L1/station/operational_library_v2_2/` and
 `mesh_transcripts/` is not indexed in v0.1. It is cited by path when used.
+
+Only committed sources are read. In a Git checkout, any staged, unstaged,
+untracked or ignored change under `canon/L1` stops the lookup with
+`UNCOMMITTED_L1_SOURCES` and no matches, so a receipt never cites a commit
+for text that commit does not hold.
 
 ## Certainty
 
@@ -75,7 +81,7 @@ Reference material under `canon/L1/station/operational_library_v2_2/` and
 | --- | --- |
 | `receipt_id` | Deterministic: hash of the normalized query, CanonRec commit and matched refs |
 | `query`, `layer` | The lookup as given; always `L1` |
-| `status` | `RETRIEVED_L1` (one ref), `AMBIGUOUS_L1` (several refs), `NO_L1_RECORD` |
+| `status` | `RETRIEVED_L1` (one ref), `AMBIGUOUS_L1` (several refs), `NO_L1_RECORD`, `UNCOMMITTED_L1_SOURCES` (local changes; nothing read) |
 | `canonrec_commit` | CanonRec HEAD at read time, or null outside a Git checkout |
 | `matches[]` | `ref`, `kind`, `display_name`, `source_path` (CanonRec-relative), `source_sha256`, `certainty`, `certainty_basis`, `facts` |
 | `writes` | Always `[]` |
@@ -105,10 +111,13 @@ command in its recovery action.
 
 ## Open questions for the owner
 
-1. **Aurora's layer and record.** The staff registry records Aurora at L1
-   (`aurora_core`, 2025-07-13); the entity registry v1.0 (2026-02-07)
-   lists `ORION.ENTITY.0048` Aurora at L2. Should Aurora get an L1
-   character-style record, and under which id?
+1. **Aurora's layer and record.** CloudBank issue 1065 (signed "The
+   Pilot", 2026-06-15) places Aurora above all layers, as Simulation
+   Director. The staff registry records `aurora_core` at L1 (2025-07-13),
+   and the entity registry v1.0 (2026-02-07) lists `ORION.ENTITY.0048`
+   Aurora at L2. Proposed reading: Aurora spans all layers and
+   `aurora_core` is the L1 seat. Is that right, and where should the
+   record live?
 2. **Untagged L1.** Should committed-but-untagged L1 sources read as CANON
    (mirroring #186 for L3), or stay `certainty: null` until tagged?
 3. **Determination beyond retrieval.** v0.1 retrieves. Any step where

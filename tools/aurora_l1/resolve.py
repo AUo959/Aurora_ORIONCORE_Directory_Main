@@ -10,7 +10,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
+import shutil
+import subprocess  # nosec B404 -- fixed read-only Git argv, no shell.
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
@@ -32,6 +35,10 @@ NEXT_STEPS = {
     "NO_L1_RECORD": (
         "No committed L1 record matches. Do not create one here or hand the subject to ACE: "
         "an L1 record needs an owner ruling recorded in CanonRec DRIFT_LOG.md first."
+    ),
+    "UNCOMMITTED_L1_SOURCES": (
+        "canon/L1 differs from the cited commit, so nothing read there is committed evidence. "
+        "Commit, stash or remove the local changes, or read a clean checkout, then resolve again."
     ),
 }
 
@@ -80,6 +87,17 @@ def _resolve_ref(git_dir: Path, ref: str) -> str | None:
     return loose.read_text(encoding="utf-8").strip() if loose.is_file() else _packed_ref(base, ref)
 
 
+def l1_sources_committed(canonrec: Path) -> bool:
+    """Return whether canon/L1 matches HEAD; a Git failure counts as a mismatch."""
+    argv = [shutil.which("git") or "/usr/bin/git", "-C", str(canonrec)]
+    argv += ["status", "--porcelain", "--ignored", "--untracked-files=all", "--", "canon/L1"]
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    result = subprocess.run(  # noqa: S603 -- fixed Git argv, no shell. # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit # nosec B603
+        argv, capture_output=True, text=True, check=False, timeout=120, env=env
+    )
+    return result.returncode == 0 and not result.stdout.strip()
+
+
 def match_entries(query: str, entries: list[L1Entry]) -> list[L1Entry]:
     """Return the entries whose ref, name or alias matches the query."""
     key = normalize(query)
@@ -111,9 +129,10 @@ def _receipt_id(query: str, commit: str | None, refs: list[str]) -> str:
 
 def resolve_l1(query: str, canonrec: Path) -> dict[str, Any]:
     """Resolve an L1 name, alias or ref and return a receipt with cited evidence."""
-    matches = match_entries(query, build_l1_index(canonrec))
-    status = _status(matches)
     commit = canonrec_commit(canonrec)
+    committed = _git_dir(canonrec) is None or l1_sources_committed(canonrec)
+    matches = match_entries(query, build_l1_index(canonrec)) if committed else []
+    status = _status(matches) if committed else "UNCOMMITTED_L1_SOURCES"
     refs = sorted({entry.ref for entry in matches})
     return {
         "record_type": RECEIPT_TYPE,
