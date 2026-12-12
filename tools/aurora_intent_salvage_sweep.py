@@ -30,6 +30,7 @@ import re
 import subprocess  # nosec B404 -- fixed gh/git argv, read-only GET requests.
 import sys
 from collections import Counter
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Optional
 
@@ -52,6 +53,9 @@ _SCRUB = [
 RANK_WEIGHTS = {"harm": 0.30, "intent": 0.25, "gap": 0.20, "repetition": 0.10, "age": 0.15}
 RAW_FIELDS = {"state": "state", "state_reason": "state_reason", "title": "title", "created": "created_at",
               "closed": "closed_at"}
+DEPENDENCY_BOTS = {"dependabot[bot]", "renovate[bot]"}
+BUMP_TITLE = re.compile(r"^(?:(?:chore\()?deps[^:]*:\s*)?bump\s", re.IGNORECASE)
+EXCLUSIONS_PATH = Path("catalog/gamma_sweep_exclusions.json")
 HARM_WORDS = ("security", "sandbox", "secret", "auth", "vulnerab", "data loss", "integrity")
 
 
@@ -69,6 +73,14 @@ def _comments_text(item: dict[str, Any]) -> str:
 
 def _key(repo: str, number: int) -> str:
     return f"{repo}#{number}"
+
+
+@dataclass
+class Exclusions:
+    """Items verified delivered (key -> reason) and title patterns of automation output."""
+
+    items: dict[str, str] = field(default_factory=dict)
+    noise: list[re.Pattern] = field(default_factory=list)
 
 
 # --- scan units ---------------------------------------------------------------------------
@@ -123,6 +135,13 @@ def g3_fold_chain(item: dict[str, Any], index: dict[str, dict[str, Any]], repo: 
     if is_delivered(current) or current.get("state") == "open":
         return None
     return {"unit": "G3", "kind": "fold_terminal_undelivered", "chain": chain, "detail": "terminal closed undelivered"}
+
+
+def folded_into_delivered(item: dict[str, Any], index: dict[str, dict[str, Any]], repo: str) -> bool:
+    """Return True when the item's fold/supersede pointer names an item that was delivered."""
+    target = fold_target(item)
+    successor = index.get(_key(repo, target)) if target is not None else None
+    return bool(successor) and is_delivered(successor)
 
 
 # --- kernel -------------------------------------------------------------------------------
@@ -193,18 +212,40 @@ def _candidate(repo: str, item: dict[str, Any], signals: list[dict[str, Any]], r
     }
 
 
-def _repo_candidates(repo: str, repo_data: dict[str, Any], newest_year: int) -> list[dict[str, Any]]:
+def is_dependency_bump(item: dict[str, Any]) -> bool:
+    """Return True for dependency-bot version bumps, whose supersede chains are routine, not lost intent."""
+    users = {c.get("user") for c in item.get("comments") or []} | {item.get("closed_by")}
+    return bool(users & DEPENDENCY_BOTS) or bool(BUMP_TITLE.match(item.get("title") or ""))
+
+
+def is_automation_output(item: dict[str, Any], noise: list[re.Pattern]) -> bool:
+    """Return True when the title matches a catalogued automation-output pattern (weekly reports, queue bots)."""
+    return any(pattern.search(item.get("title") or "") for pattern in noise)
+
+
+def _in_scope(repo: str, item: dict[str, Any], exclusions: "Exclusions") -> bool:
+    if item.get("state") != "closed" or _key(repo, item["n"]) in exclusions.items:
+        return False
+    return not (is_dependency_bump(item) or is_automation_output(item, exclusions.noise))
+
+
+def _scored(repo: str, item: dict[str, Any], signals: list[dict[str, Any]], repeats: Counter, newest: int) -> dict:
+    return _candidate(repo, item, signals, _rank(item, signals, repeats[_title_key(item)], newest))
+
+
+def _signalled(repo: str, repo_data: dict[str, Any], index: dict[str, dict[str, Any]], items: list) -> list:
+    pending = [item for item in items if not (is_delivered(item) or folded_into_delivered(item, index, repo))]
+    found = [(item, _signals_for(item, repo_data, index, repo)) for item in pending]
+    return [(item, signals) for item, signals in found if signals]
+
+
+def _repo_candidates(repo: str, repo_data: dict[str, Any], newest_year: int, exclusions: "Exclusions") -> list:
     all_items = repo_data.get("items") or []
-    items = [i for i in all_items if i.get("state") == "closed"]
+    items = [i for i in all_items if _in_scope(repo, i, exclusions)]
     index = {_key(repo, i["n"]): i for i in all_items}
     repeats = Counter(_title_key(item) for item in items)
-    out = []
-    for item in items:
-        signals = _signals_for(item, repo_data, index, repo)
-        if signals:
-            rank = _rank(item, signals, repeats[_title_key(item)], newest_year)
-            out.append(_candidate(repo, item, signals, rank))
-    return out
+    found = _signalled(repo, repo_data, index, items)
+    return [_scored(repo, item, signals, repeats, newest_year) for item, signals in found]
 
 
 def _newest_year(snapshot: dict[str, Any]) -> int:
@@ -216,12 +257,30 @@ def _newest_year(snapshot: dict[str, Any]) -> int:
     return max(years, default=2025)
 
 
-def sweep(snapshot: dict[str, Any], generated_at: str) -> dict[str, Any]:
+def _closed_items(snapshot: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
+    repos = snapshot.get("repos", {})
+    return [(r, i) for r in sorted(repos) for i in repos[r].get("items") or [] if i.get("state") == "closed"]
+
+
+def _filter_counts(snapshot: dict[str, Any], exclusions: "Exclusions") -> dict[str, int]:
+    closed = _closed_items(snapshot)
+    tests = {
+        "excluded_verified": lambda r, i: _key(r, i["n"]) in exclusions.items,
+        "dependency_bumps": lambda _, i: is_dependency_bump(i),
+        "automation_output": lambda _, i: is_automation_output(i, exclusions.noise),
+        "delivered": lambda _, i: is_delivered(i),
+    }
+    counts = {name: sum(1 for r, i in closed if test(r, i)) for name, test in tests.items()}
+    return {"closed_items": len(closed), **counts}
+
+
+def sweep(snapshot: dict[str, Any], generated_at: str, exclusions: Optional["Exclusions"] = None) -> dict:
     """Run G1-G3 over a snapshot and return the ranked, read-only report."""
+    exclusions = exclusions or Exclusions()
     newest = _newest_year(snapshot)
     candidates = []
     for repo in sorted(snapshot.get("repos", {})):
-        candidates += _repo_candidates(repo, snapshot["repos"][repo], newest)
+        candidates += _repo_candidates(repo, snapshot["repos"][repo], newest, exclusions)
     candidates.sort(key=lambda c: (-c["rank"]["score"], c["repo"], c["number"]))
     counts: dict[str, int] = {}
     for candidate in candidates:
@@ -236,6 +295,7 @@ def sweep(snapshot: dict[str, Any], generated_at: str) -> dict[str, Any]:
         "units": ["G1", "G2", "G3"],
         "ranking_weights": RANK_WEIGHTS,
         "signal_counts": dict(sorted(counts.items())),
+        "filtered": _filter_counts(snapshot, exclusions),
         "candidate_count": len(candidates),
         "candidates": candidates,
     }
@@ -370,9 +430,19 @@ def _cmd_fetch(args: argparse.Namespace) -> int:
     return 0
 
 
+def load_exclusions(path: Path) -> Exclusions:
+    """Load verified-delivered items and automation-output title patterns; empty when the file is absent."""
+    if not path.is_file():
+        return Exclusions()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    items = {entry["key"]: entry.get("reason", "") for entry in data.get("entries") or []}
+    noise = [re.compile(entry["pattern"]) for entry in data.get("noise_title_patterns") or []]
+    return Exclusions(items, noise)
+
+
 def _cmd_analyze(args: argparse.Namespace) -> int:
     snapshot = json.loads(Path(args.snapshot).read_text(encoding="utf-8"))
-    report = sweep(snapshot, args.generated_at)
+    report = sweep(snapshot, args.generated_at, load_exclusions(Path(args.exclusions)))
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / f"{REPORT_STEM}.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", "utf-8")
@@ -393,6 +463,7 @@ def build_parser() -> argparse.ArgumentParser:
     analyze.add_argument("snapshot")
     analyze.add_argument("--generated-at", required=True, help="ISO timestamp recorded in the report")
     analyze.add_argument("--out-dir", default=str(REPORT_DIR))
+    analyze.add_argument("--exclusions", default=str(EXCLUSIONS_PATH), help="JSON of items verified delivered")
     analyze.set_defaults(handler=_cmd_analyze)
     return parser
 
