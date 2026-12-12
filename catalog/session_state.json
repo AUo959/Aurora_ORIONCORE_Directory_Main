@@ -1229,21 +1229,28 @@
       ]
     },
     {
-      "id": "aurora-llm-asm-run1-package",
-      "status": "ready",
+      "id": "aurora-llm-asm-run1-go",
+      "status": "waiting",
       "priority": "high",
-      "assigned_to": "claude-code",
-      "kind": "work",
+      "assigned_to": "owner",
+      "kind": "decision",
       "repo": "Aurora_ORIONCORE_Directory_Main",
-      "description": "Training-readiness TR-12: run-1 package for the first ASM baseline (small structured sequence model, one-step eval, minimum targets state_delta/event_labels/belief_delta_summary): deterministic serializer from the sealed asm-002a manifest, training config, provenance receipt template, predictions writer for tools/asm_eval_harness.py, compute host (Mac CPU) and cost estimate. Trains nothing.",
-      "created_at": "2026-12-12T16:46:07Z",
-      "updated_at": "2026-12-12T16:46:07Z",
+      "description": "TR-13: owner go for ASM run 1 (ridge baseline on asm.dataset.asm-002a 0.1.0, Mac CPU, $0).",
+      "created_at": "2026-12-12T19:52:05Z",
+      "updated_at": "2026-12-12T19:52:05Z",
       "review_at": "2026-12-19T12:00:00Z",
-      "next_action": "Write the serializer and config against asm-002a 0.1.0, dry-run the provenance template, measure CPU time on a tiny smoke subset only if the owner allows; otherwise estimate from record counts.",
-      "definition_of_done": "Run-1 package committed and TR-12 met in catalog/aurora_llm_program.json; go request (TR-13) ready to bring to the owner.",
-      "approval_required": false,
+      "next_action": "Owner answers the go request; on go: record RULING, open training issue, PR authorization record + contract flag (Codex review), run on the Mac via Remote Control, commit provenance and eval report, reset flag.",
+      "definition_of_done": "Owner decision recorded; if go, run 1 receipts committed and flag reset to false.",
+      "approval_required": true,
+      "waiting_on": "owner",
+      "trigger": "Owner taps the run-1 go card in the project thread",
       "evidence_refs": [
-        "reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md"
+        "reports/analysis/aurora_llm/ASM_RUN1_GO_REQUEST__2026-12-12.md"
+      ],
+      "gate_scope": "ASM run 1 training (single run)",
+      "decision_options": [
+        "Go for run 1",
+        "Not yet"
       ]
     }
   ],
@@ -1660,9 +1667,19 @@
       "platform": "claude-code",
       "detail": "asm.dataset.asm-002a 0.1.0 sealed: G2 passed, manifest frozen after owner confirmed the disclosure review (RULING-2026-12-12-ASM-002A-LICENSE). Shards on the Mac, episodes sha 30481a5b...",
       "trigger": "Owner confirms or redirects reports/analysis/aurora_llm/ASM_002A_DISCLOSURE_REVIEW__2026-12-12.md"
+    },
+    {
+      "id": "aurora-llm-asm-run1-package",
+      "status": "completed",
+      "completed_at": "2026-12-12T19:52:05Z",
+      "platform": "claude-code",
+      "detail": "Run-1 package: catalog/asm_run1_config.json, tools/asm_run1_features.py (deterministic serializer, sha f6ba1cde...), tools/asm_run1_train.py (ridge, authorization guard), provenance template; Mac CPU, $0, <30 s. Go request reports/analysis/aurora_llm/ASM_RUN1_GO_REQUEST__2026-12-12.md.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md"
+      ]
     }
   ],
-  "last_updated": "2026-12-12T16:52:16Z",
+  "last_updated": "2026-12-12T19:52:05Z",
   "last_platform": "claude-code",
   "last_session_summary": "Weekly Aurora LLM steward run 2026-12-07: status tool exit 0; charter step 3 ASM adapter discovery completed (receipt reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md); D1-D3 recorded; adapter items aurora-llm-asm-002-gumas-adapter and aurora-llm-asm-003-qsfe-export queued.",
   "tool_versions": {

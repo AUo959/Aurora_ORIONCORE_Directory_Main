@@ -79,9 +79,13 @@
         "tools/asm_episode_validator.py",
         "reports/analysis/aurora_llm/ASM_002A_GENERATION_RECEIPT__2026-12-12.md",
         "reports/analysis/aurora_llm/ASM_002A_DISCLOSURE_REVIEW__2026-12-12.md",
-        "tools/asm_eval_harness.py"
+        "tools/asm_eval_harness.py",
+        "catalog/asm_run1_config.json",
+        "tools/asm_run1_features.py",
+        "tools/asm_run1_train.py",
+        "reports/analysis/aurora_llm/ASM_RUN1_GO_REQUEST__2026-12-12.md"
       ],
-      "task_ids": ["aurora-llm-asm-root-contract-review", "aurora-llm-asm-adapter-discovery", "aurora-llm-asm-contract-v0-2", "aurora-llm-asm-canonrec-validator-requirements", "aurora-llm-asm-002-gumas-adapter", "aurora-llm-asm-003-qsfe-export", "aurora-llm-asm-002-real-qsfe-traces", "aurora-llm-cloudbank-pin-asm-export", "aurora-llm-asm-g15-tier-saturation", "aurora-llm-asm-001-generator", "aurora-llm-asm-002a-scenario-families", "aurora-llm-asm-g2-dataset-seal", "aurora-llm-asm-007-eval-harness", "aurora-llm-asm-run1-package"]
+      "task_ids": ["aurora-llm-asm-root-contract-review", "aurora-llm-asm-adapter-discovery", "aurora-llm-asm-contract-v0-2", "aurora-llm-asm-canonrec-validator-requirements", "aurora-llm-asm-002-gumas-adapter", "aurora-llm-asm-003-qsfe-export", "aurora-llm-asm-002-real-qsfe-traces", "aurora-llm-cloudbank-pin-asm-export", "aurora-llm-asm-g15-tier-saturation", "aurora-llm-asm-001-generator", "aurora-llm-asm-002a-scenario-families", "aurora-llm-asm-g2-dataset-seal", "aurora-llm-asm-007-eval-harness", "aurora-llm-asm-run1-package", "aurora-llm-asm-run1-go"]
     },
     {
       "id": "T3",
@@ -207,8 +211,9 @@
         "id": "TR-12",
         "name": "Run-1 package (serializer, config, provenance template, compute host and cost)",
         "contract_link": "ASM-008",
-        "state": "missing",
-        "task_id": "aurora-llm-asm-run1-package"
+        "state": "met",
+        "task_id": "aurora-llm-asm-run1-package",
+        "evidence": "reports/analysis/aurora_llm/ASM_RUN1_GO_REQUEST__2026-12-12.md"
       },
       {
         "id": "TR-13",

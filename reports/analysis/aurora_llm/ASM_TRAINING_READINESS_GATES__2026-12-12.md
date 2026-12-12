@@ -38,8 +38,8 @@ State: **met**, **partial**, **missing**, or **owner** (only Travis can close it
 | TR-09 | Dataset integrity: family-grouped split, hashes, classification and disclosure review, sealed frozen manifest | G2, ASM-006, ASM-INV-006/010 | met | G2 passed on `asm.dataset.asm-002a` 0.1.0: leakage check passed, hashes recorded, owner confirmed the disclosure review (RULING-2026-12-12-ASM-002A-LICENSE); manifest frozen (`asm_002a/dataset_manifest.json`) |
 | TR-10 | Dataset home and model workspace | D1, D4 | met | Travis chose option A on 2026-12-12: `~/dev/aurora-asm-data/` on the Mac, outside Git. Manifests and hashes are committed; shards and checkpoints are not |
 | TR-11 | Evaluation harness with predeclared baselines and G3 thresholds | ASM-007, G3 | met | `tools/asm_eval_harness.py`: no_change, empirical_frequency and persistence baselines fitted on train only; metric version `asm-eval-metrics/0.1.1`; G3 thresholds predeclared; baseline report `asm_002a/baseline_report.json` |
-| TR-12 | Run-1 package: deterministic serializer, training config, provenance receipt template, compute host and cost estimate | ASM-008 prep | missing | — |
-| TR-13 | Explicit owner go for run 1 | owner gate | owner | Brought to Travis once TR-01 to TR-12 are met |
+| TR-12 | Run-1 package: deterministic serializer, training config, provenance receipt template, compute host and cost estimate | ASM-008 prep | met | `ASM_RUN1_GO_REQUEST__2026-12-12.md`; `catalog/asm_run1_config.json`; `tools/asm_run1_features.py`, `tools/asm_run1_train.py` (authorization guard tested); Mac CPU, $0, under 30 s |
+| TR-13 | Explicit owner go for run 1 | owner gate | owner | Go requested 2026-12-12 with `ASM_RUN1_GO_REQUEST__2026-12-12.md` |
 
 ## 3. Ranked plan to close the open gates
 
@@ -51,7 +51,7 @@ State: **met**, **partial**, **missing**, or **owner** (only Travis can close it
 | 4 | TR-11 | **Done 2026-12-12.** Evaluation harness: no-change and empirical-frequency baselines, predeclared metrics and G3 thresholds | Must exist before data is seen at scale, so thresholds can't drift toward the result | Small–medium | Nothing |
 | 5 | TR-07, TR-09 | **Done 2026-12-12** (G1.5 passed; G2 passed and manifest frozen after the owner confirmed the disclosure review). Regenerate on the multi-family grid, re-run G1.5 (must pass), then seal the dataset: grouped split, hashes, classification `internal_simulation`, disclosure note | Gate required before training (G2) | Small, once 1–3 are done | Confirm the disclosure and license review |
 | 6 | TR-10 | Choose the data and checkpoint home: **done 2026-12-12**, local on the Mac | Data cannot go in the public repos | — | — |
-| 7 | TR-12, TR-13 | Run-1 package and the go request | The first run is a small structured sequence baseline with one-step evaluation (implementation plan Phase 4) | Small | The go itself |
+| 7 | TR-12, TR-13 | **TR-12 done 2026-12-12; go requested.** Run-1 package and the go request | The first run is a small structured sequence baseline with one-step evaluation (implementation plan Phase 4) | Small | The go itself |
 
 Ranks 1, 2 and 4 are independent and can run in parallel. Rank 3 starts once
 rank 1 shows where diversity falls short.
