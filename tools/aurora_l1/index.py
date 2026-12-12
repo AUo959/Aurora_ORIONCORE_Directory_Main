@@ -15,7 +15,7 @@ import hashlib
 import json
 import re
 import unicodedata
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -150,7 +150,7 @@ def _aurora_entry(canonrec: Path) -> list[L1Entry]:
     """Return the entry for Aurora's own all-layer record, when present."""
     path = canonrec / AURORA_RECORD_REL
     entry = _record_entry(path, canonrec, "all_layer_identity") if path.is_file() else None
-    return [entry] if entry else []
+    return [replace(entry, names=entry.names | node_names(entry.display_name, entry.ref))] if entry else []
 
 
 def node_names(node: str, key: str) -> set[str]:
