@@ -65,6 +65,13 @@ def _numeric_errors(truth: Dict[str, Any], guess: Dict[str, Any]) -> Dict[str, f
     return errors
 
 
+def _add_errors(tally: GroupTally, errors: Dict[str, float], changed_paths: set) -> None:
+    weight = 1.0 / len(errors) if errors else 0.0
+    for path, error in errors.items():
+        bucket = tally.changed if path in changed_paths else tally.unchanged
+        bucket[field_group(path)] += error * weight
+
+
 def tally_episode(tally: GroupTally, episode: Episode, prediction: Optional[Dict[str, Any]]) -> None:
     """Add one episode's per-leaf errors, each weighted by 1/leaf count as in state_mae."""
     before = episode["input"]["world_state_before"]
@@ -74,12 +81,7 @@ def tally_episode(tally: GroupTally, episode: Episode, prediction: Optional[Dict
     if truth is None or guess is None:
         tally.skipped += 1
         return
-    errors = _numeric_errors(truth, guess)
-    changed_paths = {op["path"] for op in truth_ops}
-    weight = 1.0 / len(errors) if errors else 0.0
-    for path, error in errors.items():
-        bucket = tally.changed if path in changed_paths else tally.unchanged
-        bucket[field_group(path)] += error * weight
+    _add_errors(tally, _numeric_errors(truth, guess), {op["path"] for op in truth_ops})
     tally.episodes += 1
     tally.true_ops += len(truth_ops)
     tally.predicted_ops += len((prediction or {}).get("state_delta", []))

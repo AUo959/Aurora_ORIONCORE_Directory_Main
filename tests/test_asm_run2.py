@@ -70,6 +70,17 @@ def test_state_gates_pick_the_lowest_weighted_error() -> None:
     _expect(gates == {"/f/*/count": "residual", "/f/*/noise": "zero"}, gates)
 
 
+def test_absent_paths_do_not_count_against_a_correction() -> None:
+    vocab = feats.Vocabulary((), ("/f/a/count", "/f/z/count"), (), ())
+    split = model.Blocks(("asm.episode.a.w1.e1.mask-full.c0.t03",), None, None, None, None, None)
+    mask = model.presence_mask(split, {split.ids[0]: _episode("a", 1, 3)}, vocab)
+    _expect(mask.tolist() == [[1.0, 0.0]], mask)
+    increments = model.masked({"persistence": np.array([[0.0, 0.0]]), "residual": np.array([[1.0, 2.0]]),
+                               "zero": np.zeros((1, 2))}, mask)
+    gates = model.choose_state_gates(increments, np.array([[1.0, 0.0]]), np.ones(1), {"/f/*/count": [0, 1]})
+    _expect(gates == {"/f/*/count": "residual"}, gates)
+
+
 def test_event_gates_prefer_persistence_on_ties() -> None:
     vocab = feats.Vocabulary((), (), ("e", "g"), ())
     truth = np.array([[1.0, 1.0], [0.0, 1.0]])

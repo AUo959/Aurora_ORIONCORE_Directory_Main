@@ -58,6 +58,7 @@ def fit_and_gate(prep: Prepared, alpha: float, select_split: str) -> Tuple[Any, 
     fitted = model.fit_correction(prep.blocks["train"], alpha)
     select = prep.blocks[select_split]
     increments, labels = model.candidates(fitted, select)
+    increments = model.masked(increments, model.presence_mask(select, prep.episodes, prep.data.vocab))
     weights = model.leaf_weights(select, prep.episodes)
     gates = {
         "state": model.choose_state_gates(increments, select.y_inc, weights, model.path_groups(prep.data.vocab)),
@@ -70,6 +71,7 @@ def split_predictions(prep: Prepared, fitted: Any, gates: Dict[str, Dict[str, st
     """Return the gated predictions for one split."""
     block = prep.blocks[split]
     increments, labels = model.candidates(fitted, block)
+    increments = model.masked(increments, model.presence_mask(block, prep.episodes, prep.data.vocab))
     matrices = model.gated(increments, labels, gates, prep.data.vocab)
     return model.predict_split(block, matrices, prep.episodes, prep.persistence, prep.data.vocab)
 

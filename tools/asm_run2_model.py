@@ -79,6 +79,21 @@ def candidates(model: run1.RidgeModel, split: Blocks) -> Tuple[Dict[str, Any], D
     return increments, labels
 
 
+def presence_mask(split: Blocks, episodes: Dict[str, Episode], vocab: feats.Vocabulary) -> Any:
+    """Return 1 where a vocabulary path exists in the episode's world_state_before, else 0."""
+    np = run1._np()  # noqa: SLF001
+    rows = []
+    for episode_id in split.ids:
+        present = harness.leaves(episodes[episode_id]["input"]["world_state_before"])
+        rows.append([1.0 if path in present else 0.0 for path in vocab.increment_paths])
+    return np.array(rows, dtype=float).reshape(len(split.ids), len(vocab.increment_paths))
+
+
+def masked(increments: Dict[str, Any], mask: Any) -> Dict[str, Any]:
+    """Zero every mode's increments on absent paths, as assembly drops them, so gate costs match decoding."""
+    return {mode: values * mask for mode, values in increments.items()}
+
+
 def path_groups(vocab: feats.Vocabulary) -> Dict[str, List[int]]:
     """Return field group -> increment column indices."""
     groups: Dict[str, List[int]] = defaultdict(list)
