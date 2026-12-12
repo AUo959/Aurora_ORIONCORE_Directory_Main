@@ -1,0 +1,97 @@
+"""Gamma intent sweep S1 finds lost intent read-only and deterministically (ORIONCORE spec v0.1)."""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+TOOLS = REPO_ROOT / "tools"
+if str(TOOLS) not in sys.path:
+    sys.path.insert(0, str(TOOLS))
+
+import aurora_intent_salvage_sweep as sweep_tool  # noqa: E402
+
+FIXTURE = REPO_ROOT / "tests" / "fixtures" / "gamma_intent_sweep" / "snapshot_sample.json"
+STAMP = "2026-12-12T00:00:00Z"
+
+
+def _expect(condition: bool, message: str) -> None:
+    if not condition:
+        pytest.fail(message)
+
+
+def _report() -> dict:
+    return sweep_tool.sweep(json.loads(FIXTURE.read_text(encoding="utf-8")), STAMP)
+
+
+def _by_number(report: dict) -> dict:
+    return {c["number"]: c for c in report["candidates"]}
+
+
+def test_stale_bot_closure_is_flagged_as_dormant() -> None:
+    """Flag an inactivity-bot closure with G1 and classify it dormant."""
+    candidate = _by_number(_report())[10]
+    _expect([s["unit"] for s in candidate["signals"]] == ["G1"], f"signals {candidate['signals']}")
+    _expect(candidate["relationship"] == "dormant", candidate["relationship"])
+
+
+def test_orphan_pr_lists_absent_files() -> None:
+    """Flag an unmerged PR whose added files are missing from the default branch."""
+    candidate = _by_number(_report())[11]
+    g2 = [s for s in candidate["signals"] if s["unit"] == "G2"]
+    _expect(len(g2) == 1, f"signals {candidate['signals']}")
+    _expect(g2[0]["absent_files"] == ["src/contract.py", "tests/test_contract.py"], str(g2[0]))
+    _expect(candidate["relationship"] == "orphaned", candidate["relationship"])
+
+
+def test_fold_chain_to_undelivered_terminal() -> None:
+    """Follow 'folded into #13' and flag the chain when #13 closed undelivered."""
+    candidate = _by_number(_report())[12]
+    g3 = [s for s in candidate["signals"] if s["unit"] == "G3"]
+    _expect(g3 and g3[0]["chain"] == [12, 13], f"signals {candidate['signals']}")
+    _expect(candidate["relationship"] == "lost_in_transition", candidate["relationship"])
+
+
+def test_delivered_merged_and_open_items_are_not_candidates() -> None:
+    """Skip items closed by a commit, merged PRs, and open items."""
+    numbers = set(_by_number(_report()))
+    _expect(not numbers & {14, 15, 16}, f"unexpected candidates {sorted(numbers)}")
+
+
+def test_report_is_read_only_proposals() -> None:
+    """Mark the report read-only and every candidate as investigate."""
+    report = _report()
+    _expect(report["read_only"] and not report["mutation_performed"], "report must be read-only")
+    dispositions = {c["disposition"] for c in report["candidates"]}
+    _expect(dispositions == {"investigate"}, f"dispositions {dispositions}")
+
+
+def test_report_is_deterministic_and_ranked() -> None:
+    """Produce identical output on repeat runs, sorted by descending score."""
+    first, second = _report(), _report()
+    _expect(json.dumps(first, sort_keys=True) == json.dumps(second, sort_keys=True), "non-deterministic output")
+    scores = [c["rank"]["score"] for c in first["candidates"]]
+    _expect(scores == sorted(scores, reverse=True), f"scores {scores}")
+    _expect(first["candidates"][0]["number"] == 10, "harm-word sandbox item should rank first")
+
+
+def test_scrub_masks_email_home_path_and_keys() -> None:
+    """Mask e-mails, home-folder user names, and key-like tokens."""
+    text = "mail a@b.io at /Users/jdoe/dev key AKIA" + "ABCDEFGHIJKLMNOP"
+    cleaned = sweep_tool.scrub(text)
+    _expect("a@b.io" not in cleaned and "jdoe" not in cleaned and "AKIA" not in cleaned, cleaned)
+    _expect("/Users/[user]" in cleaned, cleaned)
+
+
+def test_cli_analyze_writes_json_and_markdown(tmp_path: Path) -> None:
+    """Write both report files through the analyze subcommand."""
+    code = sweep_tool.main(["analyze", str(FIXTURE), "--generated-at", STAMP, "--out-dir", str(tmp_path)])
+    _expect(code == 0, f"exit {code}")
+    report = json.loads((tmp_path / "intent_salvage_report_latest.json").read_text(encoding="utf-8"))
+    _expect(report["candidate_count"] == 3, f"count {report['candidate_count']}")
+    markdown = (tmp_path / "intent_salvage_report_latest.md").read_text(encoding="utf-8")
+    _expect("demo#10" in markdown and "investigate" in markdown, markdown[:200])
