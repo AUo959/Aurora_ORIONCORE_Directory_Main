@@ -162,7 +162,10 @@ def test_committed_asm_002a_receipt_passes_g1_and_g15_with_a_clean_split() -> No
     receipt = _committed("generation_receipt.json")
     gates = {gate["id"]: gate["status"] for gate in receipt["quality_gates"]}
     _expect(gates["G1"] == "passed" and gates["G1.5"] == "passed", gates)
-    _expect(gates["G2"] in {"passed", "not_run"}, gates)
+    _expect(gates["G2"] == "passed", gates)
+    manifest = _committed("dataset_manifest.json")
+    _expect(manifest["status"] == "frozen" and manifest["governance"]["licenses_resolved"] is True, "seal")
+    _expect(manifest["governance"]["public_release_eligible"] is False, "release flag")
     _expect(receipt["generator_paths_clean"] is True and receipt["training_authorized"] is False, "flags")
     _expect(len(receipt["streams"]) == 48, len(receipt["streams"]))
     _expect({s["replay_classification"] for s in receipt["streams"]} == {"byte_stable"}, "replay")

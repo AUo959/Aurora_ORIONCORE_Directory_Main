@@ -1229,23 +1229,6 @@
       ]
     },
     {
-      "id": "aurora-llm-asm-g2-dataset-seal",
-      "status": "waiting",
-      "priority": "medium",
-      "assigned_to": "claude-code",
-      "kind": "work",
-      "repo": "Aurora_ORIONCORE_Directory_Main",
-      "description": "Training-readiness TR-09: seal the first trainable ASM dataset (family-grouped split, hashes, classification internal_simulation, disclosure note, frozen manifest) so G2 can pass. Needs TR-05 and TR-08. Regenerate on the multi-family grid and re-run G1.5; it must pass (TR-07) before the dataset is proposed for training. See reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md.",
-      "created_at": "2026-12-12T16:09:09Z",
-      "updated_at": "2026-12-12T17:00:00Z",
-      "review_at": "2026-12-19T12:00:00Z",
-      "next_action": "asm-002a regenerated (G1, G1.5 passed; leakage check passed; receipts in reports/analysis/aurora_llm/asm_002a/). On confirmation: record the RULING in the review, re-run the generator with --grid asm-002a --licenses-ref <review>, commit the frozen manifest, recopy shards to ~/dev/aurora-asm-data/asm-002a/0.1.0/.",
-      "definition_of_done": "Frozen manifest with G2 passed, committed; data at the TR-10 home.",
-      "approval_required": false,
-      "waiting_on": "owner",
-      "trigger": "Owner confirms or redirects reports/analysis/aurora_llm/ASM_002A_DISCLOSURE_REVIEW__2026-12-12.md"
-    },
-    {
       "id": "aurora-llm-asm-run1-package",
       "status": "ready",
       "priority": "high",
@@ -1669,9 +1652,17 @@
       "completed_at": "2026-12-12T16:46:01Z",
       "platform": "claude-code",
       "detail": "tools/asm_eval_harness.py: no_change/empirical_frequency/persistence baselines on train only, metrics asm-eval-metrics/0.1.0, predeclared G3 thresholds; baseline report asm_002a/baseline_report.json."
+    },
+    {
+      "id": "aurora-llm-asm-g2-dataset-seal",
+      "status": "completed",
+      "completed_at": "2026-12-12T16:52:16Z",
+      "platform": "claude-code",
+      "detail": "asm.dataset.asm-002a 0.1.0 sealed: G2 passed, manifest frozen after owner confirmed the disclosure review (RULING-2026-12-12-ASM-002A-LICENSE). Shards on the Mac, episodes sha 30481a5b...",
+      "trigger": "Owner confirms or redirects reports/analysis/aurora_llm/ASM_002A_DISCLOSURE_REVIEW__2026-12-12.md"
     }
   ],
-  "last_updated": "2026-12-12T16:46:07Z",
+  "last_updated": "2026-12-12T16:52:16Z",
   "last_platform": "claude-code",
   "last_session_summary": "Weekly Aurora LLM steward run 2026-12-07: status tool exit 0; charter step 3 ASM adapter discovery completed (receipt reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md); D1-D3 recorded; adapter items aurora-llm-asm-002-gumas-adapter and aurora-llm-asm-003-qsfe-export queued.",
   "tool_versions": {

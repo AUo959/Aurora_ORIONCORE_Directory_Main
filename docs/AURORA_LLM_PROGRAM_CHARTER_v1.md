@@ -44,7 +44,7 @@ The program advances by gates, never by intent. Each gate is evidence in Git.
 | G0 | Contract conformance (schemas, fixtures, authority rules) | Repo-local adapter work | Root passes (`tests/test_aurora_state_model_contract.py`); independently re-verified 2026-11-30 |
 | G1 | Generator reproducibility | Dataset sealing | Passed for ASM-001 2026-12-12: 12/12 streams `byte_stable` (`reports/analysis/aurora_llm/ASM_001_GENERATION_RECEIPT__2026-12-12.md`) |
 | G1.5 | Teacher sufficiency (entropy, trajectory spread, scenario-family count) | Adapter expansion or training proposal | Failed for ASM-001 2026-12-12 on scenario diversity only (1 family), as expected. **Passed** for ASM-002A 2026-12-12 (4 effective families; `ASM_002A_GENERATION_RECEIPT__2026-12-12.md`) |
-| G2 | Dataset integrity (no split leakage, hashes, disclosure review) | Model training (with owner authorization) | ASM-002A: leakage check passed, hashes recorded; `not_run` until the owner confirms the disclosure review (`ASM_002A_DISCLOSURE_REVIEW__2026-12-12.md`) |
+| G2 | Dataset integrity (no split leakage, hashes, disclosure review) | Model training (with owner authorization) | **Passed** for ASM-002A 2026-12-12: leakage check passed, hashes recorded, owner confirmed the disclosure review (`ASM_002A_DISCLOSURE_REVIEW__2026-12-12.md`); manifest frozen |
 | G3 | Baseline utility (beats no-change and majority-class) | Multi-step training | Harness and thresholds predeclared 2026-12-12 (`tools/asm_eval_harness.py`); baseline report for ASM-002A committed; no candidate scored |
 | G4 | Rollout utility | Serving work | Not started |
 | G5 | Simulation-only serving readiness | Controlled runtime activation | Not started |

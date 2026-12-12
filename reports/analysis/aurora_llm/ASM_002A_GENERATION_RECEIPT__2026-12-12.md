@@ -5,7 +5,7 @@ Station assignment: Emily Roberts (ORION.ENTITY.0013) via OPPY (ORION.ENTITY.004
 - Queue items: `aurora-llm-asm-002a-scenario-families` (TR-08), `aurora-llm-asm-007-eval-harness` (TR-11), `aurora-llm-asm-g2-dataset-seal` (TR-07, TR-09)
 - Recorded: 2026-12-12, Claude Code (project thread "Get the Aurora LLM ready to train")
 - Machine-readable (this directory, `asm_002a/`): `generation_receipt.json`, `dataset_manifest.json`, `teacher_sufficiency_report.json`, `splits.json`, `baseline_report.json`
-- Source revisions: root `8340fcde6eac97b8c8e7a40caa944f00a44090b7` (generator paths clean), CloudBank `33b781029be0aa300065d9befb6940d83b4606b5` (registry pin), QSFE 1.1.0
+- Source revisions: root `1348305416dca4dd16493ab08609225b4ba158cf` (generator paths clean), CloudBank `33b781029be0aa300065d9befb6940d83b4606b5` (registry pin), QSFE 1.1.0
 - Training: none. `first_slice.model_training_authorized` stays `false`.
 
 ## 1. Scenario families (TR-08)
@@ -45,7 +45,7 @@ mediation intervention at turn 5. That is 48 streams and 960 turn records with p
 | **G1 generator reproducibility** | **passed** |
 | **G1.5 teacher sufficiency** | **passed** |
 | Split leakage check (spec section 13) | **passed**: no world-transition signature shared across splits |
-| G2 dataset integrity | `not_run`: waits only on the disclosure and license confirmation (section 5) |
+| **G2 dataset integrity** | **passed**: leakage check passed, hashes recorded, disclosure and license review confirmed by the owner (section 5). Manifest `status: frozen` |
 | Counterfactual pairs | 8 / 8 (family × world seed) diverge first at turn 5, the intervention turn |
 
 ### G1.5 detail (thresholds predeclared before ASM-001 and unchanged)
@@ -95,18 +95,19 @@ The shards are internal and stay out of Git (TR-10: owner chose the Mac). Hashes
 
 | Shard | sha256 | Records |
 | --- | --- | --- |
-| `~/dev/aurora-asm-data/asm-002a/0.1.0/episodes.jsonl` | `0f74e7e641252ddd5fa70940f78714fcf9611b24b4b5d93232bed44970d251ce` | 960 |
+| `~/dev/aurora-asm-data/asm-002a/0.1.0/episodes.jsonl` | `30481a5b6cd92a2cc65735ab3c0b4717cea27a0c184d73063fc6cdc0565f5d6a` | 960 |
 | `~/dev/aurora-asm-data/asm-002a/0.1.0/traces.jsonl` | `83682192a5ffd985c9aab381c3d3c8086106dcaf0003376d947eb90375383dcb` | 960 |
 | `~/dev/aurora-asm-data/asm-002a/0.1.0/splits.json` (also committed here) | `027831e3f5320873984e5f445a2e95a2139299a43ed846cb4a7dccad099df8e2` | 4 families |
 
 ## 5. Disclosure and license review (input to G2)
 
 Spec section 14 requires a recorded disclosure and license review before G2 can pass. The facts are
-in `ASM_002A_DISCLOSURE_REVIEW__2026-12-12.md`. The review is drafted and waits for the owner's
-confirmation, because all three cards are setting-neutral abstractions of third-party fiction.
-Once confirmed, the generator is re-run with `--licenses-ref` pointing at the review. That seals the
-manifest (`status: frozen`). Record content changes only in the root revision field, so stream
-digests and every metric above stay the same.
+in `ASM_002A_DISCLOSURE_REVIEW__2026-12-12.md`. All three cards are setting-neutral abstractions
+of third-party fiction, so the conclusion went to the owner. Travis confirmed it for internal
+training on 2026-12-12 (RULING-2026-12-12-ASM-002A-LICENSE). The generator was then re-run with
+`--licenses-ref` pointing at the review, which sealed the manifest (`status: frozen`). Record
+content changed only in the root revision field: stream digests, grid hash and every metric above
+are the same as on the unsealed run.
 
 ## 6. What this moves
 
@@ -114,7 +115,7 @@ digests and every metric above stay the same.
 | --- | --- | --- |
 | TR-07 G1.5 passed on the training dataset | partial | met |
 | TR-08 two or more effective families | missing | met (4) |
-| TR-09 sealed dataset (G2) | missing | partial: split, hashes, classification and leakage done; disclosure confirmation pending |
+| TR-09 sealed dataset (G2) | missing | met: G2 passed, manifest frozen |
 | TR-11 eval harness with predeclared G3 | missing | met |
 
 Next: TR-12, the run-1 package (serializer, training config, provenance template, host and cost), then TR-13, the go request.
@@ -124,7 +125,8 @@ Next: TR-12, the run-1 package (serializer, training config, provenance template
 ```
 PYTHONPATH=GUMAS_SIM_2.5/FORGE__GUMAS_v3.0__2026-02-19:GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS \
   python3 GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_001_generator.py --grid asm-002a \
-  --cloudbank <CloudBank checkout at 33b78102> --created-at 2026-12-12T00:00:00Z --out <dir outside Git>
+  --cloudbank <CloudBank checkout at 33b78102> --created-at 2026-12-12T00:00:00Z \
+  --licenses-ref reports/analysis/aurora_llm/ASM_002A_DISCLOSURE_REVIEW__2026-12-12.md --out <dir outside Git>
 python3 tools/asm_eval_harness.py --manifest <dir>/dataset_manifest.json --episodes <dir>/episodes.jsonl \
   --splits <dir>/splits.json --out <dir>/baseline_report.json
 ```
