@@ -112,7 +112,8 @@ def test_exclusions_skip_verified_delivered_items(tmp_path: Path) -> None:
     report = sweep_tool.sweep(json.loads(FIXTURE.read_text(encoding="utf-8")), STAMP, exclusions)
     _expect(10 not in _by_number(report), "excluded item must not be a candidate")
     _expect(report["filtered"]["excluded_verified"] == 1, f"filtered {report['filtered']}")
-    _expect(sweep_tool.load_exclusions(tmp_path / "missing.json") == {}, "missing file must mean no exclusions")
+    empty = sweep_tool.load_exclusions(tmp_path / "missing.json")
+    _expect(not empty.items and not empty.noise, "missing file must mean no exclusions")
 
 
 def test_repo_exclusions_catalog_is_well_formed() -> None:
@@ -120,3 +121,12 @@ def test_repo_exclusions_catalog_is_well_formed() -> None:
     entries = json.loads((REPO_ROOT / "catalog" / "gamma_sweep_exclusions.json").read_text(encoding="utf-8"))["entries"]
     bad = [e for e in entries if "#" not in e["key"] or not e.get("reason") or not e.get("source")]
     _expect(entries and not bad, f"malformed entries {bad}")
+
+
+def test_noise_title_patterns_filter_automation_output(tmp_path: Path) -> None:
+    """Skip items whose titles match a catalogued automation-output pattern."""
+    path = tmp_path / "exclusions.json"
+    path.write_text(json.dumps({"noise_title_patterns": [{"pattern": "^Sandbox isolation"}]}), encoding="utf-8")
+    report = sweep_tool.sweep(json.loads(FIXTURE.read_text(encoding="utf-8")), STAMP, sweep_tool.load_exclusions(path))
+    _expect(10 not in _by_number(report), "automation-output item must not be a candidate")
+    _expect(report["filtered"]["automation_output"] == 1, f"filtered {report['filtered']}")
