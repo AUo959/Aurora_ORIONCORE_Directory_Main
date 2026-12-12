@@ -1229,17 +1229,32 @@
       ]
     },
     {
-      "id": "aurora-llm-asm-run2-execute",
+      "id": "aurora-llm-asm-run2-event-diagnosis",
       "status": "ready",
       "priority": "high",
       "assigned_to": "claude-code",
       "kind": "work",
       "repo": "root",
-      "description": "Execute authorized ASM run 2 once on the owner's Mac from the branch head, commit provenance + evaluation report to reports/analysis/aurora_llm/asm_run2/, relock the contract flag before merge (PR #214).",
-      "created_at": "2026-12-12T20:38:58Z",
-      "updated_at": "2026-12-12T20:38:58Z",
-      "review_at": "2026-12-12T20:38:58Z",
-      "next_action": "Execute authorized ASM run 2 once on the owner's Mac from the branch head, commit provenance + evaluation report to reports/analysis/aurora_llm/asm_run2/, relock the contract flag before merge (PR #214).",
+      "description": "No-run diagnosis of run-2 event-label miss: per-label FP/FN on saved test predictions (Mac ~/dev/aurora-asm-data/asm-run2/), replace hard always/never gates with a blended empirical/persistence label head, add a third fresh held-out Core-set family for run 3 (SCN-0009 now seen). Run 3 needs a new owner go.",
+      "created_at": "2026-12-12T20:47:47Z",
+      "updated_at": "2026-12-12T20:47:47Z",
+      "review_at": "2026-12-12T20:47:47Z",
+      "next_action": "No-run diagnosis of run-2 event-label miss: per-label FP/FN on saved test predictions (Mac ~/dev/aurora-asm-data/asm-run2/), replace hard always/never gates with a blended empirical/persistence label head, add a third fresh held-out Core-set family for run 3 (SCN-0009 now seen). Run 3 needs a new owner go.",
+      "definition_of_done": "The described work is completed and validated.",
+      "approval_required": false
+    },
+    {
+      "id": "aurora-llm-asm-trace-determinism",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "either",
+      "kind": "work",
+      "repo": "root",
+      "description": "asm-002b traces.jsonl regenerated on macOS arm64 differs from the Linux seal (episodes and splits byte-identical). Find the float source and make traces cross-platform byte-stable, or record traces as platform-scoped in the manifest.",
+      "created_at": "2026-12-12T20:47:47Z",
+      "updated_at": "2026-12-12T20:47:47Z",
+      "review_at": "2026-12-12T20:47:47Z",
+      "next_action": "asm-002b traces.jsonl regenerated on macOS arm64 differs from the Linux seal (episodes and splits byte-identical). Find the float source and make traces cross-platform byte-stable, or record traces as platform-scoped in the manifest.",
       "definition_of_done": "The described work is completed and validated.",
       "approval_required": false
     }
@@ -1716,9 +1731,16 @@
       ],
       "trigger": "Owner taps the run-2 go card in the project thread",
       "approval_evidence": "decision card 2026-12-12T20:33:59Z (RULING-2026-12-12-ASM-RUN2-GO)"
+    },
+    {
+      "id": "aurora-llm-asm-run2-execute",
+      "status": "completed",
+      "completed_at": "2026-12-12T20:47:47Z",
+      "platform": "claude-code",
+      "detail": "Run 2 executed once on the owner's Mac (2b890dfa) under RULING-2026-12-12-ASM-RUN2-GO. G3 FAILED on event F1 only: state MAE 0.005614 vs persistence 0.007815 (pass, 28% better); event F1 0.807249 vs empirical 0.813953 (bar 0.833953); invalid 0. Receipts reports/analysis/aurora_llm/asm_run2/; flag relocked."
     }
   ],
-  "last_updated": "2026-12-12T20:38:58Z",
+  "last_updated": "2026-12-12T20:47:47Z",
   "last_platform": "claude-code",
   "last_session_summary": "Weekly Aurora LLM steward run 2026-12-07: status tool exit 0; charter step 3 ASM adapter discovery completed (receipt reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md); D1-D3 recorded; adapter items aurora-llm-asm-002-gumas-adapter and aurora-llm-asm-003-qsfe-export queued.",
   "tool_versions": {
