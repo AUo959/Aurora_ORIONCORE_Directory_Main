@@ -663,7 +663,18 @@ def asm_002b_spec() -> GridSpec:
     return GridSpec("asm-002b", "0.1.0", (None, *compiled), split)
 
 
-GRIDS = {"asm-001": lambda: ASM_001, "asm-002a": asm_002a_spec, "asm-002b": asm_002b_spec}
+def asm_002c_spec() -> GridSpec:
+    """Return the run-3 grid: SCN-0009 joins train, SCN-0005 validates, fresh SCN-0006 tests."""
+    import asm_scenario_families as families
+
+    held = families.ASM_002B_HELD_OUT
+    compiled = families.compile_families(families.ASM_002A_FAMILIES + (held[1], held[0]) + families.ASM_002C_TEST)
+    roles = ("train", "train", "train", "train", "validation", "test")
+    split = ((adapter.SCENARIO_FAMILY, "train"),) + tuple((f.family_id, r) for f, r in zip(compiled, roles))
+    return GridSpec("asm-002c", "0.1.0", (None, *compiled), split)
+
+
+GRIDS = {"asm-001": lambda: ASM_001, "asm-002a": asm_002a_spec, "asm-002b": asm_002b_spec, "asm-002c": asm_002c_spec}
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:

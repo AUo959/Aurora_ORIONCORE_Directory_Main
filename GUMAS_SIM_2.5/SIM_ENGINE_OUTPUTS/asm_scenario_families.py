@@ -219,6 +219,19 @@ FAMILY_TABLE: Dict[str, Dict[str, Any]] = {
             "Norm enforcement": 0.75,
         },
     },
+    # ASM-002C fresh test family (Core set, no third-party lineage). Added 2026-12-12 for run 3 after
+    # SCN-0009 was scored in run 2; additive, so earlier grids' config hashes are unchanged.
+    "l2.scn-0006.infiltration-test": {
+        "card": "SCN-0006",
+        "positions": {
+            "Scarcity": 0.6,
+            "Institution strength": 0.7,
+            "Power distribution": 0.4,
+            "Transparency": 0.15,
+            "Mobility": 0.8,
+            "Norm enforcement": 0.75,
+        },
+    },
 }
 
 ASM_002A_FAMILIES = (
@@ -227,6 +240,7 @@ ASM_002A_FAMILIES = (
     "l2.scn-0307.synthetic-personhood",
 )
 ASM_002B_HELD_OUT = ("l2.scn-0005.summit-that-must-hold", "l2.scn-0009.disaster-with-a-human-cause")
+ASM_002C_TEST = ("l2.scn-0006.infiltration-test",)
 
 
 def load_cards(path: Path = CATALOG_PATH) -> Dict[str, Dict[str, Any]]:
