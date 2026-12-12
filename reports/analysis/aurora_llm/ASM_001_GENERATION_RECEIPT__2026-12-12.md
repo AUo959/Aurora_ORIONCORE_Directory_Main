@@ -5,7 +5,7 @@ Station assignment: Emily Roberts (ORION.ENTITY.0013) via OPPY (ORION.ENTITY.004
 - Queue items: `aurora-llm-asm-001-generator` (TR-05, TR-06, TR-07), `aurora-llm-asm-canonrec-validator-requirements` (TR-04, root side)
 - Recorded: 2026-12-12, Claude Code
 - Machine-readable: `asm_001/generation_receipt.json`, `asm_001/dataset_manifest.json`, `asm_001/teacher_sufficiency_report.json` (this directory)
-- Source revisions: root `6b2c7d8a13fed01f5c117d7ff8047afa752291ed` (generator paths clean), CloudBank `33b781029be0aa300065d9befb6940d83b4606b5` (registry pin), QSFE 1.1.0
+- Source revisions: root `567b13d6825fe94c052eb727119b8c3608437105` (generator paths clean), CloudBank `33b781029be0aa300065d9befb6940d83b4606b5` (registry pin), QSFE 1.1.0
 - Training: none. Spec section 16 forbids it here, and `first_slice.model_training_authorized` stays `false`.
 
 ## 1. What ran
@@ -63,7 +63,7 @@ The shards are internal (`restricted_simulation`) and stay out of Git (TR-10: ow
 
 | Shard | sha256 | Records |
 | --- | --- | --- |
-| `~/dev/aurora-asm-data/asm-001/0.1.0/episodes.jsonl` | `4267e46cb673b4efb8985aa618abd31ac53da8eb211bfc6947f699719b20e4d2` | 240 |
+| `~/dev/aurora-asm-data/asm-001/0.1.0/episodes.jsonl` | `9fdc1a65fecba1eb30d8e430d7ea02767313b00fcc8d1355f1115449c9958e30` | 240 |
 | `~/dev/aurora-asm-data/asm-001/0.1.0/traces.jsonl` | `a393058359c2f688e53722396608c26be9d811f060150112dc00d66d25941e93` | 240 |
 
 ## 4. What this moves
