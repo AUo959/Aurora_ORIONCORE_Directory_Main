@@ -39,7 +39,7 @@ State: **met**, **partial**, **missing**, or **owner** (only Travis can close it
 | TR-10 | Dataset home and model workspace | D1, D4 | met | Travis chose option A on 2026-12-12: `~/dev/aurora-asm-data/` on the Mac, outside Git. Manifests and hashes are committed; shards and checkpoints are not |
 | TR-11 | Evaluation harness with predeclared baselines and G3 thresholds | ASM-007, G3 | met | `tools/asm_eval_harness.py`: no_change, empirical_frequency and persistence baselines fitted on train only; metric version `asm-eval-metrics/0.1.1`; G3 thresholds predeclared; baseline report `asm_002a/baseline_report.json` |
 | TR-12 | Run-1 package: deterministic serializer, training config, provenance receipt template, compute host and cost estimate | ASM-008 prep | met | `ASM_RUN1_GO_REQUEST__2026-12-12.md`; `catalog/asm_run1_config.json`; `tools/asm_run1_features.py`, `tools/asm_run1_train.py` (authorization guard tested); Mac CPU, $0, under 30 s |
-| TR-13 | Explicit owner go for run 1 | owner gate | owner | Go requested 2026-12-12 with `ASM_RUN1_GO_REQUEST__2026-12-12.md` |
+| TR-13 | Explicit owner go for run 1 | owner gate | owner (per run) | Run-1 go given 2026-12-12 (RULING-2026-12-12-ASM-RUN1-GO, issue #211). Run 1 ran once; G3 failed: `asm_run1/ASM_RUN1_RESULT__2026-12-12.md`. Each further run needs a new go. |
 
 ## 3. Ranked plan to close the open gates
 
