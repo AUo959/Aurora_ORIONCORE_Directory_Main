@@ -108,11 +108,24 @@ def test_asm_002a_grid_shape_and_split_table() -> None:
     spec = generator.asm_002a_spec()
     configs = generator.grid_configs(spec)
     _expect(len(configs) == 48, len(configs))
-    _expect(len({c.config_hash for c in configs}) == 48, "config hashes collide")
+    _expect(len({c.config_hash() for c in configs}) == 48, "config hashes collide")
     split = dict(spec.split_by_family)
     _expect(sorted(split.values()) == ["test", "train", "train", "validation"], split)
     _expect(set(split) == set(spec.family_ids()), "split table does not cover the grid")
     _expect(generator.grid_hash(spec) != generator.grid_hash(), "multi-family grid hash equals ASM-001")
+
+
+def test_asm_002b_holds_out_two_fresh_core_families() -> None:
+    spec = generator.asm_002b_spec()
+    configs = generator.grid_configs(spec)
+    hashes = {c.config_hash() for c in configs}
+    _expect(len(configs) == 72 and len(hashes) == 72, len(configs))
+    split = dict(spec.split_by_family)
+    _expect(split["l2.scn-0005.summit-that-must-hold"] == "validation", split)
+    _expect(split["l2.scn-0009.disaster-with-a-human-cause"] == "test", split)
+    _expect(sorted(split.values()).count("train") == 4, split)
+    old = {c.config_hash() for c in generator.grid_configs(generator.asm_002a_spec())}
+    _expect(old <= hashes, "asm-002a streams changed inside asm-002b")
 
 
 def test_split_passes_when_families_hold_distinct_signatures() -> None:

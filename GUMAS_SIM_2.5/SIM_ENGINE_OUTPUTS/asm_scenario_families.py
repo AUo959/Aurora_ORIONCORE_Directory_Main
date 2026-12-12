@@ -194,7 +194,39 @@ FAMILY_TABLE: Dict[str, Dict[str, Any]] = {
             "Norm enforcement": 0.9,
         },
     },
+    # ASM-002B held-out families (Core set "Universal Primitives", no third-party lineage). Added
+    # 2026-12-12 for run 2's fresh validation and test families; entries are additive and leave
+    # the three families above, and so asm-002a's config hashes, unchanged.
+    "l2.scn-0005.summit-that-must-hold": {
+        "card": "SCN-0005",
+        "positions": {
+            "Scarcity": 0.6,
+            "Institution strength": 0.5,
+            "Power distribution": 0.4,
+            "Transparency": 0.65,
+            "Mobility": 0.3,
+            "Norm enforcement": 0.75,
+        },
+    },
+    "l2.scn-0009.disaster-with-a-human-cause": {
+        "card": "SCN-0009",
+        "positions": {
+            "Scarcity": 0.8,
+            "Institution strength": 0.7,
+            "Power distribution": 0.4,
+            "Transparency": 0.5,
+            "Mobility": 0.3,
+            "Norm enforcement": 0.75,
+        },
+    },
 }
+
+ASM_002A_FAMILIES = (
+    "l2.scn-0805.ship-must-survive",
+    "l2.scn-0903.war-nobody-names",
+    "l2.scn-0307.synthetic-personhood",
+)
+ASM_002B_HELD_OUT = ("l2.scn-0005.summit-that-must-hold", "l2.scn-0009.disaster-with-a-human-cause")
 
 
 def load_cards(path: Path = CATALOG_PATH) -> Dict[str, Dict[str, Any]]:
@@ -213,7 +245,7 @@ def compile_family(family_id: str, cards: Dict[str, Dict[str, Any]]) -> Compiled
     return CompiledFamily(family_id, card["id"], card["handle"], settings)
 
 
-def compile_families(family_ids: Sequence[str] = tuple(FAMILY_TABLE)) -> List[CompiledFamily]:
+def compile_families(family_ids: Sequence[str] = ASM_002A_FAMILIES) -> List[CompiledFamily]:
     """Compile the requested families from the root L2 catalog, in the given order."""
     cards = load_cards()
     return [compile_family(family_id, cards) for family_id in family_ids]
