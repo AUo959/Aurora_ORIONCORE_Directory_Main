@@ -69,6 +69,18 @@ def test_trajectory_spread_is_mean_range_of_macro_fields() -> None:
     _expect(observations == [{"turn": 1, "spread": 0.3}], observations)
 
 
+def test_schema_invalid_records_fail_the_stream() -> None:
+    summary = {
+        "turns": 20,
+        "episodes_schema_valid": 20,
+        "traces_schema_valid": 19,
+        "seed_consistency_matched": 20,
+        "semantic_rejections": [],
+    }
+    _expect(not generator.records_valid(summary), "one invalid trace must fail G1")
+    _expect(generator.records_valid(dict(summary, traces_schema_valid=20)), "clean stream rejected")
+
+
 def test_committed_manifest_and_report_are_schema_and_semantically_valid() -> None:
     manifest = _load("dataset_manifest.json")
     report = _load("teacher_sufficiency_report.json")

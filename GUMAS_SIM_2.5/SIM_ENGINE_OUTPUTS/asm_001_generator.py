@@ -330,6 +330,12 @@ def _source_repositories(revisions: Dict[str, str]) -> List[Dict[str, str]]:
     ]
 
 
+def records_valid(summary: Dict[str, Any]) -> bool:
+    """Return True when every record of a stream is schema-valid, seed-matched and semantically clean."""
+    counts = (summary["episodes_schema_valid"], summary["traces_schema_valid"], summary["seed_consistency_matched"])
+    return all(count == summary["turns"] for count in counts) and not summary["semantic_rejections"]
+
+
 def _quality_gates(results: Sequence[StreamResult], report: Dict[str, Any], semantic_ok: bool) -> List[Dict[str, Any]]:
     g1 = all(r.classification == "byte_stable" for r in results) and semantic_ok
     receipt = "reports/analysis/aurora_llm/asm_001/generation_receipt.json"
@@ -456,7 +462,7 @@ def run(api: bridge.QsfeApi, out: Path, created_at: str, semantic: Any) -> Dict[
     )
     results = generate_grid(api, options)
     streams = [stream_summary(r, semantic) for r in results]
-    semantic_ok = not any(s["semantic_rejections"] for s in streams)
+    semantic_ok = all(records_valid(s) for s in streams)
     report = teacher_report(results, created_at)
     artifacts = write_shards(out, results)
     gates = _quality_gates(results, report, semantic_ok)
