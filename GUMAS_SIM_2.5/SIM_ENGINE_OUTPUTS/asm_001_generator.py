@@ -14,6 +14,8 @@
 # Grid "asm-002a" adds the ASM-002A scenario families (asm_scenario_families.py, generator
 # choices, not canon) to the same seeds, masks and intervention, so G1.5 diversity and the G2
 # family-grouped split can be measured. Its receipts go under reports/analysis/aurora_llm/asm_002a/.
+# Grid "asm-002b" (run 2) trains on all ASM-002A families and holds out two fresh Core-set
+# families (SCN-0005 validation, SCN-0009 test); receipts under reports/analysis/aurora_llm/asm_002b/.
 #
 # This module trains nothing (spec section 16 MUST NOT) and writes no QGIA ledger.
 # G1.5 thresholds below are predeclared: they are fixed in code before the report is
@@ -651,17 +653,30 @@ def asm_002a_spec() -> GridSpec:
     return GridSpec("asm-002a", "0.1.0", (None, *compiled), split)
 
 
+def asm_002b_spec() -> GridSpec:
+    """Return the run-2 grid: all ASM-002A families train; two fresh Core-set families validate and test."""
+    import asm_scenario_families as families  # local import: ASM-001 does not need the L2 catalog
+
+    compiled = families.compile_families(families.ASM_002A_FAMILIES + families.ASM_002B_HELD_OUT)
+    roles = ("train", "train", "train", "validation", "test")
+    split = ((adapter.SCENARIO_FAMILY, "train"),) + tuple((f.family_id, r) for f, r in zip(compiled, roles))
+    return GridSpec("asm-002b", "0.1.0", (None, *compiled), split)
+
+
+GRIDS = {"asm-001": lambda: ASM_001, "asm-002a": asm_002a_spec, "asm-002b": asm_002b_spec}
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     """Generate a grid for a CloudBank checkout; exit 0 when G1 passes."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cloudbank", type=Path, default=bridge.REPO_ROOT / bridge.REGISTRY_CLOUDBANK_PATH)
     parser.add_argument("--created-at", required=True, help="UTC timestamp recorded on every record")
     parser.add_argument("--out", type=Path, required=True, help="output directory (outside Git)")
-    parser.add_argument("--grid", choices=("asm-001", "asm-002a"), default="asm-001")
+    parser.add_argument("--grid", choices=tuple(GRIDS), default="asm-001")
     parser.add_argument("--licenses-ref", help="evidence ref for the owner's disclosure and license review (G2)")
     args = parser.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
-    spec = ASM_001 if args.grid == "asm-001" else asm_002a_spec()
+    spec = GRIDS[args.grid]()
     options = RunOptions(args.out, args.created_at, spec, args.licenses_ref)
     receipt = run(bridge.load_qsfe(args.cloudbank), options, _load_semantic_validator())
     g1 = next(gate for gate in receipt["quality_gates"] if gate["id"] == "G1")
