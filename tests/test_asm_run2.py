@@ -111,3 +111,11 @@ def test_end_to_end_on_synthetic_data_beats_persistence(tmp_path: Path, monkeypa
     _expect(test["candidate"]["state_mae"] < test["baselines"]["persistence"]["state_mae"], test)
     _expect(record["gates"]["state"]["/f/*/count"] in {"residual", "persistence"}, record["gates"])
     _expect(record["model_version"] == model.MODEL_VERSION and record["selected_alpha"] in (1.0, 100.0), record)
+
+
+def test_config_points_at_the_sealed_asm_002b_manifest() -> None:
+    config = json.loads(trainer.CONFIG.read_text(encoding="utf-8"))
+    manifest = REPO_ROOT / config["dataset"]["manifest_path"]
+    _expect(harness.sha256_file(manifest) == config["dataset"]["manifest_sha256"], "config manifest hash is stale")
+    _expect(json.loads(manifest.read_text(encoding="utf-8"))["status"] == "frozen", "manifest not frozen")
+    _expect(config["selection_split"] == "validation" and config["gate_split"] == harness.GATE_SPLIT, config)
