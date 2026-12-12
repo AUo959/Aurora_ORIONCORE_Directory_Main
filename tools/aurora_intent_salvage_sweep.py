@@ -333,8 +333,10 @@ def _fetch_item(full: str, raw: dict[str, Any]) -> dict[str, Any]:
 
 
 def _default_files(clone: Path) -> list[str]:
-    argv = ["git", "-C", str(clone), "ls-tree", "-r", "--name-only", "HEAD"]
-    return sorted(subprocess.run(argv, capture_output=True, text=True, check=True).stdout.split())  # nosec B603 B607
+    listing = subprocess.run(  # nosec B603 B607 -- static git argv; the clone is passed as cwd.
+        ["git", "ls-tree", "-r", "--name-only", "HEAD"], cwd=clone, capture_output=True, text=True, check=True
+    )
+    return sorted(listing.stdout.split())
 
 
 def fetch_snapshot(repos: dict[str, Path]) -> dict[str, Any]:
