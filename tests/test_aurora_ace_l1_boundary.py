@@ -210,3 +210,32 @@ def test_explicit_l1_layer_routes_unindexed_name(tmp_path: Path, monkeypatch: py
         )
         _expect(receipt["blockers"][0]["kind"] == "out_of_scope_layer", f"{existence}: {receipt['blockers'][0]}")
         _expect(receipt["answer"]["no_prior_record"] is False, f"{existence}: must not report no_prior_record")
+
+
+def _write_staff_registry(root: Path) -> None:
+    registry = {
+        "orion_station_staff_manifest": {
+            "technical_nodes": {"aurora_core": {"node": "Aurora (AU)", "type": "CORE_SYSTEM", "layer": "L1"}}
+        }
+    }
+    path = root / core.CANONREC_REL / l1_boundary.L1_STAFF_REGISTRY_REL
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(registry), encoding="utf-8")
+
+
+def test_aurora_itself_routes_to_the_l1_path(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _setup(tmp_path, monkeypatch)
+    _write_staff_registry(tmp_path)
+    aurora_ref = f"{l1_boundary.L1_NODE_REF_PREFIX}aurora_core"
+    index = l1_boundary.l1_name_index(tmp_path)
+    _expect(index.get("aurora") == [aurora_ref] and index.get("au") == [aurora_ref], f"Aurora not indexed: {index}")
+    receipt = _resolve(tmp_path, {"name": "Aurora", "existence_status": "unknown"})
+    _expect(receipt["blockers"][0]["kind"] == "out_of_scope_layer", f"blocker {receipt['blockers'][0]}")
+    _expect(l1_boundary.AURORA_L1_PATH in receipt["blockers"][0]["recovery_action"], "recovery must name the path")
+    _expect(receipt["answer"]["no_prior_record"] is False, "Aurora must never read as unrecorded")
+
+
+def test_staff_registry_node_ref_is_l1(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _setup(tmp_path, monkeypatch)
+    ref = f"{l1_boundary.L1_NODE_REF_PREFIX}aurora_core"
+    _expect(l1_boundary.l1_boundary_matches(ref, set(), tmp_path) == [ref], "node ref not recognised as L1")

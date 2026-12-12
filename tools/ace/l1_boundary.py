@@ -7,6 +7,7 @@
 # ``no_prior_record`` and inviting a duplicate L2 character (ORIONCORE #181).
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 from typing import Any, Iterable, Mapping
@@ -14,10 +15,14 @@ from typing import Any, Iterable, Mapping
 from .core import CANONREC_REL, normalize_name, semantic_sha256
 
 L1_CHARACTERS_REL = Path("canon/L1/characters")
+L1_STAFF_REGISTRY_REL = Path("canon/L1/station/ORION_STATION_CANONICAL_STAFF_REGISTRY.json")
+L1_NODE_REF_PREFIX = "ORION.STAFF_REGISTRY.technical_nodes."
+AURORA_L1_PATH = "python3 tools/aurora_l1_resolve.py"
 L1_SCOPE_RULING_REF = "CanonRec:DRIFT_LOG.md#RULING-ACE-SCOPE-L1"
 L1_ENTITY_PREFIX = "orion.entity."
 _SCALAR = re.compile(r'^(entity_id|name|display_name):\s*"?(.*?)"?\s*$')
 _LIST_ITEM = re.compile(r'^\s+-\s*"?(.*?)"?\s*$')
+_NODE_LABEL = re.compile(r"^(.*?)\s*\((.*?)\)\s*$")
 
 
 def _front_matter(text: str) -> list[str]:
@@ -61,18 +66,44 @@ def _record_names(lines: list[str]) -> tuple[str | None, set[str]]:
     return fields.get("entity_id"), {normalize_name(name) for name in names if name.strip()}
 
 
-def l1_name_index(root: Path) -> dict[str, list[str]]:
-    """Map each normalized L1 name or alias to the L1 entity ids that carry it."""
-    index: dict[str, set[str]] = {}
+def _character_names(root: Path) -> list[tuple[str, set[str]]]:
+    """Return (entity id, names) for every L1 character record."""
     folder = root / CANONREC_REL / L1_CHARACTERS_REL
     if not folder.is_dir():
-        return {}
-    for path in sorted(folder.glob("*.md")):
-        entity_id, names = _record_names(_front_matter(path.read_text(encoding="utf-8")))
-        if not entity_id:
-            continue
+        return []
+    texts = (path.read_text(encoding="utf-8") for path in sorted(folder.glob("*.md")))
+    records = (_record_names(_front_matter(text)) for text in texts)
+    return [(entity_id, names) for entity_id, names in records if entity_id]
+
+
+def _node_label_names(label: str, key: str) -> set[str]:
+    """Return names for a technical node label such as ``Aurora (AU)``."""
+    names = {label, key}
+    match = _NODE_LABEL.match(label)
+    if match:
+        names.update(match.groups())
+    return {normalize_name(name) for name in names}
+
+
+def _technical_node_names(root: Path) -> list[tuple[str, set[str]]]:
+    """Return (ref, names) for the staff registry's L1 technical nodes, Aurora among them."""
+    path = root / CANONREC_REL / L1_STAFF_REGISTRY_REL
+    if not path.is_file():
+        return []
+    manifest = json.loads(path.read_text(encoding="utf-8")).get("orion_station_staff_manifest", {})
+    nodes = manifest.get("technical_nodes") or {}
+    return [
+        (f"{L1_NODE_REF_PREFIX}{key}", _node_label_names(str(node.get("node") or key), key))
+        for key, node in sorted(nodes.items())
+    ]
+
+
+def l1_name_index(root: Path) -> dict[str, list[str]]:
+    """Map each normalized L1 name or alias to the L1 refs that carry it."""
+    index: dict[str, set[str]] = {}
+    for ref, names in [*_character_names(root), *_technical_node_names(root)]:
         for name in names - {""}:
-            index.setdefault(name, set()).add(entity_id)
+            index.setdefault(name, set()).add(ref)
     return {name: sorted(ids) for name, ids in index.items()}
 
 
@@ -129,7 +160,10 @@ def l1_out_of_scope_outcome(query_id: str, l1_matches: list[str]) -> tuple[str, 
             f"Lookup matches L1 referent(s) {', '.join(l1_matches)}; "
             f"per {L1_SCOPE_RULING_REF} ACE does not own L1."
         ),
-        "recovery_action": "Route this subject to Aurora's L1 path. Do not compile the ACE character completion flow.",
+        "recovery_action": (
+            f"Route this subject to Aurora's L1 path (`{AURORA_L1_PATH} <name or ref>`). "
+            "Do not compile the ACE character completion flow."
+        ),
     }
     return summary, blocker, {"out_of_scope_layer": "L1", "l1_referents": l1_matches}
 
@@ -158,8 +192,9 @@ def _cross_layer_outcome(query_id: str, l1_matches: list[str], l2_ids: list[str]
 
 
 def _is_l1_ref(ref: str | None) -> bool:
-    """Return whether a subject ref names an L1 ORION.ENTITY record."""
-    return bool(ref) and str(ref).casefold().startswith(L1_ENTITY_PREFIX)
+    """Return whether a subject ref names an L1 ORION.ENTITY record or staff registry node."""
+    folded = str(ref or "").casefold()
+    return folded.startswith(L1_ENTITY_PREFIX) or folded.startswith(L1_NODE_REF_PREFIX.casefold())
 
 
 def _has_id_match(direct: list[dict[str, Any]]) -> bool:
