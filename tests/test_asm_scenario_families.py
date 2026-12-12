@@ -148,3 +148,42 @@ def test_g2_needs_leakage_pass_records_and_license_ref() -> None:
     _expect(generator._g2_status(generator.GateInputs(True, {}, passed, "ref")) == "passed", "all inputs")
     failed = {"leakage_check": "failed"}
     _expect(generator._g2_status(generator.GateInputs(True, {}, failed, "ref")) == "failed", "leakage")
+
+
+COMMITTED_002A = REPO_ROOT / "reports/analysis/aurora_llm/asm_002a"
+
+
+def _committed(name: str) -> dict:
+    """Return a committed ASM-002A JSON artifact."""
+    return json.loads((COMMITTED_002A / name).read_text(encoding="utf-8"))
+
+
+def test_committed_asm_002a_receipt_passes_g1_and_g15_with_a_clean_split() -> None:
+    receipt = _committed("generation_receipt.json")
+    gates = {gate["id"]: gate["status"] for gate in receipt["quality_gates"]}
+    _expect(gates["G1"] == "passed" and gates["G1.5"] == "passed", gates)
+    _expect(gates["G2"] in {"passed", "not_run"}, gates)
+    _expect(receipt["generator_paths_clean"] is True and receipt["training_authorized"] is False, "flags")
+    _expect(len(receipt["streams"]) == 48, len(receipt["streams"]))
+    _expect({s["replay_classification"] for s in receipt["streams"]} == {"byte_stable"}, "replay")
+    _expect(receipt["split"]["leakage_check"] == "passed", receipt["split"])
+    _expect(receipt["grid_hash"] == generator.grid_hash(generator.asm_002a_spec()), "grid hash drifted from code")
+
+
+def test_committed_counterfactuals_diverge_at_the_intervention_turn() -> None:
+    pairs = _committed("generation_receipt.json")["counterfactual_pairs"]
+    _expect(len(pairs) == 8, pairs)
+    _expect({pair["first_divergent_turn"] for pair in pairs} == {5}, pairs)
+
+
+def test_committed_report_and_baselines_match_the_manifest() -> None:
+    manifest = _committed("dataset_manifest.json")
+    report = _committed("teacher_sufficiency_report.json")
+    baselines = _committed("baseline_report.json")
+    _expect(report["scenario_diversity"]["effective_family_count"] == 4, report["scenario_diversity"])
+    shard = next(a for a in manifest["artifacts"] if a["path"].endswith("episodes.jsonl"))
+    _expect(baselines["episode_shard_sha256"] == shard["sha256"], "baseline report scored another shard")
+    _expect(baselines["quality_gate"]["status"] == "not_run", baselines["quality_gate"])
+    _expect(baselines["split_sizes"] == {"test": 240, "train": 480, "validation": 240}, baselines["split_sizes"])
+    for artifact in manifest["artifacts"]:
+        _expect(not (REPO_ROOT / artifact["path"]).exists(), f"{artifact['path']} is in the repo")

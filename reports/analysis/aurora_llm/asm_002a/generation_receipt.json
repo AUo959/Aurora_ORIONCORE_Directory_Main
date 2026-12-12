@@ -1,0 +1,740 @@
+{
+  "counterfactual_pairs": [
+    {
+      "family": "gumas_canonical_v1",
+      "first_divergent_turn": 5,
+      "world_seed": 42
+    },
+    {
+      "family": "gumas_canonical_v1",
+      "first_divergent_turn": 5,
+      "world_seed": 1042
+    },
+    {
+      "family": "l2.scn-0805.ship-must-survive",
+      "first_divergent_turn": 5,
+      "world_seed": 42
+    },
+    {
+      "family": "l2.scn-0805.ship-must-survive",
+      "first_divergent_turn": 5,
+      "world_seed": 1042
+    },
+    {
+      "family": "l2.scn-0903.war-nobody-names",
+      "first_divergent_turn": 5,
+      "world_seed": 42
+    },
+    {
+      "family": "l2.scn-0903.war-nobody-names",
+      "first_divergent_turn": 5,
+      "world_seed": 1042
+    },
+    {
+      "family": "l2.scn-0307.synthetic-personhood",
+      "first_divergent_turn": 5,
+      "world_seed": 42
+    },
+    {
+      "family": "l2.scn-0307.synthetic-personhood",
+      "first_divergent_turn": 5,
+      "world_seed": 1042
+    }
+  ],
+  "epistemic_signal": {
+    "all_belief_mean_delta_range": [
+      -0.0696,
+      0.0232
+    ],
+    "distinct_tier1_probabilities": 187,
+    "tier1_probability_range": [
+      0.66,
+      0.710132
+    ]
+  },
+  "generator_paths_clean": true,
+  "generator_version": "asm-001-generator/0.1.0",
+  "grid": "asm-002a",
+  "grid_hash": "sha256:616bd589571bb3de88a087d2c4ff85bd3be7f589c5f58bda3120866df53b216b",
+  "qsfe_version": "1.1.0",
+  "quality_gates": [
+    {
+      "evidence_refs": [
+        "tests/test_aurora_state_model_contract.py"
+      ],
+      "id": "G0",
+      "status": "passed"
+    },
+    {
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_002a/generation_receipt.json"
+      ],
+      "id": "G1",
+      "status": "passed"
+    },
+    {
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_002a/teacher_sufficiency_report.json"
+      ],
+      "id": "G1.5",
+      "status": "passed"
+    },
+    {
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_002a/generation_receipt.json"
+      ],
+      "id": "G2",
+      "status": "not_run"
+    }
+  ],
+  "record_type": "asm_001_generation_receipt",
+  "semantic_validator": "asm-semantic-validator/0.1.0",
+  "source_revisions": {
+    "Aurora_ORIONCORE_Directory_Main": "8340fcde6eac97b8c8e7a40caa944f00a44090b7",
+    "aurora-cloudbank-symbolic-main": "33b781029be0aa300065d9befb6940d83b4606b5"
+  },
+  "split": {
+    "families": {
+      "gumas_canonical_v1": "train",
+      "l2.scn-0307.synthetic-personhood": "test",
+      "l2.scn-0805.ship-must-survive": "train",
+      "l2.scn-0903.war-nobody-names": "validation"
+    },
+    "group_keys": [
+      "scenario_family",
+      "generator_version",
+      "intervention_lineage",
+      "near_duplicate_content_hash"
+    ],
+    "leakage_check": "passed",
+    "shared_signatures": 0,
+    "unassigned_families": []
+  },
+  "streams": [
+    {
+      "episode_key_prefix": "gumas_canonical_v1.w42.e2201.mask-full.c14ccd8a87b33",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-full",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:eb1c332985da7e2b5a44205ba1e87f9d0494fa9bbb7e6d40dfdca831a92cc684",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "gumas_canonical_v1.w42.e2201.mask-factions.c9a37fb9afaae",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-factions",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:90e9357c7aabdfe0873f6eb2c3d5370ad3327e9651fd6b7245d7974f4020a143",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "gumas_canonical_v1.w42.e2201.mask-conflicts-treaties.c3f6e61f1b728",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-conflicts-treaties",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:e42b6425f2105e18563397a10d275da9d8bba9e6021eefa854a3c2e3ed8466db",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "gumas_canonical_v1.w42.e2202.mask-full.c44659c13c048",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-full",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:5cb2a584e13c41188ce1d08c231ac36a66a573806c7e7006d5e769e7b6ffc7f3",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "gumas_canonical_v1.w42.e2202.mask-factions.c2bff90e197cd",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-factions",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:be0771a5d052039ffea94a96b44af66b83fb8833c674c4cc474b92dd8c900b18",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "gumas_canonical_v1.w42.e2202.mask-conflicts-treaties.cfa6a80ef1f11",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-conflicts-treaties",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:d554c2fcb807cef194707190d3fa751e6b381a8f15b5f26306be695ef1970771",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "gumas_canonical_v1.w1042.e2201.mask-full.c7a8afe3a1579",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-full",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:6d0ba4360375b951f76cd53c7006be3f681a029ae288bfbe1e6dc1783c980e59",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "gumas_canonical_v1.w1042.e2201.mask-factions.cabceb9f24108",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-factions",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:c032a796bf0e6241d76e229b2f9f95743792fccc945f7724484d9fd859f1dab0",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "gumas_canonical_v1.w1042.e2201.mask-conflicts-treaties.c4f45360332fc",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-conflicts-treaties",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:898103c16d327593ad21707b8d0cb8b0ddb3af875169805a87823c6dfe2c4a6f",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "gumas_canonical_v1.w1042.e2202.mask-full.c36012eda5b49",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-full",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:7589a5cbec33d2805159aed5a6869071e44fdeccd9244916bd90e7ceeba30d5b",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "gumas_canonical_v1.w1042.e2202.mask-factions.cf76f2ce1950b",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-factions",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:ddb87760a0da8179901873a11b2aa28a60bf42dfaf05dc5763ee0409325999ba",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "gumas_canonical_v1.w1042.e2202.mask-conflicts-treaties.cb0367a807312",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-conflicts-treaties",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:63e3f4d6e93dc53237afff1e9e72fff0c4925e6588b59e0dfd8d48f1dcee849e",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "l2.scn-0805.ship-must-survive.w42.e2201.mask-full.c20ec681dacd2",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-full",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:e47b1a6b387c9d00539b595706a98d5206710dd6c28760cbc78a698ec7c1be56",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "l2.scn-0805.ship-must-survive.w42.e2201.mask-factions.c57ceed90b1d8",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-factions",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:79b6479b0e27727f2bc9bf7824a2cba6b9badf87fd0cc82b940b44c102aff6df",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "l2.scn-0805.ship-must-survive.w42.e2201.mask-conflicts-treaties.c55d0b3848405",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-conflicts-treaties",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:63298e6141edddec174356c147e8c7a0c7379a4f38b3b12c08b1cb207a552a65",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "l2.scn-0805.ship-must-survive.w42.e2202.mask-full.c95b00eb771c7",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-full",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:053a101477b09b02437bffa4be3f367759c1673f27ebcf766885f07194c2e2e0",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "l2.scn-0805.ship-must-survive.w42.e2202.mask-factions.ce9ca752c4cd9",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-factions",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:ffd0956e5c53ec96bf3bf59fe3de4f2dad3fa4e93410b2dd1743d7398b8eed91",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "l2.scn-0805.ship-must-survive.w42.e2202.mask-conflicts-treaties.c30b6fda162cb",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-conflicts-treaties",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:9c9c8d752c51e7d1c85724b3d774111756603e596e1deb0950b117e9954812a8",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "l2.scn-0805.ship-must-survive.w1042.e2201.mask-full.c2e3ad7669b62",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-full",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:efd1e8092a21c9599625721bcf5b949375f99bf15099c7d4b479936391898ee0",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "l2.scn-0805.ship-must-survive.w1042.e2201.mask-factions.c750d5b3a8c85",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-factions",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:fa65e3f88def59f8e021061445bc40f672a6963667f7f1a1faf78800b11b8cfe",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "l2.scn-0805.ship-must-survive.w1042.e2201.mask-conflicts-treaties.cc708caf737e0",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-conflicts-treaties",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:80534debd37e8e887d258dd7cdd8ae14d7254b2d38c270aca9f0b35b34140bda",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "l2.scn-0805.ship-must-survive.w1042.e2202.mask-full.c82c2ed86f3f5",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-full",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:e21e97db361fb5c63c46e0a787c4c119924381bcaf108950c75480892676e610",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "l2.scn-0805.ship-must-survive.w1042.e2202.mask-factions.cff3f99b66e6a",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-factions",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:618299653cd30f609a54fedf4f49dbb460ee30840e195e91612dbbbead5f6958",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "l2.scn-0805.ship-must-survive.w1042.e2202.mask-conflicts-treaties.ce0c1a9bf0e93",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-conflicts-treaties",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:4fc03e21692d41d35294932a1601890c1fcebbd7acd67c7b2d4d1bdd06a2c4fb",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "l2.scn-0903.war-nobody-names.w42.e2201.mask-full.ca1aa42ea4c53",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-full",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:c7e4c64264848b277705f805e3cd076c9a387562e6761cef4564feb5ed4d84a2",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "l2.scn-0903.war-nobody-names.w42.e2201.mask-factions.c8f683f06b734",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-factions",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:3d9aa1179d6c88e386dc2300fd8443a15d430831d8f634334f555d88b5247c5d",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "l2.scn-0903.war-nobody-names.w42.e2201.mask-conflicts-treaties.c7b6541b6ba8e",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-conflicts-treaties",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:d54b88bbf18a0fa058b34ae28863c612f234c0bc27b87f6492c4f9d98ad32961",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "l2.scn-0903.war-nobody-names.w42.e2202.mask-full.c6acb4410f390",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-full",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:341acd19b76236525f437f7f785f56ae84dc69907eb5282568524455cae28468",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "l2.scn-0903.war-nobody-names.w42.e2202.mask-factions.c2eb6888ab28c",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-factions",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:e09b01593561df991e948809b151439dd8c02f80a90fe90862602c216750bc85",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "l2.scn-0903.war-nobody-names.w42.e2202.mask-conflicts-treaties.c6688fcb8514e",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-conflicts-treaties",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:40241e98070897b7da8dbdc723e3e74d8e0bd662481e4b2e7c6c8ad4b31672f4",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "l2.scn-0903.war-nobody-names.w1042.e2201.mask-full.ce87c30993deb",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-full",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:e8b537b1740f0602545ab956ec0871f75ae33cba5b62b54c06511b9c664cb2a6",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "l2.scn-0903.war-nobody-names.w1042.e2201.mask-factions.cf6dd35ef203a",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-factions",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:61b09ee1e9ea8ad0326ad108fdefc8c553ef439feb7a16575e7a1b13f05f225d",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "l2.scn-0903.war-nobody-names.w1042.e2201.mask-conflicts-treaties.cd5f130e7da3d",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-conflicts-treaties",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:1b54870982d7a3dfe47cb734eabb76daa90606a914ecb45c0e189fc80cd1c9b2",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "l2.scn-0903.war-nobody-names.w1042.e2202.mask-full.c10fc63232b4a",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-full",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:e93c779f24fe5996e37fc2916e377fada651c76e6d4cd14507b0ac7b1b9ae718",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "l2.scn-0903.war-nobody-names.w1042.e2202.mask-factions.c259993b89929",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-factions",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:112b0f3251614f086d3e81135fc9511f845a3e0a6a11e62f3bec540825a39a05",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "l2.scn-0903.war-nobody-names.w1042.e2202.mask-conflicts-treaties.cce97a9bdf155",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-conflicts-treaties",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:7831dc811348e8a9dab871a4e4cde7b482d01417f6b65738e1d01c237ae55537",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "l2.scn-0307.synthetic-personhood.w42.e2201.mask-full.c8632cc77a10c",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-full",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:4609667b1a02d3f086004eec9ee5725f177d2ad31703e8478f1c4951d3ee2aeb",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "l2.scn-0307.synthetic-personhood.w42.e2201.mask-factions.c2073a2696d90",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-factions",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:8f6146c29b1c383372184318557feb0c01b72fbb695d971de6f9c54afa4d7d50",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "l2.scn-0307.synthetic-personhood.w42.e2201.mask-conflicts-treaties.c1246ba3d88b1",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-conflicts-treaties",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:4db8b9dd169d02531566de1c0607bb6b45d770212c0d954b32a7e57c37b16aef",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "l2.scn-0307.synthetic-personhood.w42.e2202.mask-full.cc654381b8816",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-full",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:e0e0589b37979fc3606f7707f426be97154081c363404aa4b20833fc33cea8a8",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "l2.scn-0307.synthetic-personhood.w42.e2202.mask-factions.c39c687bd1efb",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-factions",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:addc924066ed2864f2b227ce2fb58b36ce0b0585901ed7a9bdc7194dcb9734d4",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "l2.scn-0307.synthetic-personhood.w42.e2202.mask-conflicts-treaties.cec2f6b9c269e",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-conflicts-treaties",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:8b7e1b16c5950687c254c31fbde93a73b578fbd864e7d593af95800ede0865b0",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 42
+    },
+    {
+      "episode_key_prefix": "l2.scn-0307.synthetic-personhood.w1042.e2201.mask-full.c13d8fcbdd553",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-full",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:4ba92076c207f138e3f02ce64ec20e4218b03e1ed59acbadbf41fbdb778542f7",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "l2.scn-0307.synthetic-personhood.w1042.e2201.mask-factions.c9bee531b7fad",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-factions",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:58a4c241e97c24004b76375edc6860182dc005ceb30f80b5afcd261a8d0741f2",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "l2.scn-0307.synthetic-personhood.w1042.e2201.mask-conflicts-treaties.cec8069f5c41b",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2201,
+      "mask_id": "mask-conflicts-treaties",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:377bb7b09c2d18dc4b99fdd2ac855bd212075a7f32d797162d088cf20f1530c8",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "l2.scn-0307.synthetic-personhood.w1042.e2202.mask-full.ce00da9d2a33c",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-full",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:6b49bf24128ba3b2cba198c45d9f1b888af7a5c0a28d2e833fc5ff80a1784c5b",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "l2.scn-0307.synthetic-personhood.w1042.e2202.mask-factions.c0d5e5e077408",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-factions",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:9d85a67a78d08235ae6e0046daf06704d6e3213ac25d5f9cc829be86c1dcc17f",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    },
+    {
+      "episode_key_prefix": "l2.scn-0307.synthetic-personhood.w1042.e2202.mask-conflicts-treaties.c5afe41ddb2a7",
+      "episodes_schema_valid": 20,
+      "epistemic_seed": 2202,
+      "mask_id": "mask-conflicts-treaties",
+      "replay_classification": "byte_stable",
+      "seed_consistency_matched": 20,
+      "semantic_rejections": [],
+      "stream_digest": "sha256:336cb8f8d55a4a6456012de2c2153e2570f72bcacd9e1480503559f7ae974df6",
+      "traces_schema_valid": 20,
+      "turns": 20,
+      "world_seed": 1042
+    }
+  ],
+  "training_authorized": false
+}
