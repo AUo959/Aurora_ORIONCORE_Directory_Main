@@ -52,6 +52,9 @@ _SCRUB = [
 RANK_WEIGHTS = {"harm": 0.30, "intent": 0.25, "gap": 0.20, "repetition": 0.10, "age": 0.15}
 RAW_FIELDS = {"state": "state", "state_reason": "state_reason", "title": "title", "created": "created_at",
               "closed": "closed_at"}
+DEPENDENCY_BOTS = {"dependabot[bot]", "renovate[bot]"}
+BUMP_TITLE = re.compile(r"^(?:chore\(deps[^)]*\):\s*)?bump\s", re.IGNORECASE)
+EXCLUSIONS_PATH = Path("catalog/gamma_sweep_exclusions.json")
 HARM_WORDS = ("security", "sandbox", "secret", "auth", "vulnerab", "data loss", "integrity")
 
 
@@ -193,9 +196,21 @@ def _candidate(repo: str, item: dict[str, Any], signals: list[dict[str, Any]], r
     }
 
 
-def _repo_candidates(repo: str, repo_data: dict[str, Any], newest_year: int) -> list[dict[str, Any]]:
+def is_dependency_bump(item: dict[str, Any]) -> bool:
+    """Return True for dependency-bot version bumps, whose supersede chains are routine, not lost intent."""
+    users = {c.get("user") for c in item.get("comments") or []} | {item.get("closed_by")}
+    return bool(users & DEPENDENCY_BOTS) or bool(BUMP_TITLE.match(item.get("title") or ""))
+
+
+def _in_scope(repo: str, item: dict[str, Any], exclusions: dict[str, str]) -> bool:
+    if item.get("state") != "closed" or _key(repo, item["n"]) in exclusions:
+        return False
+    return not is_dependency_bump(item)
+
+
+def _repo_candidates(repo: str, repo_data: dict[str, Any], newest_year: int, exclusions: dict[str, str]) -> list:
     all_items = repo_data.get("items") or []
-    items = [i for i in all_items if i.get("state") == "closed"]
+    items = [i for i in all_items if _in_scope(repo, i, exclusions)]
     index = {_key(repo, i["n"]): i for i in all_items}
     repeats = Counter(_title_key(item) for item in items)
     out = []
@@ -216,12 +231,27 @@ def _newest_year(snapshot: dict[str, Any]) -> int:
     return max(years, default=2025)
 
 
-def sweep(snapshot: dict[str, Any], generated_at: str) -> dict[str, Any]:
+def _closed_items(snapshot: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
+    repos = snapshot.get("repos", {})
+    return [(r, i) for r in sorted(repos) for i in repos[r].get("items") or [] if i.get("state") == "closed"]
+
+
+def _filter_counts(snapshot: dict[str, Any], exclusions: dict[str, str]) -> dict[str, int]:
+    closed = _closed_items(snapshot)
+    return {
+        "closed_items": len(closed),
+        "excluded_verified": sum(1 for r, i in closed if _key(r, i["n"]) in exclusions),
+        "dependency_bumps": sum(1 for _, i in closed if is_dependency_bump(i)),
+    }
+
+
+def sweep(snapshot: dict[str, Any], generated_at: str, exclusions: Optional[dict[str, str]] = None) -> dict:
     """Run G1-G3 over a snapshot and return the ranked, read-only report."""
+    exclusions = exclusions or {}
     newest = _newest_year(snapshot)
     candidates = []
     for repo in sorted(snapshot.get("repos", {})):
-        candidates += _repo_candidates(repo, snapshot["repos"][repo], newest)
+        candidates += _repo_candidates(repo, snapshot["repos"][repo], newest, exclusions)
     candidates.sort(key=lambda c: (-c["rank"]["score"], c["repo"], c["number"]))
     counts: dict[str, int] = {}
     for candidate in candidates:
@@ -236,6 +266,7 @@ def sweep(snapshot: dict[str, Any], generated_at: str) -> dict[str, Any]:
         "units": ["G1", "G2", "G3"],
         "ranking_weights": RANK_WEIGHTS,
         "signal_counts": dict(sorted(counts.items())),
+        "filtered": _filter_counts(snapshot, exclusions),
         "candidate_count": len(candidates),
         "candidates": candidates,
     }
@@ -370,9 +401,17 @@ def _cmd_fetch(args: argparse.Namespace) -> int:
     return 0
 
 
+def load_exclusions(path: Path) -> dict[str, str]:
+    """Return {repo#n: reason} for items already verified delivered; empty when the file is absent."""
+    if not path.is_file():
+        return {}
+    entries = json.loads(path.read_text(encoding="utf-8")).get("entries") or []
+    return {entry["key"]: entry.get("reason", "") for entry in entries}
+
+
 def _cmd_analyze(args: argparse.Namespace) -> int:
     snapshot = json.loads(Path(args.snapshot).read_text(encoding="utf-8"))
-    report = sweep(snapshot, args.generated_at)
+    report = sweep(snapshot, args.generated_at, load_exclusions(Path(args.exclusions)))
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / f"{REPORT_STEM}.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", "utf-8")
@@ -393,6 +432,7 @@ def build_parser() -> argparse.ArgumentParser:
     analyze.add_argument("snapshot")
     analyze.add_argument("--generated-at", required=True, help="ISO timestamp recorded in the report")
     analyze.add_argument("--out-dir", default=str(REPORT_DIR))
+    analyze.add_argument("--exclusions", default=str(EXCLUSIONS_PATH), help="JSON of items verified delivered")
     analyze.set_defaults(handler=_cmd_analyze)
     return parser
 
