@@ -1,0 +1,290 @@
+{
+  "pins": {
+    "CanonRec": "8e850e0f7a1ce10f1837a3fce97dbcdb14cfce36",
+    "aurora-cloudbank-symbolic": "2b0a7a2dfac44d4bcb33328d814efdaea6488e08",
+    "Aurora_ORIONCORE_Directory_Main": "a2dfa1e0d0cb63ab6be0e95ac1bc9b646c1ff4df"
+  },
+  "sources": {
+    "life": {
+      "repo": "CanonRec",
+      "path": "canon/L1/station/reference_sources/orion_station_life_infrastructure.md",
+      "sha256": "ff1cbde9fb1e8b71545efbbfc03f6424ddfce2171fbbb6f0994d402ed8031858"
+    },
+    "tech": {
+      "repo": "CanonRec",
+      "path": "canon/L1/station/reference_sources/orion_station_full_technical_readout.md",
+      "sha256": "066232e5ecea676c27197f2eb17cddcdff82ea8db17afa3553a9c22961d19636"
+    },
+    "model": {
+      "repo": "aurora-cloudbank-symbolic",
+      "path": "config/l1_runtime_baseline.json",
+      "sha256": "645cad2c6d68fca45bc78960ddb5168e2a62ab10f8a7df9993ef219681f721b4"
+    },
+    "pioneer": {
+      "repo": "aurora-cloudbank-symbolic",
+      "path": "simulation/fleet/ORS-04_PIONEER.json",
+      "sha256": "f9df13fc6b5b9fa5b570e3f97d6fea1e7eaef4f3496f22ce093302f364ffe62a"
+    },
+    "flag": {
+      "repo": "aurora-cloudbank-symbolic",
+      "path": "simulation/fleet/ORF-01_CONSTANCY.json",
+      "sha256": "c8976d15b2fe162338ffe0c4fcdd83cee7bc99bf438f1658e2bc56fece3b09af"
+    },
+    "lace": {
+      "repo": "aurora-cloudbank-symbolic",
+      "path": "simulation/fleet/ORS-05_LACEWING.json",
+      "sha256": "ba72dc7cc72eb887a3abb7008b333b40864c853b12954ffefc5d4aa3e9a2b4b5"
+    },
+    "arch": {
+      "repo": "aurora-cloudbank-symbolic",
+      "path": "docs/archive/fleet/ORS-03_ARCHIMEDES_TECHNICAL.md",
+      "sha256": "44e794fdaeb24f94a58d82a7208812fafa10741d9b8d5773d4c38e723d9fb58d"
+    },
+    "rhythm": {
+      "repo": "Aurora_ORIONCORE_Directory_Main",
+      "path": "catalog/crew_life_model.json",
+      "sha256": "fc7400e806c8e4de3f61f7b062637e9ba6910016c946763e5d933af69cfb76ee"
+    }
+  },
+  "records": [
+    {
+      "id": "population",
+      "source": "model",
+      "lines": [
+        64,
+        79
+      ],
+      "authority": "projection",
+      "value": null,
+      "uncertainty": "No current complement. Records and design capacity do not count residents.",
+      "family": "model",
+      "depends_on": []
+    },
+    {
+      "id": "counts",
+      "source": "tech",
+      "lines": [
+        205,
+        221
+      ],
+      "authority": "reference",
+      "value": [
+        48,
+        78
+      ],
+      "uncertainty": "On station and total snapshots. Location entries do not reconcile.",
+      "family": "tech",
+      "depends_on": []
+    },
+    {
+      "id": "capacity",
+      "source": "tech",
+      "lines": [
+        8,
+        14
+      ],
+      "authority": "reference",
+      "value": 150,
+      "uncertainty": "Historical design envelope, not occupancy",
+      "family": "tech",
+      "depends_on": []
+    },
+    {
+      "id": "ration",
+      "source": "life",
+      "lines": [
+        22,
+        34
+      ],
+      "authority": "reference",
+      "value": {
+        "drink": 4,
+        "hygiene": 20,
+        "reserve": 14200
+      },
+      "uncertainty": "L per person-day except reserve L. Cooking unknown.",
+      "family": "life",
+      "depends_on": []
+    },
+    {
+      "id": "loop",
+      "source": "rhythm",
+      "lines": [
+        35,
+        41
+      ],
+      "authority": "projection",
+      "value": 0.98,
+      "uncertainty": "Crew life recovery parameter. Hygiene includes showers.",
+      "family": "rhythm",
+      "depends_on": []
+    },
+    {
+      "id": "plants",
+      "source": "life",
+      "lines": [
+        62,
+        66
+      ],
+      "authority": "reference",
+      "value": 12,
+      "uncertainty": "Fresh kg/week, dry solids unknown",
+      "family": "life",
+      "depends_on": []
+    },
+    {
+      "id": "waste",
+      "source": "life",
+      "lines": [
+        84,
+        87
+      ],
+      "authority": "reference",
+      "value": "Stored solids",
+      "uncertainty": "No disposal mechanism or verified rate assumed",
+      "family": "life",
+      "depends_on": []
+    },
+    {
+      "id": "food",
+      "source": "tech",
+      "lines": [
+        31,
+        37
+      ],
+      "authority": "reference",
+      "value": 90,
+      "uncertainty": "Days, composition unknown",
+      "family": "tech",
+      "depends_on": []
+    },
+    {
+      "id": "stores",
+      "source": "tech",
+      "lines": [
+        277,
+        283
+      ],
+      "authority": "reference",
+      "value": {
+        "water_l": [
+          14200,
+          16200
+        ],
+        "oxygen_ratio": 1.4,
+        "fuel_fraction": 0.78,
+        "parts": 2400
+      },
+      "uncertainty": "Snapshot only. No tank mass, burn rate, part mix or usable floor.",
+      "family": "tech",
+      "depends_on": []
+    },
+    {
+      "id": "titanium",
+      "source": "arch",
+      "lines": [
+        803,
+        811
+      ],
+      "authority": "archive",
+      "value": 40,
+      "uncertainty": "kg/month example, not station-wide measurement",
+      "family": "arch",
+      "depends_on": []
+    },
+    {
+      "id": "pods",
+      "source": "tech",
+      "lines": [
+        269,
+        272
+      ],
+      "authority": "reference",
+      "value": {
+        "units": 48,
+        "seats": 4
+      },
+      "uncertainty": "Escape seats do not prove Earth recovery",
+      "family": "tech",
+      "depends_on": []
+    },
+    {
+      "id": "pioneer",
+      "source": "pioneer",
+      "lines": [
+        35,
+        79
+      ],
+      "authority": "projection",
+      "value": "Local candidate",
+      "uncertainty": "Design ratings only",
+      "family": "pioneer",
+      "depends_on": []
+    },
+    {
+      "id": "conversion",
+      "source": "pioneer",
+      "lines": [
+        224,
+        232
+      ],
+      "authority": "projection",
+      "value": "Eight pods and 2000 kg",
+      "uncertainty": "One cargo configuration, not additive to full freight",
+      "family": "pioneer",
+      "depends_on": []
+    },
+    {
+      "id": "lacewing",
+      "source": "lace",
+      "lines": [
+        42,
+        78
+      ],
+      "authority": "projection",
+      "value": "Atmospheric candidate",
+      "uncertainty": "No surface-to-orbit clearance established",
+      "family": "lace",
+      "depends_on": []
+    },
+    {
+      "id": "flagship",
+      "source": "flag",
+      "lines": [
+        22,
+        76
+      ],
+      "authority": "projection",
+      "value": "Long-haul candidate",
+      "uncertainty": "No approved Earth service or route performance",
+      "family": "flag",
+      "depends_on": []
+    },
+    {
+      "id": "berths",
+      "source": "flag",
+      "lines": [
+        138,
+        142
+      ],
+      "authority": "projection",
+      "value": "Eight singles and two guest doubles",
+      "uncertainty": "No independent occupancy-duration test",
+      "family": "flag",
+      "depends_on": []
+    },
+    {
+      "id": "rotation",
+      "source": "tech",
+      "lines": [
+        299,
+        306
+      ],
+      "authority": "reference",
+      "value": "Crew rotation processing",
+      "uncertainty": "No itinerary or return vehicle specified",
+      "family": "tech",
+      "depends_on": []
+    }
+  ]
+}
