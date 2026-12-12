@@ -19,7 +19,7 @@ from __future__ import annotations
 import hashlib
 import json
 from dataclasses import dataclass, field
-from typing import Any, Callable, Dict, Iterator, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, Iterator, List, Optional, Protocol, Sequence, Tuple
 
 from engine_advanced import AdvancedTickResult, GUMASAdvancedEngine
 from models import EventType, GUMASState, SimulationEvent
@@ -291,6 +291,18 @@ def no_intervention(turn: int) -> Dict[str, Any]:
     return {"intervention_id": f"none.t{turn:02d}", "intervention_type": NO_INTERVENTION_TYPE, "payload": {}}
 
 
+class ScenarioFamily(Protocol):
+    """A compiled scenario family (ASM-002A): its id, its parameter record and its state builder."""
+
+    family_id: str
+
+    def record(self) -> Dict[str, Any]:
+        """Return the family's canonical parameter record (enters config_hash)."""
+
+    def build_state(self, seed: int) -> GUMASState:
+        """Return the initial GUMAS state for this family."""
+
+
 @dataclass(frozen=True)
 class WorldRunConfig:
     """Resolved generator config for one world stream."""
@@ -303,6 +315,13 @@ class WorldRunConfig:
     total_turns: int = 20
     scenario_id: str = "gumas_canonical_v1"
     interventions: Tuple[InterventionSpec, ...] = ()
+    # ASM-002A: None keeps the canonical scenario and the ASM-001 config hashes unchanged.
+    family: Optional[ScenarioFamily] = None
+
+    @property
+    def scenario_family(self) -> str:
+        """Return the scenario family id recorded on every episode."""
+        return SCENARIO_FAMILY if self.family is None else self.family.family_id
 
     def seed_bundle(self) -> Dict[str, int]:
         """Return the requested seed bundle."""
@@ -316,16 +335,17 @@ class WorldRunConfig:
     def config_hash(self) -> str:
         """Return the sha256 of the canonical resolved config."""
         interventions = [spec.as_record() for spec in self.interventions]
-        return sha256_ref(
-            {
-                "adapter": ADAPTER_VERSION,
-                "scenario_id": self.scenario_id,
-                "total_turns": self.total_turns,
-                "mask": {"mask_id": self.mask.mask_id, "visible_prefixes": list(self.mask.visible_prefixes)},
-                "interventions": interventions,
-                "seed_bundle": self.seed_bundle(),
-            }
-        )
+        body: Dict[str, Any] = {
+            "adapter": ADAPTER_VERSION,
+            "scenario_id": self.scenario_id,
+            "total_turns": self.total_turns,
+            "mask": {"mask_id": self.mask.mask_id, "visible_prefixes": list(self.mask.visible_prefixes)},
+            "interventions": interventions,
+            "seed_bundle": self.seed_bundle(),
+        }
+        if self.family is not None:
+            body["scenario_family"] = self.family.record()
+        return sha256_ref(body)
 
     def __post_init__(self) -> None:
         """Reject configs the stream cannot execute as written (one intervention per turn)."""
@@ -377,7 +397,8 @@ class WorldStream:
 def start_world(config: WorldRunConfig) -> WorldStream:
     """Initialize the advanced engine for a config and record seeds and RNG state."""
     engine = GUMASAdvancedEngine(seed=config.world_seed)
-    state = engine.init_scenario(scenario_id=config.scenario_id)
+    initial = None if config.family is None else config.family.build_state(config.world_seed)
+    state = engine.init_scenario(state=initial, scenario_id=config.scenario_id)
     seed, consistency, detail = realized_world_seed(engine, config.world_seed)
     versions = {
         "gumas_state": state.version,
@@ -462,7 +483,7 @@ def _scenario_section(stream: WorldStream, turn: WorldTurn) -> Dict[str, Any]:
     return {
         "scenario_id": stream.state.scenario_id,
         "scenario_version": stream.state.version,
-        "scenario_family": SCENARIO_FAMILY,
+        "scenario_family": stream.config.scenario_family,
         "turn_index": turn.turn_index,
         "total_turns": stream.config.total_turns,
     }

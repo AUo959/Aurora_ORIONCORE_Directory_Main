@@ -1,0 +1,139 @@
+"""Tests for the ASM evaluation harness: metrics, trivial baselines, G3 and shard verification."""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+from typing import Any, Dict, List
+
+import pytest
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / "tools"))
+
+import asm_eval_harness as harness  # noqa: E402
+
+
+def _expect(condition: object, message: object) -> None:
+    """Fail the test with message when condition is falsy."""
+    if not condition:
+        pytest.fail(str(message))
+
+
+def _episode(family: str, turn: int, value: float, step: float, labels: List[str]) -> Dict[str, Any]:
+    """Return a minimal episode: one numeric leaf that moves by step, one label set."""
+    return {
+        "episode_id": f"asm.episode.{family}.w1.e1.mask-full.c0.t{turn:02d}",
+        "scenario": {"scenario_family": family, "turn_index": turn},
+        "input": {"world_state_before": {"x": value, "phase": "calm"}},
+        "targets": {
+            "state_delta": [{"op": "increment", "path": "/x", "value": step}],
+            "event_labels": labels,
+            "belief_delta_summary": {"k": step},
+            "probability_targets": [{"target_id": f"qsfe.tier1.{family}", "probability": 0.6}],
+        },
+    }
+
+
+def _stream(family: str, labels: List[str]) -> List[Dict[str, Any]]:
+    """Return a three-turn stream with a constant step of 0.1."""
+    return [_episode(family, turn, 0.1 * turn, 0.1, labels) for turn in (1, 2, 3)]
+
+
+def _oracle(episode: Dict[str, Any]) -> Dict[str, Any]:
+    """Return the true targets as a prediction."""
+    return dict(episode["targets"])
+
+
+def test_no_change_scores_the_full_step_as_state_error() -> None:
+    metrics = harness.evaluate(_stream("a", ["e"]), harness.baseline_predictors([], [])["no_change"])
+    _expect(abs(metrics["state_mae"] - 0.1) < 1e-9, metrics)
+    _expect(metrics["event_micro_f1"] == 0.0 and metrics["invalid_transition_rate"] == 0.0, metrics)
+    _expect(metrics["state_categorical_accuracy"] == 1.0, metrics)
+
+
+def test_oracle_scores_perfectly() -> None:
+    metrics = harness.evaluate(_stream("a", ["e"]), _oracle)
+    _expect(metrics["state_mae"] == 0.0 and metrics["event_micro_f1"] == 1.0, metrics)
+    _expect(metrics["belief_mae"] == 0.0 and metrics["probability_mae"] == 0.0, metrics)
+
+
+def test_missing_or_unappliable_prediction_is_invalid() -> None:
+    bad = {"state_delta": [{"op": "increment", "path": "/missing", "value": 1.0}]}
+    episodes = _stream("a", [])
+    metrics = harness.evaluate(episodes, lambda e: None if e["scenario"]["turn_index"] == 1 else bad)
+    _expect(metrics["invalid_transition_rate"] == 1.0 and metrics["state_mae"] is None, metrics)
+
+
+def test_empirical_baseline_fits_train_only_and_keys_probabilities_by_tier() -> None:
+    train = _stream("a", ["e", "f"])
+    held_out = _stream("b", ["e"])
+    freq = harness.fit_frequencies(train)
+    _expect(freq.labels == ("e", "f"), freq.labels)
+    _expect(freq.probabilities == {"qsfe.tier1": pytest.approx(0.6)}, freq.probabilities)
+    prediction = harness.empirical_predictor(freq)(held_out[0])
+    _expect(prediction["probability_targets"][0]["target_id"] == "qsfe.tier1.b", prediction)
+    _expect(prediction["state_delta"] == [{"op": "increment", "path": "/x", "value": pytest.approx(0.1)}], prediction)
+
+
+def test_persistence_repeats_the_previous_turn_of_the_same_stream() -> None:
+    episodes = _stream("a", ["e"])
+    predict = harness.persistence_predictor(episodes)
+    _expect(predict(episodes[0])["state_delta"] == [], "turn 1 has no previous turn")
+    _expect(predict(episodes[2])["event_labels"] == ["e"], predict(episodes[2]))
+
+
+def test_g3_not_run_without_candidate_and_passes_for_oracle() -> None:
+    _expect(harness.g3_gate({})["status"] == "not_run", "no candidate")
+    base = {"state_mae": 0.1, "event_micro_f1": 0.5, "invalid_transition_rate": 0.0}
+    perfect = {"state_mae": 0.0, "event_micro_f1": 1.0, "invalid_transition_rate": 0.0}
+    gate = harness.g3_gate({"test": {"baselines": {"b": base}, "candidate": perfect}})
+    _expect(gate["status"] == "passed", gate)
+
+
+def test_g3_fails_on_small_margin_or_invalid_rate() -> None:
+    base = {"state_mae": 0.1, "event_micro_f1": 0.5, "invalid_transition_rate": 0.0}
+    close = {"state_mae": 0.097, "event_micro_f1": 0.6, "invalid_transition_rate": 0.0}
+    _expect(harness.g3_gate({"test": {"baselines": {"b": base}, "candidate": close}})["status"] == "failed", "5%")
+    invalid = {"state_mae": 0.0, "event_micro_f1": 1.0, "invalid_transition_rate": 0.02}
+    _expect(harness.g3_gate({"test": {"baselines": {"b": base}, "candidate": invalid}})["status"] == "failed", "1%")
+
+
+def test_unassigned_family_is_refused() -> None:
+    with pytest.raises(ValueError):
+        harness.split_episodes(_stream("z", []), {"a": "train"})
+
+
+def _write_dataset(tmp_path: Path) -> harness.HarnessInputs:
+    """Write a three-family dataset (manifest, shard, splits) and return the inputs."""
+    episodes = _stream("a", ["e"]) + _stream("b", ["e"]) + _stream("c", ["e"])
+    shard = tmp_path / "episodes.jsonl"
+    shard.write_text("".join(json.dumps(e) + "\n" for e in episodes), encoding="utf-8")
+    manifest = {"dataset_id": "asm.dataset.fake", "artifacts": [
+        {"path": "fake/episodes.jsonl", "sha256": harness.sha256_file(shard)}
+    ]}
+    (tmp_path / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    splits = {"leakage_check": "passed", "families": {"a": "train", "b": "validation", "c": "test"}}
+    (tmp_path / "splits.json").write_text(json.dumps(splits), encoding="utf-8")
+    return harness.HarnessInputs(tmp_path / "manifest.json", shard, tmp_path / "splits.json")
+
+
+def test_report_is_reproducible_and_checks_the_shard_hash(tmp_path: Path) -> None:
+    inputs = _write_dataset(tmp_path)
+    first = harness.build_report(inputs)
+    _expect(first == harness.build_report(inputs), "report is not deterministic")
+    _expect(first["split_sizes"] == {"test": 3, "train": 3, "validation": 3}, first["split_sizes"])
+    _expect(set(first["scores"]["test"]["baselines"]) == set(harness.BASELINES), first["scores"])
+    _expect(first["training_authorized"] is False, "training flag")
+    inputs.episodes.write_text(inputs.episodes.read_text(encoding="utf-8") + "\n{}\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        harness.build_report(inputs)
+
+
+def test_split_without_passed_leakage_is_refused(tmp_path: Path) -> None:
+    inputs = _write_dataset(tmp_path)
+    inputs.splits.write_text(json.dumps({"leakage_check": "not_run", "families": {}}), encoding="utf-8")
+    with pytest.raises(ValueError):
+        harness.build_report(inputs)

@@ -1,0 +1,150 @@
+"""Tests for the ASM-002A scenario-family compiler and the multi-family split and gate logic."""
+
+from __future__ import annotations
+
+import json
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+from typing import List
+
+import pytest
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SIM_DIR = REPO_ROOT / "GUMAS_SIM_2.5" / "SIM_ENGINE_OUTPUTS"
+FORGE_DIR = REPO_ROOT / "GUMAS_SIM_2.5" / "FORGE__GUMAS_v3.0__2026-02-19"
+for _path in (str(SIM_DIR), str(FORGE_DIR), str(REPO_ROOT / "tools")):
+    if _path not in sys.path:
+        sys.path.insert(0, _path)
+
+import asm_001_generator as generator  # noqa: E402
+import asm_scenario_families as families  # noqa: E402
+import asm_world_adapter as adapter  # noqa: E402
+
+ASM_001_RECEIPT = REPO_ROOT / "reports/analysis/aurora_llm/asm_001/generation_receipt.json"
+
+
+def _expect(condition: object, message: object) -> None:
+    """Fail the test with message when condition is falsy."""
+    if not condition:
+        pytest.fail(str(message))
+
+
+@dataclass(frozen=True)
+class _Config:
+    """Minimal stand-in for WorldRunConfig: only scenario_family is read by the split code."""
+
+    scenario_family: str
+
+
+def _result(family: str, marker: float) -> generator.StreamResult:
+    """Return a one-turn fake stream whose world signature depends only on marker."""
+    episode = {
+        "input": {"world_state_before": {"x": marker}},
+        "teacher": {"state_delta": {"x": 0.0}},
+        "targets": {"event_labels": []},
+    }
+    return generator.StreamResult(_Config(family), "byte_stable", [(episode, {})])  # type: ignore[arg-type]
+
+
+def _spec(split: tuple) -> generator.GridSpec:
+    """Return a grid spec carrying only a split table."""
+    return generator.GridSpec("fake", "0.0.0", (None,), split)
+
+
+def test_every_family_cites_a_catalog_card_and_its_knob_text() -> None:
+    cards = families.load_cards()
+    for compiled in families.compile_families():
+        card = cards[compiled.source_card_id]
+        _expect(compiled.source_handle == card["handle"], compiled.family_id)
+        for setting in compiled.settings:
+            _expect(setting.card_text == card["knobs"][setting.knob], (compiled.family_id, setting.knob))
+            _expect(0.0 <= setting.position <= 1.0, (compiled.family_id, setting))
+        record = compiled.record()
+        _expect(record["label"] == "generator_choice_not_canon", record["label"])
+        _expect(record["unsupported_knobs"] == ["Dominant solver"], record["unsupported_knobs"])
+
+
+def test_family_ids_are_unique_and_distinct_from_canonical() -> None:
+    ids = [compiled.family_id for compiled in families.compile_families()]
+    _expect(len(set(ids)) == len(ids) == 3, ids)
+    _expect(adapter.SCENARIO_FAMILY not in ids, "compiled family reuses the canonical id")
+
+
+def test_unmapped_knob_is_rejected() -> None:
+    state = families.compile_families()[0].build_state(42)
+    with pytest.raises(ValueError):
+        families.apply_positions(state, {"Dominant solver": 0.5})
+
+
+def test_family_states_differ_and_stay_in_bounds() -> None:
+    vectors = []
+    for compiled in families.compile_families():
+        state = compiled.build_state(42)
+        values = [
+            getattr(faction, name) for faction in state.factions.values() for name in generator.MACRO_FIELDS
+        ]
+        _expect(all(0.0 <= value <= 1.0 for value in values), compiled.family_id)
+        vectors.append(tuple(round(value, 9) for value in values))
+    _expect(len(set(vectors)) == len(vectors), "two families compile to the same initial state")
+
+
+def test_build_state_is_deterministic() -> None:
+    compiled = families.compile_families()[1]
+    first = adapter.sha256_ref(json.loads(json.dumps(compiled.record())))
+    second = adapter.sha256_ref(json.loads(json.dumps(families.compile_families()[1].record())))
+    _expect(first == second, "family record is not stable")
+    a = [f.military_strength for f in compiled.build_state(1042).factions.values()]
+    b = [f.military_strength for f in compiled.build_state(1042).factions.values()]
+    _expect(a == b, "build_state is not deterministic")
+
+
+def test_asm_001_grid_hash_is_unchanged_by_the_family_refactor() -> None:
+    receipt = json.loads(ASM_001_RECEIPT.read_text(encoding="utf-8"))
+    _expect(generator.grid_hash() == receipt["grid_hash"], "ASM-001 grid hash moved")
+
+
+def test_asm_002a_grid_shape_and_split_table() -> None:
+    spec = generator.asm_002a_spec()
+    configs = generator.grid_configs(spec)
+    _expect(len(configs) == 48, len(configs))
+    _expect(len({c.config_hash for c in configs}) == 48, "config hashes collide")
+    split = dict(spec.split_by_family)
+    _expect(sorted(split.values()) == ["test", "train", "train", "validation"], split)
+    _expect(set(split) == set(spec.family_ids()), "split table does not cover the grid")
+    _expect(generator.grid_hash(spec) != generator.grid_hash(), "multi-family grid hash equals ASM-001")
+
+
+def test_split_passes_when_families_hold_distinct_signatures() -> None:
+    results: List[generator.StreamResult] = [_result("a", 0.1), _result("b", 0.2), _result("c", 0.3)]
+    split = generator.split_assignment(results, _spec((("a", "train"), ("b", "validation"), ("c", "test"))))
+    _expect(split["leakage_check"] == "passed", split)
+    _expect(split["families"] == {"a": "train", "b": "validation", "c": "test"}, split)
+
+
+def test_shared_signature_across_splits_is_leakage() -> None:
+    results = [_result("a", 0.1), _result("b", 0.2), _result("c", 0.1)]
+    split = generator.split_assignment(results, _spec((("a", "train"), ("b", "validation"), ("c", "test"))))
+    _expect(split["leakage_check"] == "failed" and split["shared_signatures"] == 1, split)
+
+
+def test_unassigned_family_fails_the_split() -> None:
+    results = [_result("a", 0.1), _result("b", 0.2)]
+    split = generator.split_assignment(results, _spec((("a", "train"),)))
+    _expect(split["leakage_check"] == "failed" and split["unassigned_families"] == ["b"], split)
+
+
+def test_single_effective_family_does_not_run_the_split() -> None:
+    results = [_result("a", 0.1), _result("b", 0.1)]
+    _expect(generator.effective_family_count(results) == 1, "identical families must merge")
+    split = generator.split_assignment(results, _spec((("a", "train"), ("b", "test"))))
+    _expect(split["leakage_check"] == "not_run", split)
+
+
+def test_g2_needs_leakage_pass_records_and_license_ref() -> None:
+    passed = {"leakage_check": "passed"}
+    _expect(generator._g2_status(generator.GateInputs(True, {}, passed, None)) == "not_run", "no license")
+    _expect(generator._g2_status(generator.GateInputs(False, {}, passed, "ref")) == "not_run", "invalid records")
+    _expect(generator._g2_status(generator.GateInputs(True, {}, passed, "ref")) == "passed", "all inputs")
+    failed = {"leakage_check": "failed"}
+    _expect(generator._g2_status(generator.GateInputs(True, {}, failed, "ref")) == "failed", "leakage")
