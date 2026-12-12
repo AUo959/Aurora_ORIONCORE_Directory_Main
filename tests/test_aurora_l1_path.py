@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-import subprocess
+import subprocess  # nosec B404 -- fixed local Git argv for a temporary repository.
 import sys
 from pathlib import Path
 
@@ -163,7 +163,7 @@ def test_canonrec_commit_reads_git_files_without_subprocess(tmp_path: Path) -> N
 def _git(repo: Path, *args: str) -> None:
     identity = ["-c", "user.name=test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false"]
     argv = ["git", "-C", str(repo), *identity, *args]
-    subprocess.run(argv, check=True, capture_output=True)  # noqa: S603 -- fixed Git argv. # nosec B603
+    subprocess.run(argv, check=True, capture_output=True)  # noqa: S603 -- fixed Git argv. # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit # nosec B603
 
 
 def test_uncommitted_l1_sources_are_never_reported_as_committed(tmp_path: Path) -> None:
