@@ -1,0 +1,219 @@
+"""ASM-002A scenario-family compiler: L2 seed-card knobs to GUMAS initial-state parameters."""
+
+# Implementation plan section 4, ASM-002A. Each family takes one card from the root L2 seed
+# catalog (catalog/l2_scenario_seed_catalog.json, root_catalog_only_not_canon_or_runtime), reads
+# its seven prose knobs, and fixes a position in [0, 1] for each numeric knob. A versioned
+# transform table then turns positions into changes to the canonical GUMAS state.
+#
+# Everything here is a GENERATOR CHOICE. The knob positions and the transform coefficients are
+# not canon and do not claim the card says anything about GUMAS. They are labeled, versioned
+# and hashed into every episode's config_hash, so a later version can change them without
+# silently mixing lineages. The card itself is never edited and never promoted.
+#
+# Position 0.5 on every knob is the identity transform, so the canonical scenario is the
+# family with no card.
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Dict, List, Sequence, Tuple
+
+from models import GUMASState
+from scenarios import build_default_scenario
+
+COMPILER_VERSION = "asm-002a-family-compiler/0.1.0"
+CATALOG_PATH = Path(__file__).resolve().parents[2] / "catalog" / "l2_scenario_seed_catalog.json"
+NUMERIC_KNOBS = (
+    "Scarcity",
+    "Institution strength",
+    "Power distribution",
+    "Transparency",
+    "Mobility",
+    "Norm enforcement",
+)
+# "Dominant solver" is categorical (e.g. "truth | craft | sacrifice"); GUMAS has no matching state
+# surface, so it is recorded on every family as an unsupported knob rather than mapped.
+UNSUPPORTED_KNOBS = ("Dominant solver",)
+LABEL = "generator_choice_not_canon"
+
+# Transform coefficients (version 0.1.0). Each applies coefficient * (position - 0.5).
+COEFFICIENTS = {
+    "scarcity_economic": -0.30,
+    "scarcity_stability": -0.20,
+    "institution_stability": 0.20,
+    "institution_reputation": 0.20,
+    "power_toward_mean": 1.00,
+    "mobility_stalemate": -0.30,
+    "norm_pressure": 0.30,
+}
+
+
+def _clamp(value: float) -> float:
+    return min(1.0, max(0.0, value))
+
+
+@dataclass(frozen=True)
+class KnobSetting:
+    """One knob position with the card text it was read from."""
+
+    knob: str
+    card_text: str
+    position: float
+
+    def record(self) -> Dict[str, Any]:
+        """Return the setting as a plain mapping."""
+        return {"knob": self.knob, "card_text": self.card_text, "position": self.position}
+
+
+@dataclass(frozen=True)
+class CompiledFamily:
+    """A scenario family: an L2 card id plus fixed knob positions (generator choice)."""
+
+    family_id: str
+    source_card_id: str
+    source_handle: str
+    settings: Tuple[KnobSetting, ...]
+    unsupported: Tuple[str, ...] = field(default=UNSUPPORTED_KNOBS)
+
+    def positions(self) -> Dict[str, float]:
+        """Return knob -> position."""
+        return {setting.knob: setting.position for setting in self.settings}
+
+    def record(self) -> Dict[str, Any]:
+        """Return the canonical parameter record that enters config_hash."""
+        return {
+            "family_id": self.family_id,
+            "compiler": COMPILER_VERSION,
+            "label": LABEL,
+            "source_card_id": self.source_card_id,
+            "settings": [setting.record() for setting in self.settings],
+            "unsupported_knobs": list(self.unsupported),
+            "coefficients": dict(sorted(COEFFICIENTS.items())),
+        }
+
+    def build_state(self, seed: int) -> GUMASState:
+        """Return the canonical GUMAS state with this family's transforms applied."""
+        state = build_default_scenario(scenario_id=self.family_id, seed=seed)
+        apply_positions(state, self.positions())
+        return state
+
+
+# --------------------------------------------------------------------------- transforms
+
+
+def _shift(position: float) -> float:
+    return position - 0.5
+
+
+def _apply_faction_levels(state: GUMASState, positions: Dict[str, float]) -> None:
+    scarcity = _shift(positions.get("Scarcity", 0.5))
+    institution = _shift(positions.get("Institution strength", 0.5))
+    for faction in state.factions.values():
+        faction.economic_strength = _clamp(faction.economic_strength + COEFFICIENTS["scarcity_economic"] * scarcity)
+        stability = COEFFICIENTS["scarcity_stability"] * scarcity + COEFFICIENTS["institution_stability"] * institution
+        faction.population_stability = _clamp(faction.population_stability + stability)
+        faction.reputation = _clamp(faction.reputation + COEFFICIENTS["institution_reputation"] * institution)
+
+
+def _apply_power(state: GUMASState, positions: Dict[str, float]) -> None:
+    # 1.0 ("common") pulls military strength halfway toward the mean; 0.0 ("rare") pushes it away.
+    pull = COEFFICIENTS["power_toward_mean"] * _shift(positions.get("Power distribution", 0.5))
+    factions = list(state.factions.values())
+    mean = sum(f.military_strength for f in factions) / len(factions)
+    for faction in factions:
+        faction.military_strength = _clamp(faction.military_strength + pull * (mean - faction.military_strength))
+
+
+def _apply_transparency(state: GUMASState, positions: Dict[str, float]) -> None:
+    # Hidden (0) halves trust differences from neutral; public (1) scales them by 1.5.
+    scale = 1.0 + _shift(positions.get("Transparency", 0.5))
+    for faction in state.factions.values():
+        faction.trust_scores = {
+            other: _clamp(0.5 + (score - 0.5) * scale) for other, score in faction.trust_scores.items()
+        }
+
+
+def _apply_conflicts(state: GUMASState, positions: Dict[str, float]) -> None:
+    mobility = COEFFICIENTS["mobility_stalemate"] * _shift(positions.get("Mobility", 0.5))
+    norm = COEFFICIENTS["norm_pressure"] * _shift(positions.get("Norm enforcement", 0.5))
+    for conflict in state.conflicts.values():
+        conflict.stalemate_index = _clamp(conflict.stalemate_index + mobility)
+        conflict.internal_pressure = {
+            party: _clamp(value + norm) for party, value in conflict.internal_pressure.items()
+        }
+
+
+def apply_positions(state: GUMASState, positions: Dict[str, float]) -> None:
+    """Apply the version 0.1.0 knob transforms to a GUMAS state in place."""
+    unknown = sorted(set(positions) - set(NUMERIC_KNOBS))
+    if unknown:
+        raise ValueError(f"unmapped knobs {unknown}")
+    _apply_faction_levels(state, positions)
+    _apply_power(state, positions)
+    _apply_transparency(state, positions)
+    _apply_conflicts(state, positions)
+
+
+# --------------------------------------------------------------------------- family table
+
+# Knob positions read from each card's prose (generator choice, version 0.1.0). 0 is the left
+# end of the knob ("abundant", "weak", "rare", "hidden", "trapped", "loose"), 1 the right end.
+FAMILY_TABLE: Dict[str, Dict[str, Any]] = {
+    "l2.scn-0805.ship-must-survive": {
+        "card": "SCN-0805",
+        "positions": {
+            "Scarcity": 0.9,
+            "Institution strength": 0.6,
+            "Power distribution": 0.35,
+            "Transparency": 0.5,
+            "Mobility": 0.1,
+            "Norm enforcement": 0.75,
+        },
+    },
+    "l2.scn-0903.war-nobody-names": {
+        "card": "SCN-0903",
+        "positions": {
+            "Scarcity": 0.6,
+            "Institution strength": 0.4,
+            "Power distribution": 0.85,
+            "Transparency": 0.2,
+            "Mobility": 0.75,
+            "Norm enforcement": 0.65,
+        },
+    },
+    "l2.scn-0307.synthetic-personhood": {
+        "card": "SCN-0307",
+        "positions": {
+            "Scarcity": 0.6,
+            "Institution strength": 0.85,
+            "Power distribution": 0.25,
+            "Transparency": 0.75,
+            "Mobility": 0.25,
+            "Norm enforcement": 0.9,
+        },
+    },
+}
+
+
+def load_cards(path: Path = CATALOG_PATH) -> Dict[str, Dict[str, Any]]:
+    """Return the L2 seed catalog cards by id."""
+    catalog = json.loads(path.read_text(encoding="utf-8"))
+    return {card["id"]: card for card in catalog["cards"]}
+
+
+def compile_family(family_id: str, cards: Dict[str, Dict[str, Any]]) -> CompiledFamily:
+    """Compile one FAMILY_TABLE entry against its catalog card."""
+    entry = FAMILY_TABLE[family_id]
+    card = cards[entry["card"]]
+    settings = tuple(
+        KnobSetting(knob, card["knobs"][knob], position) for knob, position in sorted(entry["positions"].items())
+    )
+    return CompiledFamily(family_id, card["id"], card["handle"], settings)
+
+
+def compile_families(family_ids: Sequence[str] = tuple(FAMILY_TABLE)) -> List[CompiledFamily]:
+    """Compile the requested families from the root L2 catalog, in the given order."""
+    cards = load_cards()
+    return [compile_family(family_id, cards) for family_id in family_ids]

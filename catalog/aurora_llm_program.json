@@ -76,9 +76,12 @@
         "reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md",
         "reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md",
         "reports/analysis/aurora_llm/ASM_001_GENERATION_RECEIPT__2026-12-12.md",
-        "tools/asm_episode_validator.py"
+        "tools/asm_episode_validator.py",
+        "reports/analysis/aurora_llm/ASM_002A_GENERATION_RECEIPT__2026-12-12.md",
+        "reports/analysis/aurora_llm/ASM_002A_DISCLOSURE_REVIEW__2026-12-12.md",
+        "tools/asm_eval_harness.py"
       ],
-      "task_ids": ["aurora-llm-asm-root-contract-review", "aurora-llm-asm-adapter-discovery", "aurora-llm-asm-contract-v0-2", "aurora-llm-asm-canonrec-validator-requirements", "aurora-llm-asm-002-gumas-adapter", "aurora-llm-asm-003-qsfe-export", "aurora-llm-asm-002-real-qsfe-traces", "aurora-llm-cloudbank-pin-asm-export", "aurora-llm-asm-g15-tier-saturation", "aurora-llm-asm-001-generator", "aurora-llm-asm-002a-scenario-families", "aurora-llm-asm-g2-dataset-seal", "aurora-llm-asm-007-eval-harness"]
+      "task_ids": ["aurora-llm-asm-root-contract-review", "aurora-llm-asm-adapter-discovery", "aurora-llm-asm-contract-v0-2", "aurora-llm-asm-canonrec-validator-requirements", "aurora-llm-asm-002-gumas-adapter", "aurora-llm-asm-003-qsfe-export", "aurora-llm-asm-002-real-qsfe-traces", "aurora-llm-cloudbank-pin-asm-export", "aurora-llm-asm-g15-tier-saturation", "aurora-llm-asm-001-generator", "aurora-llm-asm-002a-scenario-families", "aurora-llm-asm-g2-dataset-seal", "aurora-llm-asm-007-eval-harness", "aurora-llm-asm-run1-package"]
     },
     {
       "id": "T3",
@@ -167,22 +170,24 @@
         "id": "TR-07",
         "name": "G1.5 passed on the dataset proposed for training (predeclared thresholds)",
         "contract_link": "G1.5",
-        "state": "partial",
-        "task_id": "aurora-llm-asm-001-generator"
+        "state": "met",
+        "task_id": "aurora-llm-asm-g2-dataset-seal",
+        "evidence": "reports/analysis/aurora_llm/ASM_002A_GENERATION_RECEIPT__2026-12-12.md"
       },
       {
         "id": "TR-08",
         "name": "At least two effective scenario families",
         "contract_link": "ASM-002A",
-        "state": "missing",
+        "state": "met",
         "task_id": "aurora-llm-asm-002a-scenario-families"
       },
       {
         "id": "TR-09",
         "name": "Dataset integrity and sealed frozen manifest",
         "contract_link": "G2",
-        "state": "missing",
-        "task_id": "aurora-llm-asm-g2-dataset-seal"
+        "state": "met",
+        "task_id": "aurora-llm-asm-g2-dataset-seal",
+        "evidence": "reports/analysis/aurora_llm/asm_002a/dataset_manifest.json (status frozen; RULING-2026-12-12-ASM-002A-LICENSE)"
       },
       {
         "id": "TR-10",
@@ -195,14 +200,15 @@
         "id": "TR-11",
         "name": "Evaluation harness with predeclared baselines and G3 thresholds",
         "contract_link": "ASM-007",
-        "state": "missing",
+        "state": "met",
         "task_id": "aurora-llm-asm-007-eval-harness"
       },
       {
         "id": "TR-12",
         "name": "Run-1 package (serializer, config, provenance template, compute host and cost)",
         "contract_link": "ASM-008",
-        "state": "missing"
+        "state": "missing",
+        "task_id": "aurora-llm-asm-run1-package"
       },
       {
         "id": "TR-13",
