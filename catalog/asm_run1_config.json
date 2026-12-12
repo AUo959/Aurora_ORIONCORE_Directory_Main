@@ -1,0 +1,33 @@
+{
+  "run_id": "asm-run1",
+  "purpose": "First ASM baseline (implementation plan Phase 4): small structured sequence model, one-step evaluation, minimum targets only.",
+  "status": "prepared_not_authorized",
+  "dataset": {
+    "dataset_id": "asm.dataset.asm-002a",
+    "version": "0.1.0",
+    "manifest_path": "reports/analysis/aurora_llm/asm_002a/dataset_manifest.json",
+    "manifest_sha256": "442ce6d18b406f306491a2b0209927b8d0f5c29241405e02996b0b28c21c02a8",
+    "data_home": "~/dev/aurora-asm-data/asm-002a/0.1.0/"
+  },
+  "model": {
+    "family": "multi_output_ridge_regression",
+    "trainer": "tools/asm_run1_train.py",
+    "serializer": "tools/asm_run1_features.py",
+    "inputs": "world_state_before numeric leaves + previous turn's increments, event labels and belief deltas (same stream) + intervention flag + turn fraction",
+    "observer": "privileged (decision D2); no epistemic trace input"
+  },
+  "targets": ["state_delta (increment ops)", "event_labels", "belief_delta_summary"],
+  "alpha_grid": [0.1, 1.0, 10.0, 100.0, 1000.0],
+  "selection_split": "validation",
+  "selection_metric": "state_mae",
+  "event_threshold": 0.5,
+  "gate_split": "test",
+  "evaluation": "tools/asm_eval_harness.py, metrics asm-eval-metrics/0.1.1, G3 thresholds predeclared in the harness",
+  "compute": {
+    "host": "owner's Mac, CPU only",
+    "accelerator": "none",
+    "estimated_cost_usd": 0
+  },
+  "outputs": "checkpoint.npz, predictions.jsonl, evaluation_report.json, provenance.json under the data home (never in Git); the provenance record and evaluation report are copied into reports/analysis/aurora_llm/asm_run1/ after the run",
+  "authorization": "Requires contract first_slice.model_training_authorized = true and an authorization record matching run_id, dataset_id and manifest_sha256 with the owner's ruling (charter section 3.1, TR-13)."
+}
