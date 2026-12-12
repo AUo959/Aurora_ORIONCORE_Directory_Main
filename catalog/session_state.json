@@ -1245,18 +1245,29 @@
     },
     {
       "id": "aurora-llm-asm-run3-go",
-      "status": "ready",
+      "status": "waiting",
       "priority": "high",
       "assigned_to": "owner",
-      "kind": "work",
+      "kind": "decision",
       "repo": "root",
       "description": "Owner decision: confirm ASM-002C license (ASM_002C_DISCLOSURE_REVIEW section 4) and go for one run-3 run (ASM_RUN3_GO_REQUEST__2026-12-12.md). Mac CPU, $0.",
       "created_at": "2026-12-12T21:01:12Z",
       "updated_at": "2026-12-12T21:01:12Z",
       "review_at": "2026-12-12T21:01:12Z",
-      "next_action": "Owner decision: confirm ASM-002C license (ASM_002C_DISCLOSURE_REVIEW section 4) and go for one run-3 run (ASM_RUN3_GO_REQUEST__2026-12-12.md). Mac CPU, $0.",
-      "definition_of_done": "The described work is completed and validated.",
-      "approval_required": false
+      "next_action": "Owner confirms the ASM-002C license and gives the go for one run-3 run on the decision card.",
+      "definition_of_done": "Owner answer recorded as RULING-2026-12-12-ASM-002C-LICENSE and RULING-2026-12-12-ASM-RUN3-GO; asm-002c sealed.",
+      "approval_required": true,
+      "waiting_on": "owner",
+      "gate_scope": "authority_selection",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/ASM_RUN3_GO_REQUEST__2026-12-12.md",
+        "reports/analysis/aurora_llm/ASM_002C_DISCLOSURE_REVIEW__2026-12-12.md"
+      ],
+      "decision_options": [
+        "Confirm license and go for run 3",
+        "Not yet"
+      ],
+      "trigger": "Owner taps the run-3 go card in the project thread"
     }
   ],
   "completed_tasks": [
