@@ -1263,6 +1263,66 @@
       "evidence_refs": [
         "reports/analysis/lost_intent_inventory__2026-12-12.md"
       ]
+    },
+    {
+      "id": "aurora-llm-asm-001-generator",
+      "status": "ready",
+      "priority": "high",
+      "assigned_to": "claude-code",
+      "kind": "work",
+      "repo": "Aurora_ORIONCORE_Directory_Main",
+      "description": "Training-readiness TR-05/06/07: ASM-001 generator over the full grid (2 world seeds x 2 epistemic seeds x 3 masks, 20 turns) with v2 dataset manifest, replay receipt, validation report and G1.5 teacher-sufficiency report. See reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md.",
+      "created_at": "2026-12-12T16:09:09Z",
+      "updated_at": "2026-12-12T16:09:09Z",
+      "review_at": "2026-12-19T12:00:00Z",
+      "next_action": "Build GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_001_generator.py on asm_qsfe_bridge; write data outside Git, commit manifest and receipts.",
+      "definition_of_done": "12 schema-valid episodes; G1 passed (full-grid replay byte_stable); G2 recorded not_run; G1.5 report committed (may fail); merged with CI green.",
+      "approval_required": false
+    },
+    {
+      "id": "aurora-llm-asm-002a-scenario-families",
+      "status": "ready",
+      "priority": "high",
+      "assigned_to": "either",
+      "kind": "work",
+      "repo": "Aurora_ORIONCORE_Directory_Main",
+      "description": "Training-readiness TR-08: ASM-002A scenario-family compiler, a versioned numeric mapping from selected L2 seed cards to GUMAS state and intervention parameters giving at least two effective scenario families (generator choice, not canon). See reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md.",
+      "created_at": "2026-12-12T16:09:09Z",
+      "updated_at": "2026-12-12T16:09:09Z",
+      "review_at": "2026-12-19T12:00:00Z",
+      "next_action": "Start after the ASM-001 G1.5 report shows where diversity falls short.",
+      "definition_of_done": "At least two effective families after state/transition dedup, stable family ids and parameter-set hashes, counterfactual pairs; merged.",
+      "approval_required": false
+    },
+    {
+      "id": "aurora-llm-asm-g2-dataset-seal",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "claude-code",
+      "kind": "work",
+      "repo": "Aurora_ORIONCORE_Directory_Main",
+      "description": "Training-readiness TR-09: seal the first trainable ASM dataset (family-grouped split, hashes, classification internal_simulation, disclosure note, frozen manifest) so G2 can pass. Needs TR-05 and TR-08. See reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md.",
+      "created_at": "2026-12-12T16:09:09Z",
+      "updated_at": "2026-12-12T16:09:09Z",
+      "review_at": "2026-12-19T12:00:00Z",
+      "next_action": "Wait for aurora-llm-asm-001-generator and aurora-llm-asm-002a-scenario-families.",
+      "definition_of_done": "Frozen manifest with G2 passed, committed; data at the TR-10 home.",
+      "approval_required": false
+    },
+    {
+      "id": "aurora-llm-asm-007-eval-harness",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "claude-code",
+      "kind": "work",
+      "repo": "Aurora_ORIONCORE_Directory_Main",
+      "description": "Training-readiness TR-11: ASM-007 evaluation harness with no-change and empirical-frequency baselines, predeclared metrics and G3 thresholds fixed before run 1. See reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md.",
+      "created_at": "2026-12-12T16:09:09Z",
+      "updated_at": "2026-12-12T16:09:09Z",
+      "review_at": "2026-12-19T12:00:00Z",
+      "next_action": "Implement baselines and metric definitions against the v2 episode schema.",
+      "definition_of_done": "Versioned metric definitions and thresholds committed; baseline report reproducible from a manifest; merged.",
+      "approval_required": false
     }
   ],
   "completed_tasks": [
@@ -1631,7 +1691,7 @@
       ]
     }
   ],
-  "last_updated": "2026-12-12T02:23:13Z",
+  "last_updated": "2026-12-12T16:09:09Z",
   "last_platform": "claude-code",
   "last_session_summary": "Weekly Aurora LLM steward run 2026-12-07: status tool exit 0; charter step 3 ASM adapter discovery completed (receipt reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md); D1-D3 recorded; adapter items aurora-llm-asm-002-gumas-adapter and aurora-llm-asm-003-qsfe-export queued.",
   "tool_versions": {

@@ -15,7 +15,7 @@ covers four existing bodies of work, inventoried on 2026-11-28:
 | Track | What it is | Where it lives | State on 2026-11-28 |
 | --- | --- | --- | --- |
 | **T1 Model routing and catalog** | The provider LLMs Aurora runtimes call today (Claude, GPT) behind one routing interface | CloudBank `modules/ai_core/`, `scripts/validate_model_catalog.py`, weekly `model-catalog-validation.yml` | Live. Four available entries (Claude Opus 5, Claude Sonnet 5, GPT-6.1 Sol, GPT-6 Astra), all verified 2026-11-07/08. GPT-4 and GPT-4o disabled. Work orders #90 (GPT-6 role routing and eval gate) and #95 (delegated-agent state-delta contract) are open in the task queue. |
-| **T2 Aurora State Model (ASM)** | Aurora's own learned model: predicts simulated world and belief state, not prose | Root `catalog/contracts/aurora_state_model_contract_v0_2.json`, 4 schemas, fixtures, white paper, spec, implementation plan | Design-ready, not implemented. Root contract tests (G0) pass. Root contract reviewed 2026-11-30 (approve-with-notes; receipt `reports/analysis/peer_reviews/pr-20261130-asm-root-contract-review.md`); contract v0.2 applies the five must-fix findings, the D3 belief-delta rule and the per-round confidence rule (ASM-INV-014); Codex review is mandatory before it merges. Adapter discovery done 2026-12-07 (receipt `reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md`); adapters 3a/3b queued. No nested repo has adopted it. No dataset exists. Training is not authorized. |
+| **T2 Aurora State Model (ASM)** | Aurora's own learned model: predicts simulated world and belief state, not prose | Root `catalog/contracts/aurora_state_model_contract_v0_2.json`, 4 schemas, fixtures, white paper, spec, implementation plan | Adapters implemented; no dataset. Root contract tests (G0) pass. Root contract reviewed 2026-11-30 (approve-with-notes; receipt `reports/analysis/peer_reviews/pr-20261130-asm-root-contract-review.md`); contract v0.2 applies the five must-fix findings, the D3 belief-delta rule and the per-round confidence rule (ASM-INV-014) and merged after Codex review (#170). Adapter discovery done 2026-12-07 (receipt `reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md`). Adapters landed: ASM-002 world adapter (#173), CloudBank QSFE export (CloudBank #1763, #1780) and the real-trace bridge (#178). No dataset exists yet. Training is gated on prerequisites (section 3.1); no run has been authorized. |
 | **T3 Native learner experiment program** | Phase 0 baseline, passive RiverCycle telemetry, and the learner design gate | Archived CloudBank issues #1466, #1467, #1468 (`catalog/backlog_archive/`) | Phase 0 (#1466) passed 2026-11-28: baseline CloudBank `main` `a436a5dd`, read-only preflight `ready: true`, tick 0, full suite 4374 passed / 0 failed. Receipt: `reports/analysis/aurora_llm/T3_PHASE0_BASELINE_RECEIPT__cloudbank-1466__2026-11-28.md`. #1467 is unblocked; #1468 waits on #1467. |
 | **T4 LLM-facing runtime surfaces** | Code that sends prompts to a model and consumes the output | CloudBank `modules/narrative_river/`, `modules/ai_core/rag_chat.py`, `prompt_safety.py`, `token_budget.py`, `services/nemo_service/`; root ACE sandbox | Present. Changes here route through T1 for model selection. |
 
@@ -49,6 +49,27 @@ The program advances by gates, never by intent. Each gate is evidence in Git.
 | G4 | Rollout utility | Serving work | Not started |
 | G5 | Simulation-only serving readiness | Controlled runtime activation | Not started |
 
+## 3.1 Path to the first training run
+
+Training is **gated on prerequisites, not prohibited**. Travis clarified the
+rule on 2026-12-12 (owner clarification OC-2026-12-12, recorded in
+`catalog/aurora_llm_program.json → owner_clarifications`): "training is only
+not authorized before we have the prerequisite capability. I am eager to start
+training." The program's job is to build those prerequisites, then bring the
+first run to him.
+
+The prerequisites are the training-readiness gates TR-01 to TR-13, listed with
+their state and evidence in
+`reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md`
+and mirrored in `catalog/aurora_llm_program.json → training_readiness`. They
+cover G0 to G2, the scenario-family compiler, the evaluation harness with
+predeclared G3 thresholds, the dataset home, and a run-1 package.
+
+When every gate before TR-13 is met, the steward brings Travis the gate
+evidence, the compute host and the cost, and asks for an explicit go for that
+one run. The go is recorded on a linked training issue before
+`first_slice.model_training_authorized` changes. Each later run needs its own go.
+
 T1 has its own gate from #90: no change to default production routing until
 representative Aurora tasks are run across the candidate models and the
 current baseline, tracking task success, canon drift, tool-call correctness,
@@ -78,7 +99,7 @@ Resolvable questions go to their process, not to the owner (root `CLAUDE.md`,
 Owner-only gates (`catalog/aurora_llm_program.json → owner_gates`):
 
 - merging or committing to main;
-- authorizing any model training run;
+- authorizing each model training run, once the section 3.1 prerequisites are met;
 - public release of any dataset or checkpoint;
 - licensing of training sources and derivative artifacts;
 - paid provider spend beyond the existing weekly catalog check.
