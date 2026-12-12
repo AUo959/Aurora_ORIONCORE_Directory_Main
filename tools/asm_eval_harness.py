@@ -25,8 +25,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import asm_episode_validator as validator  # noqa: E402
 
-HARNESS_VERSION = "asm-eval-harness/0.1.0"
-METRIC_VERSION = "asm-eval-metrics/0.1.0"
+HARNESS_VERSION = "asm-eval-harness/0.1.1"
+METRIC_VERSION = "asm-eval-metrics/0.1.1"
 BASELINES = ("no_change", "empirical_frequency", "persistence")
 EVAL_SPLITS = ("validation", "test")
 GATE_SPLIT = "test"
@@ -46,8 +46,9 @@ METRIC_DEFINITIONS = {
     "event_micro_f1": "micro-averaged F1 of predicted event_labels against the teacher's labels",
     "belief_mae": "mean absolute error over belief_delta_summary keys of the target; a missing key predicts 0",
     "probability_mae": "mean absolute error over probability_targets matched by tier rank; scored when present",
-    "invalid_transition_rate": "share of episodes whose prediction is missing or whose state_delta cannot be "
-    "applied to world_state_before",
+    "invalid_transition_rate": "share of episodes whose prediction is missing, whose state_delta cannot be "
+    "applied to world_state_before, or whose next state removes a numeric leaf of world_state_before or "
+    "makes a numeric leaf non-numeric",
 }
 
 Prediction = Dict[str, Any]
@@ -72,15 +73,20 @@ def read_jsonl(path: Path) -> List[Dict[str, Any]]:
         return [json.loads(line) for line in handle if line.strip()]
 
 
+def verify_artifact(manifest: Dict[str, Any], path: Path, suffix: str) -> Dict[str, Any]:
+    """Return the manifest artifact whose path ends with suffix; raise when the file hash differs."""
+    digest = sha256_file(path)
+    for artifact in manifest["artifacts"]:
+        if artifact["path"].endswith(suffix):
+            if artifact["sha256"] != digest:
+                raise ValueError(f"{suffix} sha256 {digest} does not match manifest {artifact['sha256']}")
+            return artifact
+    raise ValueError(f"manifest lists no {suffix} artifact")
+
+
 def verify_shard(manifest: Dict[str, Any], episodes_path: Path) -> Dict[str, Any]:
     """Return the manifest artifact matching the episode shard; raise when the hash differs."""
-    digest = sha256_file(episodes_path)
-    for artifact in manifest["artifacts"]:
-        if artifact["path"].endswith("episodes.jsonl"):
-            if artifact["sha256"] != digest:
-                raise ValueError(f"episode shard sha256 {digest} does not match manifest {artifact['sha256']}")
-            return artifact
-    raise ValueError("manifest lists no episodes.jsonl artifact")
+    return verify_artifact(manifest, episodes_path, "episodes.jsonl")
 
 
 def split_episodes(episodes: Iterable[Episode], families: Dict[str, str]) -> Dict[str, List[Episode]]:
@@ -239,16 +245,31 @@ class Tally:
     probability_episodes: int = 0
 
 
-def _state_terms(truth: Dict[str, Any], predicted: Dict[str, Any]) -> Tuple[float, int, int]:
+def _numeric_error(value: float, guess: Any, existed: bool) -> Optional[float]:
+    """Return the absolute error of one numeric leaf; None when the prediction broke a leaf that existed."""
+    if _is_number(guess):
+        return abs(value - guess)
+    # A leaf the teacher adds that the prediction lacks is a wrong prediction (scored against 0);
+    # a leaf that existed before and was removed or made non-numeric is an invalid transition.
+    return None if existed or guess is not None else abs(value)
+
+
+def _state_terms(
+    truth: Dict[str, Any], predicted: Dict[str, Any], before: Dict[str, Any]
+) -> Optional[Tuple[float, int, int]]:
+    """Return (numeric MAE, categorical hits, total); None when the prediction broke a numeric leaf."""
     errors: List[float] = []
     hits = total = 0
     for path, value in truth.items():
         guess = predicted.get(path)
-        if _is_number(value):
-            errors.append(abs(value - guess) if _is_number(guess) else abs(value))
-        else:
+        if not _is_number(value):
             total += 1
             hits += int(guess == value)
+            continue
+        error = _numeric_error(value, guess, path in before)
+        if error is None:
+            return None
+        errors.append(error)
     return (sum(errors) / len(errors) if errors else 0.0), hits, total
 
 
@@ -259,7 +280,10 @@ def _score_state(tally: Tally, episode: Episode, prediction: Prediction) -> bool
     except (KeyError, TypeError, ValueError, IndexError):
         return False
     truth_after = validator.apply_delta(before, episode["targets"]["state_delta"])
-    error, hits, total = _state_terms(leaves(truth_after), leaves(predicted_after))
+    terms = _state_terms(leaves(truth_after), leaves(predicted_after), leaves(before))
+    if terms is None:
+        return False
+    error, hits, total = terms
     tally.state_error += error
     tally.categorical_hits += hits
     tally.categorical_total += total
@@ -419,6 +443,7 @@ def build_report(inputs: HarnessInputs) -> Dict[str, Any]:
     if splits.get("leakage_check") != "passed":
         raise ValueError("splits leakage_check is not passed; evaluation needs a family-grouped split")
     artifact = verify_shard(manifest, inputs.episodes)
+    verify_artifact(manifest, inputs.splits, "splits.json")
     grouped = split_episodes(read_jsonl(inputs.episodes), splits["families"])
     scores = score_splits(grouped, _load_predictions(inputs.predictions))
     return {

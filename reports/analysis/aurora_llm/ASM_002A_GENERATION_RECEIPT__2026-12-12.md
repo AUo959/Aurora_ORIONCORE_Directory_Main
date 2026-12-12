@@ -66,13 +66,14 @@ The spread now clears its bar on every turn, by more than four times, rather tha
 
 ## 3. Baseline report (TR-11)
 
-`tools/asm_eval_harness.py` (harness 0.1.0, metrics `asm-eval-metrics/0.1.0`) verifies the episode
-shard hash against the manifest, fits the trivial baselines on the train split only, and scores
+`tools/asm_eval_harness.py` (harness 0.1.1, metrics `asm-eval-metrics/0.1.1`) verifies the episode
+shard and the split file against the manifest hashes, fits the trivial baselines on the train split only, and scores
 the held-out splits. G3 thresholds are predeclared in the harness, before any model exists:
 
 - state MAE at least 5% (relative) below the best baseline,
 - event micro-F1 at least 0.02 (absolute) above the best baseline,
-- invalid transition rate at most 1%,
+- invalid transition rate at most 1% (a prediction that cannot be applied, removes an existing
+  numeric leaf or makes one non-numeric is invalid),
 
 all measured on the held-out **test** family. Probability targets are scored and reported.
 

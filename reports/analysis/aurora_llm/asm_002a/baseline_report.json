@@ -6,16 +6,16 @@
     "invalid_transition_rate_max": 0.01,
     "state_mae_relative_improvement_min": 0.05
   },
-  "harness_version": "asm-eval-harness/0.1.0",
+  "harness_version": "asm-eval-harness/0.1.1",
   "metric_definitions": {
     "belief_mae": "mean absolute error over belief_delta_summary keys of the target; a missing key predicts 0",
     "event_micro_f1": "micro-averaged F1 of predicted event_labels against the teacher's labels",
-    "invalid_transition_rate": "share of episodes whose prediction is missing or whose state_delta cannot be applied to world_state_before",
+    "invalid_transition_rate": "share of episodes whose prediction is missing, whose state_delta cannot be applied to world_state_before, or whose next state removes a numeric leaf of world_state_before or makes a numeric leaf non-numeric",
     "probability_mae": "mean absolute error over probability_targets matched by tier rank; scored when present",
     "state_categorical_accuracy": "share of non-numeric leaves of the true next state that the prediction matches",
     "state_mae": "mean over episodes of the mean absolute error over numeric leaves of the true next state; the predicted next state is world_state_before with the predicted state_delta applied"
   },
-  "metric_version": "asm-eval-metrics/0.1.0",
+  "metric_version": "asm-eval-metrics/0.1.1",
   "model_release_id": null,
   "quality_gate": {
     "id": "G3",

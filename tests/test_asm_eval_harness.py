@@ -111,12 +111,13 @@ def _write_dataset(tmp_path: Path) -> harness.HarnessInputs:
     episodes = _stream("a", ["e"]) + _stream("b", ["e"]) + _stream("c", ["e"])
     shard = tmp_path / "episodes.jsonl"
     shard.write_text("".join(json.dumps(e) + "\n" for e in episodes), encoding="utf-8")
-    manifest = {"dataset_id": "asm.dataset.fake", "artifacts": [
-        {"path": "fake/episodes.jsonl", "sha256": harness.sha256_file(shard)}
-    ]}
-    (tmp_path / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     splits = {"leakage_check": "passed", "families": {"a": "train", "b": "validation", "c": "test"}}
     (tmp_path / "splits.json").write_text(json.dumps(splits), encoding="utf-8")
+    manifest = {"dataset_id": "asm.dataset.fake", "artifacts": [
+        {"path": "fake/episodes.jsonl", "sha256": harness.sha256_file(shard)},
+        {"path": "fake/splits.json", "sha256": harness.sha256_file(tmp_path / "splits.json")},
+    ]}
+    (tmp_path / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     return harness.HarnessInputs(tmp_path / "manifest.json", shard, tmp_path / "splits.json")
 
 
@@ -137,3 +138,20 @@ def test_split_without_passed_leakage_is_refused(tmp_path: Path) -> None:
     inputs.splits.write_text(json.dumps({"leakage_check": "not_run", "families": {}}), encoding="utf-8")
     with pytest.raises(ValueError):
         harness.build_report(inputs)
+
+
+def test_edited_split_assignment_is_refused(tmp_path: Path) -> None:
+    inputs = _write_dataset(tmp_path)
+    swapped = {"leakage_check": "passed", "families": {"a": "test", "b": "validation", "c": "train"}}
+    inputs.splits.write_text(json.dumps(swapped), encoding="utf-8")
+    with pytest.raises(ValueError):
+        harness.build_report(inputs)
+
+
+def test_non_numeric_or_removed_numeric_leaf_is_invalid() -> None:
+    episodes = _stream("a", ["e"])
+    garbled = {"state_delta": [{"op": "set", "path": "/x", "value": "not-a-number"}], "event_labels": ["e"]}
+    removed = {"state_delta": [{"op": "remove", "path": "/x"}], "event_labels": ["e"]}
+    for prediction in (garbled, removed):
+        metrics = harness.evaluate(episodes, lambda e, p=prediction: dict(p, belief_delta_summary={}))
+        _expect(metrics["invalid_transition_rate"] == 1.0, metrics)
