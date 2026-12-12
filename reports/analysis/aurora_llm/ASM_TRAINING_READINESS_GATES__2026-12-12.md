@@ -36,7 +36,7 @@ State: **met**, **partial**, **missing**, or **owner** (only Travis can close it
 | TR-07 | Teacher sufficiency report | G1.5 | missing | Not generated. Expected to fail on diversity (one scenario family). Probability targets saturate under two masks (bridge receipt F1) |
 | TR-08 | At least two effective scenario families | ASM-002A | missing | No compiler. G2 cannot pass without it (contract `first_slice.not_applicable_gates`, finding f1) |
 | TR-09 | Dataset integrity: family-grouped split, hashes, classification and disclosure review, sealed frozen manifest | G2, ASM-006, ASM-INV-006/010 | missing | Needs TR-05 and TR-08 |
-| TR-10 | Dataset home and model workspace | D1, D4 | owner | Data is internal-only (D5) and every repo is public, so episodes and checkpoints cannot live in Git. Needs a storage decision |
+| TR-10 | Dataset home and model workspace | D1, D4 | met | Travis chose option A on 2026-12-12: `~/dev/aurora-asm-data/` on the Mac, outside Git. Manifests and hashes are committed; shards and checkpoints are not |
 | TR-11 | Evaluation harness with predeclared baselines and G3 thresholds | ASM-007, G3 | missing | Thresholds must be fixed before the first run, so G3 cannot be tuned after the fact |
 | TR-12 | Run-1 package: deterministic serializer, training config, provenance receipt template, compute host and cost estimate | ASM-008 prep | missing | — |
 | TR-13 | Explicit owner go for run 1 | owner gate | owner | Brought to Travis once TR-01 to TR-12 are met |
@@ -50,13 +50,13 @@ State: **met**, **partial**, **missing**, or **owner** (only Travis can close it
 | 3 | TR-08 | ASM-002A scenario-family compiler: a versioned numeric mapping from selected L2 seed cards (`catalog/l2_scenario_seed_catalog.json`) to GUMAS state and intervention parameters, giving at least two effective families | G2 and G1.5 diversity both depend on it. It is the largest item | Large | Nothing. The mapping is a labeled generator choice, not canon |
 | 4 | TR-11 | Evaluation harness: no-change and empirical-frequency baselines, predeclared metrics and G3 thresholds | Must exist before data is seen at scale, so thresholds can't drift toward the result | Small–medium | Nothing |
 | 5 | TR-09 | Seal the dataset: grouped split, hashes, classification `internal_simulation`, disclosure note | Gate required before training (G2) | Small, once 1–3 are done | Nothing |
-| 6 | TR-10 | Choose the data and checkpoint home | Data cannot go in the public repos | Decision | One choice (options in section 4) |
+| 6 | TR-10 | Choose the data and checkpoint home: **done 2026-12-12**, local on the Mac | Data cannot go in the public repos | — | — |
 | 7 | TR-12, TR-13 | Run-1 package and the go request | The first run is a small structured sequence baseline with one-step evaluation (implementation plan Phase 4) | Small | The go itself |
 
 Ranks 1, 2 and 4 are independent and can run in parallel. Rank 3 starts once
 rank 1 shows where diversity falls short.
 
-## 4. Decision Travis will be asked for (rank 6)
+## 4. Data and checkpoint home (rank 6, decided 2026-12-12: option A)
 
 | Option | What it means | Cost |
 | --- | --- | --- |
