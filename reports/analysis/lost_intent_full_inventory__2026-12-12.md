@@ -83,10 +83,10 @@ sessions, L multi-PR program.
 ### Phase 3 — Continuity substrate (L)
 
 Dependency order: #1368 identity/alias → #1370 normalization → #1374 capsule
-export/restore/rollback → #1380 trust/consent gate → #1371 sourced memory →
-#1378 replay/inheritance → #1379 relay → #1373 typed commands → #1372 UX profile.
-#1526 phase 4 (issue/PR/Git adapters) lands alongside, fed by the Gamma sweep.
-Overlap check with the Aurora thread before each slice.
+export/restore/rollback → #1380 trust/consent gate → #1371 sourced memory → #1378
+replay/inheritance → #1379 relay → #1373 typed commands → #1372 UX profile. Phase 4
+of #1526 (issue/PR/Git adapters) lands alongside, fed by the Gamma sweep. Overlap
+check with the Aurora thread before each slice.
 
 ### Phase 4 — Integration tracks (M each)
 
