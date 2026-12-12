@@ -73,9 +73,12 @@
         "docs/AURORA_STATE_MODEL_IMPLEMENTATION_PLAN_v0_1.md",
         "tests/test_aurora_state_model_contract.py",
         "reports/analysis/peer_reviews/pr-20261130-asm-root-contract-review.md",
-        "reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md"
+        "reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md",
+        "reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md",
+        "reports/analysis/aurora_llm/ASM_001_GENERATION_RECEIPT__2026-12-12.md",
+        "tools/asm_episode_validator.py"
       ],
-      "task_ids": ["aurora-llm-asm-root-contract-review", "aurora-llm-asm-adapter-discovery", "aurora-llm-asm-contract-v0-2", "aurora-llm-asm-canonrec-validator-requirements", "aurora-llm-asm-002-gumas-adapter", "aurora-llm-asm-003-qsfe-export", "aurora-llm-asm-002-real-qsfe-traces", "aurora-llm-cloudbank-pin-asm-export", "aurora-llm-asm-g15-tier-saturation"]
+      "task_ids": ["aurora-llm-asm-root-contract-review", "aurora-llm-asm-adapter-discovery", "aurora-llm-asm-contract-v0-2", "aurora-llm-asm-canonrec-validator-requirements", "aurora-llm-asm-002-gumas-adapter", "aurora-llm-asm-003-qsfe-export", "aurora-llm-asm-002-real-qsfe-traces", "aurora-llm-cloudbank-pin-asm-export", "aurora-llm-asm-g15-tier-saturation", "aurora-llm-asm-001-generator", "aurora-llm-asm-002a-scenario-families", "aurora-llm-asm-g2-dataset-seal", "aurora-llm-asm-007-eval-harness"]
     },
     {
       "id": "T3",
@@ -106,9 +109,112 @@
       "task_ids": ["ace-next-scope"]
     }
   ],
+  "owner_clarifications": [
+    {
+      "id": "OC-2026-12-12",
+      "date": "2026-12-12",
+      "owner": "Travis (AUo959)",
+      "source": "Claude project thread 'Get the Aurora LLM ready to train', owner message 2026-12-12",
+      "statement": "training is only not authorized before we have the prerequisite capability. I am eager to start training",
+      "effect": "The training rule is a prerequisite gate, not a standing prohibition. Each run still needs an explicit owner go (owner_gates)."
+    }
+  ],
+  "training_readiness": {
+    "receipt": "reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md",
+    "recorded_on": "2026-12-12",
+    "first_run": "Small structured sequence baseline, one-step evaluation, minimum targets only (implementation plan Phase 4).",
+    "gates": [
+      {
+        "id": "TR-01",
+        "name": "Contract conformance",
+        "contract_link": "G0",
+        "state": "met"
+      },
+      {
+        "id": "TR-02",
+        "name": "World teacher adapter",
+        "contract_link": "ASM-002",
+        "state": "met"
+      },
+      {
+        "id": "TR-03",
+        "name": "Epistemic teacher export and bridge",
+        "contract_link": "ASM-003",
+        "state": "met"
+      },
+      {
+        "id": "TR-04",
+        "name": "Semantic episode validator (finding f4)",
+        "contract_link": "ASM-005",
+        "state": "met",
+        "task_id": "aurora-llm-asm-canonrec-validator-requirements"
+      },
+      {
+        "id": "TR-05",
+        "name": "ASM-001 generation (12 episodes, manifest, replay receipts, validation report)",
+        "contract_link": "ASM-001",
+        "state": "met",
+        "task_id": "aurora-llm-asm-001-generator"
+      },
+      {
+        "id": "TR-06",
+        "name": "Generator reproducibility over the full grid",
+        "contract_link": "G1",
+        "state": "met",
+        "task_id": "aurora-llm-asm-001-generator"
+      },
+      {
+        "id": "TR-07",
+        "name": "G1.5 passed on the dataset proposed for training (predeclared thresholds)",
+        "contract_link": "G1.5",
+        "state": "partial",
+        "task_id": "aurora-llm-asm-001-generator"
+      },
+      {
+        "id": "TR-08",
+        "name": "At least two effective scenario families",
+        "contract_link": "ASM-002A",
+        "state": "missing",
+        "task_id": "aurora-llm-asm-002a-scenario-families"
+      },
+      {
+        "id": "TR-09",
+        "name": "Dataset integrity and sealed frozen manifest",
+        "contract_link": "G2",
+        "state": "missing",
+        "task_id": "aurora-llm-asm-g2-dataset-seal"
+      },
+      {
+        "id": "TR-10",
+        "name": "Dataset home and model workspace",
+        "contract_link": "D1/D4",
+        "state": "met",
+        "decision": "Owner chose local on the Mac, 2026-12-12: ~/dev/aurora-asm-data/ (outside Git); manifests and hashes committed."
+      },
+      {
+        "id": "TR-11",
+        "name": "Evaluation harness with predeclared baselines and G3 thresholds",
+        "contract_link": "ASM-007",
+        "state": "missing",
+        "task_id": "aurora-llm-asm-007-eval-harness"
+      },
+      {
+        "id": "TR-12",
+        "name": "Run-1 package (serializer, config, provenance template, compute host and cost)",
+        "contract_link": "ASM-008",
+        "state": "missing"
+      },
+      {
+        "id": "TR-13",
+        "name": "Explicit owner go for run 1",
+        "contract_link": "owner_gate",
+        "state": "owner"
+      }
+    ]
+  },
   "owner_gates": [
     "Merging or committing to main in any repo.",
-    "Authorizing any model training run (contract first_slice.model_training_authorized stays false until then).",
+    "Authorizing each model training run, once the charter section 3.1 prerequisites are met (contract first_slice.model_training_authorized stays false until an owner-approved training issue exists).",
     "Public release of any dataset or checkpoint (implementation plan D5).",
     "Licensing of training sources and derivative artifacts.",
     "Paid provider spend beyond the existing weekly catalog check."
