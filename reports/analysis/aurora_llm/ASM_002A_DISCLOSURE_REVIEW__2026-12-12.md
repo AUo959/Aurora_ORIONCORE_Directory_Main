@@ -4,9 +4,8 @@ Station assignment: Emily Roberts (ORION.ENTITY.0013) via OPPY (ORION.ENTITY.004
 
 - Dataset: `asm.dataset.asm-002a` version 0.1.0 (`asm_002a/dataset_manifest.json`)
 - Prepared: 2026-12-12, Claude Code
-- **Status: DRAFT, awaiting owner confirmation.** G2 stays `not_run` until Travis confirms the
-  conclusion in section 4. The confirmation is recorded here as a RULING with its source before
-  the generator is re-run with `--licenses-ref` pointing at this file.
+- **Status: CONFIRMED by the owner, 2026-12-12 (RULING-2026-12-12-ASM-002A-LICENSE, section 5).**
+  The generator is re-run with `--licenses-ref` pointing at this file, which lets G2 pass.
 
 ## 1. What the dataset is made of
 
@@ -44,7 +43,7 @@ repository since 2026-11-27 (commit `187d2ca`).
   hashes and reports only.
 - Any checkpoint trained on this dataset inherits these restrictions (spec section 15).
 
-## 4. Proposed conclusion (for owner confirmation)
+## 4. Conclusion
 
 Licenses are resolved for internal training use: every source is first-party MIT code or
 first-party catalog data, and the third-party-derived cards contribute only generic numeric
@@ -57,4 +56,8 @@ a new receipt.
 
 ## 5. Owner confirmation
 
-Not yet given.
+RULING-2026-12-12-ASM-002A-LICENSE: Travis (AUo959) confirmed the section 4 conclusion for
+internal training on 2026-12-12 at 16:49 UTC. Source: his answer "Confirm for internal training"
+on the decision card "Confirm the license review for the Aurora LLM training data?" in the project
+thread "Get the Aurora LLM ready to train". Effect: licenses are resolved for internal training
+use of `asm.dataset.asm-002a` 0.1.0. Public release of the data or a derived model is not covered.

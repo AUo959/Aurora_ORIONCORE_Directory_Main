@@ -297,7 +297,7 @@ class ScenarioFamily(Protocol):
     family_id: str
 
     def record(self) -> Dict[str, Any]:
-        """Return the family's canonical parameter record (enters config_hash)."""
+        """Return the canonical parameters of this family, which enter config_hash."""
 
     def build_state(self, seed: int) -> GUMASState:
         """Return the initial GUMAS state for this family."""

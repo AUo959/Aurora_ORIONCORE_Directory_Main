@@ -30,8 +30,18 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
+import asm_family_split as family_split
 import asm_qsfe_bridge as bridge
 import asm_world_adapter as adapter
+from asm_family_split import (  # noqa: F401 - re-exported for callers and tests
+    GROUP_KEYS,
+    MIN_EFFECTIVE_FAMILIES,
+    SPLITS,
+    effective_family_count,
+    family_signatures,
+    unique_world_streams,
+    world_signature,
+)
 
 GENERATOR_VERSION = "asm-001-generator/0.1.0"
 WORLD_SEEDS = (42, 1042)
@@ -43,11 +53,9 @@ TURNS = 20
 # Predeclared G1.5 thresholds (implementation plan Phase 3: fixed before evaluation).
 MIN_CONDITIONAL_ENTROPY_BITS = 0.05
 MIN_MEANINGFUL_SPREAD = 0.02
-MIN_EFFECTIVE_FAMILIES = 2
 MACRO_FIELDS = ("military_strength", "economic_strength", "population_stability", "reputation")
 SPREAD_METRIC = "mean_over_faction_macro_fields_of_range_across_unique_world_streams"
 DEDUP_METHOD = "canonical_world_transition_signature (before, delta, event types) then distinct scenario_family"
-SPLITS = ("train", "validation", "test")
 
 
 @dataclass(frozen=True)
@@ -200,40 +208,6 @@ def trajectory_spread(streams: Sequence[Sequence[Dict[str, Any]]]) -> List[Dict[
         ranges = [max(column) - min(column) for column in zip(*vectors)]
         observations.append({"turn": turn + 1, "spread": round(sum(ranges) / len(ranges), 6)})
     return observations
-
-
-def world_signature(episodes: Sequence[Dict[str, Any]]) -> str:
-    """Return the canonical world-transition signature of one stream (before, delta, event types)."""
-    return adapter.sha256_ref(
-        [
-            [e["input"]["world_state_before"], e["teacher"]["state_delta"], e["targets"]["event_labels"]]
-            for e in episodes
-        ]
-    )
-
-
-def unique_world_streams(results: Sequence[StreamResult]) -> List[List[Dict[str, Any]]]:
-    """Return the distinct world trajectories (masks and epistemic seeds do not change the world)."""
-    seen: Dict[str, List[Dict[str, Any]]] = {}
-    for result in results:
-        episodes = [episode for episode, _ in result.pairs]
-        seen.setdefault(world_signature(episodes), episodes)
-    return list(seen.values())
-
-
-def family_signatures(results: Sequence[StreamResult]) -> Dict[str, frozenset]:
-    """Return scenario_family -> the set of its world-transition signatures."""
-    by_family: Dict[str, set] = {}
-    for result in results:
-        by_family.setdefault(result.config.scenario_family, set()).add(
-            world_signature([episode for episode, _ in result.pairs])
-        )
-    return {family: frozenset(signatures) for family, signatures in by_family.items()}
-
-
-def effective_family_count(results: Sequence[StreamResult]) -> int:
-    """Return the number of families left after merging families with identical transition signatures."""
-    return len(set(family_signatures(results).values()))
 
 
 def _status(value: Optional[float], threshold: float) -> str:
@@ -400,39 +374,9 @@ def records_valid(summary: Dict[str, Any]) -> bool:
     return all(count == summary["turns"] for count in counts) and not summary["semantic_rejections"]
 
 
-def _signature_splits(results: Sequence[StreamResult], split_of: Dict[str, str]) -> Dict[str, set]:
-    signatures: Dict[str, set] = {}
-    for result in results:
-        split = split_of.get(result.config.scenario_family, "unassigned")
-        signatures.setdefault(world_signature([e for e, _ in result.pairs]), set()).add(split)
-    return signatures
-
-
-def _leakage(results: Sequence[StreamResult], split_of: Dict[str, str], families: List[str]) -> Dict[str, Any]:
-    shared = [sig for sig, splits in _signature_splits(results, split_of).items() if len(splits) > 1]
-    unassigned = [family for family in families if family not in split_of]
-    known = set(split_of.values()) <= set(SPLITS)
-    passed = known and not shared and not unassigned
-    return {"leakage_check": "passed" if passed else "failed", "shared": shared, "unassigned": unassigned}
-
-
 def split_assignment(results: Sequence[StreamResult], spec: GridSpec) -> Dict[str, Any]:
-    """Return the family-grouped split and its leakage check (system spec section 13)."""
-    split_of = dict(spec.split_by_family)
-    if effective_family_count(results) < MIN_EFFECTIVE_FAMILIES or not split_of:
-        return {"leakage_check": "not_run", "families": {}, "reason": "fewer than two effective families"}
-    families = sorted(family_signatures(results))
-    leakage = _leakage(results, split_of, families)
-    return {
-        "leakage_check": leakage["leakage_check"],
-        "families": {family: split_of.get(family, "unassigned") for family in families},
-        "shared_signatures": len(leakage["shared"]),
-        "unassigned_families": leakage["unassigned"],
-        "group_keys": list(GROUP_KEYS),
-    }
-
-
-GROUP_KEYS = ("scenario_family", "generator_version", "intervention_lineage", "near_duplicate_content_hash")
+    """Return the family-grouped split and its leakage check for the grid (system spec section 13)."""
+    return family_split.split_assignment(results, spec.split_by_family)
 
 
 @dataclass(frozen=True)
