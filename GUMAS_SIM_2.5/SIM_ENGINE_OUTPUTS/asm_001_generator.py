@@ -575,15 +575,26 @@ def build_manifest(inputs: ManifestInputs, spec: GridSpec = ASM_001) -> Dict[str
 # --------------------------------------------------------------------------- counterfactual pairs
 
 
+def world_content_digest(turn: adapter.WorldTurn) -> str:
+    """Return the hash of a turn's world content only (states, delta, event types and payloads)."""
+    # Unlike world_turn_digest this leaves out the episode key and the intervention record, which
+    # carry the config hash, so runs with and without the intervention compare on what the world did.
+    events = [[event.get("event_type"), event.get("payload")] for event in turn.events]
+    return adapter.sha256_ref([turn.world_state_before, turn.world_state_after, turn.state_delta, events])
+
+
+def _world_digests(config: adapter.WorldRunConfig) -> List[str]:
+    return [world_content_digest(t) for t in adapter.iter_world_turns(adapter.start_world(config))]
+
+
 def counterfactual_pairs(spec: GridSpec) -> List[Dict[str, Any]]:
-    """Return world-only digests with and without the intervention, per family and world seed."""
+    """Return the first turn where the world with the intervention departs from the world without it."""
     pairs = []
     for family in spec.families:
         for world in WORLD_SEEDS:
             config = _config(family, world, EPISTEMIC_SEEDS[0], bridge.ASM_001_MASKS[0])
-            bare = replace(config, interventions=())
-            with_digest = [adapter.world_turn_digest(t) for t in adapter.iter_world_turns(adapter.start_world(config))]
-            bare_digest = [adapter.world_turn_digest(t) for t in adapter.iter_world_turns(adapter.start_world(bare))]
+            with_digest = _world_digests(config)
+            bare_digest = _world_digests(replace(config, interventions=()))
             first = next((i + 1 for i, (a, b) in enumerate(zip(with_digest, bare_digest)) if a != b), None)
             pairs.append({"family": config.scenario_family, "world_seed": world, "first_divergent_turn": first})
     return pairs
