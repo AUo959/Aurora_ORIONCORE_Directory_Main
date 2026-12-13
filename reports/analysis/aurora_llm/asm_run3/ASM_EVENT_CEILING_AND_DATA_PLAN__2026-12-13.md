@@ -65,8 +65,11 @@ GUMAS is L2 (galactic simulation). Everything in this receipt, and every ASM dat
 | `belief_delta_summary`, `probability_targets` | CloudBank QSFE (QGIA forecast engine) run directly on masked GUMAS evidence | QGIA engine applied to L2 evidence; see open question |
 
 - Nothing here models Orion Station (L1) or the L3 symbolic and ethics mesh. A result on these datasets says nothing about L1.
-- Open question for the owner: canonical design (CloudBank `docs/architecture/QGIA_SIM_BRIDGE.md`) routes QGIA to L2 only through L1 mediation, QGIA → L1 crew and relays → GUMAS. The ASM-002 bridge instead feeds GUMAS evidence straight into QSFE. The belief targets are therefore a generator construct, not an L1-mediated signal. Runs 2 and 3 predict beliefs by persistence only, but belief values are model inputs in all three runs.
-- L1 teacher: UNKNOWN. The nearest candidate is CloudBank's governed L1 runtime (`simulation/l1_runtime.py`, `docs/architecture/AURORA_L1_RUNTIME_CONTRACT.md`), which has no ASM adapter; T3 Phase 0 reached preflight, tick 0 only.
+- QSFE beliefs (resolved by RULING-2026-12-13-AURORA-LLM-LAYERS: "the learner is only for L2"):
+  - Canonical design (CloudBank `docs/architecture/QGIA_SIM_BRIDGE.md`) routes QGIA to L2 only through L1 mediation: QGIA → L1 crew and relays → GUMAS.
+  - The ASM-002 bridge instead feeds GUMAS evidence straight into QSFE, so its belief values are a generator construct, not an L1-mediated signal. Belief values were model inputs in runs 1 to 3.
+  - From run 4 on, the L2 learner drops `belief_delta_summary` and `probability_targets` from its features and targets. asm-002d can then be generated engine-only, without QSFE. Runs 1 to 3 and their receipts are unchanged.
+- L1 teacher: not needed for this learner (the same ruling). For the future three-layer Aurora LLM (charter section 1a) it is UNKNOWN; the nearest candidate is CloudBank's governed L1 runtime (`simulation/l1_runtime.py`, `docs/architecture/AURORA_L1_RUNTIME_CONTRACT.md`), which has no ASM adapter; T3 Phase 0 reached preflight, tick 0 only.
 
 ## Method notes
 
