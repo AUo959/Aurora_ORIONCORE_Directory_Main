@@ -40,3 +40,10 @@ Station assignment: Emily Roberts (ORION.ENTITY.0013) via OPPY (ORION.ENTITY.004
 3. Commit the authorization record and flip the contract flag on the branch only.
 4. Run once from the branch head.
 5. Commit receipts byte-identical to the run outputs, then relock before merge.
+
+## Owner answer
+
+RULING-2026-12-13-ASM-RUN4-GO: Travis (AUo959) chose "Confirm license and go for run 4" on the decision
+card "Confirm the new data's license and go for training run 4?" on 2026-12-13 at 15:44:58 UTC (project
+thread "Get the Aurora LLM ready to train"). It authorizes one run 4 on the Mac with the package above.
+The same answer is the license confirmation RULING-2026-12-13-ASM-002D-LICENSE.

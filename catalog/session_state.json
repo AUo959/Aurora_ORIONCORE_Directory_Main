@@ -1243,32 +1243,6 @@
       "next_action": "asm-002b traces.jsonl regenerated on macOS arm64 differs from the Linux seal (episodes and splits byte-identical). Find the float source and make traces cross-platform byte-stable, or record traces as platform-scoped in the manifest.",
       "definition_of_done": "The described work is completed and validated.",
       "approval_required": false
-    },
-    {
-      "id": "aurora-llm-asm-run4-go",
-      "status": "waiting",
-      "priority": "high",
-      "assigned_to": "owner",
-      "kind": "decision",
-      "repo": "root",
-      "description": "Owner decision: confirm the ASM-002D license and give the go for one run-4 training run (L2 only, Mac CPU, $0).",
-      "created_at": "2026-12-13T11:45:00Z",
-      "updated_at": "2026-12-13T11:45:00Z",
-      "review_at": "2026-12-13T11:45:00Z",
-      "next_action": "Owner answers the run-4 go card in the project thread.",
-      "definition_of_done": "Owner choice recorded as RULING-2026-12-13-ASM-002D-LICENSE and RULING-2026-12-13-ASM-RUN4-GO, or a recorded hold.",
-      "approval_required": true,
-      "waiting_on": "owner",
-      "gate_scope": "authority_selection",
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/ASM_RUN4_GO_REQUEST__2026-12-13.md",
-        "reports/analysis/aurora_llm/ASM_002D_DISCLOSURE_REVIEW__2026-12-13.md"
-      ],
-      "decision_options": [
-        "Confirm license and go for run 4",
-        "Hold run 4"
-      ],
-      "trigger": "Owner answers the run-4 go card in the project thread"
     }
   ],
   "completed_tasks": [
@@ -1827,9 +1801,27 @@
       "completed_at": "2026-12-13T06:31:08Z",
       "platform": "claude-code",
       "detail": "Superseded by CloudBank #1776 (merged 4682bbd); archived to catalog/backlog_archive/cloudbank-1622.md"
+    },
+    {
+      "id": "aurora-llm-asm-run4-go",
+      "status": "completed",
+      "completed_at": "2026-12-13T15:45:22Z",
+      "platform": "claude-code",
+      "detail": "Owner confirmed license and gave the go (RULING-2026-12-13-ASM-002D-LICENSE, RULING-2026-12-13-ASM-RUN4-GO).",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/ASM_RUN4_GO_REQUEST__2026-12-13.md",
+        "reports/analysis/aurora_llm/ASM_002D_DISCLOSURE_REVIEW__2026-12-13.md"
+      ],
+      "gate_scope": "authority_selection",
+      "decision_options": [
+        "Confirm license and go for run 4",
+        "Hold run 4"
+      ],
+      "trigger": "Owner answers the run-4 go card in the project thread",
+      "approval_evidence": "decision card 2026-12-13T15:44:58Z (RULING-2026-12-13-ASM-RUN4-GO, RULING-2026-12-13-ASM-002D-LICENSE)"
     }
   ],
-  "last_updated": "2026-12-13T11:38:38Z",
+  "last_updated": "2026-12-13T15:45:22Z",
   "last_platform": "claude-code",
   "last_session_summary": "Weekly Aurora LLM steward run 2026-12-07: status tool exit 0; charter step 3 ASM adapter discovery completed (receipt reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md); D1-D3 recorded; adapter items aurora-llm-asm-002-gumas-adapter and aurora-llm-asm-003-qsfe-export queued.",
   "tool_versions": {
