@@ -51,8 +51,22 @@ The noisiest labels are infrastructure_investment, economic_shock, trade_agreeme
 ## 4. Plan for producing simulation output continuously
 
 1. **Nightly battery on the Mac** (recommended first). A launchd job regenerates a sealed dataset from a pinned commit into `~/dev/aurora-asm-data/`, with N seeds × the chosen families and replicate-rollout probability targets. G0, G1 and G1.5 run automatically. G2 needs the license confirmation for any new card set. Only manifests and hashes reach Git. Cost: $0. Fits TR-10.
-2. **Aurora's live loop (Vercel)**: its observations stay telemetry under ASM-INV-012, used for evaluation only and never as training targets. It can log into the ASM trace format as a drift and eval feed.
+2. **Aurora's live loop (Vercel)**: not a source for this model. The loop observes Orion Station (L1) state, while every dataset here is L2 GUMAS. Its observations stay telemetry under ASM-INV-012 and could only evaluate a future L1 model (see Layer scope).
 3. **Vercel Sandbox for heavy batteries**: not needed at this scale. One Mac CPU produces about 25,000 engine turns a minute. Running it would also move training data off the Mac, which needs an owner decision under TR-10.
+
+## Layer scope (added 2026-12-13)
+
+GUMAS is L2 (galactic simulation). Everything in this receipt, and every ASM dataset and run so far (ASM-001, asm-002a/b/c, runs 1 to 3), is L2:
+
+| Part of an episode | Source | Layer |
+|---|---|---|
+| World state, `state_delta`, `event_labels` | Root GUMAS advanced engine | L2 |
+| Scenario families | `catalog/l2_scenario_seed_catalog.json` cards (generator choice, not canon) | L2 |
+| `belief_delta_summary`, `probability_targets` | CloudBank QSFE (QGIA forecast engine) run directly on masked GUMAS evidence | QGIA engine applied to L2 evidence; see open question |
+
+- Nothing here models Orion Station (L1) or the L3 symbolic and ethics mesh. A result on these datasets says nothing about L1.
+- Open question for the owner: canonical design (CloudBank `docs/architecture/QGIA_SIM_BRIDGE.md`) routes QGIA to L2 only through L1 mediation, QGIA → L1 crew and relays → GUMAS. The ASM-002 bridge instead feeds GUMAS evidence straight into QSFE. The belief targets are therefore a generator construct, not an L1-mediated signal. Runs 2 and 3 predict beliefs by persistence only, but belief values are model inputs in all three runs.
+- L1 teacher: UNKNOWN. The nearest candidate is CloudBank's governed L1 runtime (`simulation/l1_runtime.py`, `docs/architecture/AURORA_L1_RUNTIME_CONTRACT.md`), which has no ASM adapter; T3 Phase 0 reached preflight, tick 0 only.
 
 ## Method notes
 
