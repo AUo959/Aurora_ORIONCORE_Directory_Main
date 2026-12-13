@@ -2,7 +2,7 @@
 
 **RULING-2026-12-13-ASM-G3-EVENT-METRIC.** The owner chose "Add a probabilistic event gate" on the decision card at 2026-12-13T02:46:24Z. Card text: run 4 is also judged on how well it predicts each event's odds (Brier score against the frequency baseline). The threshold is set and committed before any run. State stays judged as now.
 
-Evidence for the choice: `ASM_EVENT_CEILING_AND_DATA_PLAN__2026-12-13.md`. GUMAS events are random draws inside the engine, so the old +0.02 micro-F1 margin sits at or above the full-state oracle on several families.
+Evidence for the choice: `ASM_EVENT_CEILING_AND_DATA_PLAN__2026-12-13.md`. GUMAS events are random draws inside the engine, so the old +0.02 micro-F1 margin sits at or near the estimated full-state oracle gain on several families (sampled estimates, not proven bounds).
 
 ## Gate (metric version asm-eval-metrics/0.2.0, harness asm-eval-harness/0.2.0)
 
@@ -17,7 +17,7 @@ This gate is scored on the test split, as before. Each check compares the candid
 
 How each check reads the card:
 - "Also judged on the odds": the Brier bar is the event requirement. Micro-F1 remains a guard: the model may not emit worse event lists than the best baseline.
-- The +0.02 F1 margin is retired, because the noise study shows it cannot be reached in principle on every family. Runs 1 to 3 were judged under metric 0.1.x, and their receipts are unchanged.
+- The +0.02 F1 margin is retired, because the noise study estimates it sits at or near the full-state ceiling on several families, so passing it would depend heavily on sampling luck. Runs 1 to 3 were judged under metric 0.1.x, and their receipts are unchanged.
 
 ## Brier definition
 
@@ -45,7 +45,7 @@ The full-state oracle uses the replicate-rollout probabilities from the noise st
 | SCN-0006 | 0.0961 | 0.0836 | 0.130 |
 
 - Persistence (about 0.19) and no_change (about 0.38) are far worse, so the frequency baseline sets the bar in practice.
-- A bar of 0.03 is about a quarter to a third of the oracle ceiling on the hardest family (0.105). A model that sees only public state, without the hidden leader variables, has a lower ceiling than the oracle. Under this bar it has to beat the base rates by a real margin.
+- A bar of 0.03 is under a third of the estimated oracle skill on the hardest family (0.105). The oracle values are sampled estimates, not bounds. A model that sees only public state, without the hidden leader variables, has a lower ceiling than the oracle. Under this bar it has to beat the base rates by a real margin.
 - The K = 40 estimate makes the oracle Brier slightly too high, so the true ceiling is a little above these values.
 - Reference baselines on asm-002c under metric 0.2.0:
   - Test (SCN-0006): frequency 0.0979, persistence 0.1845.

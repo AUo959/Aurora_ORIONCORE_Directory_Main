@@ -1,6 +1,6 @@
 # ASM events: data volume, noise ceiling, and a plan for continuous simulation output (2026-12-13)
 
-**Finding: the event F1 gate is limited mainly by randomness inside the simulator, not by data volume or the model.** GUMAS draws most events as weighted coin flips each turn. Even a perfect predictor that knows the full engine state, including the hidden leader variables, beats the frequency baseline by only +0.017 to +0.035 F1 (mean +0.026). The G3 event bar is +0.020. More data helps the current head, but only up to about half of that ceiling gap.
+**Finding: the event F1 gate is limited mainly by randomness inside the simulator, not by data volume or the model.** GUMAS draws most events as weighted coin flips each turn. A sampled full-state predictor (event probabilities estimated from 40 replicate rollouts per state, including the hidden leader variables) beats the frequency baseline by only an estimated +0.017 to +0.035 F1 (mean +0.026). These are empirical estimates, not proven upper bounds. The G3 event bar is +0.020. More data helps the current head, but only up to about half of that ceiling gap.
 
 No model was trained for this. The numbers come from engine rollouts and label counts, generated locally and kept outside Git.
 
@@ -21,7 +21,7 @@ Engine-only rollouts: 300 seeds per family across 7 families (2,100 streams, 42,
 
 Volume matters up to about 50 seeds per family, then flattens. Adding families helps a little.
 
-## 2. Noise ceiling (best possible F1)
+## 2. Noise ceiling (estimated, not a bound)
 
 From each of 12 seeds × 20 turns × 7 families, the full engine was copied and stepped one turn 40 times with fresh random seeds. That gives each event's true probability in that exact state. The "oracle" emits an event when its probability is above the threshold and is scored against what actually happened.
 
@@ -37,7 +37,7 @@ From each of 12 seeds × 20 turns × 7 families, the full engine was copied and 
 
 The noisiest labels are infrastructure_investment, economic_shock, trade_agreement, rebellion_onset and technology_breakthrough. Each is close to a coin flip given the state (mean min(p, 1−p) between 0.22 and 0.43). Four labels are fully deterministic.
 
-**Reading:** a model that sees only the public world state can at best approach these oracle numbers, and the hidden leader variables push its ceiling lower. Clearing +0.020 on every family is not achievable in principle. Run 3's +0.004 on SCN-0006 is low partly because that family was scored on only 12 streams.
+**Reading:** a model that sees only the public world state can at best approach these oracle numbers, and the hidden leader variables push its ceiling lower. These are estimates: Monte Carlo error (K = 40), the threshold grid and 240 evaluation turns per family can all leave the sampled oracle below the true optimum, so they do not prove that +0.020 is impossible on any family. They do show the bar sits at or near the estimated ceiling on several families, which makes it a test of luck as much as of the model. Run 3's +0.004 on SCN-0006 is low partly because that family was scored on only 12 streams.
 
 ## 3. What would help the learner
 
