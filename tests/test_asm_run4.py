@@ -102,3 +102,15 @@ def test_end_to_end_on_synthetic_data(tmp_path: Path, monkeypatch: pytest.Monkey
     _expect(record["layer_scope"] == "L2" and record["belief_inputs"] == "stripped", record)
     first = json.loads((tmp_path / "out/predictions.jsonl").read_text().splitlines()[0])
     _expect("tick" in first["event_probabilities"] and first["belief_delta_summary"] == {}, first)
+
+
+def test_config_points_at_the_sealed_asm_002d_manifest_and_odds() -> None:
+    config = json.loads(trainer.CONFIG.read_text(encoding="utf-8"))
+    _expect(config["dataset"]["dataset_id"] == "asm.dataset.asm-002d", config["dataset"])
+    manifest = REPO_ROOT / config["dataset"]["manifest_path"]
+    _expect(harness.sha256_file(manifest) == config["dataset"]["manifest_sha256"], "config manifest hash is stale")
+    _expect(json.loads(manifest.read_text(encoding="utf-8"))["status"] == "frozen", "manifest not frozen")
+    receipt = json.loads((REPO_ROOT / config["event_odds"]["receipt_path"]).read_text(encoding="utf-8"))
+    _expect(receipt["event_odds_sha256"] == config["event_odds"]["sha256"], "config odds hash is stale")
+    _expect(receipt["replicates"] == config["event_odds"]["replicates"], receipt)
+    _expect(config["selection_split"] == "validation" and config["gate_split"] == harness.GATE_SPLIT, config)

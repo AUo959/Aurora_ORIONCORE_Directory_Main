@@ -4,7 +4,7 @@
       "media_type": "application/x-ndjson",
       "path": "asm-002d/0.1.0/episodes.jsonl",
       "record_count": 13000,
-      "sha256": "683604d4c3a115324ca9bad2633187c96f83ace337897c9e823c6663c410964f"
+      "sha256": "978ab7b2d48d77c8e49300f1a47f0ff76a1582648cd9d3b9a63101cea1852d04"
     },
     {
       "media_type": "application/x-ndjson",
@@ -35,10 +35,11 @@
   ],
   "governance": {
     "classification": "restricted_simulation",
-    "licenses_resolved": false,
+    "licenses_resolved": true,
     "public_release_eligible": false,
     "review_refs": [
-      "reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md"
+      "reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md",
+      "reports/analysis/aurora_llm/ASM_002D_DISCLOSURE_REVIEW__2026-12-13.md"
     ],
     "telemetry_role": "observation_only",
     "training_mode": "offline_frozen_manifest"
@@ -52,7 +53,7 @@
   ],
   "promotion": {
     "eligible": false,
-    "reason": "Draft manifest; G2 has not passed, so this is not a training dataset."
+    "reason": "Frozen internal dataset; simulation authority, never canon."
   },
   "quality_gates": [
     {
@@ -78,10 +79,11 @@
     },
     {
       "evidence_refs": [
-        "reports/analysis/aurora_llm/asm_002d/generation_receipt.json"
+        "reports/analysis/aurora_llm/asm_002d/generation_receipt.json",
+        "reports/analysis/aurora_llm/ASM_002D_DISCLOSURE_REVIEW__2026-12-13.md"
       ],
       "id": "G2",
-      "status": "not_run"
+      "status": "passed"
     }
   ],
   "record_type": "aurora_dataset_manifest",
@@ -119,8 +121,8 @@
   },
   "source_repositories": [
     {
-      "github_head_revision": "873efa548ce3af2ea963c2974d6c2b8f556f2660",
-      "inspected_revision": "873efa548ce3af2ea963c2974d6c2b8f556f2660",
+      "github_head_revision": "7fd8b7af3e457cee74d3bfb0796ad647bad20a5d",
+      "inspected_revision": "7fd8b7af3e457cee74d3bfb0796ad647bad20a5d",
       "relation": "github_unverified",
       "repo": "Aurora_ORIONCORE_Directory_Main"
     },
@@ -141,6 +143,6 @@
     "leakage_check": "passed",
     "strategy": "grouped_by_scenario_family"
   },
-  "status": "draft",
+  "status": "frozen",
   "version": "0.1.0"
 }
