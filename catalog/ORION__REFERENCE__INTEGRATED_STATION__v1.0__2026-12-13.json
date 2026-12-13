@@ -1,0 +1,1297 @@
+{
+  "phase": "7A",
+  "posture": "offline_design",
+  "registers": {
+    "PD": {
+      "path": "docs/ORION__REGISTER__PHYSICAL_DESIGN__v1.2__2026-12-13.md",
+      "sha256": "07f81516540ed645b1dfdfbee2d4abaeeb2e6afd764b090f67a2bc7966d37856",
+      "ids": [
+        "PD-001",
+        "PD-002",
+        "PD-003",
+        "PD-004",
+        "PD-005",
+        "PD-006",
+        "PD-007",
+        "PD-008",
+        "PD-009",
+        "PD-010",
+        "PD-011",
+        "PD-012",
+        "PD-013",
+        "PD-014",
+        "PD-015",
+        "PD-016",
+        "PD-017",
+        "PD-018",
+        "PD-019",
+        "PD-020",
+        "PD-021",
+        "PD-022",
+        "PD-023",
+        "PD-024",
+        "PD-025",
+        "PD-026",
+        "PD-027",
+        "PD-028",
+        "PD-029",
+        "PD-030",
+        "PD-031",
+        "PD-032",
+        "PD-033"
+      ]
+    },
+    "OR": {
+      "path": "docs/ORION__REGISTER__WHAT_MUST_BE_TRUE__v1.2__2026-12-13.md",
+      "sha256": "1090248eaa593f8595495d6cdf0528a4da540542fbe681c5b46e2df122cdb317",
+      "ids": [
+        "OR-001",
+        "OR-002",
+        "OR-003",
+        "OR-004",
+        "OR-005",
+        "OR-006",
+        "OR-007",
+        "OR-008",
+        "OR-009",
+        "OR-010",
+        "OR-011",
+        "OR-012",
+        "OR-013",
+        "OR-014",
+        "OR-015",
+        "OR-016",
+        "OR-017",
+        "OR-018",
+        "OR-019",
+        "OR-020",
+        "OR-021",
+        "OR-022",
+        "OR-023",
+        "OR-024",
+        "OR-025",
+        "OR-026",
+        "OR-027",
+        "OR-028",
+        "OR-029",
+        "OR-030",
+        "OR-031",
+        "OR-032",
+        "OR-033",
+        "OR-034",
+        "OR-035",
+        "OR-036"
+      ]
+    }
+  },
+  "evidence": {
+    "calendar": {
+      "nominal": {
+        "first_receipt": 163,
+        "first_food_gap": null
+      },
+      "late": {
+        "first_receipt": 223,
+        "first_food_gap": 210
+      },
+      "missed": {
+        "first_receipt": 340,
+        "first_food_gap": 210
+      }
+    },
+    "routine": 9.757200000000005,
+    "fleet": 15.0,
+    "mass": 84000,
+    "lot": 45,
+    "pins": {
+      "CanonRec": "8e850e0f7a1ce10f1837a3fce97dbcdb14cfce36",
+      "aurora-cloudbank-symbolic": "2b0a7a2dfac44d4bcb33328d814efdaea6488e08",
+      "Aurora_ORIONCORE_Directory_Main": "a2dfa1e0d0cb63ab6be0e95ac1bc9b646c1ff4df"
+    }
+  },
+  "sites_km": {
+    "EM-L4": 384400,
+    "EM-L5": 384400,
+    "EM-L2": 448915,
+    "SE-L1": 1491551,
+    "SE-L2": 1501532
+  },
+  "selected_site": null,
+  "geometry": {
+    "layout": "split",
+    "radius_m": 67.069,
+    "rpm": 2,
+    "floor_g": 0.3,
+    "habitable_m3": 18500,
+    "reported_sphere_m3": 904779,
+    "chamber_envelope": null
+  },
+  "operations": {
+    "electric_MW": {
+      "life": 3.2,
+      "computing_ai": 4.1,
+      "manufacturing": 2.4,
+      "communications": 1.9,
+      "maneuver": 0.8,
+      "labs": 2.8,
+      "operations": 2.8
+    },
+    "nominal": {
+      "routes": {
+        "paths": {
+          "handover": [
+            "ring",
+            "transfer",
+            "watch_lobby",
+            "observatory"
+          ],
+          "replacement": [
+            "dock",
+            "service_spine",
+            "core"
+          ],
+          "power": [
+            "distribution",
+            "core"
+          ],
+          "data": [
+            "core",
+            "observatory"
+          ],
+          "cooling": [
+            "core",
+            "heat_loop",
+            "radiators"
+          ],
+          "rest": [
+            "quarters",
+            "commons"
+          ]
+        },
+        "available": {
+          "handover": true,
+          "replacement": true,
+          "power": true,
+          "data": true,
+          "cooling": true,
+          "rest": true
+        },
+        "shared": []
+      },
+      "margin_MW": 0.0,
+      "heat_fixture_MW": 18.0,
+      "watch_gaps": [
+        "heat_capacity"
+      ],
+      "release": false
+    },
+    "emitting_area_m2_by_K": {
+      "300": 53994,
+      "350": 26246,
+      "400": 14676
+    },
+    "extra_load": {
+      "routes": {
+        "paths": {
+          "handover": [
+            "ring",
+            "transfer",
+            "watch_lobby",
+            "observatory"
+          ],
+          "replacement": [
+            "dock",
+            "service_spine",
+            "core"
+          ],
+          "power": [
+            "distribution",
+            "core"
+          ],
+          "data": [
+            "core",
+            "observatory"
+          ],
+          "cooling": [
+            "core",
+            "heat_loop",
+            "radiators"
+          ],
+          "rest": [
+            "quarters",
+            "commons"
+          ]
+        },
+        "available": {
+          "handover": true,
+          "replacement": true,
+          "power": true,
+          "data": true,
+          "cooling": true,
+          "rest": true
+        },
+        "shared": []
+      },
+      "margin_MW": -1.0,
+      "heat_fixture_MW": 19.0,
+      "watch_gaps": [
+        "supply",
+        "heat_capacity"
+      ],
+      "release": false
+    },
+    "shared_closure": {
+      "routes": {
+        "paths": {
+          "handover": [
+            "ring",
+            "transfer",
+            "watch_lobby",
+            "observatory"
+          ],
+          "replacement": [
+            "dock",
+            "watch_lobby",
+            "core"
+          ],
+          "power": [
+            "distribution",
+            "core"
+          ],
+          "data": [
+            "core",
+            "observatory"
+          ],
+          "cooling": [
+            "core",
+            "heat_loop",
+            "radiators"
+          ],
+          "rest": [
+            "quarters",
+            "commons"
+          ]
+        },
+        "available": {
+          "handover": false,
+          "replacement": false,
+          "power": true,
+          "data": true,
+          "cooling": true,
+          "rest": true
+        },
+        "shared": [
+          "watch_lobby"
+        ]
+      },
+      "margin_MW": 0.0,
+      "heat_fixture_MW": 18.0,
+      "watch_gaps": [
+        "handover",
+        "heat_capacity"
+      ],
+      "release": false
+    },
+    "split_closure": {
+      "routes": {
+        "paths": {
+          "handover": [
+            "ring",
+            "transfer",
+            "watch_lobby",
+            "observatory"
+          ],
+          "replacement": [
+            "dock",
+            "service_spine",
+            "core"
+          ],
+          "power": [
+            "distribution",
+            "core"
+          ],
+          "data": [
+            "core",
+            "observatory"
+          ],
+          "cooling": [
+            "core",
+            "heat_loop",
+            "radiators"
+          ],
+          "rest": [
+            "quarters",
+            "commons"
+          ]
+        },
+        "available": {
+          "handover": true,
+          "replacement": false,
+          "power": true,
+          "data": true,
+          "cooling": true,
+          "rest": true
+        },
+        "shared": []
+      },
+      "margin_MW": 0.0,
+      "heat_fixture_MW": 18.0,
+      "watch_gaps": [
+        "heat_capacity"
+      ],
+      "release": false
+    },
+    "power_loss": {
+      "routes": {
+        "paths": {
+          "handover": [
+            "ring",
+            "transfer",
+            "watch_lobby",
+            "observatory"
+          ],
+          "replacement": [
+            "dock",
+            "service_spine",
+            "core"
+          ],
+          "power": [
+            "distribution",
+            "core"
+          ],
+          "data": [
+            "core",
+            "observatory"
+          ],
+          "cooling": [
+            "core",
+            "heat_loop",
+            "radiators"
+          ],
+          "rest": [
+            "quarters",
+            "commons"
+          ]
+        },
+        "available": {
+          "handover": true,
+          "replacement": true,
+          "power": true,
+          "data": true,
+          "cooling": true,
+          "rest": true
+        },
+        "shared": []
+      },
+      "margin_MW": -1.8,
+      "heat_fixture_MW": 18.0,
+      "watch_gaps": [
+        "supply",
+        "heat_capacity"
+      ],
+      "release": false
+    },
+    "cooling_loss": {
+      "routes": {
+        "paths": {
+          "handover": [
+            "ring",
+            "transfer",
+            "watch_lobby",
+            "observatory"
+          ],
+          "replacement": [
+            "dock",
+            "service_spine",
+            "core"
+          ],
+          "power": [
+            "distribution",
+            "core"
+          ],
+          "data": [
+            "core",
+            "observatory"
+          ],
+          "cooling": [
+            "core",
+            "heat_loop",
+            "radiators"
+          ],
+          "rest": [
+            "quarters",
+            "commons"
+          ]
+        },
+        "available": {
+          "handover": true,
+          "replacement": true,
+          "power": true,
+          "data": true,
+          "cooling": false,
+          "rest": true
+        },
+        "shared": []
+      },
+      "margin_MW": 0.0,
+      "heat_fixture_MW": 18.0,
+      "watch_gaps": [
+        "cooling",
+        "heat_capacity"
+      ],
+      "release": false
+    },
+    "engine": {
+      "ticks": 4,
+      "base": 1,
+      "ceiling": 4,
+      "service_tags": [
+        "quantum",
+        "systems",
+        "monitoring",
+        "communication"
+      ],
+      "measured_engine_MW": null,
+      "turns_executed": 0
+    }
+  },
+  "life": {
+    "aggregate_fixture": [
+      {
+        "hour": 0,
+        "on_shift": 7,
+        "sleeping": 25,
+        "off_awake": 16
+      },
+      {
+        "hour": 1,
+        "on_shift": 7,
+        "sleeping": 19,
+        "off_awake": 22
+      },
+      {
+        "hour": 2,
+        "on_shift": 6,
+        "sleeping": 19,
+        "off_awake": 23
+      },
+      {
+        "hour": 3,
+        "on_shift": 6,
+        "sleeping": 19,
+        "off_awake": 23
+      },
+      {
+        "hour": 4,
+        "on_shift": 6,
+        "sleeping": 19,
+        "off_awake": 23
+      },
+      {
+        "hour": 5,
+        "on_shift": 6,
+        "sleeping": 16,
+        "off_awake": 26
+      },
+      {
+        "hour": 6,
+        "on_shift": 19,
+        "sleeping": 16,
+        "off_awake": 13
+      },
+      {
+        "hour": 7,
+        "on_shift": 19,
+        "sleeping": 16,
+        "off_awake": 13
+      },
+      {
+        "hour": 8,
+        "on_shift": 19,
+        "sleeping": 16,
+        "off_awake": 13
+      },
+      {
+        "hour": 9,
+        "on_shift": 19,
+        "sleeping": 16,
+        "off_awake": 13
+      },
+      {
+        "hour": 10,
+        "on_shift": 19,
+        "sleeping": 16,
+        "off_awake": 13
+      },
+      {
+        "hour": 11,
+        "on_shift": 19,
+        "sleeping": 16,
+        "off_awake": 13
+      },
+      {
+        "hour": 12,
+        "on_shift": 19,
+        "sleeping": 0,
+        "off_awake": 29
+      },
+      {
+        "hour": 13,
+        "on_shift": 19,
+        "sleeping": 0,
+        "off_awake": 29
+      },
+      {
+        "hour": 14,
+        "on_shift": 16,
+        "sleeping": 7,
+        "off_awake": 25
+      },
+      {
+        "hour": 15,
+        "on_shift": 16,
+        "sleeping": 7,
+        "off_awake": 25
+      },
+      {
+        "hour": 16,
+        "on_shift": 16,
+        "sleeping": 7,
+        "off_awake": 25
+      },
+      {
+        "hour": 17,
+        "on_shift": 16,
+        "sleeping": 7,
+        "off_awake": 25
+      },
+      {
+        "hour": 18,
+        "on_shift": 16,
+        "sleeping": 13,
+        "off_awake": 19
+      },
+      {
+        "hour": 19,
+        "on_shift": 16,
+        "sleeping": 13,
+        "off_awake": 19
+      },
+      {
+        "hour": 20,
+        "on_shift": 16,
+        "sleeping": 13,
+        "off_awake": 19
+      },
+      {
+        "hour": 21,
+        "on_shift": 16,
+        "sleeping": 6,
+        "off_awake": 26
+      },
+      {
+        "hour": 22,
+        "on_shift": 7,
+        "sleeping": 25,
+        "off_awake": 16
+      },
+      {
+        "hour": 23,
+        "on_shift": 7,
+        "sleeping": 25,
+        "off_awake": 16
+      }
+    ],
+    "core_posts": 24,
+    "rotating_posts": 24,
+    "census": null,
+    "occupancy_authorized": false
+  },
+  "fleet": {
+    "ORF-01": {
+      "name": "Constancy",
+      "duty": "fleet_command_patrol",
+      "design_guest_places": 4,
+      "confirmed_earth_service_places": 0
+    },
+    "ORS-01": {
+      "name": "Helios",
+      "duty": "command_liaison",
+      "design_guest_places": 0,
+      "confirmed_earth_service_places": 0
+    },
+    "ORS-02": {
+      "name": "Liora",
+      "duty": "research_survey",
+      "design_guest_places": 0,
+      "confirmed_earth_service_places": 0
+    },
+    "ORS-03": {
+      "name": "Archimedes",
+      "duty": "construction_maintenance",
+      "design_guest_places": 0,
+      "confirmed_earth_service_places": 0
+    },
+    "ORS-04": {
+      "name": "Pioneer",
+      "duty": "logistics_transfer",
+      "design_guest_places": 8,
+      "confirmed_earth_service_places": 0
+    },
+    "ORS-05": {
+      "name": "Lacewing",
+      "duty": "exploration_liaison",
+      "design_guest_places": 4,
+      "confirmed_earth_service_places": 0
+    },
+    "ORP-1": {
+      "name": "Alpha Surveyor",
+      "duty": "autonomous_survey",
+      "design_guest_places": 0,
+      "confirmed_earth_service_places": 0
+    },
+    "ORP-2": {
+      "name": "Beta Array",
+      "duty": "quantum_relay",
+      "design_guest_places": 0,
+      "confirmed_earth_service_places": 0
+    },
+    "ORD-1": {
+      "name": "Gamma Swarm",
+      "duty": "physical_maintenance",
+      "design_guest_places": 0,
+      "confirmed_earth_service_places": 0
+    },
+    "ORD-2": {
+      "name": "Delta Scout",
+      "duty": "physical_reconnaissance",
+      "design_guest_places": 0,
+      "confirmed_earth_service_places": 0
+    },
+    "ORD-3": {
+      "name": "Shadowfax",
+      "duty": "physical_audit",
+      "design_guest_places": 0,
+      "confirmed_earth_service_places": 0
+    },
+    "ORD-4": {
+      "name": "Wisp",
+      "duty": "physical_courier",
+      "design_guest_places": 0,
+      "confirmed_earth_service_places": 0
+    },
+    "Guardian Sentinel": {
+      "name": "Guardian Sentinel",
+      "duty": "support",
+      "confirmed_earth_service_places": 0
+    },
+    "Logistics Alpha": {
+      "name": "Logistics Alpha",
+      "duty": "support",
+      "confirmed_earth_service_places": 0
+    },
+    "Repair Tender Beta": {
+      "name": "Repair Tender Beta",
+      "duty": "support",
+      "confirmed_earth_service_places": 0
+    }
+  },
+  "relief": {
+    "due_each_way": 8,
+    "verified": {
+      "log": [
+        {
+          "window": 0,
+          "due": 8,
+          "rotations": 0,
+          "overdue": 8,
+          "oldest_wait_windows": 1,
+          "orion_each_way": 0,
+          "shuttle_cycles": 0,
+          "shared_trunk_each_way": 0,
+          "missed_other_pairs": 0
+        }
+      ],
+      "late_requests": 8,
+      "open_at_end": 8,
+      "peak_queue": 8
+    },
+    "candidate": {
+      "log": [
+        {
+          "window": 0,
+          "due": 8,
+          "rotations": 8,
+          "overdue": 0,
+          "oldest_wait_windows": 0,
+          "orion_each_way": 8,
+          "shuttle_cycles": 2,
+          "shared_trunk_each_way": 8,
+          "missed_other_pairs": 0
+        }
+      ],
+      "late_requests": 0,
+      "open_at_end": 0,
+      "peak_queue": 0
+    }
+  },
+  "service_windows": [
+    {
+      "seats": 0,
+      "booked_fixture": 0,
+      "overdue": 8,
+      "stock": {
+        "relief": 0,
+        "peak": 48,
+        "person_days": 8640,
+        "oxygen_throughput_kg": 7257.6,
+        "routine": {
+          "food_kg": 5356.8,
+          "water_l": 4147.2,
+          "titanium_kg": 240.0
+        },
+        "prior_returns": false,
+        "recovered_opening_t": 0.0,
+        "required_t": 45.617,
+        "short_t": 0.617,
+        "high_demand_t": 234.744
+      },
+      "layout": "shared",
+      "closed": null,
+      "hour": 6,
+      "scheduled_on_shift": 19,
+      "sleeping": 16,
+      "handover_path": true,
+      "equipment_path": true,
+      "has_verified_passage": false,
+      "blockers": [
+        "heat_capacity"
+      ],
+      "authorized": false
+    },
+    {
+      "seats": 0,
+      "booked_fixture": 0,
+      "overdue": 8,
+      "stock": {
+        "relief": 0,
+        "peak": 48,
+        "person_days": 8640,
+        "oxygen_throughput_kg": 7257.6,
+        "routine": {
+          "food_kg": 5356.8,
+          "water_l": 4147.2,
+          "titanium_kg": 240.0
+        },
+        "prior_returns": false,
+        "recovered_opening_t": 0.0,
+        "required_t": 45.617,
+        "short_t": 0.617,
+        "high_demand_t": 234.744
+      },
+      "layout": "shared",
+      "closed": "watch_lobby",
+      "hour": 6,
+      "scheduled_on_shift": 19,
+      "sleeping": 16,
+      "handover_path": false,
+      "equipment_path": false,
+      "has_verified_passage": false,
+      "blockers": [
+        "handover",
+        "heat_capacity"
+      ],
+      "authorized": false
+    },
+    {
+      "seats": 0,
+      "booked_fixture": 0,
+      "overdue": 8,
+      "stock": {
+        "relief": 0,
+        "peak": 48,
+        "person_days": 8640,
+        "oxygen_throughput_kg": 7257.6,
+        "routine": {
+          "food_kg": 5356.8,
+          "water_l": 4147.2,
+          "titanium_kg": 240.0
+        },
+        "prior_returns": false,
+        "recovered_opening_t": 0.0,
+        "required_t": 45.617,
+        "short_t": 0.617,
+        "high_demand_t": 234.744
+      },
+      "layout": "split",
+      "closed": null,
+      "hour": 6,
+      "scheduled_on_shift": 19,
+      "sleeping": 16,
+      "handover_path": true,
+      "equipment_path": true,
+      "has_verified_passage": false,
+      "blockers": [
+        "heat_capacity"
+      ],
+      "authorized": false
+    },
+    {
+      "seats": 0,
+      "booked_fixture": 0,
+      "overdue": 8,
+      "stock": {
+        "relief": 0,
+        "peak": 48,
+        "person_days": 8640,
+        "oxygen_throughput_kg": 7257.6,
+        "routine": {
+          "food_kg": 5356.8,
+          "water_l": 4147.2,
+          "titanium_kg": 240.0
+        },
+        "prior_returns": false,
+        "recovered_opening_t": 0.0,
+        "required_t": 45.617,
+        "short_t": 0.617,
+        "high_demand_t": 234.744
+      },
+      "layout": "split",
+      "closed": "service_spine",
+      "hour": 6,
+      "scheduled_on_shift": 19,
+      "sleeping": 16,
+      "handover_path": true,
+      "equipment_path": false,
+      "has_verified_passage": false,
+      "blockers": [
+        "heat_capacity"
+      ],
+      "authorized": false
+    },
+    {
+      "seats": 0,
+      "booked_fixture": 0,
+      "overdue": 8,
+      "stock": {
+        "relief": 0,
+        "peak": 48,
+        "person_days": 8640,
+        "oxygen_throughput_kg": 7257.6,
+        "routine": {
+          "food_kg": 5356.8,
+          "water_l": 4147.2,
+          "titanium_kg": 240.0
+        },
+        "prior_returns": true,
+        "recovered_opening_t": 11.9005,
+        "required_t": 33.8818,
+        "short_t": 0.0,
+        "high_demand_t": 234.744
+      },
+      "layout": "shared",
+      "closed": null,
+      "hour": 6,
+      "scheduled_on_shift": 19,
+      "sleeping": 16,
+      "handover_path": true,
+      "equipment_path": true,
+      "has_verified_passage": false,
+      "blockers": [
+        "heat_capacity"
+      ],
+      "authorized": false
+    },
+    {
+      "seats": 0,
+      "booked_fixture": 0,
+      "overdue": 8,
+      "stock": {
+        "relief": 0,
+        "peak": 48,
+        "person_days": 8640,
+        "oxygen_throughput_kg": 7257.6,
+        "routine": {
+          "food_kg": 5356.8,
+          "water_l": 4147.2,
+          "titanium_kg": 240.0
+        },
+        "prior_returns": true,
+        "recovered_opening_t": 11.9005,
+        "required_t": 33.8818,
+        "short_t": 0.0,
+        "high_demand_t": 234.744
+      },
+      "layout": "shared",
+      "closed": "watch_lobby",
+      "hour": 6,
+      "scheduled_on_shift": 19,
+      "sleeping": 16,
+      "handover_path": false,
+      "equipment_path": false,
+      "has_verified_passage": false,
+      "blockers": [
+        "handover",
+        "heat_capacity"
+      ],
+      "authorized": false
+    },
+    {
+      "seats": 0,
+      "booked_fixture": 0,
+      "overdue": 8,
+      "stock": {
+        "relief": 0,
+        "peak": 48,
+        "person_days": 8640,
+        "oxygen_throughput_kg": 7257.6,
+        "routine": {
+          "food_kg": 5356.8,
+          "water_l": 4147.2,
+          "titanium_kg": 240.0
+        },
+        "prior_returns": true,
+        "recovered_opening_t": 11.9005,
+        "required_t": 33.8818,
+        "short_t": 0.0,
+        "high_demand_t": 234.744
+      },
+      "layout": "split",
+      "closed": null,
+      "hour": 6,
+      "scheduled_on_shift": 19,
+      "sleeping": 16,
+      "handover_path": true,
+      "equipment_path": true,
+      "has_verified_passage": false,
+      "blockers": [
+        "heat_capacity"
+      ],
+      "authorized": false
+    },
+    {
+      "seats": 0,
+      "booked_fixture": 0,
+      "overdue": 8,
+      "stock": {
+        "relief": 0,
+        "peak": 48,
+        "person_days": 8640,
+        "oxygen_throughput_kg": 7257.6,
+        "routine": {
+          "food_kg": 5356.8,
+          "water_l": 4147.2,
+          "titanium_kg": 240.0
+        },
+        "prior_returns": true,
+        "recovered_opening_t": 11.9005,
+        "required_t": 33.8818,
+        "short_t": 0.0,
+        "high_demand_t": 234.744
+      },
+      "layout": "split",
+      "closed": "service_spine",
+      "hour": 6,
+      "scheduled_on_shift": 19,
+      "sleeping": 16,
+      "handover_path": true,
+      "equipment_path": false,
+      "has_verified_passage": false,
+      "blockers": [
+        "heat_capacity"
+      ],
+      "authorized": false
+    },
+    {
+      "seats": 8,
+      "booked_fixture": 8,
+      "overdue": 0,
+      "stock": {
+        "relief": 8,
+        "peak": 56,
+        "person_days": 8664,
+        "oxygen_throughput_kg": 7277.76,
+        "routine": {
+          "food_kg": 5371.68,
+          "water_l": 4158.72,
+          "titanium_kg": 240.0
+        },
+        "prior_returns": false,
+        "recovered_opening_t": 0.0,
+        "required_t": 45.6434,
+        "short_t": 0.6434,
+        "high_demand_t": 234.7704
+      },
+      "layout": "shared",
+      "closed": null,
+      "hour": 6,
+      "scheduled_on_shift": 19,
+      "sleeping": 16,
+      "handover_path": true,
+      "equipment_path": true,
+      "has_verified_passage": false,
+      "blockers": [
+        "heat_capacity"
+      ],
+      "authorized": false
+    },
+    {
+      "seats": 8,
+      "booked_fixture": 8,
+      "overdue": 0,
+      "stock": {
+        "relief": 8,
+        "peak": 56,
+        "person_days": 8664,
+        "oxygen_throughput_kg": 7277.76,
+        "routine": {
+          "food_kg": 5371.68,
+          "water_l": 4158.72,
+          "titanium_kg": 240.0
+        },
+        "prior_returns": false,
+        "recovered_opening_t": 0.0,
+        "required_t": 45.6434,
+        "short_t": 0.6434,
+        "high_demand_t": 234.7704
+      },
+      "layout": "shared",
+      "closed": "watch_lobby",
+      "hour": 6,
+      "scheduled_on_shift": 19,
+      "sleeping": 16,
+      "handover_path": false,
+      "equipment_path": false,
+      "has_verified_passage": false,
+      "blockers": [
+        "handover",
+        "heat_capacity"
+      ],
+      "authorized": false
+    },
+    {
+      "seats": 8,
+      "booked_fixture": 8,
+      "overdue": 0,
+      "stock": {
+        "relief": 8,
+        "peak": 56,
+        "person_days": 8664,
+        "oxygen_throughput_kg": 7277.76,
+        "routine": {
+          "food_kg": 5371.68,
+          "water_l": 4158.72,
+          "titanium_kg": 240.0
+        },
+        "prior_returns": false,
+        "recovered_opening_t": 0.0,
+        "required_t": 45.6434,
+        "short_t": 0.6434,
+        "high_demand_t": 234.7704
+      },
+      "layout": "split",
+      "closed": null,
+      "hour": 6,
+      "scheduled_on_shift": 19,
+      "sleeping": 16,
+      "handover_path": true,
+      "equipment_path": true,
+      "has_verified_passage": false,
+      "blockers": [
+        "heat_capacity"
+      ],
+      "authorized": false
+    },
+    {
+      "seats": 8,
+      "booked_fixture": 8,
+      "overdue": 0,
+      "stock": {
+        "relief": 8,
+        "peak": 56,
+        "person_days": 8664,
+        "oxygen_throughput_kg": 7277.76,
+        "routine": {
+          "food_kg": 5371.68,
+          "water_l": 4158.72,
+          "titanium_kg": 240.0
+        },
+        "prior_returns": false,
+        "recovered_opening_t": 0.0,
+        "required_t": 45.6434,
+        "short_t": 0.6434,
+        "high_demand_t": 234.7704
+      },
+      "layout": "split",
+      "closed": "service_spine",
+      "hour": 6,
+      "scheduled_on_shift": 19,
+      "sleeping": 16,
+      "handover_path": true,
+      "equipment_path": false,
+      "has_verified_passage": false,
+      "blockers": [
+        "heat_capacity"
+      ],
+      "authorized": false
+    },
+    {
+      "seats": 8,
+      "booked_fixture": 8,
+      "overdue": 0,
+      "stock": {
+        "relief": 8,
+        "peak": 56,
+        "person_days": 8664,
+        "oxygen_throughput_kg": 7277.76,
+        "routine": {
+          "food_kg": 5371.68,
+          "water_l": 4158.72,
+          "titanium_kg": 240.0
+        },
+        "prior_returns": true,
+        "recovered_opening_t": 11.9005,
+        "required_t": 33.9082,
+        "short_t": 0.0,
+        "high_demand_t": 234.7704
+      },
+      "layout": "shared",
+      "closed": null,
+      "hour": 6,
+      "scheduled_on_shift": 19,
+      "sleeping": 16,
+      "handover_path": true,
+      "equipment_path": true,
+      "has_verified_passage": false,
+      "blockers": [
+        "heat_capacity"
+      ],
+      "authorized": false
+    },
+    {
+      "seats": 8,
+      "booked_fixture": 8,
+      "overdue": 0,
+      "stock": {
+        "relief": 8,
+        "peak": 56,
+        "person_days": 8664,
+        "oxygen_throughput_kg": 7277.76,
+        "routine": {
+          "food_kg": 5371.68,
+          "water_l": 4158.72,
+          "titanium_kg": 240.0
+        },
+        "prior_returns": true,
+        "recovered_opening_t": 11.9005,
+        "required_t": 33.9082,
+        "short_t": 0.0,
+        "high_demand_t": 234.7704
+      },
+      "layout": "shared",
+      "closed": "watch_lobby",
+      "hour": 6,
+      "scheduled_on_shift": 19,
+      "sleeping": 16,
+      "handover_path": false,
+      "equipment_path": false,
+      "has_verified_passage": false,
+      "blockers": [
+        "handover",
+        "heat_capacity"
+      ],
+      "authorized": false
+    },
+    {
+      "seats": 8,
+      "booked_fixture": 8,
+      "overdue": 0,
+      "stock": {
+        "relief": 8,
+        "peak": 56,
+        "person_days": 8664,
+        "oxygen_throughput_kg": 7277.76,
+        "routine": {
+          "food_kg": 5371.68,
+          "water_l": 4158.72,
+          "titanium_kg": 240.0
+        },
+        "prior_returns": true,
+        "recovered_opening_t": 11.9005,
+        "required_t": 33.9082,
+        "short_t": 0.0,
+        "high_demand_t": 234.7704
+      },
+      "layout": "split",
+      "closed": null,
+      "hour": 6,
+      "scheduled_on_shift": 19,
+      "sleeping": 16,
+      "handover_path": true,
+      "equipment_path": true,
+      "has_verified_passage": false,
+      "blockers": [
+        "heat_capacity"
+      ],
+      "authorized": false
+    },
+    {
+      "seats": 8,
+      "booked_fixture": 8,
+      "overdue": 0,
+      "stock": {
+        "relief": 8,
+        "peak": 56,
+        "person_days": 8664,
+        "oxygen_throughput_kg": 7277.76,
+        "routine": {
+          "food_kg": 5371.68,
+          "water_l": 4158.72,
+          "titanium_kg": 240.0
+        },
+        "prior_returns": true,
+        "recovered_opening_t": 11.9005,
+        "required_t": 33.9082,
+        "short_t": 0.0,
+        "high_demand_t": 234.7704
+      },
+      "layout": "split",
+      "closed": "service_spine",
+      "hour": 6,
+      "scheduled_on_shift": 19,
+      "sleeping": 16,
+      "handover_path": true,
+      "equipment_path": false,
+      "has_verified_passage": false,
+      "blockers": [
+        "heat_capacity"
+      ],
+      "authorized": false
+    }
+  ],
+  "launch_clearance": false,
+  "transfer_s_per_rev": 30,
+  "ring_floor_speed_m_s": 14.047,
+  "radiation": {
+    "panel_fixture": {
+      "blockers": [
+        "validated_transport"
+      ],
+      "release": false
+    },
+    "installed_protection": null,
+    "measured_dose": null
+  },
+  "unresolved": [
+    "crew qualifications",
+    "cooling capacity",
+    "power attribution",
+    "shielding and dose",
+    "actual stock",
+    "booked return",
+    "clock conversion",
+    "chamber dimensions",
+    "site"
+  ],
+  "live_writes": false
+}
