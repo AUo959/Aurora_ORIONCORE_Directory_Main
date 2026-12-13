@@ -1243,6 +1243,21 @@
       "next_action": "asm-002b traces.jsonl regenerated on macOS arm64 differs from the Linux seal (episodes and splits byte-identical). Find the float source and make traces cross-platform byte-stable, or record traces as platform-scoped in the manifest.",
       "definition_of_done": "The described work is completed and validated.",
       "approval_required": false
+    },
+    {
+      "id": "aurora-llm-asm-run4-followup",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "claude-code",
+      "kind": "work",
+      "repo": "root",
+      "description": "Run 4 PASSED G3 (2026-12-13, receipts reports/analysis/aurora_llm/asm_run4/). Plan the next ASM step (no run without a new owner go): multi-step rollout eval, more held-out families to confirm the pass generalizes, and the nightly Mac sim battery; SCN-0010 is now seen.",
+      "created_at": "2026-12-13T23:55:40Z",
+      "updated_at": "2026-12-13T23:55:40Z",
+      "review_at": "2026-12-13T23:55:40Z",
+      "next_action": "Run 4 PASSED G3 (2026-12-13, receipts reports/analysis/aurora_llm/asm_run4/). Plan the next ASM step (no run without a new owner go): multi-step rollout eval, more held-out families to confirm the pass generalizes, and the nightly Mac sim battery; SCN-0010 is now seen.",
+      "definition_of_done": "The described work is completed and validated.",
+      "approval_required": false
     }
   ],
   "completed_tasks": [
@@ -1821,9 +1836,9 @@
       "approval_evidence": "decision card 2026-12-13T15:44:58Z (RULING-2026-12-13-ASM-RUN4-GO, RULING-2026-12-13-ASM-002D-LICENSE)"
     }
   ],
-  "last_updated": "2026-12-13T15:45:22Z",
+  "last_updated": "2026-12-13T23:55:41Z",
   "last_platform": "claude-code",
-  "last_session_summary": "Weekly Aurora LLM steward run 2026-12-07: status tool exit 0; charter step 3 ASM adapter discovery completed (receipt reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md); D1-D3 recorded; adapter items aurora-llm-asm-002-gumas-adapter and aurora-llm-asm-003-qsfe-export queued.",
+  "last_session_summary": "ASM run 4 (L2-only, event-odds head) ran once on the owner's Mac under RULING-2026-12-13-ASM-RUN4-GO and PASSED G3: state MAE 0.004873 vs persistence 0.007709, event Brier skill 0.119, F1 0.821 vs 0.795. Receipts in asm_run4/, flag relocked.",
   "tool_versions": {
     "gitleaks": "8.30.1",
     "codacy-analysis-cli": "installed (bundled Agentlinter 0.3.3)",
