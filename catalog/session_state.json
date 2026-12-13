@@ -1257,31 +1257,6 @@
       "next_action": "Add replicate-rollout event probability targets to the ASM generator (dataset asm-002d, 50-150 seeds per family, more Core-set families) and a nightly Mac battery job writing to ~/dev/aurora-asm-data (TR-10). Plan: ASM_EVENT_CEILING_AND_DATA_PLAN__2026-12-13.md section 4.",
       "definition_of_done": "The described work is completed and validated.",
       "approval_required": false
-    },
-    {
-      "id": "aurora-llm-asm-g3-event-metric",
-      "status": "waiting",
-      "priority": "high",
-      "assigned_to": "owner",
-      "kind": "decision",
-      "repo": "root",
-      "description": "Owner decision: keep the G3 event micro-F1 bar (+0.02 over best baseline), which the noise ceiling shows is not reachable on every family, or add/replace it with a probabilistic event score (Brier/log loss vs the frequency baseline), predeclared before the next run.",
-      "created_at": "2026-12-13T02:50:00Z",
-      "updated_at": "2026-12-13T02:50:00Z",
-      "review_at": "2026-12-13T02:50:00Z",
-      "next_action": "Owner chooses the event gate for run 4 on the decision card.",
-      "definition_of_done": "Owner choice recorded as a RULING; harness thresholds updated before any run-4 go.",
-      "approval_required": true,
-      "waiting_on": "owner",
-      "gate_scope": "authority_selection",
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/asm_run3/ASM_EVENT_CEILING_AND_DATA_PLAN__2026-12-13.md"
-      ],
-      "decision_options": [
-        "Add a probabilistic event gate",
-        "Keep the F1 bar as is"
-      ],
-      "trigger": "Owner answers the event-gate card in the project thread"
     }
   ],
   "completed_tasks": [
@@ -1802,9 +1777,26 @@
       "completed_at": "2026-12-13T02:45:10Z",
       "platform": "claude-code",
       "detail": "Ceiling + volume study reports/analysis/aurora_llm/asm_run3/ASM_EVENT_CEILING_AND_DATA_PLAN__2026-12-13.md: event F1 limited by simulator randomness (oracle gain +0.017..+0.035 vs bar +0.02); head saturates ~+0.014 at >=50 seeds/family."
+    },
+    {
+      "id": "aurora-llm-asm-g3-event-metric",
+      "status": "completed",
+      "completed_at": "2026-12-13T02:48:40Z",
+      "platform": "claude-code",
+      "detail": "Owner chose a probabilistic event gate: Brier score of event probabilities vs the frequency baseline, threshold predeclared and committed before any run; state gate unchanged. Implementation in tools/asm_eval_harness.py.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run3/ASM_EVENT_CEILING_AND_DATA_PLAN__2026-12-13.md"
+      ],
+      "gate_scope": "authority_selection",
+      "decision_options": [
+        "Add a probabilistic event gate",
+        "Keep the F1 bar as is"
+      ],
+      "trigger": "Owner answers the event-gate card in the project thread",
+      "approval_evidence": "RULING-2026-12-13-ASM-G3-EVENT-METRIC: Travis tapped 'Add a probabilistic event gate' on the decision card, 2026-12-13T02:46:24Z"
     }
   ],
-  "last_updated": "2026-12-13T02:45:11Z",
+  "last_updated": "2026-12-13T02:48:40Z",
   "last_platform": "claude-code",
   "last_session_summary": "Weekly Aurora LLM steward run 2026-12-07: status tool exit 0; charter step 3 ASM adapter discovery completed (receipt reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md); D1-D3 recorded; adapter items aurora-llm-asm-002-gumas-adapter and aurora-llm-asm-003-qsfe-export queued.",
   "tool_versions": {

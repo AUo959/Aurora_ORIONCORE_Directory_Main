@@ -25,17 +25,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import asm_episode_validator as validator  # noqa: E402
 
-HARNESS_VERSION = "asm-eval-harness/0.1.1"
-METRIC_VERSION = "asm-eval-metrics/0.1.1"
+HARNESS_VERSION = "asm-eval-harness/0.2.0"
+METRIC_VERSION = "asm-eval-metrics/0.2.0"
 BASELINES = ("no_change", "empirical_frequency", "persistence")
 EVAL_SPLITS = ("validation", "test")
 GATE_SPLIT = "test"
 
-# Predeclared G3 thresholds (system spec section 14, metric version 0.1.0). A candidate passes
-# G3 only on the GATE_SPLIT and only when every condition holds against the best baseline.
+# Predeclared G3 thresholds. A candidate passes G3 only on the GATE_SPLIT and only when every
+# condition holds against the best baseline. Metric version 0.2.0 replaces the event micro-F1
+# margin (+0.02, metric 0.1.x, runs 1 to 3) with a Brier skill bar on event probabilities, per
+# RULING-2026-12-13-ASM-G3-EVENT-METRIC; micro-F1 must still not fall below the best baseline.
+# Basis: reports/analysis/aurora_llm/asm_run3/ASM_G3_EVENT_GATE_PREDECLARATION__2026-12-13.md.
 G3_THRESHOLDS = {
     "state_mae_relative_improvement_min": 0.05,
-    "event_micro_f1_absolute_improvement_min": 0.02,
+    "event_brier_skill_min": 0.03,
+    "event_micro_f1_non_inferiority_margin": 0.0,
     "invalid_transition_rate_max": 0.01,
 }
 
@@ -44,6 +48,10 @@ METRIC_DEFINITIONS = {
     "the predicted next state is world_state_before with the predicted state_delta applied",
     "state_categorical_accuracy": "share of non-numeric leaves of the true next state that the prediction matches",
     "event_micro_f1": "micro-averaged F1 of predicted event_labels against the teacher's labels",
+    "event_brier": "mean over valid episodes and event vocabulary labels of (p - y)^2, where y is 1 when the "
+    "teacher emitted the label; p is the prediction's event_probabilities value, else 1 when the label is in "
+    "its event_labels and 0 otherwise. The vocabulary is the train-split labels plus the scored episode's labels",
+    "event_brier_skill": "1 - candidate event_brier / best baseline event_brier on the same split",
     "belief_mae": "mean absolute error over belief_delta_summary keys of the target; a missing key predicts 0",
     "probability_mae": "mean absolute error over probability_targets matched by tier rank; scored when present",
     "invalid_transition_rate": "share of episodes whose prediction is missing, whose state_delta cannot be "
@@ -145,6 +153,7 @@ class Frequencies:
 
     increments: Dict[str, float]
     labels: Tuple[str, ...]
+    label_rates: Dict[str, float]
     beliefs: Dict[str, float]
     probabilities: Dict[str, float]
 
@@ -165,6 +174,10 @@ def _probabilities(episode: Episode) -> Dict[str, float]:
     return {tier_rank(p["target_id"]): p["probability"] for p in episode["targets"].get("probability_targets", [])}
 
 
+def _rates(counts: Counter, total: int) -> Dict[str, float]:
+    return {key: seen / total for key, seen in sorted(counts.items())}
+
+
 def fit_frequencies(train: Sequence[Episode]) -> Frequencies:
     """Return per-path mean increments, majority labels, mean beliefs and mean probabilities on train."""
     count = len(train)
@@ -172,6 +185,7 @@ def fit_frequencies(train: Sequence[Episode]) -> Frequencies:
     return Frequencies(
         increments=_mean_by_key([_increments(e) for e in train], count),
         labels=tuple(sorted(label for label, seen in label_counts.items() if seen * 2 > count)),
+        label_rates=_rates(label_counts, count),
         beliefs=_mean_by_key([e["targets"].get("belief_delta_summary", {}) for e in train], count),
         probabilities=_mean_by_key([_probabilities(e) for e in train], count),
     )
@@ -195,6 +209,7 @@ def empirical_predictor(freq: Frequencies) -> Callable[[Episode], Prediction]:
         return {
             "state_delta": _applicable(ops, episode["input"]["world_state_before"]),
             "event_labels": list(freq.labels),
+            "event_probabilities": dict(freq.label_rates),
             "belief_delta_summary": dict(freq.beliefs),
             "probability_targets": _probability_rows(episode, freq.probabilities),
         }
@@ -243,6 +258,8 @@ class Tally:
     belief_error: float = 0.0
     probability_error: float = 0.0
     probability_episodes: int = 0
+    brier_error: float = 0.0
+    brier_terms: int = 0
 
 
 def _numeric_error(value: float, guess: Any, existed: bool) -> Optional[float]:
@@ -297,6 +314,22 @@ def _score_events(tally: Tally, truth: Sequence[str], predicted: Sequence[str]) 
     tally.false_negative += len(true_set - guess_set)
 
 
+def _event_probability(prediction: Prediction, label: str) -> float:
+    """Return the predicted probability of label; hard 0/1 from event_labels when none is given."""
+    given = prediction.get("event_probabilities") or {}
+    if label in given:
+        return min(1.0, max(0.0, float(given[label])))
+    return 1.0 if label in prediction.get("event_labels", []) else 0.0
+
+
+def _score_brier(tally: Tally, truth: Sequence[str], prediction: Prediction, vocabulary: Iterable[str]) -> None:
+    true_set = set(truth)
+    for label in sorted(set(vocabulary) | true_set):
+        outcome = 1.0 if label in true_set else 0.0
+        tally.brier_error += (_event_probability(prediction, label) - outcome) ** 2
+        tally.brier_terms += 1
+
+
 def _mean_abs(truth: Dict[str, float], predicted: Dict[str, float]) -> float:
     if not truth:
         return 0.0
@@ -313,13 +346,17 @@ def _score_beliefs(tally: Tally, episode: Episode, prediction: Prediction) -> No
         tally.probability_episodes += 1
 
 
-def score_episode(tally: Tally, episode: Episode, prediction: Optional[Prediction]) -> None:
+def score_episode(
+    tally: Tally, episode: Episode, prediction: Optional[Prediction], vocabulary: Sequence[str] = ()
+) -> None:
     """Add one episode's terms to tally; a missing or unappliable prediction counts as invalid."""
     tally.episodes += 1
     if prediction is None or not _score_state(tally, episode, prediction):
         tally.invalid += 1
         return
-    _score_events(tally, episode["targets"].get("event_labels", []), prediction.get("event_labels", []))
+    truth = episode["targets"].get("event_labels", [])
+    _score_events(tally, truth, prediction.get("event_labels", []))
+    _score_brier(tally, truth, prediction, vocabulary)
     _score_beliefs(tally, episode, prediction)
 
 
@@ -336,18 +373,26 @@ def summarize(tally: Tally) -> Dict[str, Any]:
         "state_mae": _ratio(tally.state_error, valid),
         "state_categorical_accuracy": _ratio(tally.categorical_hits, tally.categorical_total),
         "event_micro_f1": _ratio(2 * tally.true_positive, f1_denominator),
+        "event_brier": _ratio(tally.brier_error, tally.brier_terms),
         "belief_mae": _ratio(tally.belief_error, valid),
         "probability_mae": _ratio(tally.probability_error, tally.probability_episodes),
         "invalid_transition_rate": _ratio(tally.invalid, tally.episodes),
     }
 
 
-def evaluate(episodes: Sequence[Episode], predict: Callable[[Episode], Optional[Prediction]]) -> Dict[str, Any]:
-    """Return the metrics of predict over episodes."""
+def evaluate(
+    episodes: Sequence[Episode], predict: Callable[[Episode], Optional[Prediction]], vocabulary: Sequence[str] = ()
+) -> Dict[str, Any]:
+    """Return the metrics of predict over episodes; vocabulary is the train-split event labels."""
     tally = Tally()
     for episode in episodes:
-        score_episode(tally, episode, predict(episode))
+        score_episode(tally, episode, predict(episode), vocabulary)
     return summarize(tally)
+
+
+def event_vocabulary(train: Sequence[Episode]) -> Tuple[str, ...]:
+    """Return the sorted event labels seen on the train split."""
+    return tuple(sorted({label for e in train for label in e["targets"].get("event_labels", [])}))
 
 
 # --------------------------------------------------------------------------- G3
@@ -357,22 +402,40 @@ def best_baseline(baselines: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
     """Return the best baseline value of each gated metric and which baseline set it."""
     state = min(baselines.items(), key=lambda item: item[1]["state_mae"])
     events = max(baselines.items(), key=lambda item: item[1]["event_micro_f1"] or 0.0)
+    brier = min(baselines.items(), key=lambda item: _brier_or_worst(item[1]))
     return {
         "state_mae": state[1]["state_mae"],
         "state_mae_from": state[0],
         "event_micro_f1": events[1]["event_micro_f1"] or 0.0,
         "event_micro_f1_from": events[0],
+        "event_brier": brier[1].get("event_brier"),
+        "event_brier_from": brier[0],
     }
+
+
+def _brier_or_worst(scores: Dict[str, Any]) -> float:
+    value = scores.get("event_brier")
+    return 1.0 if value is None else value
+
+
+def brier_skill(candidate: Dict[str, Any], best: Dict[str, Any]) -> Optional[float]:
+    """Return 1 - candidate Brier / best baseline Brier; None when either is missing or the best is 0."""
+    ours, theirs = candidate.get("event_brier"), best.get("event_brier")
+    if ours is None or not theirs:
+        return None
+    return round(1.0 - ours / theirs, 6)
 
 
 def g3_checks(candidate: Dict[str, Any], best: Dict[str, Any]) -> Dict[str, bool]:
     """Return each predeclared G3 condition for a candidate against the best baseline."""
     state_bar = best["state_mae"] * (1.0 - G3_THRESHOLDS["state_mae_relative_improvement_min"])
-    event_bar = best["event_micro_f1"] + G3_THRESHOLDS["event_micro_f1_absolute_improvement_min"]
+    f1_floor = best["event_micro_f1"] - G3_THRESHOLDS["event_micro_f1_non_inferiority_margin"]
     state = candidate["state_mae"]
+    skill = brier_skill(candidate, best)
     return {
         "beats_best_baseline_state_mae": state is not None and state <= state_bar,
-        "beats_best_baseline_event_micro_f1": (candidate["event_micro_f1"] or 0.0) >= event_bar,
+        "beats_best_baseline_event_brier_skill": skill is not None and skill >= G3_THRESHOLDS["event_brier_skill_min"],
+        "event_micro_f1_not_below_best_baseline": (candidate["event_micro_f1"] or 0.0) >= f1_floor,
         "invalid_transition_rate_within_max": (candidate["invalid_transition_rate"] or 0.0)
         <= G3_THRESHOLDS["invalid_transition_rate_max"],
     }
@@ -386,7 +449,15 @@ def g3_gate(split_scores: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
     best = best_baseline(scores["baselines"])
     checks = g3_checks(scores["candidate"], best)
     status = "passed" if all(checks.values()) else "failed"
-    return {"id": "G3", "status": status, "split": GATE_SPLIT, "best_baseline": best, "checks": checks}
+    skill = brier_skill(scores["candidate"], best)
+    return {
+        "id": "G3",
+        "status": status,
+        "split": GATE_SPLIT,
+        "best_baseline": best,
+        "candidate_event_brier_skill": skill,
+        "checks": checks,
+    }
 
 
 # --------------------------------------------------------------------------- report
@@ -407,14 +478,17 @@ def score_splits(
     """Return baseline (and candidate) metrics for every evaluated split."""
     everything = [episode for split in grouped.values() for episode in split]
     predictors = baseline_predictors(grouped.get("train", []), everything)
+    vocabulary = event_vocabulary(grouped.get("train", []))
     scores: Dict[str, Dict[str, Any]] = {}
     for split in EVAL_SPLITS:
         episodes = grouped.get(split, [])
         if not episodes:
             continue
-        entry: Dict[str, Any] = {"baselines": {name: evaluate(episodes, fn) for name, fn in predictors.items()}}
+        entry: Dict[str, Any] = {
+            "baselines": {name: evaluate(episodes, fn, vocabulary) for name, fn in predictors.items()}
+        }
         if predictions is not None:
-            entry["candidate"] = evaluate(episodes, lambda e: predictions.get(e["episode_id"]))
+            entry["candidate"] = evaluate(episodes, lambda e: predictions.get(e["episode_id"]), vocabulary)
         scores[split] = entry
     return scores
 
