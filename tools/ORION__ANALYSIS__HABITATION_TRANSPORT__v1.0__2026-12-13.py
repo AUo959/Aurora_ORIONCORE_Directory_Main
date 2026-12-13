@@ -16,16 +16,19 @@ def solar(u):
     return 30 - 26.5*math.log1p(-u*(1-math.exp(-170/26.5)))
 
 
-def run(case, n, seed, wear=False, solar_only=False, overhead=False):
+def run(case, n, seed, wear=False, solar_only=False, overhead=False, *, equipment=None, axis="x"):
     beams = BEAMS[-1:] if solar_only else BEAMS
     if case not in CASES+("depth",) or n < 2 or seed <= 0:
         raise ValueError("invalid experiment")
+    if equipment is not None and (case != "bare" or wear or overhead or axis not in ("x", "y", "z")):
+        raise ValueError("equipment requires isolated geometry")
+    regions = ORGANS if equipment is None else ORGANS + ("pelvis",)
     import geant4_pybind as g
     depth = [0.]*80
     if case == "depth":
         beams = [(1, 1, 152)]
     rng = random.Random(seed)
-    scores = [[0.] * 3 for _ in range(n*len(beams))]
+    scores = [[0.] * len(regions) for _ in range(n*len(beams))]
     masses = {}
     v = g.G4ThreeVector
     cm = g.cm
@@ -40,7 +43,7 @@ def run(case, n, seed, wear=False, solar_only=False, overhead=False):
                 pv = g.G4PVPlacement(None, v(*(x*cm for x in pos)), lv, name, parent, False, 0)
                 if parent and pv.CheckOverlaps(2000, 0., False):
                     raise RuntimeError(name)
-                if name in ORGANS:
+                if name in regions:
                     masses[name] = solid.GetCubicVolume()*medium.GetDensity()/g.kg
                 return lv, pv
 
@@ -63,6 +66,9 @@ def run(case, n, seed, wear=False, solar_only=False, overhead=False):
                 for s in (-130, 130):
                     place("wall", box(5, 125, 200), "WATER", (s, 0, 0), world)
                     place("wall", box(125, 5, 200), "WATER", (0, s, 0), world)
+            if equipment is not None:
+                for material, size, center in equipment:
+                    place("insert", box(*(x/2 for x in size)), material, center, world)
             if wear:
                 for x in (-13.1, 13.1):
                     place("vest", box(1, 20, 20), "POLYETHYLENE", (x, 0, -2), world)
@@ -73,6 +79,8 @@ def run(case, n, seed, wear=False, solar_only=False, overhead=False):
                                     ("lung", 9, 6, "LUNG_ICRP"),
                                     ("liver", 7, -13, "TISSUE_SOFT_ICRP")]:
                 place(name, g.G4Orb(name, r*cm), mat, (0, 0, z), body)
+            if equipment is not None:
+                place("pelvis", g.G4Orb("pelvis", 5*cm), "TISSUE_SOFT_ICRP", (0, 0, -28), body)
             return root
 
     class Beam(g.G4VUserPrimaryGeneratorAction):
@@ -92,7 +100,9 @@ def run(case, n, seed, wear=False, solar_only=False, overhead=False):
             if case == "depth":
                 sigma = 1.33/math.sqrt(8*math.log(2))
                 pos, direction = (rng.gauss(0, sigma), rng.gauss(0, sigma), 19), (0, 0, -1)
-            elif case == "end":
+            elif axis == "y":
+                pos, direction = (.6*y, 500, rng.uniform(-35, 35)), (0, -1, 0)
+            elif case == "end" or axis == "z":
                 pos, direction = (rng.uniform(-12, 12), y, 500), (0, 0, -1)
             else:
                 pos, direction = (500, y, rng.uniform(-35, 35)), (-1, 0, 0)
@@ -107,8 +117,8 @@ def run(case, n, seed, wear=False, solar_only=False, overhead=False):
                 name = step.GetTrack().GetVolume().GetName()
                 if case == "depth" and name.isdigit():
                     depth[int(name)] += energy/g.MeV
-                if name in ORGANS:
-                    scores[manager.GetCurrentEvent().GetEventID()][ORGANS.index(name)] += energy/g.MeV
+                if name in regions:
+                    scores[manager.GetCurrentEvent().GetEventID()][regions.index(name)] += energy/g.MeV
 
     class Actions(g.G4VUserActionInitialization):
         def Build(self):
@@ -132,7 +142,7 @@ def run(case, n, seed, wear=False, solar_only=False, overhead=False):
     out = {}
     for i, (_, _, e) in enumerate(beams):
         row = {}
-        for name, values in zip(ORGANS, zip(*scores[i*n:(i+1)*n])):
+        for name, values in zip(regions, zip(*scores[i*n:(i+1)*n])):
             mean = sum(values)/n
             se = math.sqrt(sum((x-mean)**2 for x in values)/n/(n-1))
             row[name] = [round(mean, 7), round(se, 7), sum(x > 0 for x in values)]
