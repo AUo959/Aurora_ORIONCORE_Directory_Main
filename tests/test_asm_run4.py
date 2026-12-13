@@ -102,6 +102,8 @@ def test_end_to_end_on_synthetic_data(tmp_path: Path, monkeypatch: pytest.Monkey
     _expect(record["layer_scope"] == "L2" and record["belief_inputs"] == "stripped", record)
     first = json.loads((tmp_path / "out/predictions.jsonl").read_text().splitlines()[0])
     _expect("tick" in first["event_probabilities"] and first["belief_delta_summary"] == {}, first)
+    head = events.load_head(tmp_path / "out/event_head.npz")
+    _expect(head.record() == record["gates"]["events"], (head.record(), record["gates"]["events"]))
 
 
 def test_config_points_at_the_sealed_asm_002d_manifest_and_odds() -> None:
@@ -114,3 +116,14 @@ def test_config_points_at_the_sealed_asm_002d_manifest_and_odds() -> None:
     _expect(receipt["event_odds_sha256"] == config["event_odds"]["sha256"], "config odds hash is stale")
     _expect(receipt["replicates"] == config["event_odds"]["replicates"], receipt)
     _expect(config["selection_split"] == "validation" and config["gate_split"] == harness.GATE_SPLIT, config)
+
+
+def test_event_head_checkpoint_round_trips(tmp_path: Path) -> None:
+    np = run1._np()  # noqa: SLF001
+    x = np.array([[0.0, 1.0], [1.0, 0.0], [1.0, 1.0], [0.0, 0.0]])
+    y = np.array([[0.1, 0.9], [0.8, 0.2], [0.6, 0.7], [0.2, 0.1]])
+    head = events.OddsHead(run1.fit_ridge(x, y, 1.0), ("a", "b"), 1.0, 0.4)
+    events.save_head(head, tmp_path / "event_head.npz")
+    loaded = events.load_head(tmp_path / "event_head.npz")
+    _expect(loaded.record() == head.record(), loaded.record())
+    _expect(np.array_equal(loaded.probabilities(x), head.probabilities(x)), "reloaded head predicts differently")

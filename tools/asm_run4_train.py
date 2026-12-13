@@ -118,6 +118,7 @@ def train_and_evaluate(inputs: Run4Inputs) -> Dict[str, Any]:
         preds.update(split_predictions(prep, (fitted, gates["state"]), head, split))
     record_gates = {"state": gates["state"], "events": head.record()}
     report = run2.write_outputs(base, fitted, record_gates, preds)
+    events.save_head(head, base.out / "event_head.npz")
     facts = {"authorization": authorization, "data": prep.data, "alpha": alpha, "sweep": sweep,
              "gates": record_gates, "report": report, "seconds": round(time.time() - started, 3)}
     record = run2.provenance(base, facts)

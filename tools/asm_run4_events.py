@@ -58,6 +58,22 @@ class OddsHead:
                 "labels": list(self.labels)}
 
 
+def save_head(head: OddsHead, path: Path) -> None:
+    """Write the fitted odds head (ridge parameters, labels, alpha, threshold) to an .npz checkpoint."""
+    np = run1._np()  # noqa: SLF001
+    np.savez(path, mean=head.model.mean, scale=head.model.scale, weights=head.model.weights,
+             intercept=head.model.intercept, labels=np.array(head.labels, dtype=str),
+             alpha=np.array(head.alpha), threshold=np.array(head.threshold))
+
+
+def load_head(path: Path) -> OddsHead:
+    """Read an odds head written by save_head."""
+    data = run1._np().load(path)  # noqa: SLF001
+    alpha = float(data["alpha"])
+    model = run1.RidgeModel(data["mean"], data["scale"], data["weights"], data["intercept"], alpha)
+    return OddsHead(model, tuple(str(x) for x in data["labels"]), alpha, float(data["threshold"]))
+
+
 def brier(probs: Any, truth: Any) -> float:
     """Return the mean squared error of probabilities against 0/1 outcomes."""
     return float(((probs - truth) ** 2).mean())
