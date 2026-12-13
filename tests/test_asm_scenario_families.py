@@ -128,6 +128,20 @@ def test_asm_002b_holds_out_two_fresh_core_families() -> None:
     _expect(old <= hashes, "asm-002a streams changed inside asm-002b")
 
 
+def test_asm_002c_tests_on_a_fresh_family_and_trains_on_seen_ones() -> None:
+    spec = generator.asm_002c_spec()
+    configs = generator.grid_configs(spec)
+    hashes = {c.config_hash() for c in configs}
+    _expect(len(configs) == 84 and len(hashes) == 84, len(configs))
+    split = dict(spec.split_by_family)
+    _expect(split["l2.scn-0006.infiltration-test"] == "test", split)
+    _expect(split["l2.scn-0005.summit-that-must-hold"] == "validation", split)
+    _expect(split["l2.scn-0009.disaster-with-a-human-cause"] == "train", split)
+    _expect(sorted(split.values()).count("train") == 5, split)
+    old = {c.config_hash() for c in generator.grid_configs(generator.asm_002b_spec())}
+    _expect(old <= hashes, "asm-002b streams changed inside asm-002c")
+
+
 def test_split_passes_when_families_hold_distinct_signatures() -> None:
     results: List[generator.StreamResult] = [_result("a", 0.1), _result("b", 0.2), _result("c", 0.3)]
     split = generator.split_assignment(results, _spec((("a", "train"), ("b", "validation"), ("c", "test"))))

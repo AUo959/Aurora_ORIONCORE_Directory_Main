@@ -1,0 +1,56 @@
+{
+  "run_id": "asm-run3",
+  "purpose": "Third ASM baseline: run 2's state model plus a count-based event head (run-2 event diagnosis), judged on a fresh Core-set test family.",
+  "status": "prepared_not_authorized",
+  "dataset": {
+    "dataset_id": "asm.dataset.asm-002c",
+    "version": "0.1.0",
+    "manifest_path": "reports/analysis/aurora_llm/asm_002c/dataset_manifest.json",
+    "manifest_sha256": "49256742155e7a6b5f12685c1c53673abf1feda0f027f1d0707070e09c8fb31b",
+    "data_home": "~/dev/aurora-asm-data/asm-002c/0.1.0/"
+  },
+  "model": {
+    "family": "persistence_plus_gated_ridge_residual_with_markov_event_head",
+    "trainer": "tools/asm_run3_train.py",
+    "model": "tools/asm_run2_model.py (state) + tools/asm_run3_events.py (events)",
+    "serializer": "tools/asm_run1_features.py",
+    "inputs": "same features as run 1",
+    "gating": "per state field group: persistence | persistence+residual | zero (as run 2); events: per-label Markov rates (first turn, after on, after off) pooled over train families with a Laplace prior, pure (label, turn, previous state) rules seen at least min_rule_count times on train, one emit threshold chosen on validation by micro-F1; beliefs, probability targets and set/add ops: persistence",
+    "observer": "privileged (decision D2); no epistemic trace input"
+  },
+  "targets": [
+    "state_delta (increment ops; set/add carried by persistence)",
+    "event_labels",
+    "belief_delta_summary (persistence)",
+    "probability_targets (persistence)"
+  ],
+  "alpha_grid": [
+    1.0,
+    10.0,
+    100.0,
+    1000.0,
+    10000.0,
+    100000.0
+  ],
+  "selection_split": "validation",
+  "selection_metric": "state_mae for alpha; event_micro_f1 for the event threshold",
+  "gate_split": "test",
+  "evaluation": "tools/asm_eval_harness.py, metrics asm-eval-metrics/0.1.1, G3 thresholds predeclared in the harness",
+  "compute": {
+    "host": "owner's Mac, CPU only",
+    "accelerator": "none",
+    "estimated_cost_usd": 0
+  },
+  "outputs": "checkpoint.npz, gates.json, predictions.jsonl, evaluation_report.json, provenance.json under the data home (never in Git); provenance and evaluation report are copied into reports/analysis/aurora_llm/asm_run3/ after the run",
+  "authorization": "Requires contract first_slice.model_training_authorized = true and an authorization record matching run_id, dataset_id and manifest_sha256 with the owner's ruling (charter section 3.1, TR-13).",
+  "event_head": {
+    "min_rule_count": 24,
+    "threshold_grid": [
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5
+    ]
+  }
+}
