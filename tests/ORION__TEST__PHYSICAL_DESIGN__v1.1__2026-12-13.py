@@ -22,6 +22,8 @@ class PhysicalDesign(unittest.TestCase):
     def test_priority_and_continuity(self):
         self.assertLess(DOC.index("Orion Station exists to operate the Observatory"),
                         DOC.index("## Reference appearance"))
+        self.assertIn("| CL-001 | Established by the Pilot |", DOC)
+        self.assertIn("creating Orion’s canonical physical layout", DOC)
         previous = REG.with_name(REG.name.replace("v1.1", "v1.0"))
         for line in previous.read_text().splitlines():
             if line.startswith("| PD-"):

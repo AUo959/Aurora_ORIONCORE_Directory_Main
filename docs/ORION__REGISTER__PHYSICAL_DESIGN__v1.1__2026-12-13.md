@@ -2,20 +2,30 @@
 
 Living physical design register • v1.1 • before 7A • 13 December 2026
 
-Read alongside [What must be true v1.1](ORION__REGISTER__WHAT_MUST_BE_TRUE__v1.1__2026-12-13.md). That register asks what has to work. This one asks what someone approaching, living in, repairing or drawing Orion should be able to see. No new hardware, room, capability or dimension is adopted here.
+Read alongside [What must be true v1.1](ORION__REGISTER__WHAT_MUST_BE_TRUE__v1.1__2026-12-13.md). That register asks what has to work. This one asks what someone approaching, living in, repairing or drawing Orion should be able to see. This is the working record for creating Orion’s canonical physical layout.
 
 ## Design the station around the Observatory
 
-**Orion Station exists to operate the Observatory.** Start with the people and equipment conducting a GUMAS watch. Trace what keeps that watch possible, then decide where the structure, services, living spaces and traffic belong. Give designers latitude to reinterpret the layout within canonical constraints. The Observatory's purpose is fixed. Its position on the axis, its physical extent and its prominence on the skyline remain design questions.
+**Orion Station exists to operate the Observatory.** Start with the people and equipment conducting a GUMAS watch. Trace what keeps that watch possible, then decide where the structure, services, living spaces and traffic belong. We are designing one station. Use the freedom within established canon to resolve its actual layout. The Observatory's purpose is fixed. Its position on the axis, its physical extent and its prominence on the skyline remain design questions.
 
 | ID | Status | Architectural consequence |
 |---|---|---|
-| PD-028 | Record | Pilot direction, 13 December 2026. Make Observatory operations the organizing purpose of every layout. Read the [station purpose ruling](https://github.com/AUo959/CanonRec/blob/8e850e0f7a1ce10f1837a3fce97dbcdb14cfce36/canon/L1/station/STATION_PURPOSE_DEFINITION.md#L17-L40) with PD-016. Keep the staffed command and simulation space, the Core that runs GUMAS and the social lounge functionally distinct. |
+| PD-028 | Record | Pilot direction, 13 December 2026. Make Observatory operations the organizing purpose of the canonical layout. Read the [station purpose ruling](https://github.com/AUo959/CanonRec/blob/8e850e0f7a1ce10f1837a3fce97dbcdb14cfce36/canon/L1/station/STATION_PURPOSE_DEFINITION.md#L17-L40) with PD-016. Keep the staffed command and simulation space, the Core that runs GUMAS and the social lounge functionally distinct. |
 | PD-029 | Derived | On the first section drawing, trace the watch team's arrival and handover, power and data connections to the Core, heat rejection and a path for replacing equipment. Show where each path crosses a rotating interface or another busy route. Identify which work can continue when a path closes. |
 | PD-030 | Open | Preserve supported functions and the authority of each source. Reconsider proportions, room placement, adjacency, circulation and exterior expression where the evidence permits. Flag any departure from a documented arrangement. PD-001 and the silhouette below are reference evidence. PD-004 supplies no mandatory chamber envelope. |
-| PD-031 | Proposal | Compare two sections before selecting a floor plan. One brings the watch chamber and Core close together on the central axis. The other keeps both on the axis but gives the Core a separate service approach from the docks. Compare handover distance, equipment access, heat paths and disturbance to off-watch quarters. Retain alternatives beyond these two. |
+| PD-031 | Proposal | Compare two sections before selecting a floor plan. One brings the watch chamber and Core close together on the central axis. The other keeps both on the axis but gives the Core a separate service approach from the docks. Compare handover distance, equipment access, heat paths and disturbance to off-watch quarters. Use the comparison to select a single arrangement and record why it won. |
 
 **Review question.** If someone removed every label from the section, could a designer explain which choices were made to keep the Observatory running and which let the people who sustain it live well?
+
+## Canonical layout decision record
+
+| Decision | Status | Consequence for the station |
+|---|---|---|
+| CL-001 | Established by the Pilot | Operating the Observatory governs the architecture. Every major spatial decision must explain how it supports the watch, the engine or the people who sustain them. |
+| CL-002 | Open | Determine the physical relationship between the Observatory, the Core and their service approaches using PD-029 and PD-031. Resolve the meaning of the 120 m dimension before fixing its envelope. |
+| CL-003 | Open | Establish the occupied ring radius, gravity reference surface and rotation rate together. Use that section to locate the transfers between the ring and the watch. |
+
+As each question is settled, record the selected geometry, evidence, rationale, affected rooms and routes, and what earlier interpretation it supersedes. Carry the decision into the next plan, section and simulation. Keep rejected options in the history. A drawing that conflicts with a settled decision must identify the conflict.
 
 ## Reference appearance
 
@@ -78,4 +88,4 @@ Keep PD identifiers stable across revisions. For every new subsystem ask where i
 
 v1.0 opens PD-001 through PD-027 before 7A. No site, deck conversion, gravity regime, chamber dimension, fixture permission or exterior styling was promoted. [Scale calculation](../tools/ORION__ANALYSIS__PHYSICAL_SCALE__v1.0__2026-12-13.py) regenerates the diagram.
 
-v1.1 adds PD-028 through PD-031 following the Pilot’s clarification. It moves the mission ahead of the reference silhouette and leaves the layout open. [Previous register](ORION__REGISTER__PHYSICAL_DESIGN__v1.0__2026-12-13.md).
+v1.1 adds PD-028 through PD-031 following the Pilot’s clarification. It establishes CL-001 and opens CL-002 and CL-003 to resolve the canonical layout. [Previous register](ORION__REGISTER__PHYSICAL_DESIGN__v1.0__2026-12-13.md).
