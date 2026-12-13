@@ -15,7 +15,7 @@ covers four existing bodies of work, inventoried on 2026-11-28:
 | Track | What it is | Where it lives | State on 2026-11-28 |
 | --- | --- | --- | --- |
 | **T1 Model routing and catalog** | The provider LLMs Aurora runtimes call today (Claude, GPT) behind one routing interface | CloudBank `modules/ai_core/`, `scripts/validate_model_catalog.py`, weekly `model-catalog-validation.yml` | Live. Four available entries (Claude Opus 5, Claude Sonnet 5, GPT-6.1 Sol, GPT-6 Astra), all verified 2026-11-07/08. GPT-4 and GPT-4o disabled. Work orders #90 (GPT-6 role routing and eval gate) and #95 (delegated-agent state-delta contract) are open in the task queue. |
-| **T2 Aurora State Model (ASM)** | Aurora's own learned model: predicts simulated world and belief state, not prose | Root `catalog/contracts/aurora_state_model_contract_v0_2.json`, 4 schemas, fixtures, white paper, spec, implementation plan | Adapters implemented; no dataset. Root contract tests (G0) pass. Root contract reviewed 2026-11-30 (approve-with-notes; receipt `reports/analysis/peer_reviews/pr-20261130-asm-root-contract-review.md`); contract v0.2 applies the five must-fix findings, the D3 belief-delta rule and the per-round confidence rule (ASM-INV-014) and merged after Codex review (#170). Adapter discovery done 2026-12-07 (receipt `reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md`). Adapters landed: ASM-002 world adapter (#173), CloudBank QSFE export (CloudBank #1763, #1780) and the real-trace bridge (#178). ASM-001 generated 2026-12-12 (240 turn records, G1 passed, G1.5 failed on diversity). ASM-002A (4 scenario families from L2 seed cards, 960 turn records) passed G1 and G1.5 the same day, with a family-grouped split, and the eval harness (TR-11) set predeclared G3 thresholds (`reports/analysis/aurora_llm/ASM_002A_GENERATION_RECEIPT__2026-12-12.md`). Shards on the Mac at `~/dev/aurora-asm-data/`. Training is gated on prerequisites (section 3.1); no run has been authorized. |
+| **T2 Aurora State Model (ASM)** | Aurora's own learned model: predicts simulated world and belief state, not prose. **L2 only** (RULING-2026-12-13-AURORA-LLM-LAYERS): the world teacher is GUMAS (L2), and no L1 teacher is needed; see section 1a and the Layer scope section of `reports/analysis/aurora_llm/asm_run3/ASM_EVENT_CEILING_AND_DATA_PLAN__2026-12-13.md` | Root `catalog/contracts/aurora_state_model_contract_v0_2.json`, 4 schemas, fixtures, white paper, spec, implementation plan | Adapters implemented; no dataset. Root contract tests (G0) pass. Root contract reviewed 2026-11-30 (approve-with-notes; receipt `reports/analysis/peer_reviews/pr-20261130-asm-root-contract-review.md`); contract v0.2 applies the five must-fix findings, the D3 belief-delta rule and the per-round confidence rule (ASM-INV-014) and merged after Codex review (#170). Adapter discovery done 2026-12-07 (receipt `reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md`). Adapters landed: ASM-002 world adapter (#173), CloudBank QSFE export (CloudBank #1763, #1780) and the real-trace bridge (#178). ASM-001 generated 2026-12-12 (240 turn records, G1 passed, G1.5 failed on diversity). ASM-002A (4 scenario families from L2 seed cards, 960 turn records) passed G1 and G1.5 the same day, with a family-grouped split, and the eval harness (TR-11) set predeclared G3 thresholds (`reports/analysis/aurora_llm/ASM_002A_GENERATION_RECEIPT__2026-12-12.md`). Shards on the Mac at `~/dev/aurora-asm-data/`. Training is gated on prerequisites (section 3.1); no run has been authorized. |
 | **T3 Native learner experiment program** | Phase 0 baseline, passive RiverCycle telemetry, and the learner design gate | Archived CloudBank issues #1466, #1467, #1468 (`catalog/backlog_archive/`) | Phase 0 (#1466) passed 2026-11-28: baseline CloudBank `main` `a436a5dd`, read-only preflight `ready: true`, tick 0, full suite 4374 passed / 0 failed. Receipt: `reports/analysis/aurora_llm/T3_PHASE0_BASELINE_RECEIPT__cloudbank-1466__2026-11-28.md`. #1467 is unblocked; #1468 waits on #1467. |
 | **T4 LLM-facing runtime surfaces** | Code that sends prompts to a model and consumes the output | CloudBank `modules/narrative_river/`, `modules/ai_core/rag_chat.py`, `prompt_safety.py`, `token_budget.py`, `services/nemo_service/`; root ACE sandbox | Present. Changes here route through T1 for model selection. |
 
@@ -24,6 +24,18 @@ reusing the Aurora State Model rather than creating a parallel learner
 authority, so this charter treats **ASM as the learner contract** and #1468 as
 its CloudBank-side design gate. Anything #1468 needs that ASM lacks is
 proposed as an ASM contract revision in the root repo.
+
+## 1a. Target architecture: three layers, kept separate
+
+**RULING-2026-12-13-AURORA-LLM-LAYERS** (Travis, project thread "Get the Aurora LLM ready to train", 2026-12-13T02:55:17Z): "As far as L1 is concerned, the learner is only for L2. As far as Aurora is concerned, the Aurora specific LLM must develop the ability to learn from all three layers and keep them all separate at the same time". Earlier in the same thread (02:47:09Z): "GUMAS is L2".
+
+- **T2 (ASM) is the L2 learner.** It learns from GUMAS only. From run 4 on, it drops the QSFE belief values that the generator builds by running QGIA's forecast engine directly on GUMAS evidence, because canon routes QGIA to L2 only through L1 (CloudBank `docs/architecture/QGIA_SIM_BRIDGE.md`).
+- **The Aurora-specific LLM** is the target, and it learns from L1 (Orion Station), L2 (GUMAS and the simulation environments) and L3 (the symbolic and ethics mesh). **Layer separation is a requirement**:
+  - every record, target and output carries exactly one layer;
+  - each layer has its own learner or head, datasets, gates and owner go;
+  - cross-layer signals follow canonical mediation paths and are recorded as such.
+- No L1 or L3 learner exists yet. Their teachers are UNKNOWN.
+- Registry: `target_architecture` in `catalog/aurora_llm_program.json`.
 
 ## 2. Governing rule
 
@@ -139,8 +151,10 @@ Rules:
 - The assignment is an operating label in this non-canonical charter. It adds
   no fact to CanonRec and gives neither entity any authority. Section 5 owner
   gates are unchanged.
-- OPPY stays L2. The label does not bind CloudBank's `L1-EMB-RELAY-002`
-  embodiment provider or clear its `CanonRec_layer_reconciliation` blocker.
+- OPPY's role is documented and settled (RULING-2026-12-13-OPPY-ROLE-SETTLED: "the role of Oppy should not be in question at this point; there is extensive documentation"):
+  - OPPY is an L2 relay agent, ORION.ENTITY.0045 (CanonRec `canon/L1/station/operational_library_v2_2/ORION__ENTITY_REGISTRY__v1.0.md`).
+  - It is reached from L1 through the `OPPY_VECTOR_LOADER_L1` bridge node (CanonRec `canon/L1/station/ORION_STATION_CANONICAL_STAFF_REGISTRY.json`).
+  - The operating label does not change that role.
 - Reports open with `Station assignment: Emily Roberts (ORION.ENTITY.0013) via OPPY (ORION.ENTITY.0045)`.
   Engineering receipts stay factual; the label is attribution, not narration.
 - `tools/aurora_llm_program_status.py --canonrec <CanonRec checkout>` confirms

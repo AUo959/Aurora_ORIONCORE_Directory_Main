@@ -1244,17 +1244,32 @@
       "approval_required": false
     },
     {
-      "id": "aurora-llm-asm-run3-event-diagnosis",
+      "id": "aurora-llm-asm-event-probability-targets",
       "status": "ready",
       "priority": "high",
       "assigned_to": "claude-code",
       "kind": "work",
       "repo": "root",
-      "description": "No-run diagnosis of run-3 event miss on SCN-0006: per-label FP/FN from the saved test predictions (Mac ~/dev/aurora-asm-data/asm-run3/), and which state features co-occur with the noisy labels on train only. Decide whether state-conditioned event prediction (a learned head) is the run-4 design. Run 4 needs a new owner go and a fresh held-out family.",
-      "created_at": "2026-12-13T02:27:38Z",
-      "updated_at": "2026-12-13T02:27:38Z",
-      "review_at": "2026-12-13T02:27:38Z",
-      "next_action": "No-run diagnosis of run-3 event miss on SCN-0006: per-label FP/FN from the saved test predictions (Mac ~/dev/aurora-asm-data/asm-run3/), and which state features co-occur with the noisy labels on train only. Decide whether state-conditioned event prediction (a learned head) is the run-4 design. Run 4 needs a new owner go and a fresh held-out family.",
+      "description": "Add replicate-rollout event probability targets to the ASM generator (dataset asm-002d, 50-150 seeds per family, more Core-set families) and a nightly Mac battery job writing to ~/dev/aurora-asm-data (TR-10). Plan: ASM_EVENT_CEILING_AND_DATA_PLAN__2026-12-13.md section 4.",
+      "created_at": "2026-12-13T02:45:11Z",
+      "updated_at": "2026-12-13T02:45:11Z",
+      "review_at": "2026-12-13T02:45:11Z",
+      "next_action": "Add replicate-rollout event probability targets to the ASM generator (dataset asm-002d, 50-150 seeds per family, more Core-set families) and a nightly Mac battery job writing to ~/dev/aurora-asm-data (TR-10). Plan: ASM_EVENT_CEILING_AND_DATA_PLAN__2026-12-13.md section 4.",
+      "definition_of_done": "The described work is completed and validated.",
+      "approval_required": false
+    },
+    {
+      "id": "aurora-llm-asm-l2-only-learner",
+      "status": "ready",
+      "priority": "high",
+      "assigned_to": "claude-code",
+      "kind": "work",
+      "repo": "root",
+      "description": "Per RULING-2026-12-13-AURORA-LLM-LAYERS, the run-4 package drops belief_delta_summary and probability_targets from L2 learner features and targets (QSFE-on-GUMAS beliefs bypass the canonical QGIA -> L1 -> L2 mediation); asm-002d can be generated engine-only. Runs 1-3 unchanged.",
+      "created_at": "2026-12-13T05:52:23Z",
+      "updated_at": "2026-12-13T05:52:23Z",
+      "review_at": "2026-12-13T05:52:23Z",
+      "next_action": "Per RULING-2026-12-13-AURORA-LLM-LAYERS, the run-4 package drops belief_delta_summary and probability_targets from L2 learner features and targets (QSFE-on-GUMAS beliefs bypass the canonical QGIA -> L1 -> L2 mediation); asm-002d can be generated engine-only. Runs 1-3 unchanged.",
       "definition_of_done": "The described work is completed and validated.",
       "approval_required": false
     }
@@ -1770,9 +1785,33 @@
       "completed_at": "2026-12-13T02:27:38Z",
       "platform": "claude-code",
       "detail": "Run 3 executed once on the owner's Mac (0145d002) under RULING-2026-12-12-ASM-RUN3-GO (Codex review of unlock waived by owner 2026-12-13T02:24:53Z). G3 FAILED on events only: state MAE 0.006488 vs persistence 0.007643 (pass, 15%); event F1 0.826667 vs empirical 0.822934 (bar 0.842934). Receipts reports/analysis/aurora_llm/asm_run3/; flag relocked."
+    },
+    {
+      "id": "aurora-llm-asm-run3-event-diagnosis",
+      "status": "completed",
+      "completed_at": "2026-12-13T02:45:10Z",
+      "platform": "claude-code",
+      "detail": "Ceiling + volume study reports/analysis/aurora_llm/asm_run3/ASM_EVENT_CEILING_AND_DATA_PLAN__2026-12-13.md: event F1 limited by simulator randomness (oracle gain +0.017..+0.035 vs bar +0.02); head saturates ~+0.014 at >=50 seeds/family."
+    },
+    {
+      "id": "aurora-llm-asm-g3-event-metric",
+      "status": "completed",
+      "completed_at": "2026-12-13T02:48:40Z",
+      "platform": "claude-code",
+      "detail": "Owner chose a probabilistic event gate: Brier score of event probabilities vs the frequency baseline, threshold predeclared and committed before any run; state gate unchanged. Implementation in tools/asm_eval_harness.py.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run3/ASM_EVENT_CEILING_AND_DATA_PLAN__2026-12-13.md"
+      ],
+      "gate_scope": "authority_selection",
+      "decision_options": [
+        "Add a probabilistic event gate",
+        "Keep the F1 bar as is"
+      ],
+      "trigger": "Owner answers the event-gate card in the project thread",
+      "approval_evidence": "RULING-2026-12-13-ASM-G3-EVENT-METRIC: Travis tapped 'Add a probabilistic event gate' on the decision card, 2026-12-13T02:46:24Z"
     }
   ],
-  "last_updated": "2026-12-13T02:27:38Z",
+  "last_updated": "2026-12-13T05:52:23Z",
   "last_platform": "claude-code",
   "last_session_summary": "Weekly Aurora LLM steward run 2026-12-07: status tool exit 0; charter step 3 ASM adapter discovery completed (receipt reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md); D1-D3 recorded; adapter items aurora-llm-asm-002-gumas-adapter and aurora-llm-asm-003-qsfe-export queued.",
   "tool_versions": {

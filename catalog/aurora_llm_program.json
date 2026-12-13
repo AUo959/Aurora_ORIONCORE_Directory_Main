@@ -39,9 +39,25 @@
       {"entity_id": "ORION.ENTITY.0046", "name": "RIVERTHREAD_808", "tracks": ["T2", "T3"]},
       {"entity_id": "ORION.ENTITY.0030", "name": "Olivia Nguyen", "tracks": ["T2", "T3"]}
     ],
-    "authority_effect": "None. Owner gates are unchanged, and the label does not bind the CloudBank L1-EMB-RELAY-002 embodiment provider."
+    "authority_effect": "None. Owner gates are unchanged. OPPY's documented role (L2 relay agent with the L1 touchpoint OPPY_VECTOR_LOADER_L1) is settled (RULING-2026-12-13-OPPY-ROLE-SETTLED) and the label does not change it."
   },
   "governing_rule": "Models reason; Aurora governs.",
+  "target_architecture": {
+    "status": "target_not_started",
+    "source": "RULING-2026-12-13-AURORA-LLM-LAYERS",
+    "goal": "The Aurora-specific LLM learns from all three layers (L1 Orion Station, L2 GUMAS and simulation environments, L3 symbolic and ethics mesh) while keeping them separate.",
+    "requirements": [
+      "Layer separation: every training record, target and output carries exactly one layer; no record mixes layers.",
+      "Per-layer learners or heads with their own datasets, gates and owner goes; T2 (ASM) is the L2 learner.",
+      "Cross-layer signals follow the canonical mediation paths (for example QGIA to L2 only through L1) and are recorded as such, never generator shortcuts.",
+      "Layer scope is checked before any dataset seal (G2) and any run go."
+    ],
+    "layers": {
+      "L1": "no learner yet; teacher UNKNOWN",
+      "L2": "T2 Aurora State Model (GUMAS teacher)",
+      "L3": "no learner yet; teacher UNKNOWN"
+    }
+  },
   "tracks": [
     {
       "id": "T1",
@@ -60,6 +76,8 @@
     {
       "id": "T2",
       "name": "Aurora State Model (native learned model)",
+      "layer_scope": "L2",
+      "layer_scope_note": "L2 only (RULING-2026-12-13-AURORA-LLM-LAYERS). World teacher: GUMAS (L2). No L1 teacher is needed.",
       "summary": "Governed episode factory, then a small specialized model of simulated world and belief state.",
       "primary_repo": "Aurora_ORIONCORE_Directory_Main",
       "surfaces": [
@@ -124,6 +142,23 @@
       "source": "Claude project thread 'Get the Aurora LLM ready to train', owner message 2026-12-12",
       "statement": "training is only not authorized before we have the prerequisite capability. I am eager to start training",
       "effect": "The training rule is a prerequisite gate, not a standing prohibition. Each run still needs an explicit owner go (owner_gates)."
+    },
+    {
+      "id": "RULING-2026-12-13-AURORA-LLM-LAYERS",
+      "date": "2026-12-13",
+      "owner": "Travis (AUo959)",
+      "source": "Claude project thread 'Get the Aurora LLM ready to train', owner message 2026-12-13T02:55:17Z",
+      "statement": "As far as L1 is concerned, the learner is only for L2. As far as Aurora is concerned, the Aurora specific LLM must develop the ability to learn from all three layers and keep them all separate at the same time",
+      "related_statement": "GUMAS is L2 (owner message 2026-12-13T02:47:09Z)",
+      "effect": "T2 (ASM) is an L2-only learner and needs no L1 teacher. The Aurora-specific LLM's target architecture learns from L1, L2 and L3 with layer separation as a requirement (target_architecture). Simulator-built QSFE beliefs leave the L2 learner from run 4 on."
+    },
+    {
+      "id": "RULING-2026-12-13-OPPY-ROLE-SETTLED",
+      "date": "2026-12-13",
+      "owner": "Travis (AUo959)",
+      "source": "Claude project thread 'Get the Aurora LLM ready to train', owner message 2026-12-13T02:55:17Z",
+      "statement": "the role of Oppy should not be in question at this point; there is extensive documentation",
+      "effect": "OPPY's role is settled by existing documentation and is not an open question: L2 relay agent ORION.ENTITY.0045 (CanonRec canon/L1/station/operational_library_v2_2/ORION__ENTITY_REGISTRY__v1.0.md), reached from L1 through the OPPY_VECTOR_LOADER_L1 bridge node (CanonRec canon/L1/station/ORION_STATION_CANONICAL_STAFF_REGISTRY.json), both cited at CanonRec 8e850e0."
     }
   ],
   "training_readiness": {
