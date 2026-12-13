@@ -1221,13 +1221,13 @@
       "created_at": "2026-12-12T02:23:13Z",
       "updated_at": "2026-12-13T06:30:00Z",
       "review_at": "2026-12-26T00:00:00Z",
-      "next_action": "B1: #1374 phases 2-6 (checkpoint id+receipt, staged restore, approved mutation, rollback, API). B9: owner choice land Codex #1776 + archive-close #1622. B5 -> LLM steward. B6 awaits owner priority.",
+      "next_action": "B1: #1374 phases 2-6 (checkpoint id+receipt, staged restore, approved mutation, rollback, API). B5 -> LLM steward. B6 awaits owner priority.",
       "definition_of_done": "Each Tier B item has a backlog archive record and a queue item or an evidence-backed rejection",
       "approval_required": false,
       "evidence_refs": [
         "reports/analysis/lost_intent_inventory__2026-12-12.md"
       ],
-      "progress_note": "2026-12-13: B1 #1368 identity/alias registry DONE (CloudBank #1800, #1804; issue closed); #1374 phase 1 manifest validator merged (#1803). B7 docs (#1798), B8 verified working, #465 (#1797), VSA bind fix (#1796). B3/B4 restored earlier (#1789)."
+      "progress_note": "2026-12-13: B1 #1368 identity/alias registry DONE (CloudBank #1800, #1804; issue closed); #1374 phase 1 manifest validator merged (#1803). B7 docs (#1798), B8 verified working, #465 (#1797), VSA bind fix (#1796). B3/B4 restored earlier (#1789). B9 DONE 2026-12-13: Codex #1776 merged (4682bbd), #1622 archived + closed."
     },
     {
       "id": "aurora-llm-asm-trace-determinism",
@@ -1771,9 +1771,16 @@
       "completed_at": "2026-12-13T02:27:38Z",
       "platform": "claude-code",
       "detail": "Run 3 executed once on the owner's Mac (0145d002) under RULING-2026-12-12-ASM-RUN3-GO (Codex review of unlock waived by owner 2026-12-13T02:24:53Z). G3 FAILED on events only: state MAE 0.006488 vs persistence 0.007643 (pass, 15%); event F1 0.826667 vs empirical 0.822934 (bar 0.842934). Receipts reports/analysis/aurora_llm/asm_run3/; flag relocked."
+    },
+    {
+      "id": "gh-cloudbank-1622",
+      "status": "completed",
+      "completed_at": "2026-12-13T06:31:08Z",
+      "platform": "claude-code",
+      "detail": "Superseded by CloudBank #1776 (merged 4682bbd); archived to catalog/backlog_archive/cloudbank-1622.md"
     }
   ],
-  "last_updated": "2026-12-13T02:27:38Z",
+  "last_updated": "2026-12-13T06:31:08Z",
   "last_platform": "claude-code",
   "last_session_summary": "Weekly Aurora LLM steward run 2026-12-07: status tool exit 0; charter step 3 ASM adapter discovery completed (receipt reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md); D1-D3 recorded; adapter items aurora-llm-asm-002-gumas-adapter and aurora-llm-asm-003-qsfe-export queued.",
   "tool_versions": {
