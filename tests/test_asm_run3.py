@@ -85,8 +85,11 @@ def test_end_to_end_on_synthetic_data(tmp_path: Path, monkeypatch: pytest.Monkey
     _expect(record["gates"]["events"]["version"] == events.HEAD_VERSION, record["gates"])
 
 
-def test_config_names_the_asm_002c_dataset() -> None:
+def test_config_points_at_the_sealed_asm_002c_manifest() -> None:
     config = json.loads(trainer.CONFIG.read_text(encoding="utf-8"))
     _expect(config["dataset"]["dataset_id"] == "asm.dataset.asm-002c", config["dataset"])
+    manifest = REPO_ROOT / config["dataset"]["manifest_path"]
+    _expect(harness.sha256_file(manifest) == config["dataset"]["manifest_sha256"], "config manifest hash is stale")
+    _expect(json.loads(manifest.read_text(encoding="utf-8"))["status"] == "frozen", "manifest not frozen")
     _expect(config["selection_split"] == "validation" and config["gate_split"] == harness.GATE_SPLIT, config)
     _expect(0.0 < min(config["event_head"]["threshold_grid"]) and config["event_head"]["min_rule_count"] > 0, config)
