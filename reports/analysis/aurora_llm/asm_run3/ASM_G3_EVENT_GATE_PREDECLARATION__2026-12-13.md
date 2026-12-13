@@ -22,7 +22,7 @@ How each check reads the card:
 ## Brier definition
 
 - For each valid episode and each label in the vocabulary, the error term is `(p - y)^2`.
-  - The vocabulary is the train-split labels plus any label the scored episode actually has.
+  - The vocabulary is fixed per split: the train-split labels plus every label that occurs anywhere in the scored split. Each label is therefore scored on its negative episodes too, so a label that appears only in the held-out family is not rewarded for overconfident predictions.
   - `y` is 1 when the teacher emitted the label.
   - `p` is the prediction's `event_probabilities[label]`, clipped to [0, 1]. A prediction without a probability for a label scores 1 when it lists the label in `event_labels`, and 0 otherwise.
 - Baselines:

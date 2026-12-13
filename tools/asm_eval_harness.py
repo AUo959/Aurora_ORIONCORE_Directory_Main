@@ -50,7 +50,8 @@ METRIC_DEFINITIONS = {
     "event_micro_f1": "micro-averaged F1 of predicted event_labels against the teacher's labels",
     "event_brier": "mean over valid episodes and event vocabulary labels of (p - y)^2, where y is 1 when the "
     "teacher emitted the label; p is the prediction's event_probabilities value, else 1 when the label is in "
-    "its event_labels and 0 otherwise. The vocabulary is the train-split labels plus the scored episode's labels",
+    "its event_labels and 0 otherwise. The vocabulary is fixed per split: the train-split labels plus every label "
+    "that occurs anywhere in the scored split, so each label is scored on its negative episodes too",
     "event_brier_skill": "1 - candidate event_brier / best baseline event_brier on the same split",
     "belief_mae": "mean absolute error over belief_delta_summary keys of the target; a missing key predicts 0",
     "probability_mae": "mean absolute error over probability_targets matched by tier rank; scored when present",
@@ -383,16 +384,16 @@ def summarize(tally: Tally) -> Dict[str, Any]:
 def evaluate(
     episodes: Sequence[Episode], predict: Callable[[Episode], Optional[Prediction]], vocabulary: Sequence[str] = ()
 ) -> Dict[str, Any]:
-    """Return the metrics of predict over episodes; vocabulary is the train-split event labels."""
+    """Return the metrics of predict over episodes; vocabulary is the split's fixed event label set."""
     tally = Tally()
     for episode in episodes:
         score_episode(tally, episode, predict(episode), vocabulary)
     return summarize(tally)
 
 
-def event_vocabulary(train: Sequence[Episode]) -> Tuple[str, ...]:
-    """Return the sorted event labels seen on the train split."""
-    return tuple(sorted({label for e in train for label in e["targets"].get("event_labels", [])}))
+def event_vocabulary(*splits: Sequence[Episode]) -> Tuple[str, ...]:
+    """Return the sorted event labels seen in any of the given splits."""
+    return tuple(sorted({label for split in splits for e in split for label in e["targets"].get("event_labels", [])}))
 
 
 # --------------------------------------------------------------------------- G3
@@ -478,12 +479,12 @@ def score_splits(
     """Return baseline (and candidate) metrics for every evaluated split."""
     everything = [episode for split in grouped.values() for episode in split]
     predictors = baseline_predictors(grouped.get("train", []), everything)
-    vocabulary = event_vocabulary(grouped.get("train", []))
     scores: Dict[str, Dict[str, Any]] = {}
     for split in EVAL_SPLITS:
         episodes = grouped.get(split, [])
         if not episodes:
             continue
+        vocabulary = event_vocabulary(grouped.get("train", []), episodes)
         entry: Dict[str, Any] = {
             "baselines": {name: evaluate(episodes, fn, vocabulary) for name, fn in predictors.items()}
         }

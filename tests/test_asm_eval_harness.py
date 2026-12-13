@@ -135,6 +135,16 @@ def test_empirical_baseline_predicts_train_label_rates() -> None:
     _expect(harness.event_vocabulary(train) == ("e",), "vocabulary")
 
 
+def test_held_out_label_is_scored_on_negative_episodes() -> None:
+    held_out = [_episode("c", 1, 0.0, 0.1, ["g"]), _episode("c", 2, 0.1, 0.1, [])]
+    vocabulary = harness.event_vocabulary(_stream("a", ["e"]), held_out)
+    _expect(vocabulary == ("e", "g"), vocabulary)
+    sure = harness.evaluate(held_out, lambda e: dict(_oracle(e), event_probabilities={"g": 1.0}), vocabulary)
+    _expect(sure["event_brier"] == pytest.approx(0.25), sure)
+    calibrated = harness.evaluate(held_out, lambda e: dict(_oracle(e), event_probabilities={"g": 0.5}), vocabulary)
+    _expect(calibrated["event_brier"] < sure["event_brier"], (calibrated, sure))
+
+
 def test_unassigned_family_is_refused() -> None:
     with pytest.raises(ValueError):
         harness.split_episodes(_stream("z", []), {"a": "train"})
