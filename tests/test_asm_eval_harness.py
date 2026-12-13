@@ -85,20 +85,64 @@ def test_persistence_repeats_the_previous_turn_of_the_same_stream() -> None:
     _expect(predict(episodes[2])["event_labels"] == ["e"], predict(episodes[2]))
 
 
+def _metrics(state: float, f1: float, brier: float, invalid: float = 0.0) -> Dict[str, Any]:
+    """Return a metric row for the gate tests."""
+    return {"state_mae": state, "event_micro_f1": f1, "event_brier": brier, "invalid_transition_rate": invalid}
+
+
+def _gate(candidate: Dict[str, Any]) -> Dict[str, Any]:
+    """Return the G3 result of candidate against one fixed baseline."""
+    return harness.g3_gate({"test": {"baselines": {"b": _metrics(0.1, 0.5, 0.2)}, "candidate": candidate}})
+
+
 def test_g3_not_run_without_candidate_and_passes_for_oracle() -> None:
     _expect(harness.g3_gate({})["status"] == "not_run", "no candidate")
-    base = {"state_mae": 0.1, "event_micro_f1": 0.5, "invalid_transition_rate": 0.0}
-    perfect = {"state_mae": 0.0, "event_micro_f1": 1.0, "invalid_transition_rate": 0.0}
-    gate = harness.g3_gate({"test": {"baselines": {"b": base}, "candidate": perfect}})
-    _expect(gate["status"] == "passed", gate)
+    gate = _gate(_metrics(0.0, 1.0, 0.0))
+    _expect(gate["status"] == "passed" and gate["candidate_event_brier_skill"] == 1.0, gate)
 
 
 def test_g3_fails_on_small_margin_or_invalid_rate() -> None:
-    base = {"state_mae": 0.1, "event_micro_f1": 0.5, "invalid_transition_rate": 0.0}
-    close = {"state_mae": 0.097, "event_micro_f1": 0.6, "invalid_transition_rate": 0.0}
-    _expect(harness.g3_gate({"test": {"baselines": {"b": base}, "candidate": close}})["status"] == "failed", "5%")
-    invalid = {"state_mae": 0.0, "event_micro_f1": 1.0, "invalid_transition_rate": 0.02}
-    _expect(harness.g3_gate({"test": {"baselines": {"b": base}, "candidate": invalid}})["status"] == "failed", "1%")
+    _expect(_gate(_metrics(0.097, 0.6, 0.1))["status"] == "failed", "5% state margin")
+    _expect(_gate(_metrics(0.0, 1.0, 0.0, invalid=0.02))["status"] == "failed", "1% invalid")
+
+
+def test_g3_event_gate_is_brier_skill_with_f1_non_inferiority() -> None:
+    passed = _gate(_metrics(0.05, 0.5, 0.193))
+    _expect(passed["status"] == "passed", passed)
+    _expect(passed["candidate_event_brier_skill"] == pytest.approx(0.035), passed)
+    _expect(_gate(_metrics(0.05, 0.6, 0.195))["status"] == "failed", "skill 0.025 is below 0.03")
+    _expect(_gate(_metrics(0.05, 0.49, 0.1))["status"] == "failed", "F1 below the best baseline")
+    _expect(_gate(_metrics(0.05, 0.6, None))["status"] == "failed", "no Brier means no pass")
+
+
+def test_brier_uses_probabilities_and_falls_back_to_hard_labels() -> None:
+    episodes = _stream("a", ["e"])
+    vocabulary = ("e", "f")
+    soft = harness.evaluate(episodes, lambda e: dict(_oracle(e), event_probabilities={"e": 0.75}), vocabulary)
+    _expect(soft["event_brier"] == pytest.approx(0.03125), soft)
+    hard = harness.evaluate(episodes, lambda e: dict(_oracle(e), event_labels=["f"]), vocabulary)
+    _expect(hard["event_brier"] == pytest.approx(1.0), hard)
+    unseen = harness.evaluate(_stream("a", ["g"]), _oracle, vocabulary)
+    _expect(unseen["event_brier"] == 0.0, "a label outside the train vocabulary still counts when it occurs")
+
+
+def test_empirical_baseline_predicts_train_label_rates() -> None:
+    train = _stream("a", ["e"]) + _stream("b", [])
+    freq = harness.fit_frequencies(train)
+    _expect(freq.label_rates == {"e": pytest.approx(0.5)}, freq.label_rates)
+    prediction = harness.empirical_predictor(freq)(train[0])
+    _expect(prediction["event_probabilities"] == {"e": pytest.approx(0.5)}, prediction)
+    _expect(harness.event_vocabulary(train) == ("e",), "vocabulary")
+
+
+def test_held_out_label_is_scored_on_negative_episodes() -> None:
+    held_out = [_episode("c", 1, 0.0, 0.1, ["g"]), _episode("c", 2, 0.1, 0.1, [])]
+    vocabulary = harness.event_vocabulary(_stream("a", ["e"]), held_out)
+    _expect(vocabulary == ("e", "g"), vocabulary)
+    sure = harness.evaluate(held_out, lambda e: dict(_oracle(e), event_probabilities={"g": 1.0}), vocabulary)
+    _expect(sure["event_brier"] == pytest.approx(0.25), sure)
+    calibrated = harness.evaluate(held_out, lambda e: dict(_oracle(e), event_probabilities={"g": 0.5}), vocabulary)
+    _expect(calibrated["event_brier"] < sure["event_brier"], (calibrated, sure))
 
 
 def test_unassigned_family_is_refused() -> None:
