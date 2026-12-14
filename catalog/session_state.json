@@ -1245,32 +1245,17 @@
       "approval_required": false
     },
     {
-      "id": "aurora-llm-asm-event-probability-targets",
+      "id": "aurora-llm-asm-run4-followup",
       "status": "ready",
-      "priority": "high",
+      "priority": "medium",
       "assigned_to": "claude-code",
       "kind": "work",
       "repo": "root",
-      "description": "Add replicate-rollout event probability targets to the ASM generator (dataset asm-002d, 50-150 seeds per family, more Core-set families) and a nightly Mac battery job writing to ~/dev/aurora-asm-data (TR-10). Plan: ASM_EVENT_CEILING_AND_DATA_PLAN__2026-12-13.md section 4.",
-      "created_at": "2026-12-13T02:45:11Z",
-      "updated_at": "2026-12-13T02:45:11Z",
-      "review_at": "2026-12-13T02:45:11Z",
-      "next_action": "Add replicate-rollout event probability targets to the ASM generator (dataset asm-002d, 50-150 seeds per family, more Core-set families) and a nightly Mac battery job writing to ~/dev/aurora-asm-data (TR-10). Plan: ASM_EVENT_CEILING_AND_DATA_PLAN__2026-12-13.md section 4.",
-      "definition_of_done": "The described work is completed and validated.",
-      "approval_required": false
-    },
-    {
-      "id": "aurora-llm-asm-l2-only-learner",
-      "status": "ready",
-      "priority": "high",
-      "assigned_to": "claude-code",
-      "kind": "work",
-      "repo": "root",
-      "description": "Per RULING-2026-12-13-AURORA-LLM-LAYERS, the run-4 package drops belief_delta_summary and probability_targets from L2 learner features and targets (QSFE-on-GUMAS beliefs bypass the canonical QGIA -> L1 -> L2 mediation); asm-002d can be generated engine-only. Runs 1-3 unchanged.",
-      "created_at": "2026-12-13T05:52:23Z",
-      "updated_at": "2026-12-13T05:52:23Z",
-      "review_at": "2026-12-13T05:52:23Z",
-      "next_action": "Per RULING-2026-12-13-AURORA-LLM-LAYERS, the run-4 package drops belief_delta_summary and probability_targets from L2 learner features and targets (QSFE-on-GUMAS beliefs bypass the canonical QGIA -> L1 -> L2 mediation); asm-002d can be generated engine-only. Runs 1-3 unchanged.",
+      "description": "Run 4 PASSED G3 (2026-12-13, receipts reports/analysis/aurora_llm/asm_run4/). Plan the next ASM step (no run without a new owner go): multi-step rollout eval, more held-out families to confirm the pass generalizes, and the nightly Mac sim battery; SCN-0010 is now seen.",
+      "created_at": "2026-12-13T23:55:40Z",
+      "updated_at": "2026-12-13T23:55:40Z",
+      "review_at": "2026-12-13T23:55:40Z",
+      "next_action": "Run 4 PASSED G3 (2026-12-13, receipts reports/analysis/aurora_llm/asm_run4/). Plan the next ASM step (no run without a new owner go): multi-step rollout eval, more held-out families to confirm the pass generalizes, and the nightly Mac sim battery; SCN-0010 is now seen.",
       "definition_of_done": "The described work is completed and validated.",
       "approval_required": false
     }
@@ -1788,13 +1773,6 @@
       "detail": "Run 3 executed once on the owner's Mac (0145d002) under RULING-2026-12-12-ASM-RUN3-GO (Codex review of unlock waived by owner 2026-12-13T02:24:53Z). G3 FAILED on events only: state MAE 0.006488 vs persistence 0.007643 (pass, 15%); event F1 0.826667 vs empirical 0.822934 (bar 0.842934). Receipts reports/analysis/aurora_llm/asm_run3/; flag relocked."
     },
     {
-      "id": "gh-cloudbank-1622",
-      "status": "completed",
-      "completed_at": "2026-12-13T06:31:08Z",
-      "platform": "claude-code",
-      "detail": "Superseded by CloudBank #1776 (merged 4682bbd); archived to catalog/backlog_archive/cloudbank-1622.md"
-    },
-    {
       "id": "aurora-llm-asm-run3-event-diagnosis",
       "status": "completed",
       "completed_at": "2026-12-13T02:45:10Z",
@@ -1817,11 +1795,50 @@
       ],
       "trigger": "Owner answers the event-gate card in the project thread",
       "approval_evidence": "RULING-2026-12-13-ASM-G3-EVENT-METRIC: Travis tapped 'Add a probabilistic event gate' on the decision card, 2026-12-13T02:46:24Z"
+    },
+    {
+      "id": "aurora-llm-asm-event-probability-targets",
+      "status": "completed",
+      "completed_at": "2026-12-13T11:38:38Z",
+      "platform": "claude-code",
+      "detail": "Replicate-rollout event-odds sidecar (asm_event_odds.py) and asm-002d grid (13 families x 50 seeds) in PR #237; trial G0/G1/G1.5 passed."
+    },
+    {
+      "id": "aurora-llm-asm-l2-only-learner",
+      "status": "completed",
+      "completed_at": "2026-12-13T11:38:38Z",
+      "platform": "claude-code",
+      "detail": "tools/asm_run4_train.py strips belief values from inputs and outputs (PR #237)."
+    },
+    {
+      "id": "gh-cloudbank-1622",
+      "status": "completed",
+      "completed_at": "2026-12-13T06:31:08Z",
+      "platform": "claude-code",
+      "detail": "Superseded by CloudBank #1776 (merged 4682bbd); archived to catalog/backlog_archive/cloudbank-1622.md"
+    },
+    {
+      "id": "aurora-llm-asm-run4-go",
+      "status": "completed",
+      "completed_at": "2026-12-13T15:45:22Z",
+      "platform": "claude-code",
+      "detail": "Owner confirmed license and gave the go (RULING-2026-12-13-ASM-002D-LICENSE, RULING-2026-12-13-ASM-RUN4-GO).",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/ASM_RUN4_GO_REQUEST__2026-12-13.md",
+        "reports/analysis/aurora_llm/ASM_002D_DISCLOSURE_REVIEW__2026-12-13.md"
+      ],
+      "gate_scope": "authority_selection",
+      "decision_options": [
+        "Confirm license and go for run 4",
+        "Hold run 4"
+      ],
+      "trigger": "Owner answers the run-4 go card in the project thread",
+      "approval_evidence": "decision card 2026-12-13T15:44:58Z (RULING-2026-12-13-ASM-RUN4-GO, RULING-2026-12-13-ASM-002D-LICENSE)"
     }
   ],
-  "last_updated": "2026-12-13T06:31:08Z",
+  "last_updated": "2026-12-13T23:55:41Z",
   "last_platform": "claude-code",
-  "last_session_summary": "Weekly Aurora LLM steward run 2026-12-07: status tool exit 0; charter step 3 ASM adapter discovery completed (receipt reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md); D1-D3 recorded; adapter items aurora-llm-asm-002-gumas-adapter and aurora-llm-asm-003-qsfe-export queued.",
+  "last_session_summary": "ASM run 4 (L2-only, event-odds head) ran once on the owner's Mac under RULING-2026-12-13-ASM-RUN4-GO and PASSED G3: state MAE 0.004873 vs persistence 0.007709, event Brier skill 0.119, F1 0.821 vs 0.795. Receipts in asm_run4/, flag relocked.",
   "tool_versions": {
     "gitleaks": "8.30.1",
     "codacy-analysis-cli": "installed (bundled Agentlinter 0.3.3)",

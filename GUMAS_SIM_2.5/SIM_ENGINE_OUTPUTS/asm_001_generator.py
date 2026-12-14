@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib
 import json
 import math
 import sys
@@ -60,6 +61,9 @@ class GridSpec:
     version: str
     families: Tuple[Optional[adapter.ScenarioFamily], ...]
     split_by_family: Tuple[Tuple[str, str], ...] = ()
+    world_seeds: Tuple[int, ...] = WORLD_SEEDS
+    epistemic_seeds: Tuple[int, ...] = EPISTEMIC_SEEDS
+    masks: Tuple[Any, ...] = bridge.ASM_001_MASKS
 
     @property
     def dataset_id(self) -> str:
@@ -102,9 +106,9 @@ def grid_configs(spec: GridSpec = ASM_001) -> List[adapter.WorldRunConfig]:
     return [
         _config(family, world, epistemic, mask)
         for family in spec.families
-        for world in WORLD_SEEDS
-        for epistemic in EPISTEMIC_SEEDS
-        for mask in bridge.ASM_001_MASKS
+        for world in spec.world_seeds
+        for epistemic in spec.epistemic_seeds
+        for mask in spec.masks
     ]
 
 
@@ -112,11 +116,11 @@ def grid_hash(spec: GridSpec = ASM_001) -> str:
     """Return the sha256 ref of the generator grid (seeds, masks, intervention, thresholds, families)."""
     body: Dict[str, Any] = {
         "generator": GENERATOR_VERSION,
-        "world_seeds": list(WORLD_SEEDS),
-        "epistemic_seeds": list(EPISTEMIC_SEEDS),
+        "world_seeds": list(spec.world_seeds),
+        "epistemic_seeds": list(spec.epistemic_seeds),
         "intervention_seed": INTERVENTION_SEED,
         "serialization_seed": SERIALIZATION_SEED,
-        "masks": [[m.mask_id, list(m.visible_prefixes)] for m in bridge.ASM_001_MASKS],
+        "masks": [[m.mask_id, list(m.visible_prefixes)] for m in spec.masks],
         "intervention": bridge.ASM_001_INTERVENTION.as_record(),
         "thresholds": [MIN_CONDITIONAL_ENTROPY_BITS, MIN_MEANINGFUL_SPREAD, MIN_EFFECTIVE_FAMILIES],
     }
@@ -277,7 +281,7 @@ def teacher_report(results: Sequence[StreamResult], created_at: str, spec: GridS
             "measurement_window": {"turn_start": 0, "turn_end": TURNS},
         },
         "planned_generation_grid": {
-            "world_seeds": list(WORLD_SEEDS),
+            "world_seeds": list(spec.world_seeds),
             "scenario_parameter_sets": [f"{family_id}.default" for family_id in spec.family_ids()],
             "horizons": [TURNS],
         },
@@ -529,8 +533,8 @@ def counterfactual_pairs(spec: GridSpec) -> List[Dict[str, Any]]:
     """Return the first turn where the world with the intervention departs from the world without it."""
     pairs = []
     for family in spec.families:
-        for world in WORLD_SEEDS:
-            config = _config(family, world, EPISTEMIC_SEEDS[0], bridge.ASM_001_MASKS[0])
+        for world in spec.world_seeds:
+            config = _config(family, world, spec.epistemic_seeds[0], spec.masks[0])
             with_digest = _world_digests(config)
             bare_digest = _world_digests(replace(config, interventions=()))
             first = next((i + 1 for i, (a, b) in enumerate(zip(with_digest, bare_digest)) if a != b), None)
@@ -674,7 +678,13 @@ def asm_002c_spec() -> GridSpec:
     return GridSpec("asm-002c", "0.1.0", (None, *compiled), split)
 
 
-GRIDS = {"asm-001": lambda: ASM_001, "asm-002a": asm_002a_spec, "asm-002b": asm_002b_spec, "asm-002c": asm_002c_spec}
+GRIDS = {
+    "asm-001": lambda: ASM_001,
+    "asm-002a": asm_002a_spec,
+    "asm-002b": asm_002b_spec,
+    "asm-002c": asm_002c_spec,
+    "asm-002d": lambda: importlib.import_module("asm_002d_grid").spec(),
+}
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
