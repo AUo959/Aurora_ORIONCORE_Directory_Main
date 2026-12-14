@@ -1,0 +1,241 @@
+{
+  "geometry": {
+    "need_m": 16.528238924354245,
+    "gap_m": 0.4717610756457553,
+    "area_m2": 907.9202768874502,
+    "mass_proxy_t": [
+      90.79202768874502,
+      453.9601384437251,
+      1361.8804153311753
+    ]
+  },
+  "radiators": {
+    "cold_MW": 20.91087125260018,
+    "hot_MW": 31.99045155000453,
+    "cc": 0.05848137821721255,
+    "hh": 0.027056134006795723,
+    "ch": 0.0012820768148765573,
+    "hc": 0.018544325358035952
+  },
+  "interruptions": [
+    {
+      "ramp_s": 600,
+      "delay_s": 30,
+      "peak_MW": 8.997,
+      "bridge_MWh": 0.8247250000000059,
+      "delivery_day": 180,
+      "uncovered_days": 0,
+      "extra_He3_kg": 0.0,
+      "extra_D_kg": 0.0
+    },
+    {
+      "ramp_s": 600,
+      "delay_s": 30,
+      "peak_MW": 8.997,
+      "bridge_MWh": 0.8247250000000059,
+      "delivery_day": 223,
+      "uncovered_days": 43,
+      "extra_He3_kg": 0.2854755209962013,
+      "extra_D_kg": 0.1906325262885774
+    },
+    {
+      "ramp_s": 600,
+      "delay_s": 30,
+      "peak_MW": 8.997,
+      "bridge_MWh": 0.8247250000000059,
+      "delivery_day": 340,
+      "uncovered_days": 160,
+      "extra_He3_kg": 1.0622344967300514,
+      "extra_D_kg": 0.709330330376102
+    }
+  ],
+  "hybrid_example": {
+    "net": 0.5999999999999999,
+    "direct": 0.7,
+    "collection": 0.75,
+    "thermal": 0.35,
+    "internal": 0.03
+  },
+  "cases": {
+    "reference": {
+      "load_MW": 17.994,
+      "eta": 0.4,
+      "low": 0.1,
+      "width": 135,
+      "temp": 600,
+      "online": 2,
+      "fusion_MW": 44.985,
+      "cold_MW": 20.6931,
+      "hot_MW": 24.291900000000002,
+      "cold_margin": 0.21777125260017982,
+      "hot_margin": 7.698551550004527,
+      "passes": true
+    },
+    "old_width": {
+      "load_MW": 17.994,
+      "eta": 0.4,
+      "low": 0.1,
+      "width": 105,
+      "temp": 600,
+      "online": 2,
+      "fusion_MW": 44.985,
+      "cold_MW": 20.6931,
+      "hot_MW": 24.291900000000002,
+      "cold_margin": -4.597382805248319,
+      "hot_margin": 7.704400179934101,
+      "passes": false
+    },
+    "peak": {
+      "load_MW": 24,
+      "eta": 0.4,
+      "low": 0.1,
+      "width": 135,
+      "temp": 600,
+      "online": 2,
+      "fusion_MW": 60.0,
+      "cold_MW": 27.6,
+      "hot_MW": 32.4,
+      "cold_margin": -6.68912874739982,
+      "hot_margin": -0.40954844999546935,
+      "passes": false
+    },
+    "large_cold_loss": {
+      "load_MW": 17.994,
+      "eta": 0.4,
+      "low": 0.2,
+      "width": 135,
+      "temp": 600,
+      "online": 2,
+      "fusion_MW": 44.985,
+      "cold_MW": 23.3922,
+      "hot_MW": 21.5928,
+      "cold_margin": -2.481328747399818,
+      "hot_margin": 10.397651550004529,
+      "passes": false
+    },
+    "one_bank": {
+      "load_MW": 17.994,
+      "eta": 0.4,
+      "low": 0.1,
+      "width": 135,
+      "temp": 600,
+      "online": 1,
+      "fusion_MW": 44.985,
+      "cold_MW": 20.6931,
+      "hot_MW": 24.291900000000002,
+      "cold_margin": -10.23766437369991,
+      "hot_margin": -8.296674224997737,
+      "passes": false
+    },
+    "hotter": {
+      "load_MW": 17.994,
+      "eta": 0.4,
+      "low": 0.1,
+      "width": 135,
+      "temp": 800,
+      "online": 2,
+      "fusion_MW": 44.985,
+      "cold_MW": 20.6931,
+      "hot_MW": 24.291900000000002,
+      "cold_margin": -1.0561468956067195,
+      "hot_margin": 77.76830642721713,
+      "passes": false
+    },
+    "hybrid": {
+      "load_MW": 17.994,
+      "eta": 0.6,
+      "low": 0.1,
+      "width": 135,
+      "temp": 600,
+      "online": 2,
+      "fusion_MW": 29.990000000000002,
+      "cold_MW": 19.1936,
+      "hot_MW": 10.7964,
+      "cold_margin": 1.717271252600181,
+      "hot_margin": 21.19405155000453,
+      "passes": true
+    },
+    "rated_thermal": {
+      "load_MW": 480,
+      "eta": 0.4,
+      "low": 0.1,
+      "width": 135,
+      "temp": 600,
+      "online": 2,
+      "fusion_MW": 1200.0,
+      "cold_MW": 552.0,
+      "hot_MW": 648.0,
+      "cold_margin": -531.0891287473999,
+      "hot_margin": -616.0095484499955,
+      "passes": false
+    },
+    "rated_electric": {
+      "load_MW": 1200,
+      "eta": 0.4,
+      "low": 0.1,
+      "width": 135,
+      "temp": 600,
+      "online": 2,
+      "fusion_MW": 3000.0,
+      "cold_MW": 1380.0,
+      "hot_MW": 1620.0,
+      "cold_margin": -1359.0891287473999,
+      "hot_margin": -1588.0095484499955,
+      "passes": false
+    }
+  },
+  "fuel": [
+    {
+      "days": 180,
+      "fusion_MW": 44.985,
+      "D_kg": 0.7979966216731147,
+      "He3_kg": 1.1950138088213076
+    },
+    {
+      "days": 223,
+      "fusion_MW": 44.985,
+      "D_kg": 0.9886291479616921,
+      "He3_kg": 1.480489329817509
+    },
+    {
+      "days": 340,
+      "fusion_MW": 44.985,
+      "D_kg": 1.5073269520492167,
+      "He3_kg": 2.257248305551359
+    },
+    {
+      "days": 365,
+      "fusion_MW": 44.985,
+      "D_kg": 1.6181598161704827,
+      "He3_kg": 2.42322244566543
+    },
+    {
+      "days": 180,
+      "fusion_MW": 29.990000000000002,
+      "D_kg": 0.5319977477820765,
+      "He3_kg": 0.7966758725475386
+    },
+    {
+      "days": 223,
+      "fusion_MW": 29.990000000000002,
+      "D_kg": 0.6590860986411282,
+      "He3_kg": 0.9869928865450063
+    },
+    {
+      "days": 340,
+      "fusion_MW": 29.990000000000002,
+      "D_kg": 1.004884634699478,
+      "He3_kg": 1.5048322037009063
+    },
+    {
+      "days": 365,
+      "fusion_MW": 29.990000000000002,
+      "D_kg": 1.0787732107803218,
+      "He3_kg": 1.61548163044362
+    }
+  ],
+  "sweep": {
+    "total": 432,
+    "passing": 52
+  }
+}
