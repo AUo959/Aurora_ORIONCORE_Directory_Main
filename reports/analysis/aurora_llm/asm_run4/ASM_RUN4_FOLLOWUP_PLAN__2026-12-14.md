@@ -40,12 +40,19 @@ split, as G3's are, so they do not depend on numbers nobody has measured yet.
 
 - Unit: one stream (one family, world seed, epistemic seed and mask); asm-002d streams are 20 turns.
 - Open loop: start from the teacher's `world_state_before` at turn 0 and feed the model's own predicted state
-  (and its own predicted events, if it consumes them) forward. Allowed teacher inputs: turn index and the
-  family's static configuration only.
+  (and its own predicted events, if it consumes them) forward. Allowed teacher inputs: turn index, the
+  family's static configuration, and the exogenous intervention schedule prescribed by the scenario
+  configuration (for example the mediation scheduled at turn 5), given at the step it applies. Teacher states,
+  events and outcomes after turn 0 are never inputs.
 - Horizons scored: h = 1, 5, 10, 20.
-- Baselines: (a) persistence rollout (state at turn 0 held); (b) empirical drift rollout (train-split mean
-  increments applied h times, empirical event frequencies at each step). The best baseline is chosen per
-  metric and horizon.
+- Baselines: (a) persistence rollout (state at turn 0 held); (b) empirical drift rollout (mean increments
+  applied h times, empirical event frequencies at each step). The best baseline is chosen per metric and
+  horizon.
+- Reference statistics: the empirical baseline and the train-label part of the event vocabulary are fitted
+  once on the **asm-002d train split** (manifest ca406eab…, the run-4 training data), frozen to a hashed
+  statistics file, and reused for every evaluation dataset. They are never fitted on the evaluated families;
+  an evaluation-only dataset such as asm-002e has no train split, and an empty fit would silently reduce the
+  baseline to no-change. The same frozen statistics serve the per-family G3 re-score in step C.
 
 ### Gate G4 passes on a split when all of these hold
 
