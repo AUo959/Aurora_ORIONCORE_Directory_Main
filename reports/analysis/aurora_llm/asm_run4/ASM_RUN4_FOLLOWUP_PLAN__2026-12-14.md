@@ -63,10 +63,12 @@ split, as G3's are, so they do not depend on numbers nobody has measured yet.
 | Event Brier skill vs best baseline, mean over steps 1–10 | ≥ 0.03 |
 | Event Brier skill at every scored horizon | ≥ 0.0 |
 | Invalid transition rate at every step | ≤ 0.01 |
+| Invariant violation rate at every step: share of streams whose predicted state fails `asm_world_adapter.py::bound_violations` ([0,1] on strength, stability, reputation and trust) | ≤ 0.01 |
 
 ### Reported, not gating (first G4 evaluation)
 
 - Divergence curve: state MAE at every step 1–20, per family.
+- Invariant violations per step 1–20, per family, with the violated field paths counted.
 - Counterfactual sensitivity: on asm-002d-style counterfactual pairs (same world seed, intervention at the
   first divergent turn), the share of numeric leaves where the sign of the model's factual-minus-counterfactual
   difference matches the teacher's, among leaves where the teacher's difference exceeds 1e-6. A threshold is set
