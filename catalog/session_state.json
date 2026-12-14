@@ -1245,19 +1245,76 @@
       "approval_required": false
     },
     {
-      "id": "aurora-llm-asm-run4-followup",
+      "id": "aurora-llm-asm-g4-rollout-harness",
+      "status": "ready",
+      "priority": "high",
+      "assigned_to": "claude-code",
+      "kind": "work",
+      "repo": "Aurora_ORIONCORE_Directory_Main",
+      "description": "Implement G4 rollout metric asm-eval-metrics/0.3.0 in tools/asm_eval_harness.py per the predeclaration in reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md section 3: open-loop rollouts at h=1,5,10,20, persistence and empirical-drift baseline rollouts, invalid-transition rate per step, counterfactual sign-agreement report. No model is run.",
+      "created_at": "2026-12-14T12:50:01Z",
+      "updated_at": "2026-12-14T12:50:01Z",
+      "review_at": "2026-12-21T12:00:00Z",
+      "next_action": "Add rollout scoring to the harness with fixture-stream tests; keep 0.2.0 G3 output unchanged.",
+      "definition_of_done": "Harness emits a g4 block with the predeclared bars; tests pass; Codacy clean; PR merged.",
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
+      ]
+    },
+    {
+      "id": "aurora-llm-asm-002e-fresh-families",
+      "status": "ready",
+      "priority": "high",
+      "assigned_to": "claude-code",
+      "kind": "work",
+      "repo": "Aurora_ORIONCORE_Directory_Main",
+      "description": "Compile unseen Core-set cards SCN-0001, SCN-0002, SCN-0007, SCN-0008 as evaluation-only ASM families (asm-002e: 50 world seeds each, asm-002d mask and epistemic seed), seal G1/G1.5/G2 and draft the disclosure review. Plan: reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md step B.",
+      "created_at": "2026-12-14T12:50:01Z",
+      "updated_at": "2026-12-14T12:50:01Z",
+      "review_at": "2026-12-21T12:00:00Z",
+      "next_action": "Add family positions to asm_scenario_families.py and an asm_002e_grid.py; generate and seal.",
+      "definition_of_done": "asm-002e manifest, splits and baseline report committed; disclosure review drafted; license go card posted to Travis.",
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
+      ]
+    },
+    {
+      "id": "aurora-llm-asm-run4-generalization",
       "status": "ready",
       "priority": "medium",
       "assigned_to": "claude-code",
       "kind": "work",
-      "repo": "root",
-      "description": "Run 4 PASSED G3 (2026-12-13, receipts reports/analysis/aurora_llm/asm_run4/). Plan the next ASM step (no run without a new owner go): multi-step rollout eval, more held-out families to confirm the pass generalizes, and the nightly Mac sim battery; SCN-0010 is now seen.",
-      "created_at": "2026-12-13T23:55:40Z",
-      "updated_at": "2026-12-13T23:55:40Z",
-      "review_at": "2026-12-13T23:55:40Z",
-      "next_action": "Run 4 PASSED G3 (2026-12-13, receipts reports/analysis/aurora_llm/asm_run4/). Plan the next ASM step (no run without a new owner go): multi-step rollout eval, more held-out families to confirm the pass generalizes, and the nightly Mac sim battery; SCN-0010 is now seen.",
-      "definition_of_done": "The described work is completed and validated.",
-      "approval_required": false
+      "repo": "Aurora_ORIONCORE_Directory_Main",
+      "description": "Score the frozen run-4 checkpoint (775c644d..., event head 49240c3c...) on asm-002e for per-family G3 and G4, on the Mac. Inference only; no weights change. Plan: reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md step C.",
+      "created_at": "2026-12-14T12:50:01Z",
+      "updated_at": "2026-12-14T12:50:01Z",
+      "review_at": "2026-12-21T12:00:00Z",
+      "next_action": "After the G4 harness and asm-002e land, post one go card for the evaluation, then run it via Mac Remote Control.",
+      "definition_of_done": "Evaluation receipts committed under reports/analysis/aurora_llm/asm_run4_generalization/ with hashes; result reported.",
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
+      ]
+    },
+    {
+      "id": "aurora-llm-asm-nightly-battery",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "claude-code",
+      "kind": "work",
+      "repo": "Aurora_ORIONCORE_Directory_Main",
+      "description": "Design a nightly Mac job that runs engine-only GUMAS rollouts with event-odds sidecars into ~/dev/aurora-asm-data/ (outside Git), committing only manifests and hashes. Volume for run 5. Plan: reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md step D.",
+      "created_at": "2026-12-14T12:50:01Z",
+      "updated_at": "2026-12-14T12:50:01Z",
+      "review_at": "2026-12-28T12:00:00Z",
+      "next_action": "Write the battery script and launchd plist proposal; dry-run in the cloud.",
+      "definition_of_done": "Battery script and schedule proposal merged; Travis approves installing it on the Mac.",
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
+      ]
     }
   ],
   "completed_tasks": [
@@ -1834,11 +1891,18 @@
       ],
       "trigger": "Owner answers the run-4 go card in the project thread",
       "approval_evidence": "decision card 2026-12-13T15:44:58Z (RULING-2026-12-13-ASM-RUN4-GO, RULING-2026-12-13-ASM-002D-LICENSE)"
+    },
+    {
+      "id": "aurora-llm-asm-run4-followup",
+      "status": "completed",
+      "completed_at": "2026-12-14T12:50:01Z",
+      "platform": "claude-code",
+      "detail": "Planned 2026-12-14 by the weekly steward check-in: reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md (G4 predeclaration + steps A-D, queued as aurora-llm-asm-g4-rollout-harness, -002e-fresh-families, -run4-generalization, -nightly-battery)."
     }
   ],
-  "last_updated": "2026-12-13T23:55:41Z",
+  "last_updated": "2026-12-14T12:51:06Z",
   "last_platform": "claude-code",
-  "last_session_summary": "ASM run 4 (L2-only, event-odds head) ran once on the owner's Mac under RULING-2026-12-13-ASM-RUN4-GO and PASSED G3: state MAE 0.004873 vs persistence 0.007709, event Brier skill 0.119, F1 0.821 vs 0.795. Receipts in asm_run4/, flag relocked.",
+  "last_session_summary": "Weekly Aurora LLM steward check-in 2026-12-14: status tool clean; charter refreshed for run 4's G3 pass; run-4 follow-up planned with a G4 rollout predeclaration (reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md); four follow-up queue items added.",
   "tool_versions": {
     "gitleaks": "8.30.1",
     "codacy-analysis-cli": "installed (bundled Agentlinter 0.3.3)",
