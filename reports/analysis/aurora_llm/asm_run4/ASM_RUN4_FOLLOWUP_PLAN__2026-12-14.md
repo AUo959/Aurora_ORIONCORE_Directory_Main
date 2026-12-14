@@ -36,7 +36,7 @@ A and B are independent and can run in parallel. C needs A and B. D is independe
 Predeclared before any model is scored on a rollout. Thresholds are relative to the best baseline on the same
 split, as G3's are, so they do not depend on numbers nobody has measured yet.
 
-**Setup**
+### Setup
 
 - Unit: one stream (one family, world seed, epistemic seed and mask); asm-002d streams are 20 turns.
 - Open loop: start from the teacher's `world_state_before` at turn 0 and feed the model's own predicted state
@@ -47,7 +47,7 @@ split, as G3's are, so they do not depend on numbers nobody has measured yet.
   increments applied h times, empirical event frequencies at each step). The best baseline is chosen per
   metric and horizon.
 
-**Gate G4 passes on a split when all of these hold**
+### Gate G4 passes on a split when all of these hold
 
 | Metric | Bar |
 |---|---|
@@ -57,7 +57,7 @@ split, as G3's are, so they do not depend on numbers nobody has measured yet.
 | Event Brier skill at every scored horizon | ≥ 0.0 |
 | Invalid transition rate at every step | ≤ 0.01 |
 
-**Reported, not gating (first G4 evaluation)**
+### Reported, not gating (first G4 evaluation)
 
 - Divergence curve: state MAE at every step 1–20, per family.
 - Counterfactual sensitivity: on asm-002d-style counterfactual pairs (same world seed, intervention at the
@@ -65,7 +65,7 @@ split, as G3's are, so they do not depend on numbers nobody has measured yet.
   difference matches the teacher's, among leaves where the teacher's difference exceeds 1e-6. A threshold is set
   only after this first report, by a later predeclaration.
 
-**Rules**
+### Rules
 
 - The bars above are fixed before step C. Changing them after any rollout score is seen requires a new
   predeclaration and a fresh family.
