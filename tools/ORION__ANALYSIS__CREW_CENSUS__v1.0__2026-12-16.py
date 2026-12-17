@@ -182,7 +182,7 @@ def directory(data):
                           for f,v in p['fleet'].items() for sid in v)
         name = f'[{p["name"]}]({CA}{p["profile"]})'+(' +' if p['addendum'] else '')
         if p['aliases']:
-            name += ' (formerly '+', '.join(p['aliases'])+')'
+            name += ' (alias '+', '.join(p['aliases'])+')'
         rows.append(f'| {key[-4:]} | {name} | {p["role"]} | {hr} | {fleet} |')
     rows.extend(['','## Additional reference leads','','| Reference | Context |','|---|---|'])
     for name,role,path,line in data['leads']:
