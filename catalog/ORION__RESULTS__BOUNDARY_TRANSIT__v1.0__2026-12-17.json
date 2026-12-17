@@ -1,0 +1,1706 @@
+{
+  "rule": "8R-fixture-v1",
+  "scope": "synthetic transit only",
+  "references": {
+    "nodes": {
+      "loc_gu_log_01": {
+        "node_id": "logistics_gu_log_01_trade_hub",
+        "name": "GU-LOG-01",
+        "certainty": "CANON",
+        "logistics_role": "trade_hub"
+      },
+      "loc_vel_surak": {
+        "node_id": "logistics_vel_surak_trade_hub",
+        "name": "Vel-Surak",
+        "certainty": "CANON",
+        "logistics_role": "trade_hub"
+      }
+    },
+    "table": {
+      "repo": "CanonRec",
+      "path": "canon/L2/map/L2_MAP__LOCATION_AUTHORITY_TABLE__v0.1__2026-02-08__BAY02_0809.md",
+      "sha256": "3fcf090bfaf3df567c2a21c41e274dbc14f1911c863951b42705b2bbdaf7dd95"
+    },
+    "canon_revision": "8e850e0f7a1ce10f1837a3fce97dbcdb14cfce36",
+    "route": null
+  },
+  "cases": {
+    "scheduled": {
+      "records": [
+        {
+          "tick": 2,
+          "action": "dispatch",
+          "units": 24,
+          "riders": 6,
+          "eta": 12
+        },
+        {
+          "tick": 5,
+          "action": "notice",
+          "units": 0,
+          "riders": 0,
+          "eta": 12
+        },
+        {
+          "tick": 12,
+          "action": "delivery",
+          "units": 24,
+          "riders": 6,
+          "eta": null
+        }
+      ],
+      "states": [
+        {
+          "tick": 0,
+          "source": 48,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 12,
+            "used": 0,
+            "unserved": 0,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 1,
+          "source": 49,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 10,
+            "used": 2,
+            "unserved": 0,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 2,
+          "source": 26,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 8,
+            "used": 4,
+            "unserved": 0,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 3,
+          "source": 27,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 38,
+          "spent": 2,
+          "destination": {
+            "stock": 6,
+            "used": 6,
+            "unserved": 0,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 4,
+          "source": 28,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 36,
+          "spent": 4,
+          "destination": {
+            "stock": 4,
+            "used": 8,
+            "unserved": 0,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 5,
+          "source": 29,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 34,
+          "spent": 6,
+          "destination": {
+            "stock": 2,
+            "used": 10,
+            "unserved": 0,
+            "arrived": 0,
+            "eta": 12,
+            "received": false
+          }
+        },
+        {
+          "tick": 6,
+          "source": 30,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 32,
+          "spent": 8,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 0,
+            "arrived": 0,
+            "eta": 12,
+            "received": false
+          }
+        },
+        {
+          "tick": 7,
+          "source": 31,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 30,
+          "spent": 10,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 2,
+            "arrived": 0,
+            "eta": 12,
+            "received": false
+          }
+        },
+        {
+          "tick": 8,
+          "source": 32,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 28,
+          "spent": 12,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 4,
+            "arrived": 0,
+            "eta": 12,
+            "received": false
+          }
+        },
+        {
+          "tick": 9,
+          "source": 33,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 26,
+          "spent": 14,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 6,
+            "arrived": 0,
+            "eta": 12,
+            "received": false
+          }
+        },
+        {
+          "tick": 10,
+          "source": 34,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 24,
+          "spent": 16,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 8,
+            "arrived": 0,
+            "eta": 12,
+            "received": false
+          }
+        },
+        {
+          "tick": 11,
+          "source": 35,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 22,
+          "spent": 18,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 10,
+            "arrived": 0,
+            "eta": 12,
+            "received": false
+          }
+        },
+        {
+          "tick": 12,
+          "source": 36,
+          "aboard": 0,
+          "people": [
+            0,
+            0,
+            6
+          ],
+          "energy_left": 20,
+          "spent": 20,
+          "destination": {
+            "stock": 22,
+            "used": 14,
+            "unserved": 10,
+            "arrived": 6,
+            "eta": null,
+            "received": true
+          }
+        },
+        {
+          "tick": 13,
+          "source": 37,
+          "aboard": 0,
+          "people": [
+            0,
+            0,
+            6
+          ],
+          "energy_left": 20,
+          "spent": 20,
+          "destination": {
+            "stock": 20,
+            "used": 16,
+            "unserved": 10,
+            "arrived": 6,
+            "eta": null,
+            "received": true
+          }
+        },
+        {
+          "tick": 14,
+          "source": 38,
+          "aboard": 0,
+          "people": [
+            0,
+            0,
+            6
+          ],
+          "energy_left": 20,
+          "spent": 20,
+          "destination": {
+            "stock": 18,
+            "used": 18,
+            "unserved": 10,
+            "arrived": 6,
+            "eta": null,
+            "received": true
+          }
+        },
+        {
+          "tick": 15,
+          "source": 39,
+          "aboard": 0,
+          "people": [
+            0,
+            0,
+            6
+          ],
+          "energy_left": 20,
+          "spent": 20,
+          "destination": {
+            "stock": 16,
+            "used": 20,
+            "unserved": 10,
+            "arrived": 6,
+            "eta": null,
+            "received": true
+          }
+        },
+        {
+          "tick": 16,
+          "source": 40,
+          "aboard": 0,
+          "people": [
+            0,
+            0,
+            6
+          ],
+          "energy_left": 20,
+          "spent": 20,
+          "destination": {
+            "stock": 14,
+            "used": 22,
+            "unserved": 10,
+            "arrived": 6,
+            "eta": null,
+            "received": true
+          }
+        },
+        {
+          "tick": 17,
+          "source": 41,
+          "aboard": 0,
+          "people": [
+            0,
+            0,
+            6
+          ],
+          "energy_left": 20,
+          "spent": 20,
+          "destination": {
+            "stock": 12,
+            "used": 24,
+            "unserved": 10,
+            "arrived": 6,
+            "eta": null,
+            "received": true
+          }
+        },
+        {
+          "tick": 18,
+          "source": 42,
+          "aboard": 0,
+          "people": [
+            0,
+            0,
+            6
+          ],
+          "energy_left": 20,
+          "spent": 20,
+          "destination": {
+            "stock": 10,
+            "used": 26,
+            "unserved": 10,
+            "arrived": 6,
+            "eta": null,
+            "received": true
+          }
+        },
+        {
+          "tick": 19,
+          "source": 43,
+          "aboard": 0,
+          "people": [
+            0,
+            0,
+            6
+          ],
+          "energy_left": 20,
+          "spent": 20,
+          "destination": {
+            "stock": 8,
+            "used": 28,
+            "unserved": 10,
+            "arrived": 6,
+            "eta": null,
+            "received": true
+          }
+        },
+        {
+          "tick": 20,
+          "source": 44,
+          "aboard": 0,
+          "people": [
+            0,
+            0,
+            6
+          ],
+          "energy_left": 20,
+          "spent": 20,
+          "destination": {
+            "stock": 6,
+            "used": 30,
+            "unserved": 10,
+            "arrived": 6,
+            "eta": null,
+            "received": true
+          }
+        },
+        {
+          "tick": 21,
+          "source": 45,
+          "aboard": 0,
+          "people": [
+            0,
+            0,
+            6
+          ],
+          "energy_left": 20,
+          "spent": 20,
+          "destination": {
+            "stock": 4,
+            "used": 32,
+            "unserved": 10,
+            "arrived": 6,
+            "eta": null,
+            "received": true
+          }
+        },
+        {
+          "tick": 22,
+          "source": 46,
+          "aboard": 0,
+          "people": [
+            0,
+            0,
+            6
+          ],
+          "energy_left": 20,
+          "spent": 20,
+          "destination": {
+            "stock": 2,
+            "used": 34,
+            "unserved": 10,
+            "arrived": 6,
+            "eta": null,
+            "received": true
+          }
+        },
+        {
+          "tick": 23,
+          "source": 47,
+          "aboard": 0,
+          "people": [
+            0,
+            0,
+            6
+          ],
+          "energy_left": 20,
+          "spent": 20,
+          "destination": {
+            "stock": 0,
+            "used": 36,
+            "unserved": 10,
+            "arrived": 6,
+            "eta": null,
+            "received": true
+          }
+        },
+        {
+          "tick": 24,
+          "source": 48,
+          "aboard": 0,
+          "people": [
+            0,
+            0,
+            6
+          ],
+          "energy_left": 20,
+          "spent": 20,
+          "destination": {
+            "stock": 0,
+            "used": 36,
+            "unserved": 12,
+            "arrived": 6,
+            "eta": null,
+            "received": true
+          }
+        }
+      ],
+      "hash": "1d29fee7c6cc88c8c7477581ec77eb1d72c7221863e7c57ac070af6846d6e0eb"
+    },
+    "delayed": {
+      "records": [
+        {
+          "tick": 2,
+          "action": "dispatch",
+          "units": 24,
+          "riders": 6,
+          "eta": 12
+        },
+        {
+          "tick": 5,
+          "action": "notice",
+          "units": 0,
+          "riders": 0,
+          "eta": 12
+        },
+        {
+          "tick": 7,
+          "action": "hold",
+          "units": 0,
+          "riders": 0,
+          "eta": 17
+        },
+        {
+          "tick": 10,
+          "action": "revision",
+          "units": 0,
+          "riders": 0,
+          "eta": 17
+        },
+        {
+          "tick": 17,
+          "action": "delivery",
+          "units": 24,
+          "riders": 6,
+          "eta": null
+        }
+      ],
+      "states": [
+        {
+          "tick": 0,
+          "source": 48,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 12,
+            "used": 0,
+            "unserved": 0,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 1,
+          "source": 49,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 10,
+            "used": 2,
+            "unserved": 0,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 2,
+          "source": 26,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 8,
+            "used": 4,
+            "unserved": 0,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 3,
+          "source": 27,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 38,
+          "spent": 2,
+          "destination": {
+            "stock": 6,
+            "used": 6,
+            "unserved": 0,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 4,
+          "source": 28,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 36,
+          "spent": 4,
+          "destination": {
+            "stock": 4,
+            "used": 8,
+            "unserved": 0,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 5,
+          "source": 29,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 34,
+          "spent": 6,
+          "destination": {
+            "stock": 2,
+            "used": 10,
+            "unserved": 0,
+            "arrived": 0,
+            "eta": 12,
+            "received": false
+          }
+        },
+        {
+          "tick": 6,
+          "source": 30,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 32,
+          "spent": 8,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 0,
+            "arrived": 0,
+            "eta": 12,
+            "received": false
+          }
+        },
+        {
+          "tick": 7,
+          "source": 31,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 30,
+          "spent": 10,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 2,
+            "arrived": 0,
+            "eta": 12,
+            "received": false
+          }
+        },
+        {
+          "tick": 8,
+          "source": 32,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 28,
+          "spent": 12,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 4,
+            "arrived": 0,
+            "eta": 12,
+            "received": false
+          }
+        },
+        {
+          "tick": 9,
+          "source": 33,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 26,
+          "spent": 14,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 6,
+            "arrived": 0,
+            "eta": 12,
+            "received": false
+          }
+        },
+        {
+          "tick": 10,
+          "source": 34,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 24,
+          "spent": 16,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 8,
+            "arrived": 0,
+            "eta": 17,
+            "received": false
+          }
+        },
+        {
+          "tick": 11,
+          "source": 35,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 22,
+          "spent": 18,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 10,
+            "arrived": 0,
+            "eta": 17,
+            "received": false
+          }
+        },
+        {
+          "tick": 12,
+          "source": 36,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 20,
+          "spent": 20,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 12,
+            "arrived": 0,
+            "eta": 17,
+            "received": false
+          }
+        },
+        {
+          "tick": 13,
+          "source": 37,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 18,
+          "spent": 22,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 14,
+            "arrived": 0,
+            "eta": 17,
+            "received": false
+          }
+        },
+        {
+          "tick": 14,
+          "source": 38,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 16,
+          "spent": 24,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 16,
+            "arrived": 0,
+            "eta": 17,
+            "received": false
+          }
+        },
+        {
+          "tick": 15,
+          "source": 39,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 14,
+          "spent": 26,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 18,
+            "arrived": 0,
+            "eta": 17,
+            "received": false
+          }
+        },
+        {
+          "tick": 16,
+          "source": 40,
+          "aboard": 24,
+          "people": [
+            0,
+            6,
+            0
+          ],
+          "energy_left": 12,
+          "spent": 28,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 20,
+            "arrived": 0,
+            "eta": 17,
+            "received": false
+          }
+        },
+        {
+          "tick": 17,
+          "source": 41,
+          "aboard": 0,
+          "people": [
+            0,
+            0,
+            6
+          ],
+          "energy_left": 10,
+          "spent": 30,
+          "destination": {
+            "stock": 22,
+            "used": 14,
+            "unserved": 20,
+            "arrived": 6,
+            "eta": null,
+            "received": true
+          }
+        },
+        {
+          "tick": 18,
+          "source": 42,
+          "aboard": 0,
+          "people": [
+            0,
+            0,
+            6
+          ],
+          "energy_left": 10,
+          "spent": 30,
+          "destination": {
+            "stock": 20,
+            "used": 16,
+            "unserved": 20,
+            "arrived": 6,
+            "eta": null,
+            "received": true
+          }
+        },
+        {
+          "tick": 19,
+          "source": 43,
+          "aboard": 0,
+          "people": [
+            0,
+            0,
+            6
+          ],
+          "energy_left": 10,
+          "spent": 30,
+          "destination": {
+            "stock": 18,
+            "used": 18,
+            "unserved": 20,
+            "arrived": 6,
+            "eta": null,
+            "received": true
+          }
+        },
+        {
+          "tick": 20,
+          "source": 44,
+          "aboard": 0,
+          "people": [
+            0,
+            0,
+            6
+          ],
+          "energy_left": 10,
+          "spent": 30,
+          "destination": {
+            "stock": 16,
+            "used": 20,
+            "unserved": 20,
+            "arrived": 6,
+            "eta": null,
+            "received": true
+          }
+        },
+        {
+          "tick": 21,
+          "source": 45,
+          "aboard": 0,
+          "people": [
+            0,
+            0,
+            6
+          ],
+          "energy_left": 10,
+          "spent": 30,
+          "destination": {
+            "stock": 14,
+            "used": 22,
+            "unserved": 20,
+            "arrived": 6,
+            "eta": null,
+            "received": true
+          }
+        },
+        {
+          "tick": 22,
+          "source": 46,
+          "aboard": 0,
+          "people": [
+            0,
+            0,
+            6
+          ],
+          "energy_left": 10,
+          "spent": 30,
+          "destination": {
+            "stock": 12,
+            "used": 24,
+            "unserved": 20,
+            "arrived": 6,
+            "eta": null,
+            "received": true
+          }
+        },
+        {
+          "tick": 23,
+          "source": 47,
+          "aboard": 0,
+          "people": [
+            0,
+            0,
+            6
+          ],
+          "energy_left": 10,
+          "spent": 30,
+          "destination": {
+            "stock": 10,
+            "used": 26,
+            "unserved": 20,
+            "arrived": 6,
+            "eta": null,
+            "received": true
+          }
+        },
+        {
+          "tick": 24,
+          "source": 48,
+          "aboard": 0,
+          "people": [
+            0,
+            0,
+            6
+          ],
+          "energy_left": 10,
+          "spent": 30,
+          "destination": {
+            "stock": 8,
+            "used": 28,
+            "unserved": 20,
+            "arrived": 6,
+            "eta": null,
+            "received": true
+          }
+        }
+      ],
+      "hash": "ad00b5fcba3b097b1d1daaea6850dfe95854518ca9f0dd043a31b03c8aebc705"
+    },
+    "cancelled": {
+      "records": [],
+      "states": [
+        {
+          "tick": 0,
+          "source": 48,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 12,
+            "used": 0,
+            "unserved": 0,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 1,
+          "source": 49,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 10,
+            "used": 2,
+            "unserved": 0,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 2,
+          "source": 50,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 8,
+            "used": 4,
+            "unserved": 0,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 3,
+          "source": 51,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 6,
+            "used": 6,
+            "unserved": 0,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 4,
+          "source": 52,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 4,
+            "used": 8,
+            "unserved": 0,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 5,
+          "source": 53,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 2,
+            "used": 10,
+            "unserved": 0,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 6,
+          "source": 54,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 0,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 7,
+          "source": 55,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 2,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 8,
+          "source": 56,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 4,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 9,
+          "source": 57,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 6,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 10,
+          "source": 58,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 8,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 11,
+          "source": 59,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 10,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 12,
+          "source": 60,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 12,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 13,
+          "source": 61,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 14,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 14,
+          "source": 62,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 16,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 15,
+          "source": 63,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 18,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 16,
+          "source": 64,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 20,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 17,
+          "source": 65,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 22,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 18,
+          "source": 66,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 24,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 19,
+          "source": 67,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 26,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 20,
+          "source": 68,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 28,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 21,
+          "source": 69,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 30,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 22,
+          "source": 70,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 32,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 23,
+          "source": 71,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 34,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        },
+        {
+          "tick": 24,
+          "source": 72,
+          "aboard": 0,
+          "people": [
+            6,
+            0,
+            0
+          ],
+          "energy_left": 40,
+          "spent": 0,
+          "destination": {
+            "stock": 0,
+            "used": 12,
+            "unserved": 36,
+            "arrived": 0,
+            "eta": null,
+            "received": false
+          }
+        }
+      ],
+      "hash": "cea2899878adf1de5b23b2691b09689da918240a78a7c6437b95df67af56821e"
+    }
+  },
+  "sweep": [
+    {
+      "delay": 0,
+      "stock": 0,
+      "used": 36,
+      "unserved": 12,
+      "arrived": 6,
+      "eta": null,
+      "received": true
+    },
+    {
+      "delay": 1,
+      "stock": 0,
+      "used": 36,
+      "unserved": 12,
+      "arrived": 6,
+      "eta": null,
+      "received": true
+    },
+    {
+      "delay": 2,
+      "stock": 2,
+      "used": 34,
+      "unserved": 14,
+      "arrived": 6,
+      "eta": null,
+      "received": true
+    },
+    {
+      "delay": 3,
+      "stock": 4,
+      "used": 32,
+      "unserved": 16,
+      "arrived": 6,
+      "eta": null,
+      "received": true
+    },
+    {
+      "delay": 4,
+      "stock": 6,
+      "used": 30,
+      "unserved": 18,
+      "arrived": 6,
+      "eta": null,
+      "received": true
+    },
+    {
+      "delay": 5,
+      "stock": 8,
+      "used": 28,
+      "unserved": 20,
+      "arrived": 6,
+      "eta": null,
+      "received": true
+    },
+    {
+      "delay": 6,
+      "stock": 10,
+      "used": 26,
+      "unserved": 22,
+      "arrived": 6,
+      "eta": null,
+      "received": true
+    },
+    {
+      "delay": 7,
+      "stock": 12,
+      "used": 24,
+      "unserved": 24,
+      "arrived": 6,
+      "eta": null,
+      "received": true
+    },
+    {
+      "delay": 8,
+      "stock": 14,
+      "used": 22,
+      "unserved": 26,
+      "arrived": 6,
+      "eta": null,
+      "received": true
+    },
+    {
+      "delay": 9,
+      "stock": 16,
+      "used": 20,
+      "unserved": 28,
+      "arrived": 6,
+      "eta": null,
+      "received": true
+    },
+    {
+      "delay": 10,
+      "stock": 18,
+      "used": 18,
+      "unserved": 30,
+      "arrived": 6,
+      "eta": null,
+      "received": true
+    }
+  ]
+}
