@@ -1,0 +1,603 @@
+{
+  "prior": {
+    "review": {
+      "volume": 96,
+      "frequency": 4,
+      "equipment": 192,
+      "ashore": 72,
+      "capital": 0,
+      "external": 0
+    },
+    "rules": {
+      "volume": 76,
+      "frequency": 8,
+      "equipment": 96,
+      "ashore": 102,
+      "capital": 0,
+      "external": 0
+    },
+    "adaptive": {
+      "volume": 56,
+      "frequency": 3,
+      "equipment": 48,
+      "ashore": 120,
+      "capital": 4,
+      "external": 32
+    }
+  },
+  "cases": {
+    "Records only": {
+      "decision": {
+        "proposal": "rules",
+        "votes": {
+          "equipment": true,
+          "volume": true,
+          "frequency": false
+        },
+        "sponsor": null,
+        "required": null,
+        "grant": null,
+        "budget": null,
+        "withdraw": false,
+        "rescind": null,
+        "state": "proposal authority unknown"
+      },
+      "runs": {
+        "prompt": {
+          "review": 2,
+          "effective": null,
+          "state": "proposal authority unknown",
+          "volume": 0,
+          "frequency": 0,
+          "equipment": 288,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        },
+        "late": {
+          "review": 2,
+          "effective": null,
+          "state": "proposal authority unknown",
+          "volume": 24,
+          "frequency": 1,
+          "equipment": 264,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        },
+        "mixed": {
+          "review": 2,
+          "effective": null,
+          "state": "proposal authority unknown",
+          "volume": 96,
+          "frequency": 4,
+          "equipment": 192,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        },
+        "silent": {
+          "review": 2,
+          "effective": null,
+          "state": "proposal authority unknown",
+          "volume": 264,
+          "frequency": 11,
+          "equipment": 24,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        }
+      }
+    },
+    "Consensus": {
+      "decision": {
+        "proposal": "rules",
+        "votes": {
+          "equipment": true,
+          "volume": true,
+          "frequency": false
+        },
+        "sponsor": true,
+        "required": 3,
+        "grant": true,
+        "budget": null,
+        "withdraw": false,
+        "rescind": null,
+        "state": "blocked"
+      },
+      "runs": {
+        "prompt": {
+          "review": 2,
+          "effective": null,
+          "state": "blocked",
+          "volume": 0,
+          "frequency": 0,
+          "equipment": 288,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        },
+        "late": {
+          "review": 2,
+          "effective": null,
+          "state": "blocked",
+          "volume": 24,
+          "frequency": 1,
+          "equipment": 264,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        },
+        "mixed": {
+          "review": 2,
+          "effective": null,
+          "state": "blocked",
+          "volume": 96,
+          "frequency": 4,
+          "equipment": 192,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        },
+        "silent": {
+          "review": 2,
+          "effective": null,
+          "state": "blocked",
+          "volume": 264,
+          "frequency": 11,
+          "equipment": 24,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        }
+      }
+    },
+    "Two votes": {
+      "decision": {
+        "proposal": "rules",
+        "votes": {
+          "equipment": true,
+          "volume": true,
+          "frequency": false
+        },
+        "sponsor": true,
+        "required": 2,
+        "grant": true,
+        "budget": null,
+        "withdraw": false,
+        "rescind": null,
+        "state": "adopted"
+      },
+      "runs": {
+        "prompt": {
+          "review": 2,
+          "effective": 3,
+          "state": "adopted",
+          "volume": 0,
+          "frequency": 0,
+          "equipment": 168,
+          "ashore": 102,
+          "capital": 0,
+          "external": 0
+        },
+        "late": {
+          "review": 2,
+          "effective": 3,
+          "state": "adopted",
+          "volume": 24,
+          "frequency": 1,
+          "equipment": 168,
+          "ashore": 102,
+          "capital": 0,
+          "external": 0
+        },
+        "mixed": {
+          "review": 2,
+          "effective": 3,
+          "state": "adopted",
+          "volume": 76,
+          "frequency": 8,
+          "equipment": 96,
+          "ashore": 102,
+          "capital": 0,
+          "external": 0
+        },
+        "silent": {
+          "review": 2,
+          "effective": 3,
+          "state": "adopted",
+          "volume": 148,
+          "frequency": 11,
+          "equipment": 24,
+          "ashore": 102,
+          "capital": 0,
+          "external": 0
+        }
+      }
+    },
+    "Delayed volume report": {
+      "decision": {
+        "proposal": "rules",
+        "votes": {
+          "equipment": true,
+          "volume": null,
+          "frequency": false
+        },
+        "sponsor": true,
+        "required": 2,
+        "grant": true,
+        "budget": null,
+        "withdraw": false,
+        "rescind": null,
+        "state": "pending"
+      },
+      "runs": {
+        "prompt": {
+          "review": 2,
+          "effective": null,
+          "state": "pending",
+          "volume": 0,
+          "frequency": 0,
+          "equipment": 288,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        },
+        "late": {
+          "review": 2,
+          "effective": null,
+          "state": "pending",
+          "volume": 24,
+          "frequency": 1,
+          "equipment": 264,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        },
+        "mixed": {
+          "review": 2,
+          "effective": null,
+          "state": "pending",
+          "volume": 96,
+          "frequency": 4,
+          "equipment": 192,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        },
+        "silent": {
+          "review": 2,
+          "effective": null,
+          "state": "pending",
+          "volume": 264,
+          "frequency": 11,
+          "equipment": 24,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        }
+      }
+    },
+    "Executive hold": {
+      "decision": {
+        "proposal": "rules",
+        "votes": {
+          "equipment": true,
+          "volume": true,
+          "frequency": false
+        },
+        "sponsor": true,
+        "required": 2,
+        "grant": false,
+        "budget": null,
+        "withdraw": false,
+        "rescind": null,
+        "state": "assent withheld"
+      },
+      "runs": {
+        "prompt": {
+          "review": 2,
+          "effective": null,
+          "state": "assent withheld",
+          "volume": 0,
+          "frequency": 0,
+          "equipment": 288,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        },
+        "late": {
+          "review": 2,
+          "effective": null,
+          "state": "assent withheld",
+          "volume": 24,
+          "frequency": 1,
+          "equipment": 264,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        },
+        "mixed": {
+          "review": 2,
+          "effective": null,
+          "state": "assent withheld",
+          "volume": 96,
+          "frequency": 4,
+          "equipment": 192,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        },
+        "silent": {
+          "review": 2,
+          "effective": null,
+          "state": "assent withheld",
+          "volume": 264,
+          "frequency": 11,
+          "equipment": 24,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        }
+      }
+    },
+    "Capital only": {
+      "decision": {
+        "proposal": "adaptive",
+        "votes": {
+          "equipment": true,
+          "volume": true,
+          "frequency": true
+        },
+        "sponsor": true,
+        "required": 2,
+        "grant": true,
+        "budget": [
+          4,
+          0
+        ],
+        "withdraw": false,
+        "rescind": null,
+        "state": "unfunded"
+      },
+      "runs": {
+        "prompt": {
+          "review": 2,
+          "effective": null,
+          "state": "unfunded",
+          "volume": 0,
+          "frequency": 0,
+          "equipment": 288,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        },
+        "late": {
+          "review": 2,
+          "effective": null,
+          "state": "unfunded",
+          "volume": 24,
+          "frequency": 1,
+          "equipment": 264,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        },
+        "mixed": {
+          "review": 2,
+          "effective": null,
+          "state": "unfunded",
+          "volume": 96,
+          "frequency": 4,
+          "equipment": 192,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        },
+        "silent": {
+          "review": 2,
+          "effective": null,
+          "state": "unfunded",
+          "volume": 264,
+          "frequency": 11,
+          "equipment": 24,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        }
+      }
+    },
+    "Funded": {
+      "decision": {
+        "proposal": "adaptive",
+        "votes": {
+          "equipment": true,
+          "volume": true,
+          "frequency": true
+        },
+        "sponsor": true,
+        "required": 2,
+        "grant": true,
+        "budget": [
+          4,
+          4
+        ],
+        "withdraw": false,
+        "rescind": null,
+        "state": "adopted"
+      },
+      "runs": {
+        "prompt": {
+          "review": 2,
+          "effective": 3,
+          "state": "adopted",
+          "volume": 0,
+          "frequency": 0,
+          "equipment": 96,
+          "ashore": 120,
+          "capital": 4,
+          "external": 32
+        },
+        "late": {
+          "review": 2,
+          "effective": 3,
+          "state": "adopted",
+          "volume": 24,
+          "frequency": 1,
+          "equipment": 96,
+          "ashore": 120,
+          "capital": 4,
+          "external": 32
+        },
+        "mixed": {
+          "review": 2,
+          "effective": 3,
+          "state": "adopted",
+          "volume": 56,
+          "frequency": 3,
+          "equipment": 48,
+          "ashore": 120,
+          "capital": 4,
+          "external": 32
+        },
+        "silent": {
+          "review": 2,
+          "effective": 3,
+          "state": "adopted",
+          "volume": 96,
+          "frequency": 4,
+          "equipment": 0,
+          "ashore": 120,
+          "capital": 4,
+          "external": 32
+        }
+      }
+    },
+    "Withdrawal requested": {
+      "decision": {
+        "proposal": "rules",
+        "votes": {
+          "equipment": true,
+          "volume": true,
+          "frequency": false
+        },
+        "sponsor": true,
+        "required": 2,
+        "grant": true,
+        "budget": null,
+        "withdraw": true,
+        "rescind": null,
+        "state": "adopted"
+      },
+      "runs": {
+        "prompt": {
+          "review": 2,
+          "effective": 3,
+          "state": "adopted",
+          "volume": 0,
+          "frequency": 0,
+          "equipment": 168,
+          "ashore": 102,
+          "capital": 0,
+          "external": 0
+        },
+        "late": {
+          "review": 2,
+          "effective": 3,
+          "state": "adopted",
+          "volume": 24,
+          "frequency": 1,
+          "equipment": 168,
+          "ashore": 102,
+          "capital": 0,
+          "external": 0
+        },
+        "mixed": {
+          "review": 2,
+          "effective": 3,
+          "state": "adopted",
+          "volume": 76,
+          "frequency": 8,
+          "equipment": 96,
+          "ashore": 102,
+          "capital": 0,
+          "external": 0
+        },
+        "silent": {
+          "review": 2,
+          "effective": 3,
+          "state": "adopted",
+          "volume": 148,
+          "frequency": 11,
+          "equipment": 24,
+          "ashore": 102,
+          "capital": 0,
+          "external": 0
+        }
+      }
+    },
+    "Withdrawal authorized": {
+      "decision": {
+        "proposal": "rules",
+        "votes": {
+          "equipment": true,
+          "volume": true,
+          "frequency": false
+        },
+        "sponsor": true,
+        "required": 2,
+        "grant": true,
+        "budget": null,
+        "withdraw": true,
+        "rescind": true,
+        "state": "rescinded before commencement"
+      },
+      "runs": {
+        "prompt": {
+          "review": 2,
+          "effective": null,
+          "state": "rescinded before commencement",
+          "volume": 0,
+          "frequency": 0,
+          "equipment": 288,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        },
+        "late": {
+          "review": 2,
+          "effective": null,
+          "state": "rescinded before commencement",
+          "volume": 24,
+          "frequency": 1,
+          "equipment": 264,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        },
+        "mixed": {
+          "review": 2,
+          "effective": null,
+          "state": "rescinded before commencement",
+          "volume": 96,
+          "frequency": 4,
+          "equipment": 192,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        },
+        "silent": {
+          "review": 2,
+          "effective": null,
+          "state": "rescinded before commencement",
+          "volume": 264,
+          "frequency": 11,
+          "equipment": 24,
+          "ashore": 72,
+          "capital": 0,
+          "external": 0
+        }
+      }
+    }
+  }
+}
