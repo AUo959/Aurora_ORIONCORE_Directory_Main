@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width">
+<title>Meridian · 9I</title><style>body{background:#0b1d30;color:#e7f4ff;font:17px system-ui;margin:5% auto;width:92%;max-width:880px}
+h1,strong{color:#6de6ce}select{padding:10px;background:#18344b;color:white}
+td,th{padding:.7em;border-bottom:1px solid #375676;text-align:left}svg{width:100%}p{line-height:1.5}</style>
+ORION / 9I · TRANSFER STUDY<h1>Can the other car leave?</h1>
+<select id="trial" aria-label="Boarding case"></select>
+<svg viewBox="0 0 820 245" fill="#dceeff" font-size="15">
+<text x="15" y="25">Axial section · either landing, mirrored on the opposite side</text>
+<rect x="55" y="75" width="230" height="105" rx="12" fill="#195064"/>
+<rect x="315" y="75" width="230" height="105" rx="12" fill="#26537a"/>
+<rect x="590" y="75" width="214" height="105" fill="#305764"/>
+<path d="M470 45V202" stroke="#ff977c" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="94" y="130">Ring · x = 0</text><text x="330" y="130">Pocket · 5.2 m</text>
+<text x="611" y="130">New lobby · 8.4 m</text>
+<text x="300" y="226" fill="#ff977c">Old lobby face · 6 m · interference</text></svg>
+<strong id="state"></strong><table><thead><tr><th>Arrangement<th>A rejoins<th>B rejoins</thead><tbody id="rows"></tbody></table>
+<p id="details"></p><small>Seconds from capture. A dash means no credited return. The shared track releases the second car only after verified clearance. Geometry is proposed.</small>
+<script>const data={"Ordinary": {"paired": [75.0, 75.0], "split": [75.0, 75.0], "ends": [75.0, 75.0], "state": "paired", "pocket": null}, "One second late": {"paired": [105.0, 105.0], "split": [105.0, 75.0], "ends": [135.0, 75.0], "pocket": 0, "parked": 35, "state": "independent", "release": 85.0, "return_start": 85.0}, "Long boarding": {"paired": [165.0, 165.0], "split": [165.0, 75.0], "ends": [195.0, 75.0], "pocket": 0, "parked": 35, "state": "independent", "release": 85.0, "return_start": 155}, "Medical hold": {"paired": [null, null], "split": [null, 75.0], "ends": [null, 75.0], "pocket": 0, "parked": 35, "state": "parked", "release": 85.0}, "Maintenance hold B": {"paired": [null, null], "split": [75.0, null], "ends": [75.0, null], "pocket": 1, "parked": 35, "state": "parked", "release": 85.0}, "Switch jam": {"paired": [165.0, 165.0], "split": [165.0, 75.0], "ends": [null, null], "pocket": 0, "parked": null, "state": "switch blocked"}, "No exit confirmation": {"paired": [165.0, 165.0], "split": [165.0, 75.0], "ends": [null, 75.0], "pocket": 0, "parked": 35, "state": "exit unverified"}, "Busy return": {"paired": [135.0, 135.0], "split": [135.0, 75.0], "ends": [165.0, 75.0], "pocket": 0, "parked": 35, "state": "independent", "release": 110.0, "return_start": 115}};
+for(const k in data)trial.add(new Option(k,k));
+function draw(){const r=data[trial.value];state.textContent=r.state;rows.replaceChildren();
+for(const [name,k] of [['Paired','paired'],['Split planes','split'],['Selective siding','ends']]){
+const tr=rows.insertRow();for(const v of [name,...r[k]])tr.insertCell().textContent=v??'—'}
+details.textContent=r.pocket==null?'No withdrawal needed.':'Car '+('AB'[r.pocket])+' · parked '+(r.parked??'—')+' · ring released '+(r.release??'—')+' · reinsertion starts '+(r.return_start??'—')}
+trial.value='Long boarding';trial.onchange=draw;draw()</script>
