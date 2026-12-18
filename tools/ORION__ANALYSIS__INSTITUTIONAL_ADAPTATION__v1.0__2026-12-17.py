@@ -18,7 +18,7 @@ APPROACH = R['recover'](R['ledger'](),S['DUE'],R['pin'](R['ledger'](),S['DUE']))
 LIMIT = APPROACH['energy_left']-4
 
 
-def simulate(policy, timing, power=12, threshold=2, arrivals=None):
+def simulate(policy, timing, power=12, threshold=2, arrivals=None, *, earliest=1, split_until=None):
     """Every period has its own local 8S clock. No future message is read."""
     if policy not in POLICIES or type(power)!=int or power<0 or type(threshold)!=int or threshold<1:
         raise ValueError('invalid experiment')
@@ -46,6 +46,8 @@ def simulate(policy, timing, power=12, threshold=2, arrivals=None):
         energy = budget
         split = policy in ('lots','reserve','parallel') or (
             policy in ('adaptive','rules') and reform is not None and period>=reform)
+        if policy == 'rules' and split_until is not None and period > split_until:
+            split = False
         # Staged request receipts by consignment. Old requests remain eligible.
         for cargo in loads:
             ships[period,cargo] = dict(left=R['LOAD'],wait=0,urgent=False,status='waiting',
@@ -123,7 +125,7 @@ def simulate(policy, timing, power=12, threshold=2, arrivals=None):
         if petition is None and streak>=threshold:
             petition = period
             if policy in ('adaptive','rules'):
-                reform = period+1
+                reform = max(period+1, earliest)
         history.append(dict(period=period,missed=missed,stock=stock,delivered=unload,
                             aboard=unmet,withdrawn=withdrawn,ashore=ashore,handling=budget-energy,
                             capital=capital,extra=extra,stored=bank,unused=energy-bank,
