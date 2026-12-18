@@ -1,0 +1,539 @@
+{
+  "exercise": {
+    "4": 4,
+    "8": 4,
+    "9": 4,
+    "10": 4,
+    "14": 4,
+    "15": 4,
+    "16": 4,
+    "20": 4
+  },
+  "cases": {
+    "Advance departure": {
+      "handoffs": [
+        {
+          "due": 360,
+          "incoming": "Alpha",
+          "transfer": 365,
+          "arrive": 350,
+          "reason": "relieved",
+          "return_to_transfer": 372
+        },
+        {
+          "due": 840,
+          "incoming": "Bravo",
+          "depart": 818,
+          "arrive": 825,
+          "transfer": 840,
+          "reason": "confirmed",
+          "return_to_transfer": 847
+        },
+        {
+          "due": 1320,
+          "incoming": "Charlie",
+          "depart": 1298,
+          "arrive": 1305,
+          "transfer": 1320,
+          "reason": "confirmed",
+          "return_to_transfer": 1327
+        },
+        {
+          "due": 1560,
+          "incoming": "Delta",
+          "depart": 1538,
+          "arrive": 1545,
+          "transfer": 1560,
+          "reason": "confirmed",
+          "return_to_transfer": 1567
+        }
+      ],
+      "spans": [
+        [
+          120,
+          365,
+          "Delta"
+        ],
+        [
+          365,
+          840,
+          "Alpha"
+        ],
+        [
+          840,
+          1320,
+          "Bravo"
+        ],
+        [
+          1320,
+          1560,
+          "Charlie"
+        ]
+      ],
+      "unknown": 0
+    },
+    "At shift change": {
+      "handoffs": [
+        {
+          "due": 360,
+          "incoming": "Alpha",
+          "transfer": 365,
+          "arrive": 350,
+          "reason": "relieved",
+          "return_to_transfer": 372
+        },
+        {
+          "due": 840,
+          "incoming": "Bravo",
+          "depart": 840,
+          "arrive": 847,
+          "transfer": null,
+          "reason": "overlap exhausted"
+        },
+        {
+          "due": 1320,
+          "incoming": "Charlie",
+          "depart": 1298,
+          "arrive": 1305,
+          "transfer": null,
+          "reason": "no confirmed incumbent"
+        },
+        {
+          "due": 1560,
+          "incoming": "Delta",
+          "depart": 1538,
+          "arrive": 1545,
+          "transfer": null,
+          "reason": "no confirmed incumbent"
+        }
+      ],
+      "spans": [
+        [
+          120,
+          365,
+          "Delta"
+        ],
+        [
+          365,
+          860,
+          "Alpha"
+        ],
+        [
+          860,
+          1560,
+          null
+        ]
+      ],
+      "unknown": 700
+    },
+    "Queue 17 min": {
+      "handoffs": [
+        {
+          "due": 360,
+          "incoming": "Alpha",
+          "transfer": 365,
+          "arrive": 350,
+          "reason": "relieved",
+          "return_to_transfer": 372
+        },
+        {
+          "due": 840,
+          "incoming": "Bravo",
+          "depart": 818,
+          "arrive": 842,
+          "transfer": 857,
+          "reason": "confirmed",
+          "return_to_transfer": 864
+        },
+        {
+          "due": 1320,
+          "incoming": "Charlie",
+          "depart": 1298,
+          "arrive": 1305,
+          "transfer": 1320,
+          "reason": "confirmed",
+          "return_to_transfer": 1327
+        },
+        {
+          "due": 1560,
+          "incoming": "Delta",
+          "depart": 1538,
+          "arrive": 1545,
+          "transfer": 1560,
+          "reason": "confirmed",
+          "return_to_transfer": 1567
+        }
+      ],
+      "spans": [
+        [
+          120,
+          365,
+          "Delta"
+        ],
+        [
+          365,
+          857,
+          "Alpha"
+        ],
+        [
+          857,
+          1320,
+          "Bravo"
+        ],
+        [
+          1320,
+          1560,
+          "Charlie"
+        ]
+      ],
+      "unknown": 0
+    },
+    "Queue 21 min": {
+      "handoffs": [
+        {
+          "due": 360,
+          "incoming": "Alpha",
+          "transfer": 365,
+          "arrive": 350,
+          "reason": "relieved",
+          "return_to_transfer": 372
+        },
+        {
+          "due": 840,
+          "incoming": "Bravo",
+          "depart": 818,
+          "arrive": 846,
+          "transfer": null,
+          "reason": "overlap exhausted"
+        },
+        {
+          "due": 1320,
+          "incoming": "Charlie",
+          "depart": 1298,
+          "arrive": 1305,
+          "transfer": null,
+          "reason": "no confirmed incumbent"
+        },
+        {
+          "due": 1560,
+          "incoming": "Delta",
+          "depart": 1538,
+          "arrive": 1545,
+          "transfer": null,
+          "reason": "no confirmed incumbent"
+        }
+      ],
+      "spans": [
+        [
+          120,
+          365,
+          "Delta"
+        ],
+        [
+          365,
+          860,
+          "Alpha"
+        ],
+        [
+          860,
+          1560,
+          null
+        ]
+      ],
+      "unknown": 700
+    },
+    "No acceptance": {
+      "handoffs": [
+        {
+          "due": 360,
+          "incoming": "Alpha",
+          "transfer": 365,
+          "arrive": 350,
+          "reason": "relieved",
+          "return_to_transfer": 372
+        },
+        {
+          "due": 840,
+          "incoming": "Bravo",
+          "depart": 818,
+          "arrive": 825,
+          "transfer": null,
+          "reason": "bilateral confirmation missing"
+        },
+        {
+          "due": 1320,
+          "incoming": "Charlie",
+          "depart": 1298,
+          "arrive": 1305,
+          "transfer": null,
+          "reason": "no confirmed incumbent"
+        },
+        {
+          "due": 1560,
+          "incoming": "Delta",
+          "depart": 1538,
+          "arrive": 1545,
+          "transfer": null,
+          "reason": "no confirmed incumbent"
+        }
+      ],
+      "spans": [
+        [
+          120,
+          365,
+          "Delta"
+        ],
+        [
+          365,
+          860,
+          "Alpha"
+        ],
+        [
+          860,
+          1560,
+          null
+        ]
+      ],
+      "unknown": 700
+    },
+    "No release": {
+      "handoffs": [
+        {
+          "due": 360,
+          "incoming": "Alpha",
+          "transfer": 365,
+          "arrive": 350,
+          "reason": "relieved",
+          "return_to_transfer": 372
+        },
+        {
+          "due": 840,
+          "incoming": "Bravo",
+          "depart": 818,
+          "arrive": 825,
+          "transfer": null,
+          "reason": "bilateral confirmation missing"
+        },
+        {
+          "due": 1320,
+          "incoming": "Charlie",
+          "depart": 1298,
+          "arrive": 1305,
+          "transfer": null,
+          "reason": "no confirmed incumbent"
+        },
+        {
+          "due": 1560,
+          "incoming": "Delta",
+          "depart": 1538,
+          "arrive": 1545,
+          "transfer": null,
+          "reason": "no confirmed incumbent"
+        }
+      ],
+      "spans": [
+        [
+          120,
+          365,
+          "Delta"
+        ],
+        [
+          365,
+          860,
+          "Alpha"
+        ],
+        [
+          860,
+          1560,
+          null
+        ]
+      ],
+      "unknown": 700
+    },
+    "No qualification": {
+      "handoffs": [
+        {
+          "due": 360,
+          "incoming": "Alpha",
+          "transfer": 365,
+          "arrive": 350,
+          "reason": "relieved",
+          "return_to_transfer": 372
+        },
+        {
+          "due": 840,
+          "incoming": "Bravo",
+          "depart": 818,
+          "arrive": 825,
+          "transfer": null,
+          "reason": "qualification missing"
+        },
+        {
+          "due": 1320,
+          "incoming": "Charlie",
+          "depart": 1298,
+          "arrive": 1305,
+          "transfer": null,
+          "reason": "no confirmed incumbent"
+        },
+        {
+          "due": 1560,
+          "incoming": "Delta",
+          "depart": 1538,
+          "arrive": 1545,
+          "transfer": null,
+          "reason": "no confirmed incumbent"
+        }
+      ],
+      "spans": [
+        [
+          120,
+          365,
+          "Delta"
+        ],
+        [
+          365,
+          860,
+          "Alpha"
+        ],
+        [
+          860,
+          1560,
+          null
+        ]
+      ],
+      "unknown": 700
+    },
+    "Closed route": {
+      "handoffs": [
+        {
+          "due": 360,
+          "incoming": "Alpha",
+          "transfer": 365,
+          "arrive": 350,
+          "reason": "relieved",
+          "return_to_transfer": 372
+        },
+        {
+          "due": 840,
+          "incoming": "Bravo",
+          "depart": null,
+          "arrive": null,
+          "transfer": null,
+          "reason": "route unavailable"
+        },
+        {
+          "due": 1320,
+          "incoming": "Charlie",
+          "depart": 1298,
+          "arrive": 1305,
+          "transfer": null,
+          "reason": "no confirmed incumbent"
+        },
+        {
+          "due": 1560,
+          "incoming": "Delta",
+          "depart": 1538,
+          "arrive": 1545,
+          "transfer": null,
+          "reason": "no confirmed incumbent"
+        }
+      ],
+      "spans": [
+        [
+          120,
+          365,
+          "Delta"
+        ],
+        [
+          365,
+          860,
+          "Alpha"
+        ],
+        [
+          860,
+          1560,
+          null
+        ]
+      ],
+      "unknown": 700
+    }
+  },
+  "free": [
+    0,
+    21,
+    21,
+    7,
+    0,
+    7,
+    12,
+    12,
+    12,
+    12,
+    0,
+    26,
+    21,
+    21,
+    21,
+    21,
+    0,
+    16,
+    16,
+    23,
+    14,
+    14,
+    0,
+    14
+  ],
+  "shared": [
+    {
+      "hour": 15,
+      "room": "Crew Lounge",
+      "activity": "story swap"
+    },
+    {
+      "hour": 16,
+      "room": "Crew Lounge",
+      "activity": "coffee"
+    },
+    {
+      "hour": 17,
+      "room": "Crew Lounge",
+      "activity": "movie night"
+    },
+    {
+      "hour": 19,
+      "room": "Crew Lounge",
+      "activity": "coffee"
+    },
+    {
+      "hour": 20,
+      "room": "Crew Lounge",
+      "activity": "coffee"
+    },
+    {
+      "hour": 21,
+      "room": "Crew Lounge",
+      "activity": "coffee"
+    }
+  ],
+  "blocks": [
+    [
+      480,
+      600,
+      "observation"
+    ],
+    [
+      600,
+      630,
+      "briefing"
+    ],
+    [
+      630,
+      650,
+      "note review"
+    ]
+  ],
+  "trip": 7,
+  "brief": 15
+}
