@@ -464,27 +464,40 @@ def g3_gate(split_scores: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
 # --------------------------------------------------------------------------- report
 
 
-def baseline_predictors(train: Sequence[Episode], everything: Sequence[Episode]) -> Dict[str, Callable]:
-    """Return the trivial baselines; only empirical_frequency is fitted, and only on train."""
+def baseline_predictors(
+    train: Sequence[Episode], everything: Sequence[Episode], frozen: Optional[Frequencies] = None
+) -> Dict[str, Callable]:
+    """Return the trivial baselines; empirical_frequency is fitted on train unless frozen statistics are given."""
     return {
         "no_change": _no_change,
-        "empirical_frequency": empirical_predictor(fit_frequencies(train)),
+        "empirical_frequency": empirical_predictor(frozen if frozen is not None else fit_frequencies(train)),
         "persistence": persistence_predictor(everything),
     }
 
 
+def _split_vocabulary(
+    train: Sequence[Episode], episodes: Sequence[Episode], frozen: Optional[Frequencies]
+) -> Tuple[str, ...]:
+    labels = set(event_vocabulary(train, episodes))
+    if frozen is not None:
+        labels |= set(frozen.label_rates)
+    return tuple(sorted(labels))
+
+
 def score_splits(
-    grouped: Dict[str, List[Episode]], predictions: Optional[Dict[str, Prediction]]
+    grouped: Dict[str, List[Episode]],
+    predictions: Optional[Dict[str, Prediction]],
+    frozen: Optional[Frequencies] = None,
 ) -> Dict[str, Dict[str, Any]]:
     """Return baseline (and candidate) metrics for every evaluated split."""
     everything = [episode for split in grouped.values() for episode in split]
-    predictors = baseline_predictors(grouped.get("train", []), everything)
+    predictors = baseline_predictors(grouped.get("train", []), everything, frozen)
     scores: Dict[str, Dict[str, Any]] = {}
     for split in EVAL_SPLITS:
         episodes = grouped.get(split, [])
         if not episodes:
             continue
-        vocabulary = event_vocabulary(grouped.get("train", []), episodes)
+        vocabulary = _split_vocabulary(grouped.get("train", []), episodes, frozen)
         entry: Dict[str, Any] = {
             "baselines": {name: evaluate(episodes, fn, vocabulary) for name, fn in predictors.items()}
         }
@@ -511,8 +524,8 @@ def _load_predictions(path: Optional[Path]) -> Optional[Dict[str, Prediction]]:
     return {record["episode_id"]: record for record in read_jsonl(path)}
 
 
-def build_report(inputs: HarnessInputs) -> Dict[str, Any]:
-    """Return the evaluation report for a manifest, its episode shard and its splits."""
+def build_report(inputs: HarnessInputs, frozen: Optional[Frequencies] = None) -> Dict[str, Any]:
+    """Return the evaluation report; frozen replaces the train-split fit of the empirical baseline."""
     manifest = json.loads(inputs.manifest.read_text(encoding="utf-8"))
     splits = json.loads(inputs.splits.read_text(encoding="utf-8"))
     if splits.get("leakage_check") != "passed":
@@ -520,7 +533,7 @@ def build_report(inputs: HarnessInputs) -> Dict[str, Any]:
     artifact = verify_shard(manifest, inputs.episodes)
     verify_artifact(manifest, inputs.splits, "splits.json")
     grouped = split_episodes(read_jsonl(inputs.episodes), splits["families"])
-    scores = score_splits(grouped, _load_predictions(inputs.predictions))
+    scores = score_splits(grouped, _load_predictions(inputs.predictions), frozen)
     return {
         "record_type": "asm_evaluation_report",
         "harness_version": HARNESS_VERSION,
