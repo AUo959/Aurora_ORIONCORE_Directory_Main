@@ -15,7 +15,7 @@ Authorizes: nothing. No model was run. `first_slice.model_training_authorized` s
 | episodes.jsonl | `75d355b50c318f312994fd68661cd5bc563d9406e59b88a97b33337f514ce67d` |
 | traces.jsonl | `490def148cfcb52da478b05f3c56a35cdbb963fbb8d15d412622267f4723c7c5` |
 | splits.json | `3ad5cf2cb59d55ff2bd447c85ea92ef523687ca329d2d1366598eec514599a80` (leakage check passed) |
-| Gates | G0 passed, G1 passed, G1.5 passed, **G2 not run (license confirmation pending, `ASM_002E_DISCLOSURE_REVIEW__2026-12-19.md`)** |
+| Gates | G0, G1, G1.5 and G2 passed. G2 was resealed at `7de9e157` with `--licenses-ref` after RULING-2026-12-19-ASM-002E-LICENSE; shard hashes unchanged |
 | Counterfactual teacher (`asm_counterfactual_teacher.py`) | 3,000 states, sha `3c33e74b…`; every stream first diverges at turn 5 (the scheduled mediation) |
 
 Generated in the cloud because the Mac was offline. Shards are not committed. Episodes are byte-identical across
@@ -47,6 +47,6 @@ every step. The drift baseline itself leaves [0,1] by step 20 (invariant rate 1.
 
 ## 4. Next
 
-Step C (score the frozen run-4 checkpoint on asm-002e, inference only, on the Mac) needs the owner's asm-002e
-license confirmation and a go. It also needs a rollout runner for the run-4 model that reads only
+Step C (score the frozen run-4 checkpoint on asm-002e, inference only, on the Mac) has the owner's go
+(RULING-2026-12-19-ASM-RUN4-EVAL-GO) and waits on the Mac being online. It also needs a rollout runner for the run-4 model that reads only
 `asm_rollout_harness.py inputs` output; that runner is written with step C, not here.

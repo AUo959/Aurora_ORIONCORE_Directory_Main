@@ -1255,9 +1255,9 @@
       "repo": "Aurora_ORIONCORE_Directory_Main",
       "description": "Score the frozen run-4 checkpoint (775c644d..., event head 49240c3c...) on asm-002e for per-family G3 and G4, on the Mac. Inference only; no weights change. Plan: reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md step C.",
       "created_at": "2026-12-14T12:50:01Z",
-      "updated_at": "2026-12-19T22:30:00Z",
+      "updated_at": "2026-12-19T23:05:00Z",
       "review_at": "2026-12-21T12:00:00Z",
-      "next_action": "Blocked on owner gate aurora-llm-asm-002e-license-and-run4-eval-go. On go: regenerate asm-002e on the Mac at 7de9e157 (episodes 75d355b5...), refit the reference from asm-002d train (must hash 3cda06cd...), write a run-4 rollout runner that reads only asm_rollout_harness.py inputs output, then score G3 per family + G4 with asm_rollout_harness.py score.",
+      "next_action": "GO given (RULING-2026-12-19-ASM-RUN4-EVAL-GO). Waiting on the Mac being online: regenerate asm-002e at 7de9e157 (episodes 75d355b5...), refit the reference from asm-002d train (must hash 3cda06cd...), write a run-4 rollout runner that reads only asm_rollout_harness.py inputs output, then score G3 + G4 with asm_rollout_harness.py score. One evaluation; no weight change.",
       "definition_of_done": "Evaluation receipts committed under reports/analysis/aurora_llm/asm_run4_generalization/ with hashes; result reported.",
       "approval_required": false,
       "evidence_refs": [
@@ -1298,32 +1298,6 @@
       "approval_required": false,
       "evidence_refs": [
         "reports/analysis/peer_reviews/pr-20261219-orion-design-stack-interim.json"
-      ]
-    },
-    {
-      "id": "aurora-llm-asm-002e-license-and-run4-eval-go",
-      "status": "waiting",
-      "priority": "high",
-      "assigned_to": "owner",
-      "kind": "decision",
-      "repo": "root",
-      "description": "Owner gate: confirm the asm-002e license for internal evaluation (G2) and go for scoring the frozen run-4 checkpoint on asm-002e (plan step C, inference only, Mac).",
-      "created_at": "2026-12-19T22:12:40Z",
-      "updated_at": "2026-12-19T22:12:40Z",
-      "review_at": "2026-12-26T12:00:00Z",
-      "next_action": "Travis answers the decision card in the Build the G4 rollout harness for ASM thread; then record RULING-2026-12-19-ASM-002E-LICENSE and the go, reseal G2 at 7de9e157 with --licenses-ref.",
-      "definition_of_done": "Ruling recorded in ASM_002E_DISCLOSURE_REVIEW__2026-12-19.md section 5 with card evidence; G2 passed in the committed asm-002e manifest.",
-      "approval_required": true,
-      "waiting_on": "owner",
-      "trigger": "owner card answer",
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/ASM_002E_DISCLOSURE_REVIEW__2026-12-19.md",
-        "reports/analysis/aurora_llm/asm_002e/ASM_002E_G4_BASELINE_RECEIPT__2026-12-19.md"
-      ],
-      "gate_scope": "authority_selection",
-      "decision_options": [
-        "Confirm license and go for the run-4 evaluation",
-        "Confirm license only; hold the evaluation"
       ]
     },
     {
@@ -1958,9 +1932,27 @@
       "evidence_refs": [
         "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
       ]
+    },
+    {
+      "id": "aurora-llm-asm-002e-license-and-run4-eval-go",
+      "status": "completed",
+      "completed_at": "2026-12-19T23:01:41Z",
+      "platform": "claude-code",
+      "detail": "Travis chose 'Confirm license and go' 2026-12-19T23:00:36Z: RULING-2026-12-19-ASM-002E-LICENSE + RULING-2026-12-19-ASM-RUN4-EVAL-GO; G2 resealed at 7de9e157.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/ASM_002E_DISCLOSURE_REVIEW__2026-12-19.md",
+        "reports/analysis/aurora_llm/asm_002e/ASM_002E_G4_BASELINE_RECEIPT__2026-12-19.md"
+      ],
+      "gate_scope": "authority_selection",
+      "decision_options": [
+        "Confirm license and go for the run-4 evaluation",
+        "Confirm license only; hold the evaluation"
+      ],
+      "trigger": "owner card answer",
+      "approval_evidence": "Decision card cmsg_019wdetTPJoLN9B7pn3GP1BW6z9cu8hmDd9kLFX6LDVL3k in project thread 'Build the G4 rollout harness for ASM'; recorded in reports/analysis/aurora_llm/ASM_002E_DISCLOSURE_REVIEW__2026-12-19.md section 5"
     }
   ],
-  "last_updated": "2026-12-19T22:57:05Z",
+  "last_updated": "2026-12-19T23:01:41Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {

@@ -5,8 +5,8 @@ Station assignment: Emily Roberts (ORION.ENTITY.0013) via OPPY (ORION.ENTITY.004
 - Dataset: `asm.dataset.asm-002e` version 0.1.0 (grid `asm-002e`, evaluation only: G4 and the run-4
   generalization check). Layer: L2 only (RULING-2026-12-13-AURORA-LLM-LAYERS).
 - Prepared: 2026-12-19, Claude Code.
-- **Status: DRAFT, waiting on the owner's confirmation (section 5).** G2 stays `pending` until the generator is
-  re-run with `--licenses-ref` pointing at this file.
+- **Status: CONFIRMED by the owner, 2026-12-19 (RULING-2026-12-19-ASM-002E-LICENSE, section 5).** The generator
+  was re-run at the seal commit with `--licenses-ref` pointing at this file, which lets G2 pass.
 
 ## 1. What the dataset is made of
 
@@ -46,5 +46,12 @@ any result that republishes it, stays out of scope.
 
 ## 5. Owner confirmation
 
-Pending. On confirmation, record RULING-2026-12-19-ASM-002E-LICENSE here with the source evidence, re-run the
-generator at the seal commit with `--licenses-ref` set to this file, and commit the sealed manifest.
+RULING-2026-12-19-ASM-002E-LICENSE: Travis (AUo959) confirmed the section 4 conclusion for internal evaluation on
+2026-12-19 at 23:00:36 UTC. Source: his answer "Confirm license and go" on the decision card "Confirm the asm-002e
+license and go for the frozen run-4 evaluation?" in the project thread "Build the G4 rollout harness for ASM".
+Effect: licenses are resolved for internal use of `asm.dataset.asm-002e` 0.1.0. Public release of the data or of a
+result that republishes it is not covered.
+
+The same answer is the go for one inference-only evaluation of the frozen run-4 checkpoint (sha 775c644d…, event head
+49240c3c…) on asm-002e (RULING-2026-12-19-ASM-RUN4-EVAL-GO, plan step C). It authorizes no training and no weight
+change; `first_slice.model_training_authorized` stays `false`.
