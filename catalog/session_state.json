@@ -703,14 +703,15 @@
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "[GitHub aurora-cloudbank-symbolic#1380] security(continuity): define trust, consent, revocation, retention, and execution-default-off controls. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1380 on 2026-11-27 (issue closed with pointer). Full body, 2 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1380.md.",
       "created_at": "2026-11-27T17:15:17Z",
-      "updated_at": "2026-11-27T17:15:17Z",
+      "updated_at": "2026-12-19T22:30:00Z",
       "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/cloudbank-1380.md (original issue body and comment history) and resume from its last recorded state.",
+      "next_action": "Phase 1 (schemas + validators mapping ORIONCORE docs/AURORA_CONTINUITY_PACKAGE_POLICY_v1.md) merged via CloudBank #1824. Next: persistence + Insight Ledger events + authenticated enforcement on /v1/continuity.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1380.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
         "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1380"
-      ]
+      ],
+      "progress_note": "2026-12-19: phase 1 merged (CloudBank #1824, 43925c6)."
     },
     {
       "id": "gh-cloudbank-1459",
@@ -992,14 +993,15 @@
       "repo": "root",
       "description": "[GitHub Aurora_ORIONCORE_Directory_Main#46] governance(continuity): define canonical trust, consent, retention, revocation, and execution-risk policy. Migrated from GitHub issue https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/46 on 2026-11-27 (issue closed with pointer). Full body, 1 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/orioncore-46.md.",
       "created_at": "2026-11-27T17:15:19Z",
-      "updated_at": "2026-11-27T17:15:19Z",
+      "updated_at": "2026-12-19T22:30:00Z",
       "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/orioncore-46.md (original issue body and comment history) and resume from its last recorded state.",
+      "next_action": "Policy exists: docs/AURORA_CONTINUITY_PACKAGE_POLICY_v1.md (merged via #119, 'Proposed governance policy pending review'). Remaining: owner/independent review to drop 'pending review'; CloudBank #1824 implements phase 1.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/orioncore-46.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
         "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/46"
-      ]
+      ],
+      "progress_note": "2026-12-19: verified policy merged; CloudBank mapping landed (#1824)."
     },
     {
       "id": "gh-orioncore-47",
@@ -1186,9 +1188,9 @@
       "repo": "root",
       "description": "GUMAS class/kit fidelity packets P1-P6 (vessel-aware resolver, size tier, point defence, mounts, boarding missions, support/screen) per catalog/handoffs/CODEX__GUMAS_CLASS_KIT_AUDIT_REPLY__2026-11-30.md; Claude implements in CloudBank, Codex measures and reviews.",
       "created_at": "2026-11-30T00:28:58Z",
-      "updated_at": "2026-11-30T00:28:58Z",
-      "review_at": "2026-11-30T00:28:58Z",
-      "next_action": "GUMAS class/kit fidelity packets P1-P6 (vessel-aware resolver, size tier, point defence, mounts, boarding missions, support/screen) per catalog/handoffs/CODEX__GUMAS_CLASS_KIT_AUDIT_REPLY__2026-11-30.md; Claude implements in CloudBank, Codex measures and reviews.",
+      "updated_at": "2026-12-19T23:00:00Z",
+      "review_at": "2026-12-19T23:00:00Z",
+      "next_action": "P1 merged (CloudBank #1753) and P2 merged (CloudBank #1823, opt-in size tiers from canon hull type, durability only, gumas-size-tier-v0.1). Next: P3 point defence and target size in hit chance (gumas_sensing_weapons, Phase 6 v1.5).",
       "definition_of_done": "The described work is completed and validated.",
       "approval_required": false
     },
@@ -1219,15 +1221,15 @@
       "repo": "aurora-cloudbank-symbolic",
       "description": "Revive or reject-with-evidence the Tier B lost capabilities in the 2026-12-12 inventory (B1 #1369 children, B3 ARC chain, B4 Probabilistic Query Nexus, B5 GPT-6 adoption, B6 OPAL2 roadmap, B7 unwired modules, B8 OrganizationalIntelligence, B9 #1622).",
       "created_at": "2026-12-12T02:23:13Z",
-      "updated_at": "2026-12-13T06:30:00Z",
+      "updated_at": "2026-12-19T22:30:00Z",
       "review_at": "2026-12-26T00:00:00Z",
-      "next_action": "B1: #1374 phases 2-6 (checkpoint id+receipt, staged restore, approved mutation, rollback, API). B5 -> LLM steward. B6 awaits owner priority.",
+      "next_action": "B1 #1369 children, remaining order: #1379 relay \u2192 #1373 typed commands \u2192 #1372 UX profile; later phases of #1370/#1371/#1378/#1380 (persistence, ledger events, authenticated enforcement). B5 -> LLM steward. B6 awaits owner priority.",
       "definition_of_done": "Each Tier B item has a backlog archive record and a queue item or an evidence-backed rejection",
       "approval_required": false,
       "evidence_refs": [
         "reports/analysis/lost_intent_inventory__2026-12-12.md"
       ],
-      "progress_note": "2026-12-13: B1 #1368 identity/alias registry DONE (CloudBank #1800, #1804; issue closed); #1374 phase 1 manifest validator merged (#1803). B7 docs (#1798), B8 verified working, #465 (#1797), VSA bind fix (#1796). B3/B4 restored earlier (#1789). B9 DONE 2026-12-13: Codex #1776 merged (4682bbd), #1622 archived + closed."
+      "progress_note": "2026-12-19: B1 phase 1 libraries merged in CloudBank: #1370 entity/anchor schema + read-only reconciliation (#1819), #1380 trust/consent policy mapping + #1371 sourced interpretive memory (#1824); #1378 replay/inheritance validators in PR #1825. Earlier: #1368 and #1374 DONE (2026-12-13)."
     },
     {
       "id": "aurora-llm-asm-trace-determinism",
@@ -1323,6 +1325,36 @@
         "Confirm license and go for the run-4 evaluation",
         "Confirm license only; hold the evaluation"
       ]
+    },
+    {
+      "id": "codex-review-cloudbank-1823-size-tiers",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "codex",
+      "kind": "work",
+      "repo": "aurora-cloudbank-symbolic-main",
+      "description": "Post-merge Codex review of CloudBank #1823 (GUMAS P2 size tiers, merged 2026-12-19 on Travis's card while Codex was out of review quota). Check the hull-type vocabulary, the UNKNOWN rule for role divisions (Reliant, Sentinel), and keeping tiers off Run 0 until a paired-seed corpus exists.",
+      "created_at": "2026-12-19T22:57:04Z",
+      "updated_at": "2026-12-19T22:57:04Z",
+      "review_at": "2026-12-22T14:00:00Z",
+      "next_action": "Review CloudBank #1823 (squash ba68c226) and run a paired-seed corpus with and without SCENARIO__P17_SIZE_TIER_CONTROL; file findings as a CloudBank PR or issue.",
+      "definition_of_done": "Codex review receipt committed under reports/analysis/peer_reviews/ and any findings fixed or filed.",
+      "approval_required": false
+    },
+    {
+      "id": "gumas-hull-type-reliant-sentinel",
+      "status": "ready",
+      "priority": "low",
+      "assigned_to": "either",
+      "kind": "work",
+      "repo": "root",
+      "description": "GUMAS P2 size tiers leave Reliant (division logistics) and Sentinel (division special_operations) at tier UNKNOWN because canon states a role, not a hull type. Also: supercarrier (Judicator) is tiered above heavy carrier (Palisade) by name, while class complements run 2,500 vs 3,500.",
+      "created_at": "2026-12-19T22:57:04Z",
+      "updated_at": "2026-12-19T22:57:04Z",
+      "review_at": "2026-12-26T14:00:00Z",
+      "next_action": "Run ACE retrieval for a hull type for cls_reliant and cls_sentinel and for relative supercarrier/heavy-carrier size; if a source survives the conflict check, record it in CanonRec and update the size-tier calibration; if no source exists, ask Travis to author or rule.",
+      "definition_of_done": "Each question has an ACE receipt: canon hull type recorded, or an owner ruling recorded as RULING-*.",
+      "approval_required": false
     }
   ],
   "completed_tasks": [
@@ -1928,9 +1960,9 @@
       ]
     }
   ],
-  "last_updated": "2026-12-19T22:12:40Z",
+  "last_updated": "2026-12-19T22:57:05Z",
   "last_platform": "claude-code",
-  "last_session_summary": "Weekly Aurora LLM steward check-in 2026-12-14: status tool clean; charter refreshed for run 4's G3 pass; run-4 follow-up planned with a G4 rollout predeclaration (reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md); four follow-up queue items added.",
+  "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
     "gitleaks": "8.30.1",
     "codacy-analysis-cli": "installed (bundled Agentlinter 0.3.3)",
@@ -2228,7 +2260,7 @@
     }
   ],
   "publication_debt": {
-    "checked_at": "2026-11-30T12:55:27Z",
+    "checked_at": "2026-12-19T22:12:55Z",
     "entries": [],
     "rule": "Clear by publishing (push + PR) or deliberately retiring; the next session reads this FIRST."
   },
