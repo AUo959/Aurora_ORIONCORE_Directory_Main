@@ -96,3 +96,13 @@ def test_frozen_hash_check_refuses_a_different_checkpoint(tmp_path: Path) -> Non
     path.write_bytes(b"not the run-4 checkpoint")
     with pytest.raises(ValueError):
         runner._check(path, "775c644d")
+
+
+def test_frozen_loader_refuses_state_gates_that_differ_from_provenance(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setattr(runner, "_check", lambda path, expected: None)
+    np.savez(tmp_path / "checkpoint.npz", mean=np.zeros(1), scale=np.ones(1), weights=np.zeros((1, 1)),
+             intercept=np.zeros(1))
+    (tmp_path / "gates.json").write_text('{"state": {"technology": "zero"}}', encoding="utf-8")
+    provenance = {"checkpoint_sha256": "x", "selected_alpha": 1.0, "gates": {"state": {"technology": "residual"}}}
+    with pytest.raises(ValueError):
+        runner.load_frozen(tmp_path, _frozen().vocab, provenance)

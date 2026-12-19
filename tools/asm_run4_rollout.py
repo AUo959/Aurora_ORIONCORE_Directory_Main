@@ -70,7 +70,9 @@ def load_frozen(run_dir: Path, vocab: feats.Vocabulary, provenance: Record) -> F
     ridge = run1.RidgeModel(data["mean"], data["scale"], data["weights"], data["intercept"],
                             float(provenance["selected_alpha"]))
     gates = json.loads((run_dir / "gates.json").read_text(encoding="utf-8"))
-    return Frozen(ridge, dict(gates["state"]), events.load_head(head_path), vocab)
+    if gates["state"] != provenance["gates"]["state"]:
+        raise ValueError("gates.json state gates differ from the committed run-4 provenance; refusing to evaluate")
+    return Frozen(ridge, dict(provenance["gates"]["state"]), events.load_head(head_path), vocab)
 
 
 def run4_vocabulary(manifest: Path, episodes: Path, splits: Path, provenance: Record) -> feats.Vocabulary:
