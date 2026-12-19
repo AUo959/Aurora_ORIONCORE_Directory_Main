@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "aurora-continuity-workbench",
+  "version": "1.0",
+  "protocol": "docs/AURORA__PROTOCOL__CONTINUITY_WORKBENCH__v1.0__2026-12-19.md",
+  "service": {
+    "url": "https://aurora-orion-continuity.auo959.chatgpt.site",
+    "access": "private authenticated",
+    "mcp_tools": [
+      "list_layer_records",
+      "read_record_history",
+      "propose_record",
+      "revise_working_record"
+    ],
+    "execution_authority": false
+  },
+  "authority": {
+    "repository": "AUo959/Aurora_ORIONCORE_Directory_Main",
+    "canon": "Existing authoritative owner surface and approved promotion paths",
+    "task_execution": "catalog/session_state.json",
+    "protected_statuses": [
+      "approved",
+      "verified",
+      "resolved",
+      "superseded"
+    ],
+    "agent_write_statuses": [
+      "proposed",
+      "open",
+      "active",
+      "blocked"
+    ],
+    "layer_isolation": true,
+    "cross_layer_dependencies": false
+  },
+  "receipt": {
+    "schema_version": 1,
+    "stages": [
+      "preflight",
+      "handoff"
+    ],
+    "scopes": [
+      "L1",
+      "L2",
+      "L3",
+      "control_plane"
+    ],
+    "access": [
+      "retrieved",
+      "unavailable",
+      "not_applicable"
+    ],
+    "conflict_check": [
+      "clear",
+      "unresolved",
+      "not_checked"
+    ],
+    "required": [
+      "schema_version",
+      "stage",
+      "scope",
+      "actor",
+      "target_repo",
+      "task_ref",
+      "observed_at",
+      "access",
+      "conflict_check",
+      "records",
+      "evidence_refs",
+      "next_step"
+    ],
+    "record_fields": [
+      "id",
+      "revision",
+      "status"
+    ],
+    "handoff_requires": "handoff_record_id + handoff_revision in records; status must be unprotected",
+    "control_plane_exemption_requires": "scope_reason",
+    "offline_checker": "tools/aurora_workbench_receipt.py",
+    "proof_limit": "Validates self-reported receipt shape and scope only; no live authentication, source/PR verification or revision check."
+  }
+}
