@@ -1,0 +1,889 @@
+{
+  "dataset_id": "asm.dataset.asm-002e",
+  "empirical_frequency_source": "frozen_reference:3cda06cd41e9d26db522d1f85fb3fb5181de766bdff74d10f03d1cf8c5e8506a",
+  "episode_shard_sha256": "75d355b50c318f312994fd68661cd5bc563d9406e59b88a97b33337f514ce67d",
+  "g3_thresholds": {
+    "event_brier_skill_min": 0.03,
+    "event_micro_f1_non_inferiority_margin": 0.0,
+    "invalid_transition_rate_max": 0.01,
+    "state_mae_relative_improvement_min": 0.05
+  },
+  "g4": {
+    "counterfactual_sensitivity": {
+      "test": {
+        "reason": "no teacher and candidate counterfactual pairs",
+        "status": "not_run"
+      }
+    },
+    "g4_thresholds": {
+      "event_brier_skill_mean_steps_1_10_min": 0.03,
+      "event_brier_skill_min_at_every_horizon": 0.0,
+      "invalid_transition_rate_max_every_step": 0.01,
+      "invariant_violation_rate_max_every_step": 0.01,
+      "state_mae_ratio_max_at_h1_h5_h10": 0.95,
+      "state_mae_ratio_max_at_h20": 1.0
+    },
+    "metric_definitions": {
+      "counterfactual_sign_agreement": "share of numeric leaves where the sign of the model's factual minus counterfactual difference matches the teacher's, among leaves where the teacher's difference exceeds 1e-6",
+      "rollout_event_brier": "at step k, mean over streams and event vocabulary labels of (p - y)^2; the vocabulary is the reference train labels plus every label in the scored split",
+      "rollout_event_brier_skill": "1 - candidate Brier / best baseline Brier at the same step; when the best baseline Brier is 0 the skill is 0 for a tie and undefined (failing) otherwise",
+      "rollout_invalid_transition_rate": "at step k, share of streams whose step-k prediction is missing, cannot be applied to the previous predicted state, or removes or un-numbers a numeric leaf of the initial state",
+      "rollout_invariant_violation_rate": "at step k, share of streams whose predicted state puts a strength, stability, reputation or trust field outside [0,1] (asm_world_adapter.bound_violations)",
+      "rollout_state_mae": "at step k, mean over streams of the mean absolute error over numeric leaves of the teacher's state after turn k against the predicted state after k self-fed steps"
+    },
+    "metric_version": "asm-eval-metrics/0.3.0",
+    "quality_gate": {
+      "id": "G4",
+      "reason": "no candidate rollouts were scored",
+      "status": "not_run"
+    },
+    "reference_statistics": {
+      "episodes": 11000,
+      "sha256": "3cda06cd41e9d26db522d1f85fb3fb5181de766bdff74d10f03d1cf8c5e8506a",
+      "source_dataset_id": "asm.dataset.asm-002d",
+      "source_episode_shard_sha256": "978ab7b2d48d77c8e49300f1a47f0ff76a1582648cd9d3b9a63101cea1852d04"
+    },
+    "rollout_harness_version": "asm-rollout-harness/0.1.0",
+    "scores": {
+      "test": {
+        "baselines": {
+          "empirical_drift": {
+            "curve": [
+              {
+                "event_brier": 0.075279,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.025144,
+                "step": 1,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.088252,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.039193,
+                "step": 2,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.094959,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.048908,
+                "step": 3,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.084041,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.055225,
+                "step": 4,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.092794,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.060743,
+                "step": 5,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.088779,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.0647,
+                "step": 6,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.079427,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.067866,
+                "step": 7,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.089305,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.069964,
+                "step": 8,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.092702,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.07195,
+                "step": 9,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.076214,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.074068,
+                "step": 10,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.084119,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.075284,
+                "step": 11,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.095743,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.076159,
+                "step": 12,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.094087,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.076577,
+                "step": 13,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.088373,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.076802,
+                "step": 14,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.096321,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.07675,
+                "step": 15,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.090017,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.077414,
+                "step": 16,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.097664,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.077106,
+                "step": 17,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.097511,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.077196,
+                "step": 18,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.094978,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.07779,
+                "step": 19,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.093476,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 1.0,
+                "state_mae": 0.078865,
+                "step": 20,
+                "streams": 150
+              }
+            ],
+            "violated_paths": {
+              "/factions/*/technology_level": 300
+            }
+          },
+          "persistence": {
+            "curve": [
+              {
+                "event_brier": 0.352727,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.03623,
+                "step": 1,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.312424,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.06189,
+                "step": 2,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.316667,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.083457,
+                "step": 3,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.322424,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.101554,
+                "step": 4,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.39,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.118813,
+                "step": 5,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.358788,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.134974,
+                "step": 6,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.354545,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.150042,
+                "step": 7,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.365758,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.164139,
+                "step": 8,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.368485,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.177804,
+                "step": 9,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.366667,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.191342,
+                "step": 10,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.374848,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.203679,
+                "step": 11,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.369091,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.215636,
+                "step": 12,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.388788,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.227168,
+                "step": 13,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.394848,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.237572,
+                "step": 14,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.374242,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.246801,
+                "step": 15,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.385758,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.256045,
+                "step": 16,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.378485,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.263912,
+                "step": 17,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.384545,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.271203,
+                "step": 18,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.392424,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.278399,
+                "step": 19,
+                "streams": 150
+              },
+              {
+                "event_brier": 0.378788,
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.284992,
+                "step": 20,
+                "streams": 150
+              }
+            ],
+            "violated_paths": {}
+          }
+        },
+        "best_baseline": [
+          {
+            "event_brier": 0.075279,
+            "event_brier_from": "empirical_drift",
+            "state_mae": 0.025144,
+            "state_mae_from": "empirical_drift",
+            "step": 1
+          },
+          {
+            "event_brier": 0.088252,
+            "event_brier_from": "empirical_drift",
+            "state_mae": 0.039193,
+            "state_mae_from": "empirical_drift",
+            "step": 2
+          },
+          {
+            "event_brier": 0.094959,
+            "event_brier_from": "empirical_drift",
+            "state_mae": 0.048908,
+            "state_mae_from": "empirical_drift",
+            "step": 3
+          },
+          {
+            "event_brier": 0.084041,
+            "event_brier_from": "empirical_drift",
+            "state_mae": 0.055225,
+            "state_mae_from": "empirical_drift",
+            "step": 4
+          },
+          {
+            "event_brier": 0.092794,
+            "event_brier_from": "empirical_drift",
+            "state_mae": 0.060743,
+            "state_mae_from": "empirical_drift",
+            "step": 5
+          },
+          {
+            "event_brier": 0.088779,
+            "event_brier_from": "empirical_drift",
+            "state_mae": 0.0647,
+            "state_mae_from": "empirical_drift",
+            "step": 6
+          },
+          {
+            "event_brier": 0.079427,
+            "event_brier_from": "empirical_drift",
+            "state_mae": 0.067866,
+            "state_mae_from": "empirical_drift",
+            "step": 7
+          },
+          {
+            "event_brier": 0.089305,
+            "event_brier_from": "empirical_drift",
+            "state_mae": 0.069964,
+            "state_mae_from": "empirical_drift",
+            "step": 8
+          },
+          {
+            "event_brier": 0.092702,
+            "event_brier_from": "empirical_drift",
+            "state_mae": 0.07195,
+            "state_mae_from": "empirical_drift",
+            "step": 9
+          },
+          {
+            "event_brier": 0.076214,
+            "event_brier_from": "empirical_drift",
+            "state_mae": 0.074068,
+            "state_mae_from": "empirical_drift",
+            "step": 10
+          },
+          {
+            "event_brier": 0.084119,
+            "event_brier_from": "empirical_drift",
+            "state_mae": 0.075284,
+            "state_mae_from": "empirical_drift",
+            "step": 11
+          },
+          {
+            "event_brier": 0.095743,
+            "event_brier_from": "empirical_drift",
+            "state_mae": 0.076159,
+            "state_mae_from": "empirical_drift",
+            "step": 12
+          },
+          {
+            "event_brier": 0.094087,
+            "event_brier_from": "empirical_drift",
+            "state_mae": 0.076577,
+            "state_mae_from": "empirical_drift",
+            "step": 13
+          },
+          {
+            "event_brier": 0.088373,
+            "event_brier_from": "empirical_drift",
+            "state_mae": 0.076802,
+            "state_mae_from": "empirical_drift",
+            "step": 14
+          },
+          {
+            "event_brier": 0.096321,
+            "event_brier_from": "empirical_drift",
+            "state_mae": 0.07675,
+            "state_mae_from": "empirical_drift",
+            "step": 15
+          },
+          {
+            "event_brier": 0.090017,
+            "event_brier_from": "empirical_drift",
+            "state_mae": 0.077414,
+            "state_mae_from": "empirical_drift",
+            "step": 16
+          },
+          {
+            "event_brier": 0.097664,
+            "event_brier_from": "empirical_drift",
+            "state_mae": 0.077106,
+            "state_mae_from": "empirical_drift",
+            "step": 17
+          },
+          {
+            "event_brier": 0.097511,
+            "event_brier_from": "empirical_drift",
+            "state_mae": 0.077196,
+            "state_mae_from": "empirical_drift",
+            "step": 18
+          },
+          {
+            "event_brier": 0.094978,
+            "event_brier_from": "empirical_drift",
+            "state_mae": 0.07779,
+            "state_mae_from": "empirical_drift",
+            "step": 19
+          },
+          {
+            "event_brier": 0.093476,
+            "event_brier_from": "empirical_drift",
+            "state_mae": 0.078865,
+            "state_mae_from": "empirical_drift",
+            "step": 20
+          }
+        ],
+        "per_family": {
+          "l2.scn-0002.contested-claim": {
+            "empirical_drift": {
+              "invariant_violations_by_step": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "state_mae_by_step": [
+                0.025343,
+                0.039492,
+                0.049162,
+                0.05555,
+                0.061112,
+                0.064969,
+                0.068217,
+                0.070215,
+                0.071915,
+                0.073913,
+                0.075179,
+                0.076149,
+                0.076447,
+                0.076359,
+                0.075777,
+                0.076092,
+                0.075627,
+                0.075718,
+                0.075991,
+                0.077374
+              ],
+              "violated_paths": {
+                "/factions/*/technology_level": 100
+              }
+            },
+            "persistence": {
+              "invariant_violations_by_step": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "state_mae_by_step": [
+                0.036429,
+                0.062193,
+                0.083733,
+                0.101892,
+                0.119175,
+                0.135275,
+                0.150353,
+                0.164307,
+                0.177685,
+                0.191019,
+                0.203229,
+                0.2153,
+                0.226641,
+                0.236676,
+                0.24527,
+                0.253857,
+                0.261149,
+                0.26795,
+                0.274408,
+                0.280482
+              ],
+              "violated_paths": {}
+            }
+          },
+          "l2.scn-0007.heist-of-meaning": {
+            "empirical_drift": {
+              "invariant_violations_by_step": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "state_mae_by_step": [
+                0.02509,
+                0.039087,
+                0.0488,
+                0.055079,
+                0.060566,
+                0.064553,
+                0.067744,
+                0.069864,
+                0.072021,
+                0.074233,
+                0.075565,
+                0.076384,
+                0.076854,
+                0.077186,
+                0.077331,
+                0.078237,
+                0.077909,
+                0.077994,
+                0.078676,
+                0.079383
+              ],
+              "violated_paths": {
+                "/factions/*/technology_level": 100
+              }
+            },
+            "persistence": {
+              "invariant_violations_by_step": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "state_mae_by_step": [
+                0.036174,
+                0.061779,
+                0.083321,
+                0.101367,
+                0.118593,
+                0.134744,
+                0.149866,
+                0.164054,
+                0.17789,
+                0.191511,
+                0.204017,
+                0.215893,
+                0.227538,
+                0.238125,
+                0.247818,
+                0.257465,
+                0.265609,
+                0.273184,
+                0.2808,
+                0.287648
+              ],
+              "violated_paths": {}
+            }
+          },
+          "l2.scn-0008.untrusted-messenger": {
+            "empirical_drift": {
+              "invariant_violations_by_step": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "state_mae_by_step": [
+                0.025,
+                0.039,
+                0.048761,
+                0.055046,
+                0.060551,
+                0.064579,
+                0.067635,
+                0.069813,
+                0.071916,
+                0.074057,
+                0.075108,
+                0.075944,
+                0.076429,
+                0.076861,
+                0.077143,
+                0.077915,
+                0.077781,
+                0.077877,
+                0.078703,
+                0.079838
+              ],
+              "violated_paths": {
+                "/factions/*/technology_level": 100
+              }
+            },
+            "persistence": {
+              "invariant_violations_by_step": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "state_mae_by_step": [
+                0.036085,
+                0.061699,
+                0.083315,
+                0.101405,
+                0.11867,
+                0.134904,
+                0.149905,
+                0.164057,
+                0.177836,
+                0.191496,
+                0.203792,
+                0.215714,
+                0.227326,
+                0.237915,
+                0.247315,
+                0.256814,
+                0.264976,
+                0.272473,
+                0.279987,
+                0.286847
+              ],
+              "violated_paths": {}
+            }
+          }
+        },
+        "streams": 150
+      }
+    }
+  },
+  "harness_version": "asm-eval-harness/0.2.0",
+  "metric_definitions": {
+    "belief_mae": "mean absolute error over belief_delta_summary keys of the target; a missing key predicts 0",
+    "event_brier": "mean over valid episodes and event vocabulary labels of (p - y)^2, where y is 1 when the teacher emitted the label; p is the prediction's event_probabilities value, else 1 when the label is in its event_labels and 0 otherwise. The vocabulary is fixed per split: the train-split labels plus every label that occurs anywhere in the scored split, so each label is scored on its negative episodes too",
+    "event_brier_skill": "1 - candidate event_brier / best baseline event_brier on the same split",
+    "event_micro_f1": "micro-averaged F1 of predicted event_labels against the teacher's labels",
+    "invalid_transition_rate": "share of episodes whose prediction is missing, whose state_delta cannot be applied to world_state_before, or whose next state removes a numeric leaf of world_state_before or makes a numeric leaf non-numeric",
+    "probability_mae": "mean absolute error over probability_targets matched by tier rank; scored when present",
+    "state_categorical_accuracy": "share of non-numeric leaves of the true next state that the prediction matches",
+    "state_mae": "mean over episodes of the mean absolute error over numeric leaves of the true next state; the predicted next state is world_state_before with the predicted state_delta applied"
+  },
+  "metric_version": "asm-eval-metrics/0.2.0",
+  "model_release_id": null,
+  "quality_gate": {
+    "id": "G3",
+    "reason": "no candidate predictions were scored",
+    "status": "not_run"
+  },
+  "record_type": "asm_evaluation_report",
+  "scores": {
+    "test": {
+      "baselines": {
+        "empirical_frequency": {
+          "belief_mae": 0.003123,
+          "episodes": 3000,
+          "event_brier": 0.10044,
+          "event_micro_f1": 0.799602,
+          "invalid_transition_rate": 0.0,
+          "probability_mae": 0.0,
+          "state_categorical_accuracy": 0.902936,
+          "state_mae": 0.011166
+        },
+        "no_change": {
+          "belief_mae": 0.014098,
+          "episodes": 3000,
+          "event_brier": 0.366515,
+          "event_micro_f1": 0.0,
+          "invalid_transition_rate": 0.0,
+          "probability_mae": 0.333333,
+          "state_categorical_accuracy": 0.902936,
+          "state_mae": 0.015252
+        },
+        "persistence": {
+          "belief_mae": 0.000911,
+          "episodes": 3000,
+          "event_brier": 0.193091,
+          "event_micro_f1": 0.729599,
+          "invalid_transition_rate": 0.0,
+          "probability_mae": 0.016667,
+          "state_categorical_accuracy": 0.902936,
+          "state_mae": 0.007731
+        }
+      }
+    }
+  },
+  "split_families": {
+    "l2.scn-0002.contested-claim": "test",
+    "l2.scn-0007.heist-of-meaning": "test",
+    "l2.scn-0008.untrusted-messenger": "test"
+  },
+  "split_sizes": {
+    "test": 3000
+  },
+  "training_authorized": false
+}

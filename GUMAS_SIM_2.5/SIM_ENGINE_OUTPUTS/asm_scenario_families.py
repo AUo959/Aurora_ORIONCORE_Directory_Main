@@ -301,6 +301,44 @@ FAMILY_TABLE: Dict[str, Dict[str, Any]] = {
             "Norm enforcement": 0.95,
         },
     },
+    # ASM-002E evaluation-only families (G4 / run-4 generalization; Core set, no third-party lineage). Added
+    # 2026-12-19; additive, so earlier grids' config hashes are unchanged. Same reading of the knob text as above;
+    # a "a->b" span reads as its midpoint (constrained 0.3 -> fluid 0.8 gives 0.55). SCN-0001 is left out: every
+    # knob on that card is a full-range span, so it compiles to all-0.5, the identity transform, and its worlds
+    # would equal gumas_canonical_v1, a training family.
+    "l2.scn-0002.contested-claim": {
+        "card": "SCN-0002",
+        "positions": {
+            "Scarcity": 0.6,
+            "Institution strength": 0.5,
+            "Power distribution": 0.4,
+            "Transparency": 0.5,
+            "Mobility": 0.3,
+            "Norm enforcement": 0.85,
+        },
+    },
+    "l2.scn-0007.heist-of-meaning": {
+        "card": "SCN-0007",
+        "positions": {
+            "Scarcity": 0.6,
+            "Institution strength": 0.5,
+            "Power distribution": 0.4,
+            "Transparency": 0.5,
+            "Mobility": 0.55,
+            "Norm enforcement": 0.85,
+        },
+    },
+    "l2.scn-0008.untrusted-messenger": {
+        "card": "SCN-0008",
+        "positions": {
+            "Scarcity": 0.6,
+            "Institution strength": 0.5,
+            "Power distribution": 0.4,
+            "Transparency": 0.5,
+            "Mobility": 0.55,
+            "Norm enforcement": 0.75,
+        },
+    },
 }
 
 ASM_002A_FAMILIES = (
@@ -318,6 +356,12 @@ ASM_002D_NEW_TRAIN = (
 )
 ASM_002D_VALIDATION = ("l2.scn-0004.equalizer-emerges",)
 ASM_002D_TEST = ("l2.scn-0010.oath-vs-outcome",)
+ASM_002E_EVALUATION = (
+    "l2.scn-0002.contested-claim",
+    "l2.scn-0007.heist-of-meaning",
+    "l2.scn-0008.untrusted-messenger",
+)
+ASM_002E_EXCLUDED = {"SCN-0001": "all knobs full-range spans: compiles to the identity, equal to gumas_canonical_v1"}
 
 
 def load_cards(path: Path = CATALOG_PATH) -> Dict[str, Dict[str, Any]]:
