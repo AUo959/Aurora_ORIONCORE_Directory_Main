@@ -1315,6 +1315,24 @@
       "evidence_refs": [
         "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
       ]
+    },
+    {
+      "id": "orion-design-stack-landing",
+      "status": "ready",
+      "priority": "high",
+      "assigned_to": "codex",
+      "kind": "work",
+      "repo": "Aurora_ORIONCORE_Directory_Main",
+      "description": "Orion Station design stack (ORIONCORE #200-#322, 108 stacked codex/orion-* drafts, plus CanonRec #31) has an INTERIM Claude peer review, written mid-stream while the design work continues: reports/analysis/peer_reviews/pr-20261219-orion-design-stack-interim.md. Anyone extending the stack (Codex or Claude) reads it first and carries its findings into new phases.",
+      "created_at": "2026-12-19T17:40:44Z",
+      "updated_at": "2026-12-19T17:40:44Z",
+      "review_at": "2026-12-26T14:00:00Z",
+      "next_action": "Before adding the next Orion phase, read the interim review and fix f2 (read pinned CloudBank sources via git show <sha>:<path>; the weekly station refresh breaks 16 tests), f3 (declare scipy/numpy) and f4 (vendor or land the #198 LIORA_PORT fixture). Reply to findings on #322.",
+      "definition_of_done": "f1-f4 and f6 resolved, CanonRec #31 landed with its Pilot authorization recorded as a RULING (f7), stack landed on main as phase PRs with a final peer-review receipt.",
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/peer_reviews/pr-20261219-orion-design-stack-interim.json"
+      ]
     }
   ],
   "completed_tasks": [
@@ -1900,7 +1918,7 @@
       "detail": "Planned 2026-12-14 by the weekly steward check-in: reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md (G4 predeclaration + steps A-D, queued as aurora-llm-asm-g4-rollout-harness, -002e-fresh-families, -run4-generalization, -nightly-battery)."
     }
   ],
-  "last_updated": "2026-12-14T12:51:06Z",
+  "last_updated": "2026-12-19T17:40:44Z",
   "last_platform": "claude-code",
   "last_session_summary": "Weekly Aurora LLM steward check-in 2026-12-14: status tool clean; charter refreshed for run 4's G3 pass; run-4 follow-up planned with a G4 rollout predeclaration (reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md); four follow-up queue items added.",
   "tool_versions": {
