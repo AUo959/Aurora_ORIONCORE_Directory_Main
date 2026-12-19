@@ -3,6 +3,10 @@
 This file is the fast operational reference for agents working in the root
 workspace repo.
 
+## Continuity Workbench (design work and handoffs)
+
+Pilot-directed: consult the private [Aurora Continuity Workbench](https://aurora-orion-continuity.auo959.chatgpt.site) for any L1/L2/L3 design-affecting work before mutation and at handoff. Read the [Aurora Continuity Workbench Protocol](docs/AURORA__PROTOCOL__CONTINUITY_WORKBENCH__v1.0__2026-12-19.md) for Archy preflight, RiverThread delta, live record IDs/revisions, same-layer scope, conflict checks and receipt validation. Use the authenticated Workbench plugin when available; report unavailable access and preserve a pending handoff rather than claiming synchronization. The register is coordination evidence only, not a replacement for this repo's session queue, current GitHub state, canonical owner surfaces, claim checks or promotion gates. Do not store private ledger content or credentials in a public repo. Control-plane-only work requires an explicit documented applicability decision; never infer one for layer work.
+
 ## Workspace location (since 2026-07-01)
 
 The canonical workspace is `~/dev/Aurora_ORIONCORE_Directory_Main`
@@ -499,6 +503,8 @@ choice actually remains.
 5. Check `tool_versions` for tools installed since you last worked here.
 6. Run `git log --oneline -5` to see what landed since `last_updated`.
 7. Check active project-focus announcements with `python3 tools/project_focus_announcement.py --summary` if the startup hook did not already print them. These announcements are advisory focus guidance; they do not authorize nested-repo mutation or canon promotion.
+8. Apply the Continuity Workbench protocol to the affected layer; record the
+   preflight receipt or the documented control-plane-only exception.
 
 ### On session end (do this before closing, unless the session made no meaningful changes)
 
@@ -518,7 +524,9 @@ choice actually remains.
    queue decision. Do not record approval without concrete evidence.
 3. Run `set-summary`, `record-commits`, and `make session-state-check`.
 4. Update `tool_versions` if anything was installed.
-5. Push to origin so the other platform sees it immediately.
+5. Record the scoped Workbench handoff and observed revision (or pending sync
+   blocker); preserve the existing queue transition and audit evidence.
+6. Push to origin so the other platform sees it immediately.
 
 ### Named workflows
 
