@@ -1245,42 +1245,6 @@
       "approval_required": false
     },
     {
-      "id": "aurora-llm-asm-g4-rollout-harness",
-      "status": "ready",
-      "priority": "high",
-      "assigned_to": "claude-code",
-      "kind": "work",
-      "repo": "Aurora_ORIONCORE_Directory_Main",
-      "description": "Implement G4 rollout metric asm-eval-metrics/0.3.0 in tools/asm_eval_harness.py per the predeclaration in reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md section 3: open-loop rollouts at h=1,5,10,20, persistence and empirical-drift baseline rollouts, invalid-transition rate per step, counterfactual sign-agreement report. No model is run.",
-      "created_at": "2026-12-14T12:50:01Z",
-      "updated_at": "2026-12-14T12:50:01Z",
-      "review_at": "2026-12-21T12:00:00Z",
-      "next_action": "Add rollout scoring to the harness with fixture-stream tests; keep 0.2.0 G3 output unchanged.",
-      "definition_of_done": "Harness emits a g4 block with the predeclared bars; tests pass; Codacy clean; PR merged.",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
-      ]
-    },
-    {
-      "id": "aurora-llm-asm-002e-fresh-families",
-      "status": "ready",
-      "priority": "high",
-      "assigned_to": "claude-code",
-      "kind": "work",
-      "repo": "Aurora_ORIONCORE_Directory_Main",
-      "description": "Compile unseen Core-set cards SCN-0001, SCN-0002, SCN-0007, SCN-0008 as evaluation-only ASM families (asm-002e: 50 world seeds each, asm-002d mask and epistemic seed), seal G1/G1.5/G2 and draft the disclosure review. Plan: reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md step B.",
-      "created_at": "2026-12-14T12:50:01Z",
-      "updated_at": "2026-12-14T12:50:01Z",
-      "review_at": "2026-12-21T12:00:00Z",
-      "next_action": "Add family positions to asm_scenario_families.py and an asm_002e_grid.py; generate and seal.",
-      "definition_of_done": "asm-002e manifest, splits and baseline report committed; disclosure review drafted; license go card posted to Travis.",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
-      ]
-    },
-    {
       "id": "aurora-llm-asm-run4-generalization",
       "status": "ready",
       "priority": "medium",
@@ -1289,9 +1253,9 @@
       "repo": "Aurora_ORIONCORE_Directory_Main",
       "description": "Score the frozen run-4 checkpoint (775c644d..., event head 49240c3c...) on asm-002e for per-family G3 and G4, on the Mac. Inference only; no weights change. Plan: reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md step C.",
       "created_at": "2026-12-14T12:50:01Z",
-      "updated_at": "2026-12-14T12:50:01Z",
+      "updated_at": "2026-12-19T22:30:00Z",
       "review_at": "2026-12-21T12:00:00Z",
-      "next_action": "After the G4 harness and asm-002e land, post one go card for the evaluation, then run it via Mac Remote Control.",
+      "next_action": "Blocked on owner gate aurora-llm-asm-002e-license-and-run4-eval-go. On go: regenerate asm-002e on the Mac at 7de9e157 (episodes 75d355b5...), refit the reference from asm-002d train (must hash 3cda06cd...), write a run-4 rollout runner that reads only asm_rollout_harness.py inputs output, then score G3 per family + G4 with asm_rollout_harness.py score.",
       "definition_of_done": "Evaluation receipts committed under reports/analysis/aurora_llm/asm_run4_generalization/ with hashes; result reported.",
       "approval_required": false,
       "evidence_refs": [
@@ -1332,6 +1296,32 @@
       "approval_required": false,
       "evidence_refs": [
         "reports/analysis/peer_reviews/pr-20261219-orion-design-stack-interim.json"
+      ]
+    },
+    {
+      "id": "aurora-llm-asm-002e-license-and-run4-eval-go",
+      "status": "waiting",
+      "priority": "high",
+      "assigned_to": "owner",
+      "kind": "decision",
+      "repo": "root",
+      "description": "Owner gate: confirm the asm-002e license for internal evaluation (G2) and go for scoring the frozen run-4 checkpoint on asm-002e (plan step C, inference only, Mac).",
+      "created_at": "2026-12-19T22:12:40Z",
+      "updated_at": "2026-12-19T22:12:40Z",
+      "review_at": "2026-12-26T12:00:00Z",
+      "next_action": "Travis answers the decision card in the Build the G4 rollout harness for ASM thread; then record RULING-2026-12-19-ASM-002E-LICENSE and the go, reseal G2 at 7de9e157 with --licenses-ref.",
+      "definition_of_done": "Ruling recorded in ASM_002E_DISCLOSURE_REVIEW__2026-12-19.md section 5 with card evidence; G2 passed in the committed asm-002e manifest.",
+      "approval_required": true,
+      "waiting_on": "owner",
+      "trigger": "owner card answer",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/ASM_002E_DISCLOSURE_REVIEW__2026-12-19.md",
+        "reports/analysis/aurora_llm/asm_002e/ASM_002E_G4_BASELINE_RECEIPT__2026-12-19.md"
+      ],
+      "gate_scope": "asm.dataset.asm-002e 0.1.0 license (internal evaluation) and one inference-only evaluation of the frozen run-4 checkpoint",
+      "decision_options": [
+        "Confirm license and go for the run-4 evaluation",
+        "Confirm license only; hold the evaluation"
       ]
     }
   ],
@@ -1916,9 +1906,29 @@
       "completed_at": "2026-12-14T12:50:01Z",
       "platform": "claude-code",
       "detail": "Planned 2026-12-14 by the weekly steward check-in: reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md (G4 predeclaration + steps A-D, queued as aurora-llm-asm-g4-rollout-harness, -002e-fresh-families, -run4-generalization, -nightly-battery)."
+    },
+    {
+      "id": "aurora-llm-asm-g4-rollout-harness",
+      "status": "completed",
+      "completed_at": "2026-12-19T22:12:33Z",
+      "platform": "claude-code",
+      "detail": "G4 metric asm-eval-metrics/0.3.0 in tools/asm_rollout_harness.py (G3 0.2.0 unchanged without frozen stats); frozen asm-002d train reference sha 3cda06cd...; PR #327. Receipt reports/analysis/aurora_llm/asm_002e/ASM_002E_G4_BASELINE_RECEIPT__2026-12-19.md.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
+      ]
+    },
+    {
+      "id": "aurora-llm-asm-002e-fresh-families",
+      "status": "completed",
+      "completed_at": "2026-12-19T22:12:33Z",
+      "platform": "claude-code",
+      "detail": "asm-002e sealed at 7de9e157: SCN-0002/0007/0008 test, 150 streams, G1+G1.5 passed, G2 pending license; SCN-0001 excluded (identity = canonical training world). G4 baseline report committed; disclosure review drafted; license+go card posted. PR #327.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
+      ]
     }
   ],
-  "last_updated": "2026-12-19T17:40:44Z",
+  "last_updated": "2026-12-19T22:12:40Z",
   "last_platform": "claude-code",
   "last_session_summary": "Weekly Aurora LLM steward check-in 2026-12-14: status tool clean; charter refreshed for run 4's G3 pass; run-4 follow-up planned with a G4 rollout predeclaration (reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md); four follow-up queue items added.",
   "tool_versions": {

@@ -1,0 +1,136 @@
+{
+  "artifacts": [
+    {
+      "media_type": "application/x-ndjson",
+      "path": "asm-002e/0.1.0/episodes.jsonl",
+      "record_count": 3000,
+      "sha256": "75d355b50c318f312994fd68661cd5bc563d9406e59b88a97b33337f514ce67d"
+    },
+    {
+      "media_type": "application/x-ndjson",
+      "path": "asm-002e/0.1.0/traces.jsonl",
+      "record_count": 3000,
+      "sha256": "490def148cfcb52da478b05f3c56a35cdbb963fbb8d15d412622267f4723c7c5"
+    },
+    {
+      "media_type": "application/json",
+      "path": "asm-002e/0.1.0/splits.json",
+      "record_count": 3,
+      "sha256": "3ad5cf2cb59d55ff2bd447c85ea92ef523687ca329d2d1366598eec514599a80"
+    }
+  ],
+  "authority": "simulation",
+  "authority_counts": {
+    "simulation": 3000
+  },
+  "created_at": "2026-12-19T18:00:00Z",
+  "dataset_id": "asm.dataset.asm-002e",
+  "episode_count": 3000,
+  "generators": [
+    {
+      "component": "asm-001-generator",
+      "config_hash": "sha256:8da1207192a678053bcbef2ded7ee9c6ea11d8fe51df5fb354988d755a4af763",
+      "version": "0.1.0"
+    }
+  ],
+  "governance": {
+    "classification": "restricted_simulation",
+    "licenses_resolved": false,
+    "public_release_eligible": false,
+    "review_refs": [
+      "reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md"
+    ],
+    "telemetry_role": "observation_only",
+    "training_mode": "offline_frozen_manifest"
+  },
+  "known_limitations": [
+    "Non-canonical scenario families are ASM-002A generator choices (knob positions and coefficients), not canon.",
+    "Episode count is per turn record (streams x 20 turns).",
+    "Traces are restricted_simulation, so the manifest takes that classification.",
+    "Shards and splits.json live outside Git at the owner-chosen data home; only hashes are committed.",
+    "One intervention family (mediation offer); counterfactual pairs are world-only and recorded in the receipt."
+  ],
+  "promotion": {
+    "eligible": false,
+    "reason": "Draft manifest; G2 has not passed, so this is not a training dataset."
+  },
+  "quality_gates": [
+    {
+      "evidence_refs": [
+        "tests/test_aurora_state_model_contract.py"
+      ],
+      "id": "G0",
+      "status": "passed"
+    },
+    {
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_002e/generation_receipt.json"
+      ],
+      "id": "G1",
+      "status": "passed"
+    },
+    {
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_002e/teacher_sufficiency_report.json"
+      ],
+      "id": "G1.5",
+      "status": "passed"
+    },
+    {
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_002e/generation_receipt.json"
+      ],
+      "id": "G2",
+      "status": "not_run"
+    }
+  ],
+  "record_type": "aurora_dataset_manifest",
+  "scenario_families": [
+    "l2.scn-0002.contested-claim",
+    "l2.scn-0007.heist-of-meaning",
+    "l2.scn-0008.untrusted-messenger"
+  ],
+  "schema_version": 2,
+  "schemas": {
+    "episode": "catalog/schemas/aurora_state_episode_v2.schema.json",
+    "epistemic_trace": "catalog/schemas/aurora_epistemic_trace_v2.schema.json"
+  },
+  "seed_policy": {
+    "derivation": "Explicit grid seeds per scope; fresh GUMAS and QSFE engines per stream; no shared RNG.",
+    "isolated_per_episode": true,
+    "records_post_initialization_rng_state_fingerprint": true,
+    "records_realized_seeds": true,
+    "scopes": [
+      "world",
+      "epistemic",
+      "intervention",
+      "serialization"
+    ]
+  },
+  "source_repositories": [
+    {
+      "github_head_revision": "7de9e15735747bab3d9ab29d837c9c91fc95639f",
+      "inspected_revision": "7de9e15735747bab3d9ab29d837c9c91fc95639f",
+      "relation": "github_unverified",
+      "repo": "Aurora_ORIONCORE_Directory_Main"
+    },
+    {
+      "github_head_revision": "33b781029be0aa300065d9befb6940d83b4606b5",
+      "inspected_revision": "33b781029be0aa300065d9befb6940d83b4606b5",
+      "relation": "github_unverified",
+      "repo": "aurora-cloudbank-symbolic-main"
+    }
+  ],
+  "split_policy": {
+    "group_keys": [
+      "scenario_family",
+      "generator_version",
+      "intervention_lineage",
+      "near_duplicate_content_hash"
+    ],
+    "leakage_check": "passed",
+    "strategy": "grouped_by_scenario_family"
+  },
+  "status": "draft",
+  "version": "0.1.0"
+}

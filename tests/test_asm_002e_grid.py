@@ -53,3 +53,16 @@ def test_excluded_scn_0001_would_compile_to_the_canonical_world() -> None:
     canonical = families.build_default_scenario(scenario_id="probe", seed=10000)
     _expect(adapter.world_slice(identity.build_state(10000)) == adapter.world_slice(canonical), "identity transform")
     _expect("SCN-0001" in families.ASM_002E_EXCLUDED, families.ASM_002E_EXCLUDED)
+
+
+def test_counterfactual_teacher_pairs_with_factual_streams_and_departs_at_the_intervention() -> None:
+    import asm_counterfactual_teacher as counterfactual
+
+    config = generator.grid_configs(grid.spec())[0]
+    records = list(counterfactual.counterfactual_states(config))
+    factual = list(adapter.iter_world_turns(adapter.start_world(config)))
+    _expect(len(records) == len(factual) == config.total_turns, len(records))
+    _expect(records[0]["stream_id"] == "asm.episode." + factual[0].episode_key.rsplit(".", 1)[0], records[0])
+    same = [r["world_state"] == t.world_state_after for r, t in zip(records, factual)]
+    first = same.index(False) + 1 if False in same else None
+    _expect(first is not None and all(same[: first - 1]), same)
