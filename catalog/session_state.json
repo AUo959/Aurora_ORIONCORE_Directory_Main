@@ -1247,24 +1247,6 @@
       "approval_required": false
     },
     {
-      "id": "aurora-llm-asm-run4-generalization",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "claude-code",
-      "kind": "work",
-      "repo": "Aurora_ORIONCORE_Directory_Main",
-      "description": "Score the frozen run-4 checkpoint (775c644d..., event head 49240c3c...) on asm-002e for per-family G3 and G4, on the Mac. Inference only; no weights change. Plan: reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md step C.",
-      "created_at": "2026-12-14T12:50:01Z",
-      "updated_at": "2026-12-19T23:05:00Z",
-      "review_at": "2026-12-21T12:00:00Z",
-      "next_action": "GO given (RULING-2026-12-19-ASM-RUN4-EVAL-GO). Waiting on the Mac being online: regenerate asm-002e at 7de9e157 (episodes 75d355b5...), refit the reference from asm-002d train (must hash 3cda06cd...), write a run-4 rollout runner that reads only asm_rollout_harness.py inputs output, then score G3 + G4 with asm_rollout_harness.py score. One evaluation; no weight change.",
-      "definition_of_done": "Evaluation receipts committed under reports/analysis/aurora_llm/asm_run4_generalization/ with hashes; result reported.",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
-      ]
-    },
-    {
       "id": "aurora-llm-asm-nightly-battery",
       "status": "ready",
       "priority": "medium",
@@ -1329,6 +1311,24 @@
       "next_action": "Run ACE retrieval for a hull type for cls_reliant and cls_sentinel and for relative supercarrier/heavy-carrier size; if a source survives the conflict check, record it in CanonRec and update the size-tier calibration; if no source exists, ask Travis to author or rule.",
       "definition_of_done": "Each question has an ACE receipt: canon hull type recorded, or an owner ruling recorded as RULING-*.",
       "approval_required": false
+    },
+    {
+      "id": "aurora-llm-asm-run5-rollout-design",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "claude-code",
+      "kind": "work",
+      "repo": "root",
+      "description": "Design run 5 for G4: bounds-aware state updates on saturating fields (technology_level clamps at 1.0), an event head robust to self-fed labels, and an intervention feature that distinguishes the no-op record. Basis: reports/analysis/aurora_llm/asm_run4/generalization_002e/ASM_RUN4_GENERALIZATION_RESULT__2026-12-19.md section 5.",
+      "created_at": "2026-12-19T23:27:04Z",
+      "updated_at": "2026-12-19T23:27:04Z",
+      "review_at": "2026-12-28T12:00:00Z",
+      "next_action": "Write the run-5 design and predeclaration (no training): pick a fresh held-out Core or catalog family, specify the three fixes, and show on asm-002d validation only that each fix addresses its failure.",
+      "definition_of_done": "Run-5 design receipt merged with a fresh held-out family named and a go card posted.",
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run4/generalization_002e/ASM_RUN4_GENERALIZATION_RESULT__2026-12-19.md"
+      ]
     }
   ],
   "completed_tasks": [
@@ -1950,9 +1950,19 @@
       ],
       "trigger": "owner card answer",
       "approval_evidence": "Decision card cmsg_019wdetTPJoLN9B7pn3GP1BW6z9cu8hmDd9kLFX6LDVL3k in project thread 'Build the G4 rollout harness for ASM'; recorded in reports/analysis/aurora_llm/ASM_002E_DISCLOSURE_REVIEW__2026-12-19.md section 5"
+    },
+    {
+      "id": "aurora-llm-asm-run4-generalization",
+      "status": "completed",
+      "completed_at": "2026-12-19T23:27:04Z",
+      "platform": "claude-code",
+      "detail": "Frozen run-4 on asm-002e (Mac, inference only, RULING-2026-12-19-ASM-RUN4-EVAL-GO): G3 PASSED (state 0.00488 vs 0.007731, skill 0.118, F1 0.824); G4 FAILED (h20 state, event skill -0.033, technology_level overshoot). Receipt reports/analysis/aurora_llm/asm_run4/generalization_002e/ASM_RUN4_GENERALIZATION_RESULT__2026-12-19.md.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
+      ]
     }
   ],
-  "last_updated": "2026-12-19T23:01:41Z",
+  "last_updated": "2026-12-19T23:27:04Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
