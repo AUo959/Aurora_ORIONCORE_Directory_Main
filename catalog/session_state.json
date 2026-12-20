@@ -705,7 +705,7 @@
       "created_at": "2026-11-27T17:15:17Z",
       "updated_at": "2026-12-20T03:45:00Z",
       "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Phases 1-4 done: libraries (CloudBank #1824); persisted consent/grant/confirmation records + /v1/continuity/policy decisions (#1840); restore apply gated on a stored allowed decision re-evaluated at apply time and bound to the staged checkpoint revision (#1842); policy records, revocations and decisions mirrored to the Insight Ledger through a durable outbox (#1843, Codex-reviewed). Remaining: cross-tenant consent; gate relay and publication once those live routes exist.",
+      "next_action": "Phases 1-4 done: libraries (CloudBank #1824); persisted consent/grant/confirmation records + /v1/continuity/policy decisions (#1840); restore apply gated on a stored allowed decision re-evaluated at apply time and bound to the staged checkpoint revision (#1842); policy records, revocations and decisions mirrored to the Insight Ledger through a durable outbox (#1843, Codex-reviewed). Cross-tenant use is denied by construction (tenant-scoped records, POL-D014/POL-D025, tested); a cross-tenant sharing feature would need independently verified authority in each tenant per policy. Remaining: gate relay and publication once those live routes exist.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1380.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
@@ -1204,7 +1204,7 @@
       "created_at": "2026-12-12T02:23:13Z",
       "updated_at": "2026-12-20T03:45:00Z",
       "review_at": "2026-12-26T00:00:00Z",
-      "next_action": "B1 later phases in #196 Phase 3 order: #1380 authenticated enforcement on /v1/continuity first (safety), then persistence/ledger events (#1370/#1371), command handlers one at a time (#1373), live relay transports (#1379). Classification items resolved from canon (CloudBank #1838); #46 policy adopted via peer review (ORIONCORE #338). B5 -> LLM steward. B6 OPAL2 (#1304) priority set by the #196 plan: Phase 4 slot C8, after Phase 3 and C5-C7; first slice = Phase 2 remainder (authoring scaffold + schema-conformance harness).",
+      "next_action": "B1 later phases in #196 Phase 3 order. Done: #1380 phases 2-4 (CloudBank #1840, #1842, #1843: authenticated enforcement, restore gating, policy ledger); #1373 phase 2 first live command DIAGNOW + admin /v1/continuity/commands (CloudBank #1844). #1370/#1371 acceptance criteria met by phase 1 (next #1370 step is a reviewed migration that mints entity IDs). Next: more #1373 handlers one at a time (TAGTRACE, export/checkpoint requests, stored receipts), then live relay transports (#1379). Classification items resolved from canon (CloudBank #1838); #46 policy adopted (ORIONCORE #338). B5 -> LLM steward. B6 OPAL2 (#1304) is #196 Phase 4 slot C8.",
       "definition_of_done": "Each Tier B item has a backlog archive record and a queue item or an evidence-backed rejection",
       "approval_required": false,
       "evidence_refs": [
@@ -2256,7 +2256,7 @@
     }
   ],
   "publication_debt": {
-    "checked_at": "2026-12-20T16:45:47Z",
+    "checked_at": "2026-12-20T17:06:55Z",
     "entries": [],
     "rule": "Clear by publishing (push + PR) or deliberately retiring; the next session reads this FIRST."
   },
