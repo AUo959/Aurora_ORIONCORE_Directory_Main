@@ -120,13 +120,10 @@ def reject_restatements(
     *,
     timestamp: Optional[str] = None,
 ) -> tuple[list[dict], list[Dismissal]]:
-    """
-    Void the flags whose restatement the user rejected.
-
-    `records` are trace dicts (one per JSONL line). `rejections` maps claim_id
-    to an optional note. Returns (voided_records, dismissals). The input list
-    is not modified.
-    """
+    """Void the flags whose restatement the user rejected."""
+    # `records` are trace dicts (one per JSONL line). `rejections` maps claim_id
+    # to an optional note. Returns (voided_records, dismissals). The input list
+    # is not modified.
     _check_rejections({r.get("claim_id"): r for r in records}, rejections)
     when = timestamp or _now()
     voided: list[dict] = []
@@ -145,13 +142,10 @@ def reject_restatements(
 # ---- file helpers ----
 
 def _sibling(trace_path: Path, suffix: str) -> Path:
-    """
-    Derive an output path from a trace path.
-
-    A `.dismissed.jsonl` input maps back to its original stem, so a second
-    round of rejections against the voided trace updates the same two files
-    instead of nesting suffixes.
-    """
+    """Derive an output path from a trace path."""
+    # A `.dismissed.jsonl` input maps back to its original stem, so a second
+    # round of rejections against the voided trace updates the same two files
+    # instead of nesting suffixes.
     name = trace_path.name
     if name.endswith(".dismissed.jsonl"):
         return trace_path.with_name(name[: -len(".dismissed.jsonl")] + suffix)
@@ -195,13 +189,10 @@ def run_dismissal(
     *,
     out_dir: Optional[Path] = None,
 ) -> tuple[Path, Path, list[Dismissal]]:
-    """
-    Load a trace, reject restatements, write the voided trace + log.
-
-    The dismissal log is appended to when it already exists. To keep one
-    history across sessions, run later rounds against the `.dismissed.jsonl`
-    file: its earlier voids are kept and the same two files are updated.
-    """
+    """Load a trace, reject restatements, write the voided trace + log."""
+    # The dismissal log is appended to when it already exists. To keep one
+    # history across sessions, run later rounds against the `.dismissed.jsonl`
+    # file: its earlier voids are kept and the same two files are updated.
     from .calibrate import load_trace
 
     records = load_trace(trace_path)
