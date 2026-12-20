@@ -703,9 +703,9 @@
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "[GitHub aurora-cloudbank-symbolic#1380] security(continuity): define trust, consent, revocation, retention, and execution-default-off controls. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1380 on 2026-11-27 (issue closed with pointer). Full body, 2 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1380.md.",
       "created_at": "2026-11-27T17:15:17Z",
-      "updated_at": "2026-12-19T22:30:00Z",
+      "updated_at": "2026-12-20T03:35:00Z",
       "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Phase 1 (schemas + validators mapping ORIONCORE docs/AURORA_CONTINUITY_PACKAGE_POLICY_v1.md) merged via CloudBank #1824. Next: persistence + Insight Ledger events + authenticated enforcement on /v1/continuity.",
+      "next_action": "Policy adopted (ORIONCORE gh-orioncore-46 done 2026-12-20). Phase 1 libraries merged via CloudBank #1824. Next: persistence + Insight Ledger events + authenticated enforcement on /v1/continuity.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1380.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
@@ -985,25 +985,6 @@
       ]
     },
     {
-      "id": "gh-orioncore-46",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "root",
-      "description": "[GitHub Aurora_ORIONCORE_Directory_Main#46] governance(continuity): define canonical trust, consent, retention, revocation, and execution-risk policy. Migrated from GitHub issue https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/46 on 2026-11-27 (issue closed with pointer). Full body, 1 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/orioncore-46.md.",
-      "created_at": "2026-11-27T17:15:19Z",
-      "updated_at": "2026-12-19T22:30:00Z",
-      "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Policy exists: docs/AURORA_CONTINUITY_PACKAGE_POLICY_v1.md (merged via #119, 'Proposed governance policy pending review'). Remaining: owner/independent review to drop 'pending review'; CloudBank #1824 implements phase 1.",
-      "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/orioncore-46.md are met on main, with evidence linked here.",
-      "approval_required": false,
-      "evidence_refs": [
-        "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/46"
-      ],
-      "progress_note": "2026-12-19: verified policy merged; CloudBank mapping landed (#1824)."
-    },
-    {
       "id": "gh-orioncore-47",
       "status": "ready",
       "priority": "medium",
@@ -1221,15 +1202,15 @@
       "repo": "aurora-cloudbank-symbolic",
       "description": "Revive or reject-with-evidence the Tier B lost capabilities in the 2026-12-12 inventory (B1 #1369 children, B3 ARC chain, B4 Probabilistic Query Nexus, B5 GPT-6 adoption, B6 OPAL2 roadmap, B7 unwired modules, B8 OrganizationalIntelligence, B9 #1622).",
       "created_at": "2026-12-12T02:23:13Z",
-      "updated_at": "2026-12-19T23:20:00Z",
+      "updated_at": "2026-12-20T03:45:00Z",
       "review_at": "2026-12-26T00:00:00Z",
-      "next_action": "B1 later phases: persistence/ledger events (#1370/#1371), authenticated enforcement (#1380), real command handlers one at a time (#1373), live relay transports after review (#1379). Owner calls open: L1 crew nature, L3 framework nature, Aurora terminal label + persona role kind, adopt ORIONCORE #46 policy. B5 -> LLM steward. B6 awaits owner priority.",
+      "next_action": "B1 later phases in #196 Phase 3 order: #1380 authenticated enforcement on /v1/continuity first (safety), then persistence/ledger events (#1370/#1371), command handlers one at a time (#1373), live relay transports (#1379). Classification items resolved from canon (CloudBank #1838); #46 policy adopted via peer review (ORIONCORE #338). B5 -> LLM steward. B6 OPAL2 (#1304) priority set by the #196 plan: Phase 4 slot C8, after Phase 3 and C5-C7; first slice = Phase 2 remainder (authoring scaffold + schema-conformance harness).",
       "definition_of_done": "Each Tier B item has a backlog archive record and a queue item or an evidence-backed rejection",
       "approval_required": false,
       "evidence_refs": [
         "reports/analysis/lost_intent_inventory__2026-12-12.md"
       ],
-      "progress_note": "2026-12-19: all B1 #1369 children now have phase 1 merged in CloudBank: #1370 entity/anchor reconciliation (#1819), #1380 policy + #1371 interpretive memory (#1824), #1378 replay/inheritance (#1825), #1379 relay + offline transfer planning (#1826), #1373 typed command contracts (#1827), #1372 presentation profile (#1828). Earlier: #1368 and #1374 DONE (2026-12-13)."
+      "progress_note": "2026-12-19: all B1 #1369 children now have phase 1 merged in CloudBank: #1370 entity/anchor reconciliation (#1819), #1380 policy + #1371 interpretive memory (#1824), #1378 replay/inheritance (#1825), #1379 relay + offline transfer planning (#1826), #1373 typed command contracts (#1827), #1372 presentation profile (#1828). Earlier: #1368 and #1374 DONE (2026-12-13).\n2026-12-20: owner-call list retired per Travis (decide through processes): crew nature human, L3 frameworks software, Aurora layer ALL, HALO/relays L1 from canon (CloudBank #1838); #46 adopted via Claude review of Codex #119 (ORIONCORE #338); B6 ordered by the #196 plan."
     },
     {
       "id": "aurora-llm-asm-trace-determinism",
@@ -1963,6 +1944,16 @@
       "completed_at": "2026-12-20T03:18:00Z",
       "platform": "claude-code",
       "detail": "ACE pass 2026-12-20 (CanonRec #37, merged f12f14f; receipts reports/ace_runs/p2_hull_types__2026-12-20): Judicator supercarrier (retrieved); Sentinel class_hull_type=special_operations_carrier and Palisade heavy_carrier materialized from World Bible 5.1 on Travis's card; Reliant hull type and supercarrier-vs-heavy-carrier size UNKNOWN with receipts (no committed source). No size-tier change."
+    },
+    {
+      "id": "gh-orioncore-46",
+      "status": "completed",
+      "completed_at": "2026-12-20T03:14:01Z",
+      "platform": "claude-code",
+      "detail": "Policy adopted 2026-12-20 via independent Claude review of Codex PR #119 (approve-with-notes): reports/analysis/peer_reviews/pr-20261220-continuity-package-policy.{json,md}; implemented in CloudBank #1824.",
+      "evidence_refs": [
+        "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/46"
+      ]
     }
   ],
   "last_updated": "2026-12-20T03:18:00Z",
@@ -2265,7 +2256,7 @@
     }
   ],
   "publication_debt": {
-    "checked_at": "2026-12-19T23:16:27Z",
+    "checked_at": "2026-12-20T03:14:02Z",
     "entries": [],
     "rule": "Clear by publishing (push + PR) or deliberately retiring; the next session reads this FIRST."
   },
