@@ -66,6 +66,19 @@ warrant-lens analyze path/to/input.txt --trace-dir traces/ --topic my-topic
 #        stdout: inline-annotated text
 ```
 
+## Reject a restatement (SPEC §6)
+
+Every flag shows the claim the tool is testing ("Claim I am testing"). If that restatement is wrong, the flag is void:
+
+```bash
+warrant-lens dismiss traces/WARRANTLENS__TRACE__my-topic__v1.0__YYYY-MM-DD.jsonl \
+  --reject c_00073_00109 --note "the claim is about 2023 only"
+# emits: ...__YYYY-MM-DD.dismissed.jsonl   (same records, named flags voided)
+#        ...__YYYY-MM-DD.dismissals.jsonl  (log: rejected restatement + original flag)
+```
+
+The `claim_id` is in the JSONL trace and in each HTML viewer popover. Run later rounds against the `.dismissed.jsonl` file to keep one history. Dismissals never change what `analyze` flags on a later run.
+
 ---
 
 ## Configuration surface
