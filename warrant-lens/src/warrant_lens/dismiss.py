@@ -21,8 +21,8 @@
 #   auditable and the original finding is recoverable.
 #
 # Output files follow the Aurora archival convention:
-#     WARRANTLENS__TRACE__topic__v1.0__YYYY-MM-DD.dismissed.jsonl   (voided trace)
-#     WARRANTLENS__TRACE__topic__v1.0__YYYY-MM-DD.dismissals.jsonl  (dismissal log)
+#     WARRANTLENS__TRACE__topic__vX.X__YYYY-MM-DD.dismissed.jsonl   (voided trace)
+#     WARRANTLENS__TRACE__topic__vX.X__YYYY-MM-DD.dismissals.jsonl  (dismissal log)
 
 from __future__ import annotations
 

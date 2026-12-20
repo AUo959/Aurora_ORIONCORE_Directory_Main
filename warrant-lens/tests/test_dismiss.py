@@ -21,7 +21,7 @@ from warrant_lens.dismiss import (
     run_dismissal,
 )
 from warrant_lens.emit_html import render_html
-from warrant_lens.emit_trace import records_to_jsonable, write_trace
+from warrant_lens.emit_trace import archive_version_tag, records_to_jsonable, write_trace
 from warrant_lens.pipeline import analyze
 
 def _expect(condition: object, message: object = "expectation failed") -> None:
@@ -119,7 +119,7 @@ def test_run_dismissal_writes_files_with_archival_names(tmp_path, result):
     trace_path = write_trace(result.records, tmp_path, "dismiss-demo")
     target = _flagged_ids(records_to_jsonable(result.records))[0]
     voided_path, log_path, dismissals = run_dismissal(trace_path, {target: ""})
-    _expect(voided_path.name.startswith("WARRANTLENS__TRACE__dismiss-demo__v1.0__"))
+    _expect(voided_path.name.startswith(f"WARRANTLENS__TRACE__dismiss-demo__{archive_version_tag()}__"))
     _expect(voided_path.name.endswith(".dismissed.jsonl"))
     _expect(log_path.name.endswith(".dismissals.jsonl"))
     _expect(len(dismissals) == 1)
