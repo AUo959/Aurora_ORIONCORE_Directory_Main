@@ -1279,21 +1279,6 @@
       "approval_required": false
     },
     {
-      "id": "gumas-hull-type-reliant-sentinel",
-      "status": "ready",
-      "priority": "low",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "root",
-      "description": "GUMAS P2 size tiers leave Reliant (division logistics) and Sentinel (division special_operations) at tier UNKNOWN because canon states a role, not a hull type. Also: supercarrier (Judicator) is tiered above heavy carrier (Palisade) by name, while class complements run 2,500 vs 3,500.",
-      "created_at": "2026-12-19T22:57:04Z",
-      "updated_at": "2026-12-19T22:57:04Z",
-      "review_at": "2026-12-26T14:00:00Z",
-      "next_action": "Run ACE retrieval for a hull type for cls_reliant and cls_sentinel and for relative supercarrier/heavy-carrier size; if a source survives the conflict check, record it in CanonRec and update the size-tier calibration; if no source exists, ask Travis to author or rule.",
-      "definition_of_done": "Each question has an ACE receipt: canon hull type recorded, or an owner ruling recorded as RULING-*.",
-      "approval_required": false
-    },
-    {
       "id": "aurora-llm-asm-run5-rollout-design",
       "status": "ready",
       "priority": "medium",
@@ -1943,16 +1928,6 @@
       ]
     },
     {
-      "id": "gh-orioncore-46",
-      "status": "completed",
-      "completed_at": "2026-12-20T03:14:01Z",
-      "platform": "claude-code",
-      "detail": "Policy adopted 2026-12-20 via independent Claude review of Codex PR #119 (approve-with-notes): reports/analysis/peer_reviews/pr-20261220-continuity-package-policy.{json,md}; implemented in CloudBank #1824.",
-      "evidence_refs": [
-        "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/46"
-      ]
-    },
-    {
       "id": "gh-orioncore-174",
       "status": "completed",
       "completed_at": "2026-12-20T00:16:21Z",
@@ -1962,9 +1937,26 @@
         "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/pull/174",
         "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/pull/326"
       ]
+    },
+    {
+      "id": "gumas-hull-type-reliant-sentinel",
+      "status": "completed",
+      "completed_at": "2026-12-20T03:18:00Z",
+      "platform": "claude-code",
+      "detail": "ACE pass 2026-12-20 (CanonRec #37, merged f12f14f; receipts reports/ace_runs/p2_hull_types__2026-12-20): Judicator supercarrier (retrieved); Sentinel class_hull_type=special_operations_carrier and Palisade heavy_carrier materialized from World Bible 5.1 on Travis's card; Reliant hull type and supercarrier-vs-heavy-carrier size UNKNOWN with receipts (no committed source). No size-tier change."
+    },
+    {
+      "id": "gh-orioncore-46",
+      "status": "completed",
+      "completed_at": "2026-12-20T03:14:01Z",
+      "platform": "claude-code",
+      "detail": "Policy adopted 2026-12-20 via independent Claude review of Codex PR #119 (approve-with-notes): reports/analysis/peer_reviews/pr-20261220-continuity-package-policy.{json,md}; implemented in CloudBank #1824.",
+      "evidence_refs": [
+        "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/46"
+      ]
     }
   ],
-  "last_updated": "2026-12-20T03:14:01Z",
+  "last_updated": "2026-12-20T03:18:00Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
