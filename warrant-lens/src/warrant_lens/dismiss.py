@@ -1,4 +1,5 @@
-"""Restatement rejection — SPEC §6 (v1 behavior).
+"""
+Restatement rejection — SPEC §6 (v1 behavior).
 
 Principle 7: before the tool pushes on a claim it states the claim it is
 testing (`tool_restatement`). That restatement is independently rejectable.
@@ -72,63 +73,74 @@ def _now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _check_rejections(by_id: Mapping[str, dict], rejections: Mapping[str, str]) -> None:
+    """Raise DismissalError if any rejection names an unknown or unflagged claim."""
+    unknown = sorted(cid for cid in rejections if cid not in by_id)
+    unflagged = sorted(
+        cid for cid in rejections if cid in by_id and not _is_flagged(by_id[cid])
+    )
+    parts = []
+    if unknown:
+        parts.append(f"unknown claim_id(s): {', '.join(unknown)}")
+    if unflagged:
+        parts.append(f"claim_id(s) with no raised flag: {', '.join(unflagged)}")
+    if parts:
+        raise DismissalError("; ".join(parts))
+
+
+def _is_flagged(record: dict) -> bool:
+    return bool(record.get("attention_flag", {}).get("raised", False))
+
+
+def _dismiss_one(record: dict, note: str, when: str) -> tuple[dict, Dismissal]:
+    """Return the voided copy of one record and its log entry."""
+    dismissal = Dismissal(
+        claim_id=record.get("claim_id", ""),
+        reason=DISMISSAL_REASON,
+        rejected_restatement=record.get("tool_restatement", ""),
+        claim_text=record.get("claim_text", ""),
+        original_flag=copy.deepcopy(record.get("attention_flag", {})),
+        note=note or "",
+        timestamp=when,
+    )
+    voided = copy.deepcopy(record)
+    voided["attention_flag"] = {"raised": False, "reason_code": None, "human_handoff": None}
+    return voided, dismissal
+
+
 def reject_restatements(
     records: list[dict],
     rejections: Mapping[str, str],
     *,
     timestamp: Optional[str] = None,
 ) -> tuple[list[dict], list[Dismissal]]:
-    """Void the flags whose restatement the user rejected.
+    """
+    Void the flags whose restatement the user rejected.
 
     `records` are trace dicts (one per JSONL line). `rejections` maps claim_id
     to an optional note. Returns (voided_records, dismissals). The input list
     is not modified.
     """
-    by_id = {r.get("claim_id"): r for r in records}
-    unknown = sorted(cid for cid in rejections if cid not in by_id)
-    unflagged = sorted(
-        cid
-        for cid in rejections
-        if cid in by_id and not by_id[cid].get("attention_flag", {}).get("raised", False)
-    )
-    if unknown or unflagged:
-        parts = []
-        if unknown:
-            parts.append(f"unknown claim_id(s): {', '.join(unknown)}")
-        if unflagged:
-            parts.append(f"claim_id(s) with no raised flag: {', '.join(unflagged)}")
-        raise DismissalError("; ".join(parts))
-
+    _check_rejections({r.get("claim_id"): r for r in records}, rejections)
     when = timestamp or _now()
     voided: list[dict] = []
     dismissals: list[Dismissal] = []
     for r in records:
         cid = r.get("claim_id")
-        if cid not in rejections:
+        if cid in rejections:
+            new_r, dismissal = _dismiss_one(r, rejections[cid], when)
+            voided.append(new_r)
+            dismissals.append(dismissal)
+        else:
             voided.append(copy.deepcopy(r))
-            continue
-        original_flag = copy.deepcopy(r.get("attention_flag", {}))
-        dismissals.append(
-            Dismissal(
-                claim_id=cid,
-                reason=DISMISSAL_REASON,
-                rejected_restatement=r.get("tool_restatement", ""),
-                claim_text=r.get("claim_text", ""),
-                original_flag=original_flag,
-                note=rejections[cid] or "",
-                timestamp=when,
-            )
-        )
-        new_r = copy.deepcopy(r)
-        new_r["attention_flag"] = {"raised": False, "reason_code": None, "human_handoff": None}
-        voided.append(new_r)
     return voided, dismissals
 
 
 # ---- file helpers ----
 
 def _sibling(trace_path: Path, suffix: str) -> Path:
-    """Derive an output path from a trace path.
+    """
+    Derive an output path from a trace path.
 
     A `.dismissed.jsonl` input maps back to its original stem, so a second
     round of rejections against the voided trace updates the same two files
@@ -177,7 +189,8 @@ def run_dismissal(
     *,
     out_dir: Optional[Path] = None,
 ) -> tuple[Path, Path, list[Dismissal]]:
-    """Load a trace, reject restatements, write the voided trace + log.
+    """
+    Load a trace, reject restatements, write the voided trace + log.
 
     The dismissal log is appended to when it already exists. To keep one
     history across sessions, run later rounds against the `.dismissed.jsonl`

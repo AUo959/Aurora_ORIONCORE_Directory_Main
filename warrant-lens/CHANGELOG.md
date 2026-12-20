@@ -155,7 +155,7 @@ unit tests didn't surface — all fixed with regression tests locked in.
 
 ## [Unreleased]
 
-### Added
+### Added — restatement rejection and CI
 
 - `dismiss` — SPEC §6 restatement rejection. `warrant-lens dismiss TRACE
   --reject CLAIM_ID [--note ...]` (or `--rejections CSV`) voids the named
