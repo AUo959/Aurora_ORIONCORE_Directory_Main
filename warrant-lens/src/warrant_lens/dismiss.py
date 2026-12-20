@@ -1,30 +1,29 @@
-"""
-Restatement rejection — SPEC §6 (v1 behavior).
+"""Restatement rejection — SPEC §6 (v1 behavior)."""
 
-Principle 7: before the tool pushes on a claim it states the claim it is
-testing (`tool_restatement`). That restatement is independently rejectable.
-If the user rejects it, the flag is void: you cannot honestly test a claim
-you have restated wrong.
+# Principle 7: before the tool pushes on a claim it states the claim it is
+# testing (`tool_restatement`). That restatement is independently rejectable.
+# If the user rejects it, the flag is void: you cannot honestly test a claim
+# you have restated wrong.
+#
+# v1 behavior (SPEC §6): rejection dismisses the flag and logs the dismissal.
+# v2 will open the dialogic loop from the same log entry instead.
+#
+# Invariants this module keeps:
+#
+# - Pure over trace dicts. Nothing here feeds back into `pipeline.analyze`, so a
+#   dismissal can never change what the tool flags on a later run (SPEC §12:
+#   "Do not let the tool's tone harden under repeated dismissals").
+# - Rejection voids only flags that were raised. Rejecting an unknown claim id
+#   or an unflagged claim is an error, not a silent no-op, so a typo cannot
+#   look like a successful dismissal.
+# - Nothing is deleted. The voided trace keeps every record; the dismissal log
+#   keeps the rejected restatement and the original flag, so the dismissal is
+#   auditable and the original finding is recoverable.
+#
+# Output files follow the Aurora archival convention:
+#     WARRANTLENS__TRACE__topic__v1.0__YYYY-MM-DD.dismissed.jsonl   (voided trace)
+#     WARRANTLENS__TRACE__topic__v1.0__YYYY-MM-DD.dismissals.jsonl  (dismissal log)
 
-v1 behavior (SPEC §6): rejection dismisses the flag and logs the dismissal.
-v2 will open the dialogic loop from the same log entry instead.
-
-Invariants this module keeps:
-
-- Pure over trace dicts. Nothing here feeds back into `pipeline.analyze`, so a
-  dismissal can never change what the tool flags on a later run (SPEC §12:
-  "Do not let the tool's tone harden under repeated dismissals").
-- Rejection voids only flags that were raised. Rejecting an unknown claim id
-  or an unflagged claim is an error, not a silent no-op, so a typo cannot
-  look like a successful dismissal.
-- Nothing is deleted. The voided trace keeps every record; the dismissal log
-  keeps the rejected restatement and the original flag, so the dismissal is
-  auditable and the original finding is recoverable.
-
-Output files follow the Aurora archival convention:
-    WARRANTLENS__TRACE__topic__v1.0__YYYY-MM-DD.dismissed.jsonl   (voided trace)
-    WARRANTLENS__TRACE__topic__v1.0__YYYY-MM-DD.dismissals.jsonl  (dismissal log)
-"""
 from __future__ import annotations
 
 import copy
@@ -75,17 +74,24 @@ def _now() -> str:
 
 def _check_rejections(by_id: Mapping[str, dict], rejections: Mapping[str, str]) -> None:
     """Raise DismissalError if any rejection names an unknown or unflagged claim."""
-    unknown = sorted(cid for cid in rejections if cid not in by_id)
-    unflagged = sorted(
-        cid for cid in rejections if cid in by_id and not _is_flagged(by_id[cid])
-    )
-    parts = []
-    if unknown:
-        parts.append(f"unknown claim_id(s): {', '.join(unknown)}")
-    if unflagged:
-        parts.append(f"claim_id(s) with no raised flag: {', '.join(unflagged)}")
-    if parts:
-        raise DismissalError("; ".join(parts))
+    unknown: list[str] = []
+    unflagged: list[str] = []
+    for cid in sorted(rejections):
+        record = by_id.get(cid)
+        if record is None:
+            unknown.append(cid)
+        elif not _is_flagged(record):
+            unflagged.append(cid)
+    problems = [
+        f"{label}: {', '.join(ids)}"
+        for label, ids in (
+            ("unknown claim_id(s)", unknown),
+            ("claim_id(s) with no raised flag", unflagged),
+        )
+        if ids
+    ]
+    if problems:
+        raise DismissalError("; ".join(problems))
 
 
 def _is_flagged(record: dict) -> bool:

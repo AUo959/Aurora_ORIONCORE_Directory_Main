@@ -1,9 +1,8 @@
-"""
-SPEC §6 — restatement rejection voids the flag and logs the dismissal.
+"""SPEC §6 — restatement rejection voids the flag and logs the dismissal."""
 
-Also guards SPEC §12: a dismissal must never change what the tool flags on a
-later run (no tone hardening, no learned suppression).
-"""
+# Also guards SPEC §12: a dismissal must never change what the tool flags on a
+# later run (no tone hardening, no learned suppression).
+
 from __future__ import annotations
 
 import json
