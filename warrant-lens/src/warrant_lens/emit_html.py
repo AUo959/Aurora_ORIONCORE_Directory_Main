@@ -254,6 +254,7 @@ def _flag_html(span_text: str, r: ClaimRecord, directness: str) -> str:
         f'<p class="wl-handoff">{html.escape(handoff)}</p>'
         f'{seam_block}'
         '<div class="wl-meta">'
+        f'<div>claim_id: {html.escape(r.claim_id)}</div>'
         f'<div>reason_code: {html.escape(rc)}</div>'
         f'<div>claim_type: {html.escape(r.claim_type)}</div>'
         f'<div>standard: {html.escape(r.standard_invoked)}</div>'

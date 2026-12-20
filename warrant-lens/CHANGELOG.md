@@ -155,6 +155,22 @@ unit tests didn't surface — all fixed with regression tests locked in.
 
 ## [Unreleased]
 
+### Added — restatement rejection and CI
+
+- `dismiss` — SPEC §6 restatement rejection. `warrant-lens dismiss TRACE
+  --reject CLAIM_ID [--note ...]` (or `--rejections CSV`) voids the named
+  flags and appends a dismissal log entry holding the rejected restatement
+  and the original flag. Writes `*.dismissed.jsonl` (voided trace, every
+  record kept) and `*.dismissals.jsonl` (log). Rejecting an unknown or
+  unflagged claim is an error. Dismissals never feed back into `analyze`
+  (SPEC §12: no tone hardening).
+- HTML viewer popovers now show `claim_id`, so a flag seen in the viewer can
+  be rejected from the CLI.
+- `tests/test_dismiss.py` — 15 tests for the above.
+- Root workflow `.github/workflows/warrant-lens.yml` runs this suite (tier-1
+  first, then full) on Python 3.10 and 3.12 for pushes and pull requests to
+  main. Previously the module's tests ran only locally.
+
 ### Planned for v2
 
 - Dialogic argue-back loop: rejection of `tool_restatement` opens a
