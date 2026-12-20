@@ -703,9 +703,9 @@
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "[GitHub aurora-cloudbank-symbolic#1380] security(continuity): define trust, consent, revocation, retention, and execution-default-off controls. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1380 on 2026-11-27 (issue closed with pointer). Full body, 2 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1380.md.",
       "created_at": "2026-11-27T17:15:17Z",
-      "updated_at": "2026-12-19T22:30:00Z",
+      "updated_at": "2026-12-20T03:35:00Z",
       "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Phase 1 (schemas + validators mapping ORIONCORE docs/AURORA_CONTINUITY_PACKAGE_POLICY_v1.md) merged via CloudBank #1824. Next: persistence + Insight Ledger events + authenticated enforcement on /v1/continuity.",
+      "next_action": "Policy adopted (ORIONCORE gh-orioncore-46 done 2026-12-20). Phase 1 libraries merged via CloudBank #1824. Next: persistence + Insight Ledger events + authenticated enforcement on /v1/continuity.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1380.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
@@ -983,25 +983,6 @@
       "evidence_refs": [
         "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1578"
       ]
-    },
-    {
-      "id": "gh-orioncore-46",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "root",
-      "description": "[GitHub Aurora_ORIONCORE_Directory_Main#46] governance(continuity): define canonical trust, consent, retention, revocation, and execution-risk policy. Migrated from GitHub issue https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/46 on 2026-11-27 (issue closed with pointer). Full body, 1 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/orioncore-46.md.",
-      "created_at": "2026-11-27T17:15:19Z",
-      "updated_at": "2026-12-19T22:30:00Z",
-      "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Policy exists: docs/AURORA_CONTINUITY_PACKAGE_POLICY_v1.md (merged via #119, 'Proposed governance policy pending review'). Remaining: owner/independent review to drop 'pending review'; CloudBank #1824 implements phase 1.",
-      "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/orioncore-46.md are met on main, with evidence linked here.",
-      "approval_required": false,
-      "evidence_refs": [
-        "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/46"
-      ],
-      "progress_note": "2026-12-19: verified policy merged; CloudBank mapping landed (#1824)."
     },
     {
       "id": "gh-orioncore-47",
@@ -1960,9 +1941,19 @@
       "evidence_refs": [
         "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
       ]
+    },
+    {
+      "id": "gh-orioncore-46",
+      "status": "completed",
+      "completed_at": "2026-12-20T03:14:01Z",
+      "platform": "claude-code",
+      "detail": "Policy adopted 2026-12-20 via independent Claude review of Codex PR #119 (approve-with-notes): reports/analysis/peer_reviews/pr-20261220-continuity-package-policy.{json,md}; implemented in CloudBank #1824.",
+      "evidence_refs": [
+        "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/46"
+      ]
     }
   ],
-  "last_updated": "2026-12-19T23:27:04Z",
+  "last_updated": "2026-12-20T03:14:01Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
@@ -2262,7 +2253,7 @@
     }
   ],
   "publication_debt": {
-    "checked_at": "2026-12-19T23:16:27Z",
+    "checked_at": "2026-12-20T03:14:02Z",
     "entries": [],
     "rule": "Clear by publishing (push + PR) or deliberately retiring; the next session reads this FIRST."
   },
