@@ -4,7 +4,7 @@
   "protocol": {
     "on_session_start": [
       "1. Read this file in full.",
-      "2. Check active_task \u2014 if status is 'suspended', that is the highest-priority item. Read next_step_detail and context_files before doing anything else.",
+      "2. Check active_task — if status is 'suspended', that is the highest-priority item. Read next_step_detail and context_files before doing anything else.",
       "3. Check task_queue for any items assigned to your platform.",
       "4. Check tool_versions for any tools installed since you last worked here.",
       "5. Run `git log --oneline -5` to see what landed since last_updated."
@@ -18,7 +18,7 @@
       "6. Push to origin so the other platform sees it."
     ],
     "suspend_rule": "A suspend point must be self-contained: the resuming platform should need to read only this file + context_files to continue. Never rely on conversational memory surviving the handoff.",
-    "conflict_rule": "If both platforms made commits since last_updated, merge recent_commits by date. Do not overwrite \u2014 append."
+    "conflict_rule": "If both platforms made commits since last_updated, merge recent_commits by date. Do not overwrite — append."
   },
   "platform_capabilities": {
     "claude-code": {
@@ -290,7 +290,7 @@
       "priority": "medium",
       "kind": "decision",
       "repo": "root",
-      "description": "Your L2 naming-admission gate (a242f3e, effective 2026-07-22) flags 10 char records from your parallel buildout as lacking naming_receipt/naming_exemption: char_aveline_soryn, char_calder_vey, char_corin_hale, char_eira_valkyrie, char_iven_raal, char_maelin_saye, char_mara_venn, char_selene_ark, char_sera_thalen, char_tessa_korr. All predate the gate (grandfathered; CI only checks PR-diff files so they won't block unless re-touched). NOT modified by me \u2014 your records: add naming_receipt (if minted via NameService) or naming_exemption (owner_locked/recovered_source) as appropriate. All 26 of my salvage/capsule character records now carry recovered_source exemptions and pass the gate.",
+      "description": "Your L2 naming-admission gate (a242f3e, effective 2026-07-22) flags 10 char records from your parallel buildout as lacking naming_receipt/naming_exemption: char_aveline_soryn, char_calder_vey, char_corin_hale, char_eira_valkyrie, char_iven_raal, char_maelin_saye, char_mara_venn, char_selene_ark, char_sera_thalen, char_tessa_korr. All predate the gate (grandfathered; CI only checks PR-diff files so they won't block unless re-touched). NOT modified by me — your records: add naming_receipt (if minted via NameService) or naming_exemption (owner_locked/recovered_source) as appropriate. All 26 of my salvage/capsule character records now carry recovered_source exemptions and pass the gate.",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-08-27T20:06:05Z",
@@ -324,11 +324,11 @@
       "priority": "low",
       "kind": "work",
       "repo": "root",
-      "description": "warrant-lens/ is planned for intake/ but MUST NOT be moved as-is: it is an editable pip install (.venv/.../warrant_lens-1.1.0.dist-info/direct_url.json points at file:///\u2026/warrant-lens) and is referenced by root SPEC__WARRANT_LENS__v1.md. Relocating breaks the venv. Resolve by either adding a classification override to keep it root-anchored, or moving it AND reinstalling (pip install -e new/path) + updating the spec reference.",
+      "description": "warrant-lens/ is planned for intake/ but MUST NOT be moved as-is: it is an editable pip install (.venv/.../warrant_lens-1.1.0.dist-info/direct_url.json points at file:///…/warrant-lens) and is referenced by root SPEC__WARRANT_LENS__v1.md. Relocating breaks the venv. Resolve by either adding a classification override to keep it root-anchored, or moving it AND reinstalling (pip install -e new/path) + updating the spec reference.",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-09-26T20:06:05Z",
-      "next_action": "[migrated] warrant-lens/ is planned for intake/ but MUST NOT be moved as-is: it is an editable pip install (.venv/.../warrant_lens-1.1.0.dist-info/direct_url.json points at file:///\u2026/warrant-lens) and is referenced by root SPEC__WARRANT_LENS__v1.md.",
+      "next_action": "[migrated] warrant-lens/ is planned for intake/ but MUST NOT be moved as-is: it is an editable pip install (.venv/.../warrant_lens-1.1.0.dist-info/direct_url.json points at file:///…/warrant-lens) and is referenced by root SPEC__WARRANT_LENS__v1.md.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
       "approval_required": false
     },
@@ -339,7 +339,7 @@
       "priority": "medium",
       "kind": "work",
       "repo": "root",
-      "description": "Establish seat-of-government / duty-station locations in canon. 22 capsule location_bindings are type 'undetermined' because canon names no seat for any office-holder: the Union capital is referenced only as 'the capital planet' (Marshal Academy charter) with no location entity, and no polity seats exist (Elari, Vorran, Zyphari, Kaelar, Tharaxian, Crimson Pact, PMC, AI-Warlord, Prime Construct, Velar, Separatist, Outer Colonies). Route naming through NameService rather than minting. When seats land, fill in each binding's type/target_id and rebuild the affected capsules (sha256-manifested \u2014 do not hand-edit).",
+      "description": "Establish seat-of-government / duty-station locations in canon. 22 capsule location_bindings are type 'undetermined' because canon names no seat for any office-holder: the Union capital is referenced only as 'the capital planet' (Marshal Academy charter) with no location entity, and no polity seats exist (Elari, Vorran, Zyphari, Kaelar, Tharaxian, Crimson Pact, PMC, AI-Warlord, Prime Construct, Velar, Separatist, Outer Colonies). Route naming through NameService rather than minting. When seats land, fill in each binding's type/target_id and rebuild the affected capsules (sha256-manifested — do not hand-edit).",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-09-10T20:06:05Z",
@@ -354,7 +354,7 @@
       "priority": "low",
       "kind": "decision",
       "repo": "root",
-      "description": "FRAMING QUESTION (owner): is the Sentinel unit roster part of the SETTING, or per-run simulation state? Omega9_Emergence_Log records Sentinel Omega-9 and Event.Kaelor_Chainfire.v1 (first documented emergent adaptive route logic; Extraction Point Theta-4 -> Sector Epsilon-G). None of Omega-9, Kaelor Chainfire, Epsilon-G, Theta-4 exist in canon. It was NOT promoted because it is simulation instance output (SimTime stamp, sentinel_id, L1 review team), which Canon Protocol \u00a75 treats as tertiary. If Sentinel units are setting entities rather than run state, this routes through the reconciler as an evidentiary question. Distinct from Omega-Veil (rogue AI warlord, already canon).",
+      "description": "FRAMING QUESTION (owner): is the Sentinel unit roster part of the SETTING, or per-run simulation state? Omega9_Emergence_Log records Sentinel Omega-9 and Event.Kaelor_Chainfire.v1 (first documented emergent adaptive route logic; Extraction Point Theta-4 -> Sector Epsilon-G). None of Omega-9, Kaelor Chainfire, Epsilon-G, Theta-4 exist in canon. It was NOT promoted because it is simulation instance output (SimTime stamp, sentinel_id, L1 review team), which Canon Protocol §5 treats as tertiary. If Sentinel units are setting entities rather than run state, this routes through the reconciler as an evidentiary question. Distinct from Omega-Veil (rogue AI warlord, already canon).",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-08-27T20:06:05Z",
@@ -371,11 +371,11 @@
       "priority": "low",
       "kind": "work",
       "repo": "root",
-      "description": "The Sovereign Nexus Crisis \u2014 a high-stakes multi-faction standoff over the strategically vital Sovereign Nexus region, with Separatist hardliners massing forces per Union Intelligence intercepts. Named event attested in early-project prose with no canon record. Recovered_source name; route through the naming gate and the event-promotion pattern used for Operation Obsidian Dawn.",
+      "description": "The Sovereign Nexus Crisis — a high-stakes multi-faction standoff over the strategically vital Sovereign Nexus region, with Separatist hardliners massing forces per Union Intelligence intercepts. Named event attested in early-project prose with no canon record. Recovered_source name; route through the naming gate and the event-promotion pattern used for Operation Obsidian Dawn.",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-09-26T20:06:05Z",
-      "next_action": "[migrated] The Sovereign Nexus Crisis \u2014 a high-stakes multi-faction standoff over the strategically vital Sovereign Nexus region, with Separatist hardliners massing forces per Union Intelligence intercepts.",
+      "next_action": "[migrated] The Sovereign Nexus Crisis — a high-stakes multi-faction standoff over the strategically vital Sovereign Nexus region, with Separatist hardliners massing forces per Union Intelligence intercepts.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
       "approval_required": false
     },
@@ -386,11 +386,11 @@
       "priority": "low",
       "kind": "work",
       "repo": "root",
-      "description": "Two identity questions raised by the prose claim ledger, recorded as open notes and NOT asserted: (1) 'Galactic Constitution' vs 'Galactic Union Charter' \u2014 same instrument under two names, or distinct documents? Both appear in early prose. (2) 'Director of the Galactic Marshals' vs canon's Chief Marshal Vael Saros, 'Leader of the Union Marshals' \u2014 same office retitled, or two offices? Route through the reconciler; do not merge on similarity alone.",
+      "description": "Two identity questions raised by the prose claim ledger, recorded as open notes and NOT asserted: (1) 'Galactic Constitution' vs 'Galactic Union Charter' — same instrument under two names, or distinct documents? Both appear in early prose. (2) 'Director of the Galactic Marshals' vs canon's Chief Marshal Vael Saros, 'Leader of the Union Marshals' — same office retitled, or two offices? Route through the reconciler; do not merge on similarity alone.",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-09-26T20:06:05Z",
-      "next_action": "[migrated] Two identity questions raised by the prose claim ledger, recorded as open notes and NOT asserted: (1) 'Galactic Constitution' vs 'Galactic Union Charter' \u2014 same instrument under two names, or distinct documents? Both appear in early prose.",
+      "next_action": "[migrated] Two identity questions raised by the prose claim ledger, recorded as open notes and NOT asserted: (1) 'Galactic Constitution' vs 'Galactic Union Charter' — same instrument under two names, or distinct documents? Both appear in early prose.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
       "approval_required": false
     },
@@ -401,7 +401,7 @@
       "priority": "medium",
       "kind": "work",
       "repo": "root",
-      "description": "Early prose asserts both that AI cannot hold political power in the Union and that Prime Construct is sovereign with political/legal rights. Canon settles neither \u2014 no committed record states Union doctrine on AI political power. Recorded as polity_prime_construct.open_doctrinal_question; resolve via aurora-canon-reconciler conflict scan against org_galactic_union / conflict_ai_sovereignty_crisis.",
+      "description": "Early prose asserts both that AI cannot hold political power in the Union and that Prime Construct is sovereign with political/legal rights. Canon settles neither — no committed record states Union doctrine on AI political power. Recorded as polity_prime_construct.open_doctrinal_question; resolve via aurora-canon-reconciler conflict scan against org_galactic_union / conflict_ai_sovereignty_crisis.",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-09-10T20:06:05Z",
@@ -493,11 +493,11 @@
       "priority": "low",
       "kind": "work",
       "repo": "root",
-      "description": "Early prose names a 'Galactic Trade Coalition (GTC)' that oversees fair trade laws, tariffs and corporate accountability \u2014 a regulator's mandate \u2014 while everything else attested about the Trade Coalition describes a private power bloc that lobbies, funds hyperlane infrastructure, controls market share via the Union Stock Exchange, and holds Senate backing. Not merged: a body that writes tariff law and a bloc that profits from it are not obviously the same institution, and the shared name root is not evidence. Recorded as org_trade_coalition.open_identity_question. Route through aurora-canon-reconciler.",
+      "description": "Early prose names a 'Galactic Trade Coalition (GTC)' that oversees fair trade laws, tariffs and corporate accountability — a regulator's mandate — while everything else attested about the Trade Coalition describes a private power bloc that lobbies, funds hyperlane infrastructure, controls market share via the Union Stock Exchange, and holds Senate backing. Not merged: a body that writes tariff law and a bloc that profits from it are not obviously the same institution, and the shared name root is not evidence. Recorded as org_trade_coalition.open_identity_question. Route through aurora-canon-reconciler.",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-09-26T20:06:05Z",
-      "next_action": "[migrated] Early prose names a 'Galactic Trade Coalition (GTC)' that oversees fair trade laws, tariffs and corporate accountability \u2014 a regulator's mandate \u2014 while everything else attested about the Trade Coalition describes a private power bloc that lobbies, funds hyperlane infrastructure, controls market share via the Union Stock Exchange, and holds Senate backing.",
+      "next_action": "[migrated] Early prose names a 'Galactic Trade Coalition (GTC)' that oversees fair trade laws, tariffs and corporate accountability — a regulator's mandate — while everything else attested about the Trade Coalition describes a private power bloc that lobbies, funds hyperlane infrastructure, controls market share via the Union Stock Exchange, and holds Senate backing.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
       "approval_required": false
     },
@@ -508,7 +508,7 @@
       "priority": "low",
       "kind": "work",
       "repo": "root",
-      "description": "char_mekthor leads the AI Vanguard but whether he is an artificial intelligence or an organic official is not established. The source applies 'a government official, not an AI entity' to a different figure who works with Vanguard auditors, so it settles nothing. For a bloc whose politics are about AI governance this is consequential \u2014 resolve from source rather than inferring. Recorded as char_mekthor.nature_undetermined and org_ai_vanguard.leadership.nature_undetermined.",
+      "description": "char_mekthor leads the AI Vanguard but whether he is an artificial intelligence or an organic official is not established. The source applies 'a government official, not an AI entity' to a different figure who works with Vanguard auditors, so it settles nothing. For a bloc whose politics are about AI governance this is consequential — resolve from source rather than inferring. Recorded as char_mekthor.nature_undetermined and org_ai_vanguard.leadership.nature_undetermined.",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-09-26T20:06:05Z",
@@ -523,11 +523,11 @@
       "priority": "low",
       "kind": "work",
       "repo": "root",
-      "description": "Early prose names a frontier world 'Varnak's Rest' \u2014 self-sustaining agrarian planet, home to displaced refugees from war-torn regions seeking asylum, with lush forests and farmlands supplying frontier settlements. No canon record. Recorded as polity_outer_colonies.open_referent. CAUTION: NOT the same referent as char_varnak, the chancellorship candidate who ran on military defence \u2014 a person and a world sharing a name element, already disambiguated on char_varnak.name_disambiguation.",
+      "description": "Early prose names a frontier world 'Varnak's Rest' — self-sustaining agrarian planet, home to displaced refugees from war-torn regions seeking asylum, with lush forests and farmlands supplying frontier settlements. No canon record. Recorded as polity_outer_colonies.open_referent. CAUTION: NOT the same referent as char_varnak, the chancellorship candidate who ran on military defence — a person and a world sharing a name element, already disambiguated on char_varnak.name_disambiguation.",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-09-26T20:06:05Z",
-      "next_action": "[migrated] Early prose names a frontier world 'Varnak's Rest' \u2014 self-sustaining agrarian planet, home to displaced refugees from war-torn regions seeking asylum, with lush forests and farmlands supplying frontier settlements.",
+      "next_action": "[migrated] Early prose names a frontier world 'Varnak's Rest' — self-sustaining agrarian planet, home to displaced refugees from war-torn regions seeking asylum, with lush forests and farmlands supplying frontier settlements.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
       "approval_required": false
     },
@@ -538,11 +538,11 @@
       "priority": "medium",
       "kind": "work",
       "repo": "root",
-      "description": "Early prose: 'The Union Marshals receive decrypted intelligence from the Judicator Prime confirming that Separatist smugglers in the Zharis Corridor are using PMC-modified stealth drives.' Zharis Corridor has no canon record \u2014 a named route/region tying Separatists, PMC technology and Marshal counter-smuggling. Recovered-source name; route through the naming gate. Note the route-registry angle: a corridor is the kind of referent FABRIC P4 wants citable.",
+      "description": "Early prose: 'The Union Marshals receive decrypted intelligence from the Judicator Prime confirming that Separatist smugglers in the Zharis Corridor are using PMC-modified stealth drives.' Zharis Corridor has no canon record — a named route/region tying Separatists, PMC technology and Marshal counter-smuggling. Recovered-source name; route through the naming gate. Note the route-registry angle: a corridor is the kind of referent FABRIC P4 wants citable.",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-09-10T20:06:05Z",
-      "next_action": "[migrated] Early prose: 'The Union Marshals receive decrypted intelligence from the Judicator Prime confirming that Separatist smugglers in the Zharis Corridor are using PMC-modified stealth drives.' Zharis Corridor has no canon record \u2014 a named route/region tying Separatists, PMC technology and Marshal counter-smuggling.",
+      "next_action": "[migrated] Early prose: 'The Union Marshals receive decrypted intelligence from the Judicator Prime confirming that Separatist smugglers in the Zharis Corridor are using PMC-modified stealth drives.' Zharis Corridor has no canon record — a named route/region tying Separatists, PMC technology and Marshal counter-smuggling.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
       "approval_required": false
     },
@@ -553,11 +553,11 @@
       "priority": "medium",
       "kind": "work",
       "repo": "root",
-      "description": "char_sarina_vael is 'Director of the Galactic Security Bureau (GSB)' while char_callan_deyrus is 'Head of Union Intelligence Bureau (UIB)', and canon rules GSB a superseded draft name for the UIB \u2014 two records heading one agency. Sarina Vael was promoted 2026-07-21 with a conflict scan recording 'zero name/office collisions'; the GSB->UIB ruling is dated 2026-07-20, one day earlier, and was not consulted. Readings: sequence (earlier-era director, parallel to Durn->Saros), duplication across salvage generations, or genuinely distinct bodies. NOT decided \u2014 the Durn/Saros case had an explicit owner retcon ruling and this has none. Recorded on both records with conflict_flags gsb_uib_directorship.",
+      "description": "char_sarina_vael is 'Director of the Galactic Security Bureau (GSB)' while char_callan_deyrus is 'Head of Union Intelligence Bureau (UIB)', and canon rules GSB a superseded draft name for the UIB — two records heading one agency. Sarina Vael was promoted 2026-07-21 with a conflict scan recording 'zero name/office collisions'; the GSB->UIB ruling is dated 2026-07-20, one day earlier, and was not consulted. Readings: sequence (earlier-era director, parallel to Durn->Saros), duplication across salvage generations, or genuinely distinct bodies. NOT decided — the Durn/Saros case had an explicit owner retcon ruling and this has none. Recorded on both records with conflict_flags gsb_uib_directorship.",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-09-10T20:06:05Z",
-      "next_action": "[migrated] char_sarina_vael is 'Director of the Galactic Security Bureau (GSB)' while char_callan_deyrus is 'Head of Union Intelligence Bureau (UIB)', and canon rules GSB a superseded draft name for the UIB \u2014 two records heading one agency.",
+      "next_action": "[migrated] char_sarina_vael is 'Director of the Galactic Security Bureau (GSB)' while char_callan_deyrus is 'Head of Union Intelligence Bureau (UIB)', and canon rules GSB a superseded draft name for the UIB — two records heading one agency.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
       "approval_required": false
     },
@@ -703,9 +703,9 @@
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "[GitHub aurora-cloudbank-symbolic#1380] security(continuity): define trust, consent, revocation, retention, and execution-default-off controls. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1380 on 2026-11-27 (issue closed with pointer). Full body, 2 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1380.md.",
       "created_at": "2026-11-27T17:15:17Z",
-      "updated_at": "2026-12-20T03:35:00Z",
+      "updated_at": "2026-12-20T03:45:00Z",
       "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Policy adopted (ORIONCORE gh-orioncore-46 done 2026-12-20). Phase 1 libraries merged via CloudBank #1824. Next: persistence + Insight Ledger events + authenticated enforcement on /v1/continuity.",
+      "next_action": "Phase 1 libraries (CloudBank #1824) and phase 2 persisted consent/grant/confirmation records + authenticated /v1/continuity/policy decisions (CloudBank #1840, Codex-reviewed, merged 2053bd8) done. Next (phase 3): gate restore apply, relay and publication on a stored allowed decision; Insight Ledger events for policy records; cross-tenant consent.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1380.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
@@ -793,7 +793,7 @@
       "assigned_to": "either",
       "kind": "work",
       "repo": "aurora-cloudbank-symbolic-main",
-      "description": "[GitHub aurora-cloudbank-symbolic#1477] ci: SONAR_TOKEN is unauthorized \u2014 every SonarCloud API query returns 401. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1477 on 2026-11-27 (issue closed with pointer). Full body, 2 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1477.md. Open linked PRs: aurora-cloudbank-symbolic#1506.",
+      "description": "[GitHub aurora-cloudbank-symbolic#1477] ci: SONAR_TOKEN is unauthorized — every SonarCloud API query returns 401. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1477 on 2026-11-27 (issue closed with pointer). Full body, 2 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1477.md. Open linked PRs: aurora-cloudbank-symbolic#1506.",
       "created_at": "2026-11-27T17:15:18Z",
       "updated_at": "2026-11-27T17:15:18Z",
       "review_at": "2026-12-27T17:00:00Z",
@@ -1303,7 +1303,7 @@
       "status": "completed",
       "completed_at": "2026-08-18T11:27:37Z",
       "platform": "claude-code",
-      "detail": "Built tools/canon_superseded_names.py + tests/test_canon_superseded_names.py (7 tests). Indexes superseded-name rulings from canon markdown and flags records ASSERTING a superseded form in an identity field (name/role/title), while treating the same string in aliases, conflict blocks and history notes as correct \u2014 canon recording its own drift. Catches the live case (char_sarina_vael.role, 'Director of the Galactic Security Bureau'), and does NOT flag char_zylox_rhaegos, which keeps 'Zylox Verrin' as an alias deliberately and is exactly what a naive substring check would punish. Note the parser normalises whitespace first: canon wraps these declarations mid-sentence, and the regex still matches wrapped text but captures names containing a newline, which would compare equal to nothing and make the checker silently report zero findings."
+      "detail": "Built tools/canon_superseded_names.py + tests/test_canon_superseded_names.py (7 tests). Indexes superseded-name rulings from canon markdown and flags records ASSERTING a superseded form in an identity field (name/role/title), while treating the same string in aliases, conflict blocks and history notes as correct — canon recording its own drift. Catches the live case (char_sarina_vael.role, 'Director of the Galactic Security Bureau'), and does NOT flag char_zylox_rhaegos, which keeps 'Zylox Verrin' as an alias deliberately and is exactly what a naive substring check would punish. Note the parser normalises whitespace first: canon wraps these declarations mid-sentence, and the regex still matches wrapped text but captures names containing a newline, which would compare equal to nothing and make the checker silently report zero findings."
     },
     {
       "id": "ace-v1-orion-owner-compatibility",
@@ -1352,7 +1352,7 @@
       "status": "completed",
       "completed_at": "2026-09-08T04:12:16Z",
       "platform": "claude-code",
-      "detail": "Owner chose option 2 (rewrite author and committer email). Scope was larger than recorded: 12 commits carried the private address, not 3 \u2014 the 3 connectivity commits plus a 9-commit Velar ruling chain behind the five 2026-07-21 salvage tags (two parallel lineages plus 63349bfe). All 12 rewritten to 206913296+AUo959@users.noreply.github.com via filter-branch; branch tree hash identical before and after (776f3430), pre-rewrite tips preserved locally under refs/backup/pre-email-rewrite/* and refs/original/*. SHAs changed: 7a50e0a->bd690f76, 62dc466->e8abece0, 6349b1f->80e3d40b; registry pins referencing the old SHAs need a refresh. root integration/connectivity-pass-2026-08-19 now exists on origin, closing the GH007 block. Half of the definition of done is NOT met: publication_debt still reports 3 entries, now 'pushed, no open PR' rather than 'no remote copy' \u2014 carried forward as connectivity-pass-pr-or-retire."
+      "detail": "Owner chose option 2 (rewrite author and committer email). Scope was larger than recorded: 12 commits carried the private address, not 3 — the 3 connectivity commits plus a 9-commit Velar ruling chain behind the five 2026-07-21 salvage tags (two parallel lineages plus 63349bfe). All 12 rewritten to 206913296+AUo959@users.noreply.github.com via filter-branch; branch tree hash identical before and after (776f3430), pre-rewrite tips preserved locally under refs/backup/pre-email-rewrite/* and refs/original/*. SHAs changed: 7a50e0a->bd690f76, 62dc466->e8abece0, 6349b1f->80e3d40b; registry pins referencing the old SHAs need a refresh. root integration/connectivity-pass-2026-08-19 now exists on origin, closing the GH007 block. Half of the definition of done is NOT met: publication_debt still reports 3 entries, now 'pushed, no open PR' rather than 'no remote copy' — carried forward as connectivity-pass-pr-or-retire."
     },
     {
       "id": "queue-health-due-count-parity",
@@ -2045,7 +2045,7 @@
   "security_events": [
     {
       "date": "2026-05-30",
-      "event": "OpenAI API key sk-proj-ylVuuDDY\u2026 rotated by owner. Branch carrying it deleted from origin.",
+      "event": "OpenAI API key sk-proj-ylVuuDDY… rotated by owner. Branch carrying it deleted from origin.",
       "status": "resolved"
     },
     {
@@ -2256,7 +2256,7 @@
     }
   ],
   "publication_debt": {
-    "checked_at": "2026-12-20T03:14:02Z",
+    "checked_at": "2026-12-20T03:41:47Z",
     "entries": [],
     "rule": "Clear by publishing (push + PR) or deliberately retiring; the next session reads this FIRST."
   },
