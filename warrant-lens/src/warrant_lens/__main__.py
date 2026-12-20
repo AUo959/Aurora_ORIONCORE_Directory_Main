@@ -13,7 +13,12 @@ from pathlib import Path
 
 from .benchmark import run_benchmark, write_benchmark
 from .calibrate import run_calibration
-from .config_loader import load_app_config, load_fit_table, load_taxonomy
+from .config_loader import (
+    load_app_config,
+    load_fit_table,
+    load_taxonomy,
+    parse_precision_bias,
+)
 from .dismiss import DismissalError, load_rejections_csv, run_dismissal
 from .emit_html import render_html
 from .emit_inline import render as render_inline
@@ -105,6 +110,12 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=None,
         help="Where to write the labelled trace + report. Defaults to alongside the trace.",
+    )
+    calib_p.add_argument(
+        "--precision-bias",
+        type=parse_precision_bias,
+        default=None,
+        help="Target precision for flags, in (0, 1]. Defaults to config.yaml precision_bias.",
     )
 
     dismiss_p = sub.add_parser(
@@ -241,6 +252,7 @@ def _cmd_calibrate(args) -> int:
         interactive=args.interactive,
         label_silent=args.label_silent,
         out_dir=args.out_dir,
+        precision_bias=args.precision_bias,
     )
     sys.stderr.write(f"[warrant-lens] labelled trace: {lab_path}\n")
     sys.stderr.write(f"[warrant-lens] report:         {rep_path}\n")
@@ -248,7 +260,20 @@ def _cmd_calibrate(args) -> int:
         sys.stderr.write(f"[warrant-lens] precision:      {report.precision:.3f}\n")
     if report.recall is not None:
         sys.stderr.write(f"[warrant-lens] recall:         {report.recall:.3f}\n")
+    _write_precision_target(report)
     return 0
+
+
+def _write_precision_target(report) -> None:
+    """Write the precision_bias verdict for a calibration report to stderr."""
+    verdict = {True: "met", False: "below target", None: "not computable"}
+    sys.stderr.write(
+        f"[warrant-lens] precision_bias: {report.precision_bias:.3f} "
+        f"({verdict[report.meets_precision_bias]})\n"
+    )
+    below = report.reasons_below_bias
+    if below:
+        sys.stderr.write(f"[warrant-lens] below target:   {', '.join(below)}\n")
 
 
 def _cmd_dismiss(args) -> int:

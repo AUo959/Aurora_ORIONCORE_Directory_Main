@@ -70,6 +70,16 @@ class AppConfig:
     default_standard: str
 
 
+def parse_precision_bias(value: object) -> float:
+    """Return precision_bias as a float in (0, 1], raising ValueError otherwise."""
+    # SPEC §10: precision_bias is the precision flags must reach (a share of
+    # flagged claims judged worth attention), so it only makes sense in (0, 1].
+    bias = float(value)  # type: ignore[arg-type]
+    if not 0.0 < bias <= 1.0:
+        raise ValueError(f"precision_bias must be in (0, 1], got {value!r}")
+    return bias
+
+
 def load_taxonomy(path: Path = CONFIG_DIR / "taxonomy.yaml") -> Taxonomy:
     data = yaml.safe_load(path.read_text())
     return Taxonomy(claim_types=data.get("claim_types", {}))
@@ -97,7 +107,7 @@ def load_app_config(path: Path = CONFIG_DIR / "config.yaml") -> AppConfig:
             show_restatement=delivery_data.get("show_restatement", "always"),
             invite_not_summon=bool(delivery_data.get("invite_not_summon", True)),
         ),
-        precision_bias=float(data.get("precision_bias", 0.8)),
+        precision_bias=parse_precision_bias(data.get("precision_bias", 0.8)),
         logprob_enrichment=bool(data.get("optional_signals", {}).get("logprob_enrichment", False)),
         default_standard=str(data.get("standards", {}).get("default", "general_empirical_v1")),
     )

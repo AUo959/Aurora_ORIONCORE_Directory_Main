@@ -155,6 +155,28 @@ unit tests didn't surface — all fixed with regression tests locked in.
 
 ## [Unreleased]
 
+### Added — precision target in calibration (SPEC §10)
+
+- `precision_bias` (config.yaml, default 0.8) was loaded but unused. The
+  calibration report now checks overall precision against it and lists
+  precision per `reason_code`, naming the codes below the target, in the
+  markdown report and on the `calibrate` CLI.
+- `warrant-lens calibrate --precision-bias X` overrides the config value
+  for one run.
+- `precision_bias` outside (0, 1] now fails at config load.
+- The target does not change which claims `analyze` flags. v1 flags are
+  structural verdicts with no per-flag score (`confidence_signal` is null
+  until v2), so the threshold is applied where precision is measured.
+- `tests/test_precision_bias.py` — 26 tests.
+
+### Changed — archival version tag follows the package
+
+- Trace and benchmark filenames take `vX.X` from the package version
+  (`emit_trace.archive_version_tag`, major.minor) instead of a hardcoded
+  `v1.0`. With 1.1.0 installed, traces are now
+  `WARRANTLENS__TRACE__[topic]__v1.1__YYYY-MM-DD.jsonl`. Older `v1.0`
+  traces still load, calibrate and dismiss unchanged.
+
 ### Added — settled claims from config (SPEC §7)
 
 - `settled_claim_markers.<domain>.settled_claims` in `config/fit_table.yaml`
