@@ -867,24 +867,6 @@
       ]
     },
     {
-      "id": "gh-cloudbank-1534",
-      "status": "ready",
-      "priority": "high",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "[GitHub aurora-cloudbank-symbolic#1534] ci: align SonarQube Automatic Analysis scope with repository intent. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1534 on 2026-11-27 (issue closed with pointer). Full body, 0 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1534.md.",
-      "created_at": "2026-11-27T17:15:18Z",
-      "updated_at": "2026-11-27T17:15:18Z",
-      "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/cloudbank-1534.md (original issue body and comment history) and resume from its last recorded state.",
-      "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1534.md are met on main, with evidence linked here.",
-      "approval_required": false,
-      "evidence_refs": [
-        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1534"
-      ]
-    },
-    {
       "id": "gh-cloudbank-1578",
       "status": "ready",
       "priority": "medium",
@@ -1888,9 +1870,19 @@
         "reports/analysis/friday_action_brief_acceptance_20261001.md"
       ],
       "trigger": "Friday 2026-10-02 09:00 America/New_York scheduled dispatch; owner may initiate Run now when available."
+    },
+    {
+      "id": "gh-cloudbank-1534",
+      "status": "completed",
+      "completed_at": "2026-12-20T18:30:42Z",
+      "platform": "claude-code",
+      "detail": "Repo side done: CloudBank #1847 (dd3505d1) adds .sonarcloud.properties mirroring sonar-project.properties scope (sources, tests, exclusions, CPD, Python version) and declares it in the root registry. Rule suppressions stay in SonarCloud project settings.",
+      "evidence_refs": [
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1534"
+      ]
     }
   ],
-  "last_updated": "2026-12-20T17:34:19Z",
+  "last_updated": "2026-12-20T18:30:42Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
