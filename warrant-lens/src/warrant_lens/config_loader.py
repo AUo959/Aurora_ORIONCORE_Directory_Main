@@ -6,11 +6,13 @@ without breaking the code path.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Optional
 
 import yaml
+
+from .consensus import SettledClaim, parse_settled_claims
 
 
 CONFIG_DIR = Path(__file__).resolve().parents[2] / "config"
@@ -27,7 +29,9 @@ class Taxonomy:
 @dataclass(frozen=True)
 class FitTable:
     domains: dict[str, dict[str, dict[str, list[str]]]]
-    settled_claim_markers: dict[str, dict[str, list[str]]]
+    settled_claim_markers: dict[str, dict[str, Any]]
+    settled: dict[str, tuple[SettledClaim, ...]] = field(default_factory=dict)
+    """Parsed `settled_claims` per domain (SPEC §7). Built by load_fit_table."""
 
     def lookup(self, domain: str, claim_type: str) -> Optional[dict[str, list[str]]]:
         """Return {"strong": [...], "weak": [...]} or None if domain is unknown."""
@@ -40,6 +44,10 @@ class FitTable:
 
     def domain_is_encoded(self, domain: str) -> bool:
         return domain in self.domains
+
+    def settled_claims(self, domain: str) -> tuple[SettledClaim, ...]:
+        """Return the settled questions encoded for a domain (may be empty)."""
+        return self.settled.get(domain, ())
 
     def consensus_bearing_classes(self, domain: str) -> list[str]:
         return list(
@@ -69,9 +77,14 @@ def load_taxonomy(path: Path = CONFIG_DIR / "taxonomy.yaml") -> Taxonomy:
 
 def load_fit_table(path: Path = CONFIG_DIR / "fit_table.yaml") -> FitTable:
     data = yaml.safe_load(path.read_text())
+    markers = data.get("settled_claim_markers", {}) or {}
     return FitTable(
         domains=data.get("domains", {}),
-        settled_claim_markers=data.get("settled_claim_markers", {}),
+        settled_claim_markers=markers,
+        settled={
+            domain: parse_settled_claims((block or {}).get("settled_claims"), domain)
+            for domain, block in markers.items()
+        },
     )
 
 
