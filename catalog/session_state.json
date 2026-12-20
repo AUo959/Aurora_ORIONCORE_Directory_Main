@@ -4,7 +4,7 @@
   "protocol": {
     "on_session_start": [
       "1. Read this file in full.",
-      "2. Check active_task — if status is 'suspended', that is the highest-priority item. Read next_step_detail and context_files before doing anything else.",
+      "2. Check active_task \u2014 if status is 'suspended', that is the highest-priority item. Read next_step_detail and context_files before doing anything else.",
       "3. Check task_queue for any items assigned to your platform.",
       "4. Check tool_versions for any tools installed since you last worked here.",
       "5. Run `git log --oneline -5` to see what landed since last_updated."
@@ -18,7 +18,7 @@
       "6. Push to origin so the other platform sees it."
     ],
     "suspend_rule": "A suspend point must be self-contained: the resuming platform should need to read only this file + context_files to continue. Never rely on conversational memory surviving the handoff.",
-    "conflict_rule": "If both platforms made commits since last_updated, merge recent_commits by date. Do not overwrite — append."
+    "conflict_rule": "If both platforms made commits since last_updated, merge recent_commits by date. Do not overwrite \u2014 append."
   },
   "platform_capabilities": {
     "claude-code": {
@@ -290,28 +290,11 @@
       "priority": "medium",
       "kind": "decision",
       "repo": "root",
-      "description": "Your L2 naming-admission gate (a242f3e, effective 2026-07-22) flags 10 char records from your parallel buildout as lacking naming_receipt/naming_exemption: char_aveline_soryn, char_calder_vey, char_corin_hale, char_eira_valkyrie, char_iven_raal, char_maelin_saye, char_mara_venn, char_selene_ark, char_sera_thalen, char_tessa_korr. All predate the gate (grandfathered; CI only checks PR-diff files so they won't block unless re-touched). NOT modified by me — your records: add naming_receipt (if minted via NameService) or naming_exemption (owner_locked/recovered_source) as appropriate. All 26 of my salvage/capsule character records now carry recovered_source exemptions and pass the gate.",
+      "description": "Your L2 naming-admission gate (a242f3e, effective 2026-07-22) flags 10 char records from your parallel buildout as lacking naming_receipt/naming_exemption: char_aveline_soryn, char_calder_vey, char_corin_hale, char_eira_valkyrie, char_iven_raal, char_maelin_saye, char_mara_venn, char_selene_ark, char_sera_thalen, char_tessa_korr. All predate the gate (grandfathered; CI only checks PR-diff files so they won't block unless re-touched). NOT modified by me \u2014 your records: add naming_receipt (if minted via NameService) or naming_exemption (owner_locked/recovered_source) as appropriate. All 26 of my salvage/capsule character records now carry recovered_source exemptions and pass the gate.",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-08-27T20:06:05Z",
       "next_action": "[migrated] Your L2 naming-admission gate (a242f3e, effective 2026-07-22) flags 10 char records from your parallel buildout as lacking naming_receipt/naming_exemption: char_aveline_soryn, char_calder_vey, char_corin_hale, char_eira_valkyrie, char_iven_raal, char_maelin_saye, char_mara_venn, char_selene_ark, char_sera_thalen, char_tessa_korr.",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false,
-      "waiting_on": "owner",
-      "trigger": "Owner reviews the queue and rules on this item."
-    },
-    {
-      "id": "amelia-rivers-l1-check",
-      "status": "waiting",
-      "assigned_to": "owner",
-      "priority": "low",
-      "kind": "decision",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "L1 (not L2): AURORA_GUMAS_STAFF_REGISTRY_SSOT profile amelia-rivers has no matching canon/L1/characters record. Previously identified as an L1 dev/expert-panel persona (Simulation Architect reviewer) rather than an in-world Orion Station crew member. Owner: confirm whether she is a station crew member needing an L1 record, or a meta/dev persona to leave out.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-08-27T20:06:05Z",
-      "next_action": "[migrated] L1 (not L2): AURORA_GUMAS_STAFF_REGISTRY_SSOT profile amelia-rivers has no matching canon/L1/characters record.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
       "approval_required": false,
       "waiting_on": "owner",
@@ -324,11 +307,11 @@
       "priority": "low",
       "kind": "work",
       "repo": "root",
-      "description": "warrant-lens/ is planned for intake/ but MUST NOT be moved as-is: it is an editable pip install (.venv/.../warrant_lens-1.1.0.dist-info/direct_url.json points at file:///…/warrant-lens) and is referenced by root SPEC__WARRANT_LENS__v1.md. Relocating breaks the venv. Resolve by either adding a classification override to keep it root-anchored, or moving it AND reinstalling (pip install -e new/path) + updating the spec reference.",
+      "description": "warrant-lens/ is planned for intake/ but MUST NOT be moved as-is: it is an editable pip install (.venv/.../warrant_lens-1.1.0.dist-info/direct_url.json points at file:///\u2026/warrant-lens) and is referenced by root SPEC__WARRANT_LENS__v1.md. Relocating breaks the venv. Resolve by either adding a classification override to keep it root-anchored, or moving it AND reinstalling (pip install -e new/path) + updating the spec reference.",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-09-26T20:06:05Z",
-      "next_action": "[migrated] warrant-lens/ is planned for intake/ but MUST NOT be moved as-is: it is an editable pip install (.venv/.../warrant_lens-1.1.0.dist-info/direct_url.json points at file:///…/warrant-lens) and is referenced by root SPEC__WARRANT_LENS__v1.md.",
+      "next_action": "[migrated] warrant-lens/ is planned for intake/ but MUST NOT be moved as-is: it is an editable pip install (.venv/.../warrant_lens-1.1.0.dist-info/direct_url.json points at file:///\u2026/warrant-lens) and is referenced by root SPEC__WARRANT_LENS__v1.md.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
       "approval_required": false
     },
@@ -339,7 +322,7 @@
       "priority": "medium",
       "kind": "work",
       "repo": "root",
-      "description": "Establish seat-of-government / duty-station locations in canon. 22 capsule location_bindings are type 'undetermined' because canon names no seat for any office-holder: the Union capital is referenced only as 'the capital planet' (Marshal Academy charter) with no location entity, and no polity seats exist (Elari, Vorran, Zyphari, Kaelar, Tharaxian, Crimson Pact, PMC, AI-Warlord, Prime Construct, Velar, Separatist, Outer Colonies). Route naming through NameService rather than minting. When seats land, fill in each binding's type/target_id and rebuild the affected capsules (sha256-manifested — do not hand-edit).",
+      "description": "Establish seat-of-government / duty-station locations in canon. 22 capsule location_bindings are type 'undetermined' because canon names no seat for any office-holder: the Union capital is referenced only as 'the capital planet' (Marshal Academy charter) with no location entity, and no polity seats exist (Elari, Vorran, Zyphari, Kaelar, Tharaxian, Crimson Pact, PMC, AI-Warlord, Prime Construct, Velar, Separatist, Outer Colonies). Route naming through NameService rather than minting. When seats land, fill in each binding's type/target_id and rebuild the affected capsules (sha256-manifested \u2014 do not hand-edit).",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-09-10T20:06:05Z",
@@ -354,7 +337,7 @@
       "priority": "low",
       "kind": "decision",
       "repo": "root",
-      "description": "FRAMING QUESTION (owner): is the Sentinel unit roster part of the SETTING, or per-run simulation state? Omega9_Emergence_Log records Sentinel Omega-9 and Event.Kaelor_Chainfire.v1 (first documented emergent adaptive route logic; Extraction Point Theta-4 -> Sector Epsilon-G). None of Omega-9, Kaelor Chainfire, Epsilon-G, Theta-4 exist in canon. It was NOT promoted because it is simulation instance output (SimTime stamp, sentinel_id, L1 review team), which Canon Protocol §5 treats as tertiary. If Sentinel units are setting entities rather than run state, this routes through the reconciler as an evidentiary question. Distinct from Omega-Veil (rogue AI warlord, already canon).",
+      "description": "FRAMING QUESTION (owner): is the Sentinel unit roster part of the SETTING, or per-run simulation state? Omega9_Emergence_Log records Sentinel Omega-9 and Event.Kaelor_Chainfire.v1 (first documented emergent adaptive route logic; Extraction Point Theta-4 -> Sector Epsilon-G). None of Omega-9, Kaelor Chainfire, Epsilon-G, Theta-4 exist in canon. It was NOT promoted because it is simulation instance output (SimTime stamp, sentinel_id, L1 review team), which Canon Protocol \u00a75 treats as tertiary. If Sentinel units are setting entities rather than run state, this routes through the reconciler as an evidentiary question. Distinct from Omega-Veil (rogue AI warlord, already canon).",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-08-27T20:06:05Z",
@@ -371,11 +354,11 @@
       "priority": "low",
       "kind": "work",
       "repo": "root",
-      "description": "The Sovereign Nexus Crisis — a high-stakes multi-faction standoff over the strategically vital Sovereign Nexus region, with Separatist hardliners massing forces per Union Intelligence intercepts. Named event attested in early-project prose with no canon record. Recovered_source name; route through the naming gate and the event-promotion pattern used for Operation Obsidian Dawn.",
+      "description": "The Sovereign Nexus Crisis \u2014 a high-stakes multi-faction standoff over the strategically vital Sovereign Nexus region, with Separatist hardliners massing forces per Union Intelligence intercepts. Named event attested in early-project prose with no canon record. Recovered_source name; route through the naming gate and the event-promotion pattern used for Operation Obsidian Dawn.",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-09-26T20:06:05Z",
-      "next_action": "[migrated] The Sovereign Nexus Crisis — a high-stakes multi-faction standoff over the strategically vital Sovereign Nexus region, with Separatist hardliners massing forces per Union Intelligence intercepts.",
+      "next_action": "[migrated] The Sovereign Nexus Crisis \u2014 a high-stakes multi-faction standoff over the strategically vital Sovereign Nexus region, with Separatist hardliners massing forces per Union Intelligence intercepts.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
       "approval_required": false
     },
@@ -386,11 +369,11 @@
       "priority": "low",
       "kind": "work",
       "repo": "root",
-      "description": "Two identity questions raised by the prose claim ledger, recorded as open notes and NOT asserted: (1) 'Galactic Constitution' vs 'Galactic Union Charter' — same instrument under two names, or distinct documents? Both appear in early prose. (2) 'Director of the Galactic Marshals' vs canon's Chief Marshal Vael Saros, 'Leader of the Union Marshals' — same office retitled, or two offices? Route through the reconciler; do not merge on similarity alone.",
+      "description": "Two identity questions raised by the prose claim ledger, recorded as open notes and NOT asserted: (1) 'Galactic Constitution' vs 'Galactic Union Charter' \u2014 same instrument under two names, or distinct documents? Both appear in early prose. (2) 'Director of the Galactic Marshals' vs canon's Chief Marshal Vael Saros, 'Leader of the Union Marshals' \u2014 same office retitled, or two offices? Route through the reconciler; do not merge on similarity alone.",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-09-26T20:06:05Z",
-      "next_action": "[migrated] Two identity questions raised by the prose claim ledger, recorded as open notes and NOT asserted: (1) 'Galactic Constitution' vs 'Galactic Union Charter' — same instrument under two names, or distinct documents? Both appear in early prose.",
+      "next_action": "[migrated] Two identity questions raised by the prose claim ledger, recorded as open notes and NOT asserted: (1) 'Galactic Constitution' vs 'Galactic Union Charter' \u2014 same instrument under two names, or distinct documents? Both appear in early prose.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
       "approval_required": false
     },
@@ -401,7 +384,7 @@
       "priority": "medium",
       "kind": "work",
       "repo": "root",
-      "description": "Early prose asserts both that AI cannot hold political power in the Union and that Prime Construct is sovereign with political/legal rights. Canon settles neither — no committed record states Union doctrine on AI political power. Recorded as polity_prime_construct.open_doctrinal_question; resolve via aurora-canon-reconciler conflict scan against org_galactic_union / conflict_ai_sovereignty_crisis.",
+      "description": "Early prose asserts both that AI cannot hold political power in the Union and that Prime Construct is sovereign with political/legal rights. Canon settles neither \u2014 no committed record states Union doctrine on AI political power. Recorded as polity_prime_construct.open_doctrinal_question; resolve via aurora-canon-reconciler conflict scan against org_galactic_union / conflict_ai_sovereignty_crisis.",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-09-10T20:06:05Z",
@@ -440,23 +423,6 @@
       "approval_required": false
     },
     {
-      "id": "cloudbank-local-backlog-publication-2026-08-11",
-      "status": "waiting",
-      "assigned_to": "owner",
-      "priority": "high",
-      "kind": "decision",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "Review and authorize the next CloudBank publication pass from isolated local branches: 1482 hardening cb8da9bc requires a compatibility decision for pre-hardening runtime 1.2 persisted runs; 1381 local merge 9d59340f and 1343 fix d677fccc need push and CI refresh; issue implementations 1453 at 2cd6741b, 1457 at 58285cc0, and 1456 at 4f53486c are locally validated and should be published draft-only if authorized. PR 1492 remains blocked by a missing required CI Check and needs an authorized check rerun or a new event. Keep the live L1 experiment isolated and do not merge, close, comment, resolve threads, mark ready, dispatch workflows, promote canon, or INIT without explicit authorization.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-08-27T20:06:05Z",
-      "next_action": "[migrated] Review and authorize the next CloudBank publication pass from isolated local branches: 1482 hardening cb8da9bc requires a compatibility decision for pre-hardening runtime 1.2 persisted runs;",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false,
-      "waiting_on": "owner",
-      "trigger": "Owner reviews the queue and rules on this item."
-    },
-    {
       "id": "ace-next-scope",
       "status": "ready",
       "assigned_to": "either",
@@ -493,11 +459,11 @@
       "priority": "low",
       "kind": "work",
       "repo": "root",
-      "description": "Early prose names a 'Galactic Trade Coalition (GTC)' that oversees fair trade laws, tariffs and corporate accountability — a regulator's mandate — while everything else attested about the Trade Coalition describes a private power bloc that lobbies, funds hyperlane infrastructure, controls market share via the Union Stock Exchange, and holds Senate backing. Not merged: a body that writes tariff law and a bloc that profits from it are not obviously the same institution, and the shared name root is not evidence. Recorded as org_trade_coalition.open_identity_question. Route through aurora-canon-reconciler.",
+      "description": "Early prose names a 'Galactic Trade Coalition (GTC)' that oversees fair trade laws, tariffs and corporate accountability \u2014 a regulator's mandate \u2014 while everything else attested about the Trade Coalition describes a private power bloc that lobbies, funds hyperlane infrastructure, controls market share via the Union Stock Exchange, and holds Senate backing. Not merged: a body that writes tariff law and a bloc that profits from it are not obviously the same institution, and the shared name root is not evidence. Recorded as org_trade_coalition.open_identity_question. Route through aurora-canon-reconciler.",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-09-26T20:06:05Z",
-      "next_action": "[migrated] Early prose names a 'Galactic Trade Coalition (GTC)' that oversees fair trade laws, tariffs and corporate accountability — a regulator's mandate — while everything else attested about the Trade Coalition describes a private power bloc that lobbies, funds hyperlane infrastructure, controls market share via the Union Stock Exchange, and holds Senate backing.",
+      "next_action": "[migrated] Early prose names a 'Galactic Trade Coalition (GTC)' that oversees fair trade laws, tariffs and corporate accountability \u2014 a regulator's mandate \u2014 while everything else attested about the Trade Coalition describes a private power bloc that lobbies, funds hyperlane infrastructure, controls market share via the Union Stock Exchange, and holds Senate backing.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
       "approval_required": false
     },
@@ -508,7 +474,7 @@
       "priority": "low",
       "kind": "work",
       "repo": "root",
-      "description": "char_mekthor leads the AI Vanguard but whether he is an artificial intelligence or an organic official is not established. The source applies 'a government official, not an AI entity' to a different figure who works with Vanguard auditors, so it settles nothing. For a bloc whose politics are about AI governance this is consequential — resolve from source rather than inferring. Recorded as char_mekthor.nature_undetermined and org_ai_vanguard.leadership.nature_undetermined.",
+      "description": "char_mekthor leads the AI Vanguard but whether he is an artificial intelligence or an organic official is not established. The source applies 'a government official, not an AI entity' to a different figure who works with Vanguard auditors, so it settles nothing. For a bloc whose politics are about AI governance this is consequential \u2014 resolve from source rather than inferring. Recorded as char_mekthor.nature_undetermined and org_ai_vanguard.leadership.nature_undetermined.",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-09-26T20:06:05Z",
@@ -523,11 +489,11 @@
       "priority": "low",
       "kind": "work",
       "repo": "root",
-      "description": "Early prose names a frontier world 'Varnak's Rest' — self-sustaining agrarian planet, home to displaced refugees from war-torn regions seeking asylum, with lush forests and farmlands supplying frontier settlements. No canon record. Recorded as polity_outer_colonies.open_referent. CAUTION: NOT the same referent as char_varnak, the chancellorship candidate who ran on military defence — a person and a world sharing a name element, already disambiguated on char_varnak.name_disambiguation.",
+      "description": "Early prose names a frontier world 'Varnak's Rest' \u2014 self-sustaining agrarian planet, home to displaced refugees from war-torn regions seeking asylum, with lush forests and farmlands supplying frontier settlements. No canon record. Recorded as polity_outer_colonies.open_referent. CAUTION: NOT the same referent as char_varnak, the chancellorship candidate who ran on military defence \u2014 a person and a world sharing a name element, already disambiguated on char_varnak.name_disambiguation.",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-09-26T20:06:05Z",
-      "next_action": "[migrated] Early prose names a frontier world 'Varnak's Rest' — self-sustaining agrarian planet, home to displaced refugees from war-torn regions seeking asylum, with lush forests and farmlands supplying frontier settlements.",
+      "next_action": "[migrated] Early prose names a frontier world 'Varnak's Rest' \u2014 self-sustaining agrarian planet, home to displaced refugees from war-torn regions seeking asylum, with lush forests and farmlands supplying frontier settlements.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
       "approval_required": false
     },
@@ -538,26 +504,11 @@
       "priority": "medium",
       "kind": "work",
       "repo": "root",
-      "description": "Early prose: 'The Union Marshals receive decrypted intelligence from the Judicator Prime confirming that Separatist smugglers in the Zharis Corridor are using PMC-modified stealth drives.' Zharis Corridor has no canon record — a named route/region tying Separatists, PMC technology and Marshal counter-smuggling. Recovered-source name; route through the naming gate. Note the route-registry angle: a corridor is the kind of referent FABRIC P4 wants citable.",
+      "description": "Early prose: 'The Union Marshals receive decrypted intelligence from the Judicator Prime confirming that Separatist smugglers in the Zharis Corridor are using PMC-modified stealth drives.' Zharis Corridor has no canon record \u2014 a named route/region tying Separatists, PMC technology and Marshal counter-smuggling. Recovered-source name; route through the naming gate. Note the route-registry angle: a corridor is the kind of referent FABRIC P4 wants citable.",
       "created_at": "2026-08-27T20:06:05Z",
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-09-10T20:06:05Z",
-      "next_action": "[migrated] Early prose: 'The Union Marshals receive decrypted intelligence from the Judicator Prime confirming that Separatist smugglers in the Zharis Corridor are using PMC-modified stealth drives.' Zharis Corridor has no canon record — a named route/region tying Separatists, PMC technology and Marshal counter-smuggling.",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false
-    },
-    {
-      "id": "gsb-uib-directorship-conflict",
-      "status": "ready",
-      "assigned_to": "either",
-      "priority": "medium",
-      "kind": "work",
-      "repo": "root",
-      "description": "char_sarina_vael is 'Director of the Galactic Security Bureau (GSB)' while char_callan_deyrus is 'Head of Union Intelligence Bureau (UIB)', and canon rules GSB a superseded draft name for the UIB — two records heading one agency. Sarina Vael was promoted 2026-07-21 with a conflict scan recording 'zero name/office collisions'; the GSB->UIB ruling is dated 2026-07-20, one day earlier, and was not consulted. Readings: sequence (earlier-era director, parallel to Durn->Saros), duplication across salvage generations, or genuinely distinct bodies. NOT decided — the Durn/Saros case had an explicit owner retcon ruling and this has none. Recorded on both records with conflict_flags gsb_uib_directorship.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-09-10T20:06:05Z",
-      "next_action": "[migrated] char_sarina_vael is 'Director of the Galactic Security Bureau (GSB)' while char_callan_deyrus is 'Head of Union Intelligence Bureau (UIB)', and canon rules GSB a superseded draft name for the UIB — two records heading one agency.",
+      "next_action": "[migrated] Early prose: 'The Union Marshals receive decrypted intelligence from the Judicator Prime confirming that Separatist smugglers in the Zharis Corridor are using PMC-modified stealth drives.' Zharis Corridor has no canon record \u2014 a named route/region tying Separatists, PMC technology and Marshal counter-smuggling.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
       "approval_required": false
     },
@@ -588,21 +539,6 @@
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-08-27T20:06:05Z",
       "next_action": "[migrated] Publish the coordinated integration/connectivity-pass-2026-08-19 stack after explicit nested-repo scope is confirmed: CloudBank cb35bfc5, qgia-knowledge-library 4f3a8bd1, qgia-knowledge-spine 7856e43a, then root 6349b1f8.",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false
-    },
-    {
-      "id": "gumas-phase11-controls-contract",
-      "status": "ready",
-      "assigned_to": "either",
-      "priority": "high",
-      "kind": "work",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "Successor to gumas-phase10-reporter. Per DTER v2.1 on agent/gumas-flash-rebellion-battle-baseline (draft PR CloudBank #1506), current phase is Phase 11: authority-safe determinism/substitution controls contract plus a refusing preflight. DEFINE ONLY, do not execute. Three controls: A same-input exact replay (byte-identical ledger, termination, report, exporter identities); B class substitution (change only the versioned CanonRec class input, prove permitted resolved physical deltas, unchanged generic engine must propagate); C polity substitution (same for polity input, doctrine/command/resource deltas). The contract must separate four identities per control: source/CanonRec input, resolved tactical-input, T0/run/ledger, and report/export. Preflight must fail closed and refuse execution unless the owner separately opens the execution gate. Control A/B/C execution and Run 0 remain BLOCKED pending the committed contract and explicit owner execution authority.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-08-27T20:06:05Z",
-      "next_action": "[migrated] Successor to gumas-phase10-reporter.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
       "approval_required": false
     },
@@ -638,24 +574,6 @@
       "evidence_refs": [
         "publication_debt scan, 2026-09-08: 3 entries, +65 exempted",
         "reports/analysis/ORION__AUDIT__L3_SALVAGE_PASS__v1.2__2026-09-08.md"
-      ]
-    },
-    {
-      "id": "plugin-constellation-peer-review-20260930",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "claude-code",
-      "kind": "work",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "Complementary review of CloudBank plug-in consolidation #1622; debt rd-20260930-plugin-constellation.",
-      "created_at": "2026-10-01T01:31:56Z",
-      "updated_at": "2026-10-01T01:31:56Z",
-      "review_at": "2026-10-07T01:30:00Z",
-      "next_action": "Independently verify the four-file diff, source hashes, identity boundaries and canon checks; record a peer-review receipt.",
-      "definition_of_done": "Complementary receipt recorded and debt cleared or concrete findings assigned.",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/plugin_constellation_landing_20260930.md"
       ]
     },
     {
@@ -793,7 +711,7 @@
       "assigned_to": "either",
       "kind": "work",
       "repo": "aurora-cloudbank-symbolic-main",
-      "description": "[GitHub aurora-cloudbank-symbolic#1477] ci: SONAR_TOKEN is unauthorized — every SonarCloud API query returns 401. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1477 on 2026-11-27 (issue closed with pointer). Full body, 2 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1477.md. Open linked PRs: aurora-cloudbank-symbolic#1506.",
+      "description": "[GitHub aurora-cloudbank-symbolic#1477] ci: SONAR_TOKEN is unauthorized \u2014 every SonarCloud API query returns 401. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1477 on 2026-11-27 (issue closed with pointer). Full body, 2 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1477.md. Open linked PRs: aurora-cloudbank-symbolic#1506.",
       "created_at": "2026-11-27T17:15:18Z",
       "updated_at": "2026-11-27T17:15:18Z",
       "review_at": "2026-12-27T17:00:00Z",
@@ -1077,26 +995,6 @@
       ]
     },
     {
-      "id": "friday-action-brief-end-to-end-acceptance",
-      "status": "waiting",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "watch",
-      "repo": "root",
-      "description": "Verify the real Friday scheduled Action Brief, fresh-chat recovery and rendered follow-up activation; component checks have passed but these gates remain unverified.",
-      "created_at": "2026-10-02T02:04:21Z",
-      "updated_at": "2026-10-02T02:04:21Z",
-      "review_at": "2026-10-02T13:00:00Z",
-      "next_action": "Observe the actual automation dispatch and validate its generated brief against saved context and live evidence; test fresh-chat recovery and follow-up activation through supported UI.",
-      "definition_of_done": "Actual scheduler run identified with timestamp; generated brief validates source completeness, stable IDs, retained decisions, completed-task recognition and unresolved-action carry-forward; fresh-chat recovery and real follow-up activation evidenced.",
-      "approval_required": false,
-      "waiting_on": "date",
-      "trigger": "Friday 2026-10-02 09:00 America/New_York scheduled dispatch; owner may initiate Run now when available.",
-      "evidence_refs": [
-        "reports/analysis/friday_action_brief_acceptance_20261001.md"
-      ]
-    },
-    {
       "id": "gh-cloudbank-1711-provenance",
       "status": "ready",
       "priority": "medium",
@@ -1114,36 +1012,6 @@
         "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1711",
         "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1741"
       ]
-    },
-    {
-      "id": "gumas-ew-adaptation",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "AUo959/aurora-cloudbank-symbolic",
-      "description": "GUMAS battle runtime: Phase-4 commanders keep ACTIVE_JAM even when no friendly ship has a firing solution. Stealthy survivors track at ~445 q1000, below MAX_EFFECT_FIRE 500; PASSIVE_TRACK's +75 bonus would reach ~520. Add EW adaptation so a fleet without a fire-quality track switches to PASSIVE_TRACK.",
-      "created_at": "2026-11-28T17:25:37Z",
-      "updated_at": "2026-11-28T17:25:37Z",
-      "review_at": "2026-12-05T00:00:00Z",
-      "next_action": "Add a Phase-4 EW rule keyed on the live observation's best engageable contact quality vs the fire threshold; amend the command-policy spec; regenerate Run 0 + controls evidence in CloudBank.",
-      "definition_of_done": "CloudBank PR merged with spec amendment, tests, and regenerated evidence that CI reproduces byte for byte.",
-      "approval_required": false
-    },
-    {
-      "id": "gumas-stealth-fire-threshold-calibration",
-      "status": "ready",
-      "priority": "low",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "AUo959/aurora-cloudbank-symbolic",
-      "description": "GUMAS battle runtime: stealth values for Sentinel/Obsidian classes vs Phase-6 fire thresholds (MAX_EFFECT_FIRE 500, CONTROLLED_FIRE 650) make surviving stealth ships effectively untargetable, so battles end in standoff. Unclear whether this is intended.",
-      "created_at": "2026-11-28T17:25:37Z",
-      "updated_at": "2026-11-28T17:25:37Z",
-      "review_at": "2026-12-05T00:00:00Z",
-      "next_action": "Run the canon conflict check: compare CanonRec class stealth/sensor doctrine against the Phase-6 contact-quality formula and thresholds; record whether the outcome matches canon and adjust calibration only through the spec-amendment process.",
-      "definition_of_done": "Written finding (in CloudBank simulation/specs) stating whether the stealth/threshold interaction is canon-consistent, plus any calibration PR it implies.",
-      "approval_required": false
     },
     {
       "id": "gumas-propellant-model",
@@ -1303,7 +1171,7 @@
       "status": "completed",
       "completed_at": "2026-08-18T11:27:37Z",
       "platform": "claude-code",
-      "detail": "Built tools/canon_superseded_names.py + tests/test_canon_superseded_names.py (7 tests). Indexes superseded-name rulings from canon markdown and flags records ASSERTING a superseded form in an identity field (name/role/title), while treating the same string in aliases, conflict blocks and history notes as correct — canon recording its own drift. Catches the live case (char_sarina_vael.role, 'Director of the Galactic Security Bureau'), and does NOT flag char_zylox_rhaegos, which keeps 'Zylox Verrin' as an alias deliberately and is exactly what a naive substring check would punish. Note the parser normalises whitespace first: canon wraps these declarations mid-sentence, and the regex still matches wrapped text but captures names containing a newline, which would compare equal to nothing and make the checker silently report zero findings."
+      "detail": "Built tools/canon_superseded_names.py + tests/test_canon_superseded_names.py (7 tests). Indexes superseded-name rulings from canon markdown and flags records ASSERTING a superseded form in an identity field (name/role/title), while treating the same string in aliases, conflict blocks and history notes as correct \u2014 canon recording its own drift. Catches the live case (char_sarina_vael.role, 'Director of the Galactic Security Bureau'), and does NOT flag char_zylox_rhaegos, which keeps 'Zylox Verrin' as an alias deliberately and is exactly what a naive substring check would punish. Note the parser normalises whitespace first: canon wraps these declarations mid-sentence, and the regex still matches wrapped text but captures names containing a newline, which would compare equal to nothing and make the checker silently report zero findings."
     },
     {
       "id": "ace-v1-orion-owner-compatibility",
@@ -1352,7 +1220,7 @@
       "status": "completed",
       "completed_at": "2026-09-08T04:12:16Z",
       "platform": "claude-code",
-      "detail": "Owner chose option 2 (rewrite author and committer email). Scope was larger than recorded: 12 commits carried the private address, not 3 — the 3 connectivity commits plus a 9-commit Velar ruling chain behind the five 2026-07-21 salvage tags (two parallel lineages plus 63349bfe). All 12 rewritten to 206913296+AUo959@users.noreply.github.com via filter-branch; branch tree hash identical before and after (776f3430), pre-rewrite tips preserved locally under refs/backup/pre-email-rewrite/* and refs/original/*. SHAs changed: 7a50e0a->bd690f76, 62dc466->e8abece0, 6349b1f->80e3d40b; registry pins referencing the old SHAs need a refresh. root integration/connectivity-pass-2026-08-19 now exists on origin, closing the GH007 block. Half of the definition of done is NOT met: publication_debt still reports 3 entries, now 'pushed, no open PR' rather than 'no remote copy' — carried forward as connectivity-pass-pr-or-retire."
+      "detail": "Owner chose option 2 (rewrite author and committer email). Scope was larger than recorded: 12 commits carried the private address, not 3 \u2014 the 3 connectivity commits plus a 9-commit Velar ruling chain behind the five 2026-07-21 salvage tags (two parallel lineages plus 63349bfe). All 12 rewritten to 206913296+AUo959@users.noreply.github.com via filter-branch; branch tree hash identical before and after (776f3430), pre-rewrite tips preserved locally under refs/backup/pre-email-rewrite/* and refs/original/*. SHAs changed: 7a50e0a->bd690f76, 62dc466->e8abece0, 6349b1f->80e3d40b; registry pins referencing the old SHAs need a refresh. root integration/connectivity-pass-2026-08-19 now exists on origin, closing the GH007 block. Half of the definition of done is NOT met: publication_debt still reports 3 entries, now 'pushed, no open PR' rather than 'no remote copy' \u2014 carried forward as connectivity-pass-pr-or-retire."
     },
     {
       "id": "queue-health-due-count-parity",
@@ -1954,9 +1822,75 @@
       "evidence_refs": [
         "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/46"
       ]
+    },
+    {
+      "id": "amelia-rivers-l1-check",
+      "status": "completed",
+      "completed_at": "2026-12-20T17:34:14Z",
+      "platform": "claude-code",
+      "detail": "Resolved in CanonRec: Dr. Amelia Rivers is L1 crew, ORION.ENTITY.0055 (canon/L1/characters/ORION.ENTITY.0055__amelia-rivers.md). DRIFT_LOG wrongful-exclusion entry supersedes the 2026-07-21 dev-panel exclusion; recorded as owner-ruled and source-cited (ACE 2026-12-09 pass).",
+      "trigger": "Owner reviews the queue and rules on this item.",
+      "approval_evidence": "Owner ruling recorded in CanonRec DRIFT_LOG.md (Amelia Rivers wrongful-exclusion entry, ORION.ENTITY.0055) and reports/ace_runs/intake_remainder__2026-12-09/README.md."
+    },
+    {
+      "id": "gsb-uib-directorship-conflict",
+      "status": "completed",
+      "completed_at": "2026-12-20T17:34:14Z",
+      "platform": "claude-code",
+      "detail": "Resolved in CanonRec: char_sarina_vael.agency_name_conflict status 'RESOLVED 2026-11-30: sequence' (earlier-era GSB director, UIB successor)."
+    },
+    {
+      "id": "gumas-phase11-controls-contract",
+      "status": "completed",
+      "completed_at": "2026-12-20T17:34:14Z",
+      "platform": "claude-code",
+      "detail": "Delivered by CloudBank #1738 (merged a436a5dd, superseding draft #1506): Phase-11 controls harness with committed Run 0 and Control A/B/C evidence; spec simulation/specs/GUMAS__SPEC__DETERMINISM_SUBSTITUTION_CONTROLS_RUN0__v1.0__2026-11-28.md."
+    },
+    {
+      "id": "gumas-ew-adaptation",
+      "status": "completed",
+      "completed_at": "2026-12-20T17:34:14Z",
+      "platform": "claude-code",
+      "detail": "Delivered by CloudBank #1745 (merged 2026-11-29): Phase-4 policy v1.1.0 EW adaptation switches to passive when that lifts track quality across the max-effect fire threshold (425-575 band)."
+    },
+    {
+      "id": "gumas-stealth-fire-threshold-calibration",
+      "status": "completed",
+      "completed_at": "2026-12-20T17:34:15Z",
+      "platform": "claude-code",
+      "detail": "Resolved by CloudBank #1745 (merged 2026-11-29): canon check GUMAS__FINDING__STEALTH_VS_FIRE_CONTROL_CANON_CHECK against the Dark Star Incident; hostile-ID memory and versioned ROE (MAX_EFFECT_FIRE may engage suspected_hostile) end the stealth standoff."
+    },
+    {
+      "id": "plugin-constellation-peer-review-20260930",
+      "status": "cancelled",
+      "completed_at": "2026-12-20T17:34:19Z",
+      "platform": "claude-code",
+      "detail": "Review target gone: CloudBank #1622 closed unmerged, superseded by #1776 (merged 4682bbd); gh-cloudbank-1622 already completed 2026-12-13.",
+      "evidence_refs": [
+        "reports/analysis/plugin_constellation_landing_20260930.md"
+      ]
+    },
+    {
+      "id": "cloudbank-local-backlog-publication-2026-08-11",
+      "status": "cancelled",
+      "completed_at": "2026-12-20T17:34:19Z",
+      "platform": "claude-code",
+      "detail": "Superseded: every item it names has since landed or closed on GitHub. PRs #1482, #1492, #1381 and #1343 merged; issues #1453, #1456 and #1457 closed (Aug-Sep 2026). No owner decision remains.",
+      "trigger": "Owner reviews the queue and rules on this item."
+    },
+    {
+      "id": "friday-action-brief-end-to-end-acceptance",
+      "status": "cancelled",
+      "completed_at": "2026-12-20T17:34:19Z",
+      "platform": "claude-code",
+      "detail": "Stale: trigger was the 2026-10-02 scheduled dispatch; no observation was recorded in the 11 weeks since. Reopen with a new date if the Friday Action Brief automation is still in use.",
+      "evidence_refs": [
+        "reports/analysis/friday_action_brief_acceptance_20261001.md"
+      ],
+      "trigger": "Friday 2026-10-02 09:00 America/New_York scheduled dispatch; owner may initiate Run now when available."
     }
   ],
-  "last_updated": "2026-12-20T03:18:00Z",
+  "last_updated": "2026-12-20T17:34:19Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
@@ -2045,7 +1979,7 @@
   "security_events": [
     {
       "date": "2026-05-30",
-      "event": "OpenAI API key sk-proj-ylVuuDDY… rotated by owner. Branch carrying it deleted from origin.",
+      "event": "OpenAI API key sk-proj-ylVuuDDY\u2026 rotated by owner. Branch carrying it deleted from origin.",
       "status": "resolved"
     },
     {
