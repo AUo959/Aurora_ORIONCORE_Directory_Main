@@ -315,18 +315,22 @@ def _ratio(num: int, denom: int) -> Optional[float]:
     return num / denom if denom else None
 
 
-def compute_report(
-    labelled: list[LabelledRecord], precision_bias: Optional[float] = None
-) -> CalibrationReport:
-    """Score labelled records: precision, best-effort recall and the precision_bias check."""
-    # Confusion counts keyed '<flagged|silent>_<yes|no|unsure>'; only
-    # labelled records count, and only buckets that occur get a key.
+def _confusion_counts(labelled: Iterable[LabelledRecord]) -> dict[str, int]:
+    """Return counts keyed '<flagged|silent>_<yes|no|unsure>' for labelled records only."""
+    # Only buckets that occur get a key.
     confusion: dict[str, int] = {}
     for lr in labelled:
         if lr.worth_attention in VALID_LABELS:
             key = ("flagged_" if lr.flagged else "silent_") + str(lr.worth_attention)
             confusion[key] = confusion.get(key, 0) + 1
+    return confusion
 
+
+def compute_report(
+    labelled: list[LabelledRecord], precision_bias: Optional[float] = None
+) -> CalibrationReport:
+    """Score labelled records: precision, best-effort recall and the precision_bias check."""
+    confusion = _confusion_counts(labelled)
     n_flagged = sum(1 for lr in labelled if lr.flagged)
     flagged_yes = confusion.get("flagged_yes", 0)
     n_ls = sum(confusion.get(f"silent_{wa}", 0) for wa in VALID_LABELS)
