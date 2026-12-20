@@ -155,6 +155,26 @@ unit tests didn't surface — all fixed with regression tests locked in.
 
 ## [Unreleased]
 
+### Added — settled claims from config (SPEC §7)
+
+- `settled_claim_markers.<domain>.settled_claims` in `config/fit_table.yaml`
+  lists the questions a field treats as settled, each with a
+  `consensus_basis` (the field-internal artifact) and `match_all` term
+  groups. A claim counts as settled only when it matches an entry and the
+  caller did not supply settledness itself. Everything else keeps the
+  frontier handoff (T-FRONTIER unchanged).
+- Matching names the settled question, not the side argued, so a claim and
+  its negation match the same entry (T-CLIMATE holds without caller context).
+- `ClaimRecord.consensus_basis` records which entry matched; shown in inline
+  metadata and as "settled per" in the HTML popover.
+- Seed entries: only the two claims the acceptance tests already treat as
+  settled (`global_surface_warming_since_1900`, `smoking_causes_lung_cancer`).
+- Malformed entries raise `SettledClaimConfigError` at load.
+- `tests/test_consensus.py` — 18 tests.
+- Behavior change: `examples/sample.txt` line 3 (smoking, cited to one study
+  with no known source class) now flags SOURCE_CATEGORY_MISMATCH instead of
+  FRONTIER_HANDOFF. `examples/mixed_corpus.txt` output is unchanged.
+
 ### Added — restatement rejection and CI
 
 - `dismiss` — SPEC §6 restatement rejection. `warrant-lens dismiss TRACE

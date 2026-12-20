@@ -91,6 +91,10 @@ Three YAML files in `config/`:
 | `fit_table.yaml` | Source-type × claim-type fit, indexed by domain | Yes — field convention |
 | `config.yaml` | Delivery directness, precision bias, default standard | Yes — operator preference |
 
+### Settled claims (SPEC §7)
+
+A claim counts as settled only when it matches an entry under `settled_claim_markers.<domain>.settled_claims` in `fit_table.yaml`. Each entry names the field-internal artifact that settles it (`consensus_basis`) and term groups that must all appear in the claim (`match_all`). Matching names the settled question, not the side argued. Anything unmatched keeps the frontier handoff. Add entries deliberately and keep them narrow.
+
 Structural checks are fixed code in `src/warrant_lens/warrant.py`. The line between convention (data) and structural fact (code) is the architecture (Principle 6).
 
 ---
