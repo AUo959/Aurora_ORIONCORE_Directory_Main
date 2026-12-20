@@ -1,6 +1,6 @@
 # Aurora_ORIONCORE_Directory_Main#174: [ImgBot] Optimize images
 
-- URL: https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/pull/174
+- URL: <https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/pull/174>
 - State at archive: open (closed after this archive lands)
 - Author: imgbot[bot]
 - Created: 2026-12-08T04:08:49Z
@@ -51,6 +51,9 @@
 
 ## Original body
 
+Kept verbatim as raw text (it contains HTML).
+
+````text
 ## Beep boop. Your images are optimized!
 
 Your image file size has been reduced by **68%** 🎉
@@ -110,3 +113,4 @@ Details
 [📝 docs](https://imgbot.net/docs) | [:octocat: repo](https://github.com/imgbot/ImgBot) | [🙋🏾 issues](https://github.com/imgbot/ImgBot/issues) | [🏪 marketplace](https://github.com/marketplace/imgbot)
 
 <i>~Imgbot - Part of [Optimole](https://optimole.com/) family</i>
+````
