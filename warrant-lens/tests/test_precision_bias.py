@@ -1,8 +1,6 @@
 """Tests for precision_bias (SPEC §10) and the version-derived archival tag."""
 from __future__ import annotations
 
-import csv
-
 import pytest
 
 import warrant_lens
@@ -82,12 +80,10 @@ def trace_path(tmp_path):
 def _labels_csv(trace_path, tmp_path, labels: list[str]):
     """Write a labels CSV giving each flagged claim in trace_path the next label."""
     flagged = [r for r in load_trace(trace_path) if r["attention_flag"]["raised"]]
+    rows = ["claim_id,worth_attention,notes"]
+    rows += [f"{rec['claim_id']},{label}," for rec, label in zip(flagged, labels, strict=True)]
     path = tmp_path / "labels.csv"
-    with path.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
-        writer.writerow(["claim_id", "worth_attention", "notes"])
-        for rec, label in zip(flagged, labels, strict=True):
-            writer.writerow([rec["claim_id"], label, ""])
+    path.write_text("\n".join(rows) + "\n", encoding="utf-8")
     return path
 
 

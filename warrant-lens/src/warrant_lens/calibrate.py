@@ -310,63 +310,39 @@ def precision_by_reason(labelled: Iterable[LabelledRecord]) -> dict[str, float]:
     return {code: yes / (yes + no) for code, (yes, no) in sorted(tallies.items())}
 
 
+def _ratio(num: int, denom: int) -> Optional[float]:
+    """Return num / denom, or None when denom is zero."""
+    return num / denom if denom else None
+
+
 def compute_report(
     labelled: list[LabelledRecord], precision_bias: Optional[float] = None
 ) -> CalibrationReport:
+    """Score labelled records: precision, best-effort recall and the precision_bias check."""
+    # Confusion counts keyed '<flagged|silent>_<yes|no|unsure>'; only
+    # labelled records count, and only buckets that occur get a key.
     confusion: dict[str, int] = {}
-
-    def bump(key: str) -> None:
-        confusion[key] = confusion.get(key, 0) + 1
-
-    n_total = len(labelled)
-    n_flagged = sum(1 for lr in labelled if lr.flagged)
-    n_silent = n_total - n_flagged
-    n_lf = 0
-    n_ls = 0
-
-    flagged_yes = 0
-    flagged_no = 0
-    silent_yes = 0
-    silent_no = 0
-
     for lr in labelled:
-        wa = lr.worth_attention
-        if wa not in VALID_LABELS:
-            continue
-        bucket = ("flagged" if lr.flagged else "silent") + "_" + wa
-        bump(bucket)
-        if lr.flagged:
-            n_lf += 1
-            if wa == "yes":
-                flagged_yes += 1
-            elif wa == "no":
-                flagged_no += 1
-        else:
-            n_ls += 1
-            if wa == "yes":
-                silent_yes += 1
-            elif wa == "no":
-                silent_no += 1
+        if lr.worth_attention in VALID_LABELS:
+            key = ("flagged_" if lr.flagged else "silent_") + str(lr.worth_attention)
+            confusion[key] = confusion.get(key, 0) + 1
 
-    denom_p = flagged_yes + flagged_no
-    precision = (flagged_yes / denom_p) if denom_p > 0 else None
+    n_flagged = sum(1 for lr in labelled if lr.flagged)
+    flagged_yes = confusion.get("flagged_yes", 0)
+    n_ls = sum(confusion.get(f"silent_{wa}", 0) for wa in VALID_LABELS)
 
     # Recall only computable if at least one silent claim was labelled
     # (otherwise the denominator is just flagged_yes and recall == 1.0 by
     # construction — meaningless).
-    if n_ls > 0:
-        all_yes = flagged_yes + silent_yes
-        recall = (flagged_yes / all_yes) if all_yes > 0 else None
-    else:
-        recall = None
+    recall = _ratio(flagged_yes, flagged_yes + confusion.get("silent_yes", 0)) if n_ls else None
 
     return CalibrationReport(
-        n_total=n_total,
+        n_total=len(labelled),
         n_flagged=n_flagged,
-        n_silent=n_silent,
-        n_labelled_flagged=n_lf,
+        n_silent=len(labelled) - n_flagged,
+        n_labelled_flagged=sum(confusion.get(f"flagged_{wa}", 0) for wa in VALID_LABELS),
         n_labelled_silent=n_ls,
-        precision=precision,
+        precision=_ratio(flagged_yes, flagged_yes + confusion.get("flagged_no", 0)),
         recall=recall,
         confusion=confusion,
         precision_bias=precision_bias,
