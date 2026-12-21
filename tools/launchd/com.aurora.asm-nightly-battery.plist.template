@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  PROPOSAL ONLY. Not installed by any tool in this repository. Installing it on the Mac is the owner's decision
+  (queue item aurora-llm-asm-nightly-battery). Steps are in
+  reports/analysis/aurora_llm/ASM_NIGHTLY_BATTERY_PROPOSAL__2026-12-21.md.
+
+  Replace before use:
+    __REPO__       absolute path of the ORIONCORE checkout (clean, at the commit to pin)
+    __PYTHON__     absolute path of the ORIONCORE .venv python (python3.12)
+    __DATA_HOME__  absolute path of the TR-10 data home, e.g. /Users/<you>/dev/aurora-asm-data
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.aurora.asm-nightly-battery</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__PYTHON__</string>
+    <string>__REPO__/GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_nightly_battery.py</string>
+    <string>--data-home</string>
+    <string>__DATA_HOME__</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__REPO__/GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS</string>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>2</integer>
+    <key>Minute</key>
+    <integer>30</integer>
+  </dict>
+  <key>LowPriorityIO</key>
+  <true/>
+  <key>Nice</key>
+  <integer>10</integer>
+  <key>StandardOutPath</key>
+  <string>__DATA_HOME__/battery/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>__DATA_HOME__/battery/launchd.err.log</string>
+</dict>
+</plist>
