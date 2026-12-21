@@ -9,8 +9,8 @@ import jsonschema
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-import aurora_mission_control as mission
-from mission_control_continuity import integrate, SOURCE
+import aurora_mission_control as mission  # noqa: E402
+from mission_control_continuity import integrate, SOURCE  # noqa: E402
 
 NOW = datetime(2026, 12, 11, 4, 0, tzinfo=timezone.utc)
 MANIFEST = {"max_inbox_items": 12}
@@ -99,7 +99,9 @@ class ContinuityTests(unittest.TestCase):
     def test_fresh_fragile_receipt_changes_inbox_without_authority(self):
         from mission_control_continuity import receipt_projection
         receipt = {"payload": {"repositories": [{"temporary_dirty": 1, "dirty_zero_unique": 1}]}}
-        verifier = lambda *_: {"worktree_freshness": "fresh_at_evaluation"}
+        def verifier(*_):
+            return {"worktree_freshness": "fresh_at_evaluation"}
+
         rows, status = receipt_projection(receipt, NOW, verifier)
         self.assertEqual(status, "fresh_observation_only")
         self.assertEqual(rows[0]["item_id"], "mission-p2-continuity-fragile-work")
