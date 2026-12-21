@@ -1,20 +1,18 @@
 #!/usr/bin/env python3
-"""
-Read-only sweep for fragile work in git worktrees.
+"""Read-only sweep for fragile work in git worktrees."""
 
-Uncommitted work in a linked worktree (often under /private/tmp or /tmp) is
-invisible to every status check that looks at a repository's main tree, and
-temporary directories are subject to OS cleanup. This sweep walks
-``git worktree list`` for the root repository and every locally present
-repository in catalog/repo_registry.yaml and reports:
-
-- dirty worktrees (uncommitted or untracked changes);
-- worktrees whose branch has no commits beyond the repository's base branch;
-- worktrees that live under a temporary directory.
-
-It never changes anything. ``--strict`` exits 1 when anything is reported.
-Queue item: worktree-uncommitted-sweep.
-"""
+# Uncommitted work in a linked worktree (often under /private/tmp or /tmp) is
+# invisible to every status check that looks at a repository's main tree, and
+# temporary directories are subject to OS cleanup. This sweep walks
+# ``git worktree list`` for the root repository and every locally present
+# repository in catalog/repo_registry.yaml and reports:
+#
+# - dirty worktrees (uncommitted or untracked changes);
+# - worktrees whose branch has no commits beyond the repository's base branch;
+# - worktrees that live under a temporary directory.
+#
+# It never changes anything. ``--strict`` exits 1 when anything is reported.
+# Queue item: worktree-uncommitted-sweep.
 
 from __future__ import annotations
 
@@ -163,7 +161,7 @@ def _print_report(findings: list[dict[str, Any]], repo_count: int) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     """Sweep every registered repository and print what needs attention."""
-    parser = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="print findings as JSON")
     parser.add_argument("--strict", action="store_true", help="exit 1 when anything is reported")
     args = parser.parse_args(argv)
