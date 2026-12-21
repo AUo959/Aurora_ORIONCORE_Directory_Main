@@ -961,6 +961,21 @@
       ],
       "waiting_on": "owner",
       "trigger": "Owner answers the run-5 go card (asm-002f license and run go)."
+    },
+    {
+      "id": "gh-cloudbank-1634-sdk-reproof",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "codex",
+      "kind": "work",
+      "repo": "aurora-cloudbank-symbolic",
+      "description": "[GitHub aurora-cloudbank-symbolic#1634] Codex Responses read-only spike (#1625), reopened 2026-12-12 by lost-intent recovery. Claude revival review 2026-12-21: changes-requested; spike pins openai 3.6.0 but main locks 3.66.0 (#1812), and httpx.Timeout breaks on openai 3.x/httpx2 (main fix: CloudBank #1861).",
+      "created_at": "2026-12-21T13:34:17Z",
+      "updated_at": "2026-12-21T13:34:17Z",
+      "review_at": "2026-12-28T00:00:00Z",
+      "next_action": "Re-prove the spike against openai==3.66.0: update the version gate, test_locked_sdk_beta_transport and scripts/spikes/README.md; use openai.Timeout; update the branch from main and re-run CI. Review: https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1634#pullrequestreview-6441125235",
+      "definition_of_done": "#1634 green on a branch current with main, review findings f1/f2 resolved, then merged on owner card or kept as documented draft with a stated next step.",
+      "approval_required": false
     }
   ],
   "completed_tasks": [
@@ -1803,7 +1818,7 @@
       ]
     }
   ],
-  "last_updated": "2026-12-21T09:33:27Z",
+  "last_updated": "2026-12-21T13:34:17Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
