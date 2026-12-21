@@ -33,6 +33,7 @@ from .config_loader import (
     load_fit_table,
     load_taxonomy,
 )
+from .emit_trace import archive_version_tag, safe_topic_slug
 from .llm_client import LLMClient
 from .pipeline import analyze
 from .warrant import ClaimContext
@@ -213,9 +214,8 @@ def write_benchmark(
     Filename convention mirrors the trace convention so artefacts stay
     consistent across the toolchain."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    safe_topic = "".join(c if c.isalnum() or c in {"-", "_"} else "-" for c in topic).strip("-")
     today = date.today().isoformat()
-    base = f"WARRANTLENS__{prefix}__{safe_topic}__v1.0__{today}"
+    base = f"WARRANTLENS__{prefix}__{safe_topic_slug(topic)}__{archive_version_tag()}__{today}"
     json_path = out_dir / f"{base}.json"
     md_path = out_dir / f"{base}.md"
 

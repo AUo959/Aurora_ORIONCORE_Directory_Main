@@ -4,7 +4,7 @@
 # Reads, never writes:
 #
 # * ``catalog/aurora_llm_program.json``  (program registry: tracks, task ids, owner gates)
-# * ``catalog/contracts/aurora_state_model_contract_v0_1.json``  (ASM contract)
+# * ``catalog/contracts/aurora_state_model_contract_v0_2.json``  (ASM contract)
 # * ``catalog/session_state.json``  (task queue status for each linked task id)
 # * optionally a CloudBank checkout (``--cloudbank PATH``) for the model catalog in
 #   ``modules/ai_core/unified_ai_interface.py``
@@ -41,7 +41,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PROGRAM_PATH = Path("catalog/aurora_llm_program.json")
-CONTRACT_PATH = Path("catalog/contracts/aurora_state_model_contract_v0_1.json")
+CONTRACT_PATH = Path("catalog/contracts/aurora_state_model_contract_v0_2.json")
 SESSION_STATE_PATH = Path("catalog/session_state.json")
 CATALOG_SOURCE = Path("modules/ai_core/unified_ai_interface.py")
 # CloudBank-track surfaces that are root-repo records rather than CloudBank files.

@@ -1,0 +1,175 @@
+{
+  "anchor_hash": "sha256:78de30a891c0d5068af78cc484cbe390e0c4933c7e6820a6a62e54d88f622366",
+  "civil_war_factions": [],
+  "claims": [
+    {
+      "claim_id": "population_pressure_dominates",
+      "event_refs": [
+        "EVT_0005_population_001_72665e8a41 (sha256:72665e8a4162fc278dd2fce546eba6b5802cea7ccb299ece77201e00d296571f)",
+        "EVT_0005_population_002_98ebca42c1 (sha256:98ebca42c155fe5c938958ef96e938cdc92f96d1845c5e86a833898d0d593d8e)",
+        "EVT_0005_population_007_a6c9b44807 (sha256:a6c9b44807e91ee80301df224816070f80f803dff48d57e94081a16b3f455e31)",
+        "EVT_0005_population_011_8728135342 (sha256:8728135342187e7f20cd31a90004311bcf9ef16920b9efc4c51760e5cde47ea3)",
+        "EVT_0005_population_012_e437b8eb6d (sha256:e437b8eb6da4b27e22227206c485b4c80cb499936c27237b16dc011c43f4bdf4)"
+      ],
+      "evidence": [
+        "phase_counts population=12 intelligence=17 rebellion=1 technology=1",
+        "event_type_counts POPULATION_MIGRATION=10 REFUGEE_CRISIS=2"
+      ],
+      "falsifier": "This claim is false if recomputing turn 5 from ledger checkpoint sha256:1e22c7906b94b16323cb5186195c192726830cae1128afe84f1fc262e624adb3 yields no population events, or if conflict_pressure is not 0.375 in the exported snapshot.",
+      "statement": "Civilian stress and displacement remained a major pressure vector in turn 5: population accounted for 12/32 event atoms, while conflict_pressure remained 0.375 and insurgency_pressure remained 0.000."
+    },
+    {
+      "claim_id": "intelligence_pressure_broad",
+      "event_refs": [
+        "EVT_0005_intelligence_005_38dd8b1646 (sha256:38dd8b1646660ab0366bbe72289f27e20894d8d33788263e6857d95cfbecfd6e)",
+        "EVT_0005_intelligence_013_13347224e3 (sha256:13347224e3f9a43f00f61b8d00372e5deb49c4ef4bc364bd7996302547b74aae)",
+        "EVT_0005_intelligence_007_30b8aac3e3 (sha256:30b8aac3e33068f3f41f1d86c239b407821e974d13310954cdd873e8466646b0)",
+        "EVT_0005_intelligence_003_7514d6e668 (sha256:7514d6e668c5bdef7a4ce5111e86f3ff5aae0528dacc5c57f4d7ccfd0961d14d)",
+        "EVT_0005_intelligence_006_5854dcc34a (sha256:5854dcc34a2fdc32be17521792c23cfe3905a40718f6034c3483f27a58e1f049)"
+      ],
+      "evidence": [
+        "phase_count intelligence=17",
+        "defending_factions=ai_warlord, elari_ascendancy, galactic_union, kaelar_orders, pmc_syndicate, separatist_confed, zyphari_compact",
+        "event_type_counts INTELLIGENCE_COMPROMISE=14 SURVEILLANCE_EXPANSION=3"
+      ],
+      "falsifier": "This claim is false if replaying the same turn yields fewer intelligence events or a different defending-faction set from the same event IDs.",
+      "statement": "Intelligence pressure remained broad, with 14 compromise events touching 7 defending factions and 3 surveillance expansions."
+    },
+    {
+      "claim_id": "technology_diffusion_background_channel",
+      "event_refs": [
+        "EVT_0005_technology_001_9412b4ade0 (sha256:9412b4ade01943d5ba3a8c252b5ac5996318165f2f530a9d66cf3c367f6ee55d)"
+      ],
+      "evidence": [
+        "phase_count technology=1",
+        "event_type_count TECH_DIFFUSION=1"
+      ],
+      "falsifier": "This claim is false if technology becomes the dominant phase count for the same turn or if the listed diffusion events cannot be found in the ledger checkpoint.",
+      "statement": "Technology diffusion remained a background channel rather than the dominant driver, with 1 diffusion events against 31 non-technology events."
+    }
+  ],
+  "deterministic_samples": [
+    {
+      "event_id": "EVT_0005_intelligence_003_7514d6e668",
+      "event_type": "INTELLIGENCE_COMPROMISE",
+      "payload_hash": "sha256:7514d6e668c5bdef7a4ce5111e86f3ff5aae0528dacc5c57f4d7ccfd0961d14d",
+      "phase": "intelligence",
+      "summary": "zyphari_compact compromised by pmc_syndicate ci_strength=0.210"
+    },
+    {
+      "event_id": "EVT_0005_negotiation_001_5660260b22",
+      "event_type": "DIPLOMATIC_AGREEMENT",
+      "payload_hash": "sha256:5660260b22fdf9efb12c987b72bebc1e7d4bd2f2f0ecae88a2d7b30c96dde8ec",
+      "phase": "negotiation",
+      "summary": "DIPLOMATIC_AGREEMENT"
+    },
+    {
+      "event_id": "EVT_0005_intelligence_017_27880006b6",
+      "event_type": "SURVEILLANCE_EXPANSION",
+      "payload_hash": "sha256:27880006b6ebf383a33c02825cd532157422e74b9a79a0c6719cb79dc3d052a2",
+      "phase": "intelligence",
+      "summary": "ai_warlord surveillance=totalitarian legitimacy_penalty=-0.025"
+    }
+  ],
+  "event_ledger_path": "/tmp/advanced_event_ledger.ndjson",
+  "event_type_counts": {
+    "DIPLOMATIC_AGREEMENT": 1,
+    "INTELLIGENCE_COMPROMISE": 14,
+    "POPULATION_MIGRATION": 10,
+    "REBELLION_ONSET": 1,
+    "REFUGEE_CRISIS": 2,
+    "SURVEILLANCE_EXPANSION": 3,
+    "TECH_DIFFUSION": 1
+  },
+  "generated_at_utc": "2026-03-17T02:00:49.826918+00:00",
+  "ledger_checkpoint_hash": "sha256:1e22c7906b94b16323cb5186195c192726830cae1128afe84f1fc262e624adb3",
+  "named_operational_context": {
+    "logistics_hotspots": [],
+    "pressure_hotspots": [],
+    "top_mobile_assets": [],
+    "top_named_characters": [],
+    "top_named_locations": [],
+    "top_named_organizations": []
+  },
+  "narrative_summary": "The observable turn was dominated by intelligence activity (17 of 32 event atoms). Intelligence compromise remained systemic, with compromise/surveillance activity concentrated in the same turn as civilian stress. Technology transfer continued, but only as a secondary background signal.",
+  "phase_counts": {
+    "intelligence": 17,
+    "negotiation": 1,
+    "population": 12,
+    "rebellion": 1,
+    "technology": 1
+  },
+  "schema_version": "hourly-l2-evidence-v1",
+  "seed": 99,
+  "spotlight_events": [
+    {
+      "event_id": "EVT_0005_rebellion_001_b9d298655e",
+      "event_type": "REBELLION_ONSET",
+      "payload_hash": "sha256:b9d298655e9c6197442fcbcaa24a49edcc3562256b61382ed239f4dc9db7d5a7",
+      "phase": "rebellion",
+      "score": 1.0,
+      "summary": "REBELLION_ONSET"
+    },
+    {
+      "event_id": "EVT_0005_intelligence_005_38dd8b1646",
+      "event_type": "INTELLIGENCE_COMPROMISE",
+      "payload_hash": "sha256:38dd8b1646660ab0366bbe72289f27e20894d8d33788263e6857d95cfbecfd6e",
+      "phase": "intelligence",
+      "score": 0.7989999999999999,
+      "summary": "elari_ascendancy compromised by vorran_clans ci_strength=0.201"
+    },
+    {
+      "event_id": "EVT_0005_intelligence_013_13347224e3",
+      "event_type": "INTELLIGENCE_COMPROMISE",
+      "payload_hash": "sha256:13347224e3f9a43f00f61b8d00372e5deb49c4ef4bc364bd7996302547b74aae",
+      "phase": "intelligence",
+      "score": 0.79,
+      "summary": "pmc_syndicate compromised by zyphari_compact ci_strength=0.210"
+    },
+    {
+      "event_id": "EVT_0005_intelligence_007_30b8aac3e3",
+      "event_type": "INTELLIGENCE_COMPROMISE",
+      "payload_hash": "sha256:30b8aac3e33068f3f41f1d86c239b407821e974d13310954cdd873e8466646b0",
+      "phase": "intelligence",
+      "score": 0.79,
+      "summary": "kaelar_orders compromised by tharaxian_nomads ci_strength=0.210"
+    },
+    {
+      "event_id": "EVT_0005_intelligence_003_7514d6e668",
+      "event_type": "INTELLIGENCE_COMPROMISE",
+      "payload_hash": "sha256:7514d6e668c5bdef7a4ce5111e86f3ff5aae0528dacc5c57f4d7ccfd0961d14d",
+      "phase": "intelligence",
+      "score": 0.79,
+      "summary": "zyphari_compact compromised by pmc_syndicate ci_strength=0.210"
+    }
+  ],
+  "supporting_metrics": {
+    "active_insurgency_count": 0,
+    "conflict_pressure": 0.375,
+    "insurgency_pressure": 0.0
+  },
+  "top_factions": [
+    {
+      "count": 7,
+      "name": "ai_warlord"
+    },
+    {
+      "count": 6,
+      "name": "kaelar_orders"
+    },
+    {
+      "count": 4,
+      "name": "galactic_union"
+    },
+    {
+      "count": 4,
+      "name": "velar_imperium"
+    },
+    {
+      "count": 4,
+      "name": "elari_ascendancy"
+    }
+  ],
+  "turn": 5,
+  "turn_event_atom_count": 32
+}

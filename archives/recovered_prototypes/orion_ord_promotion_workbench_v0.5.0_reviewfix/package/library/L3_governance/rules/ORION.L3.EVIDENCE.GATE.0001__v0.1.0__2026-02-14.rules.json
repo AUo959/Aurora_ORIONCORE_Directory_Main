@@ -1,0 +1,52 @@
+{
+  "anchor_seed": "EOS_SEED_ORION",
+  "ethics_protocol": "Picard_Delta_3",
+  "module_id": "ORION.L3.EVIDENCE.GATE.0001",
+  "name": "Evidence Gate (EG)",
+  "patterns": [
+    {
+      "id": "EG001",
+      "regex": "\\bno issues found\\b",
+      "rewrite": "Use bounded scan wording with limits.",
+      "severity": "high",
+      "weight": 5
+    },
+    {
+      "id": "EG002",
+      "regex": "\\bguarantee(?:d)?\\b",
+      "rewrite": "Replace with bounded language; cite limits.",
+      "severity": "high",
+      "weight": 5
+    },
+    {
+      "id": "EG003",
+      "regex": "\\bpromotion[- ]ready\\b",
+      "rewrite": "Require evidence pointers or downgrade to needs-review.",
+      "severity": "high",
+      "weight": 4
+    },
+    {
+      "id": "EG004",
+      "regex": "\\bclean\\b",
+      "rewrite": "Replace with bounded language; cite limits.",
+      "severity": "medium",
+      "weight": 3
+    },
+    {
+      "id": "EG005",
+      "regex": "\\bproved\\b|\\bproven\\b",
+      "rewrite": "Replace with supported/observed or cite evidence.",
+      "severity": "medium",
+      "weight": 3
+    }
+  ],
+  "policy": {
+    "intent": "Block overconfident or ungrounded wording and force evidence-limited language.",
+    "notes": "This is a lightweight textual gate; structural receipt validation is expected to be enforced by the loader and receipts templates."
+  },
+  "scoring": {
+    "fail_at": 7,
+    "rewrite_at": 3
+  },
+  "version": "0.1.0"
+}

@@ -23,7 +23,7 @@ Authority order for this skill:
 
 1. `docs/AURORA_LLM_PROGRAM_CHARTER_v1.md` (tracks, gate ladder, ordered work, owner gates)
 2. `catalog/aurora_llm_program.json` (machine-readable registry the status tool reads)
-3. `catalog/contracts/aurora_state_model_contract_v0_1.json` and the three ASM documents it names
+3. `catalog/contracts/aurora_state_model_contract_v0_2.json` and the three ASM documents it names
 4. `catalog/session_state.json` task queue items linked from the registry
 
 Conversation summaries are secondary to all four.

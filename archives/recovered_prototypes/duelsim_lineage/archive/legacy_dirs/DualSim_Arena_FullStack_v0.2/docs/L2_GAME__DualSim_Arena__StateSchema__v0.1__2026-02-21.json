@@ -1,0 +1,66 @@
+{
+  "schema_id": "L2_GAME.DUALSIM_ARENA.STATE.v0.1",
+  "layer": "L2",
+  "anchor_seed": "EOS_SEED_ORION",
+  "ethics_protocol": "Picard_Delta_3",
+  "game": {
+    "id": "DualSim_Arena",
+    "version": "0.1",
+    "mode": [
+      "single_chat_multi_role",
+      "distributed_players"
+    ]
+  },
+  "campaign": {
+    "campaign_id": "string",
+    "season": 1,
+    "week": 1,
+    "reputation": {},
+    "unlocks": []
+  },
+  "rosters": {
+    "players": {
+      "PLAYER_A": {
+        "fighters": []
+      },
+      "PLAYER_B": {
+        "fighters": []
+      }
+    }
+  },
+  "match": {
+    "match_id": "string",
+    "era": "EraType",
+    "termination": "TerminationRule",
+    "lighting": 1.0,
+    "terrain": 1.0,
+    "seconds_present": true,
+    "forecast": {
+      "n_trials": 5000,
+      "win_prob": {
+        "A": 0.5,
+        "B": 0.5
+      },
+      "outcomes": {}
+    },
+    "result": {
+      "seed": 0,
+      "winner": null,
+      "outcome": "DuelOutcome",
+      "total_exchanges": 0,
+      "wounds": {
+        "A": [],
+        "B": []
+      },
+      "final_stamina": {
+        "A": 1.0,
+        "B": 1.0
+      },
+      "termination_reason": ""
+    }
+  },
+  "audit": {
+    "log": [],
+    "hash_chain": []
+  }
+}

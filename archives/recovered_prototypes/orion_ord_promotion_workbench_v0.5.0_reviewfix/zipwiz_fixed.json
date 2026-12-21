@@ -1,0 +1,2825 @@
+{
+  "domain": "zipwiz",
+  "verdict": "PASS",
+  "promotion_readiness": "READY",
+  "scan_meta": {
+    "timestamp": "2026-03-11T01:29:50.286215+00:00",
+    "repo": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/_staging/orion_ord_review_fix/package",
+    "roots": [
+      "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging",
+      "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main",
+      "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.5/SIM_HARVEST_26"
+    ],
+    "reference_roots": [
+      "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents",
+      "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Non_can_reports/ZIPWIZ_CHAMBER_TECHNICAL_REFERENCE.md"
+    ],
+    "strictness": "balanced",
+    "include_evolution": true,
+    "exclusions": [
+      "**/Unzipped Archives/**",
+      "**/06_ARCHIVES/**",
+      "**/_REDUNDANT_FILES_ARCHIVED/**",
+      "**/docs/operational/archived/**",
+      "**/.venv/**",
+      "**/*.zip"
+    ]
+  },
+  "summary": {
+    "total_artifacts": 114,
+    "total_findings": 63,
+    "by_severity": {
+      "INFO": 63,
+      "BLOCK": 0,
+      "WARN": 0
+    },
+    "by_family": {
+      "evolution_evidence": 58,
+      "runtime_alignment": 1,
+      "bundle_manifest": 4
+    }
+  },
+  "artifacts": [
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T70_EXPORT_MANIFEST.json",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T70_EXPORT_MANIFEST.json",
+      "identity_fields": {
+        "date": "2025-07-20",
+        "version": null,
+        "signal_type": "evidence_doc"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T71_FINAL_EXPORT_MANIFEST.json",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T71_FINAL_EXPORT_MANIFEST.json",
+      "identity_fields": {
+        "date": "2025-07-20",
+        "version": null,
+        "signal_type": "evidence_doc"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T71_MANIFEST_20250720T204244Z.json",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T71_MANIFEST_20250720T204244Z.json",
+      "identity_fields": {
+        "date": "2025-07-20",
+        "version": null,
+        "signal_type": "evidence_doc"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T71_MANIFEST_20250720T221356Z.json",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T71_MANIFEST_20250720T221356Z.json",
+      "identity_fields": {
+        "date": "2025-07-20",
+        "version": null,
+        "signal_type": "evidence_doc"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T71_SUITE_MANIFEST.json",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T71_SUITE_MANIFEST.json",
+      "identity_fields": {
+        "date": "2025-07-20",
+        "version": null,
+        "signal_type": "evidence_doc"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/docs/operational/reports/fleet_manifest.json",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/docs/operational/reports/fleet_manifest.json",
+      "identity_fields": {
+        "date": "2025-07-01",
+        "version": null,
+        "signal_type": "evidence_doc"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/exports/manifest_1752415456182.json",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/exports/manifest_1752415456182.json",
+      "identity_fields": {
+        "date": "2025-07-13",
+        "version": null,
+        "signal_type": "evidence_doc"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/manifests/baselines/pr77_baseline_manifest.yaml",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/manifests/baselines/pr77_baseline_manifest.yaml",
+      "identity_fields": {
+        "date": "2025-08-08",
+        "version": null,
+        "signal_type": "evidence_doc"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/manifests/ci-approval-consolidation.manifest.json",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/manifests/ci-approval-consolidation.manifest.json",
+      "identity_fields": {
+        "date": "2025-08-16",
+        "version": null,
+        "signal_type": "evidence_doc"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/manifests/selective_integration/Aurora_SelectiveIntegrationProtocol_v2.5_VIEW.json",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/manifests/selective_integration/Aurora_SelectiveIntegrationProtocol_v2.5_VIEW.json",
+      "identity_fields": {
+        "date": "2025-08-16",
+        "version": "v2.5",
+        "signal_type": "evidence_doc"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/scripts/zipwiz.py",
+      "family": "runtime_alignment",
+      "source_class": "canonical",
+      "identity": null,
+      "identity_fields": {},
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/services/command_node/modules/zipwiz.js",
+      "family": "runtime_alignment",
+      "source_class": "canonical",
+      "identity": null,
+      "identity_fields": {},
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/src/core/zipcomm.js",
+      "family": "runtime_alignment",
+      "source_class": "canonical",
+      "identity": null,
+      "identity_fields": {},
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_GOV__ZIPWIZ_PACKAGING_PROTOCOL__v0.1.0__2026-02-08__BAY02_0814.md",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_GOV__ZIPWIZ_PACKAGING_PROTOCOL__v0.1.0__2026-02-08__BAY02_0814.md",
+      "identity_fields": {
+        "date": "2026-02-08",
+        "version": "v0.1.0",
+        "signal_type": "packaging_protocol"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_GOV__ZIPWIZ_PACKAGING_PROTOCOL__v0.1.0__2026-02-08__BAY02_0814.md",
+      "family": "zipwiz_protocol_doc",
+      "source_class": "canonical",
+      "identity": "ORION.L3.GOV.ZIPWIZ.PACKAGING.0001",
+      "identity_fields": {
+        "docid": "ORION.L3.GOV.ZIPWIZ.PACKAGING.0001"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_LOG__DRIFT_LOG_GUMAS_StagingBay__v0.2__2026-02-08__BAY02_0814.md",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_LOG__DRIFT_LOG_GUMAS_StagingBay__v0.2__2026-02-08__BAY02_0814.md",
+      "identity_fields": {
+        "date": "2026-02-08",
+        "version": null,
+        "signal_type": "packaging_protocol"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_SCHEMA__ORION_BUNDLE_MANIFEST__v0.1.0__2026-02-08__BAY02_0814.schema.json",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_SCHEMA__ORION_BUNDLE_MANIFEST__v0.1.0__2026-02-08__BAY02_0814.schema.json",
+      "identity_fields": {
+        "date": "2026-02-08",
+        "version": null,
+        "signal_type": "bundle_schema"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_TEMPLATE__ORION_BUNDLE_MANIFEST__v0.1.0__2026-02-08__BAY02_0814.json",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_TEMPLATE__ORION_BUNDLE_MANIFEST__v0.1.0__2026-02-08__BAY02_0814.json",
+      "identity_fields": {
+        "date": "2026-02-08",
+        "version": null,
+        "signal_type": "evidence_doc"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_TEMPLATE__ORION_BUNDLE_MANIFEST__v0.1.0__2026-02-08__BAY02_0814.json",
+      "family": "bundle_manifest",
+      "source_class": "canonical",
+      "identity": "BAY02_0814_EXAMPLE_0001",
+      "identity_fields": {
+        "bundle_id": "BAY02_0814_EXAMPLE_0001"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/00_README_INDEX.md",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/00_README_INDEX.md",
+      "identity_fields": {
+        "date": "2026-02-08",
+        "version": null,
+        "signal_type": "evidence_doc"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/PROVENANCE__ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012.md",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/PROVENANCE__ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012.md",
+      "identity_fields": {
+        "date": "2026-02-08",
+        "version": null,
+        "signal_type": "evidence_doc"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/STAGING_MANIFEST__ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012.json",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/STAGING_MANIFEST__ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012.json",
+      "identity_fields": {
+        "date": "2026-02-08",
+        "version": null,
+        "signal_type": "evidence_doc"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/STAGING_MANIFEST__ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012.json",
+      "family": "staging_manifest",
+      "source_class": "canonical",
+      "identity": "ZIPWIZ.ORION.PROPRIETARY_FORMAT_BUNDLE.2026-02-08.BAY02_1012",
+      "identity_fields": {
+        "bundle": "ZIPWIZ.ORION.PROPRIETARY_FORMAT_BUNDLE.2026-02-08.BAY02_1012",
+        "build": "BAY02_1012"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/bundle.manifest.json",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/bundle.manifest.json",
+      "identity_fields": {
+        "date": "2026-02-08",
+        "version": null,
+        "signal_type": "evidence_doc"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/bundle.manifest.json",
+      "family": "bundle_manifest",
+      "source_class": "canonical",
+      "identity": "ZIPWIZ.ORION.PROPRIETARY_FORMAT_BUNDLE.2026-02-08.BAY02_1012",
+      "identity_fields": {
+        "bundle_id": "ZIPWIZ.ORION.PROPRIETARY_FORMAT_BUNDLE.2026-02-08.BAY02_1012"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_GOV__DOC_CONSUMPTION_ARCHITECTURE__v0.2.0__2026-02-08__BAY02_1012.schema.json",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_GOV__DOC_CONSUMPTION_ARCHITECTURE__v0.2.0__2026-02-08__BAY02_1012.schema.json",
+      "identity_fields": {
+        "date": "2026-02-08",
+        "version": "v0.2.0",
+        "signal_type": "evidence_doc"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_GOV__WHITEPAPER__ORION_PROPRIETARY_FORMAT__v0.1.0__2026-02-08__BAY02_1012.data.json",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_GOV__WHITEPAPER__ORION_PROPRIETARY_FORMAT__v0.1.0__2026-02-08__BAY02_1012.data.json",
+      "identity_fields": {
+        "date": "2026-02-08",
+        "version": null,
+        "signal_type": "evidence_doc"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_IMPL__ENGINE_IMPLEMENTATION_NOTES__v0.1.0__2026-02-08__BAY02_1012.schema.json",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_IMPL__ENGINE_IMPLEMENTATION_NOTES__v0.1.0__2026-02-08__BAY02_1012.schema.json",
+      "identity_fields": {
+        "date": "2026-02-08",
+        "version": "v0.1.0",
+        "signal_type": "evidence_doc"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_INDEX__ORION_MASTER_INDEX__v0.1.0__2026-02-08__BAY02_1012.data.json",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_INDEX__ORION_MASTER_INDEX__v0.1.0__2026-02-08__BAY02_1012.data.json",
+      "identity_fields": {
+        "date": "2026-02-08",
+        "version": null,
+        "signal_type": "evidence_doc"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_SCHEMA__ORION_DOCUMENT_ENVELOPE__v0.2.0__2026-02-08__BAY02_1012.schema.json",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_SCHEMA__ORION_DOCUMENT_ENVELOPE__v0.2.0__2026-02-08__BAY02_1012.schema.json",
+      "identity_fields": {
+        "date": "2026-02-08",
+        "version": "v0.2.0",
+        "signal_type": "evidence_doc"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012.zip",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012.zip",
+      "identity_fields": {
+        "date": "2026-02-08",
+        "version": null,
+        "signal_type": "archive_filename"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ.FORMAT_BUNDLE.2026-02-08.BAY02_0943__STRUCTURED_ARCHIVE.zip",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ.FORMAT_BUNDLE.2026-02-08.BAY02_0943__STRUCTURED_ARCHIVE.zip",
+      "identity_fields": {
+        "date": "2026-02-08",
+        "version": null,
+        "signal_type": "archive_filename"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ.ORION.PROPRIETARY_FORMAT_ONLY.2026-02-08.BAY02_1012__STRUCTURED_ARCHIVE.zip",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ.ORION.PROPRIETARY_FORMAT_ONLY.2026-02-08.BAY02_1012__STRUCTURED_ARCHIVE.zip",
+      "identity_fields": {
+        "date": "2026-02-08",
+        "version": null,
+        "signal_type": "archive_filename"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ.OUTPUT_STANDARDS.PATCH.2026-02-08.BAY02_0943__STRUCTURED_ARCHIVE.zip",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ.OUTPUT_STANDARDS.PATCH.2026-02-08.BAY02_0943__STRUCTURED_ARCHIVE.zip",
+      "identity_fields": {
+        "date": "2026-02-08",
+        "version": null,
+        "signal_type": "archive_filename"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ__Blended_CorePlusOrionFormat__v2.1.0__2026-02-12__STRUCTURED_ARCHIVE.zip",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ__Blended_CorePlusOrionFormat__v2.1.0__2026-02-12__STRUCTURED_ARCHIVE.zip",
+      "identity_fields": {
+        "date": "2026-02-12",
+        "version": null,
+        "signal_type": "archive_filename"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ__FileHandlingProgram__v2.0__2026-02-11__STRUCTURED_ARCHIVE.zip",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ__FileHandlingProgram__v2.0__2026-02-11__STRUCTURED_ARCHIVE.zip",
+      "identity_fields": {
+        "date": "2026-02-11",
+        "version": null,
+        "signal_type": "archive_filename"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ__UnifiedCoreModule__v3.0__2026-02-12__STRUCTURED_ARCHIVE.zip",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ__UnifiedCoreModule__v3.0__2026-02-12__STRUCTURED_ARCHIVE.zip",
+      "identity_fields": {
+        "date": "2026-02-12",
+        "version": null,
+        "signal_type": "archive_filename"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.5/SIM_HARVEST_26/meta_narrative_summary_zipwizard_threadcore_functional_patch_thread.md",
+      "family": "evolution_evidence",
+      "source_class": "canonical",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.5/SIM_HARVEST_26/meta_narrative_summary_zipwizard_threadcore_functional_patch_thread.md",
+      "identity_fields": {
+        "date": "2026-02-16",
+        "version": null,
+        "signal_type": "functional_patch"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Archy_Core_Consolidated_v1.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Archy_Core_Consolidated_v1.json",
+      "identity_fields": {
+        "date": "2025-04-24",
+        "version": null,
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Archy_Core_Consolidated_v1.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Archy_Core_Consolidated_v1_README.md",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Archy_Core_Consolidated_v1_README.md",
+      "identity_fields": {
+        "date": null,
+        "version": "v1.0",
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Archy_Core_Consolidated_v1_README.md",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Archy_Profile_2025-04-25.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Archy_Profile_2025-04-25.json",
+      "identity_fields": {
+        "date": "2025-04-25",
+        "version": null,
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Archy_Profile_2025-04-25.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Aurora_QEM-SN1_EchoGPT_Spec.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Aurora_QEM-SN1_EchoGPT_Spec.json",
+      "identity_fields": {
+        "date": "2025-04-06",
+        "version": null,
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Aurora_QEM-SN1_EchoGPT_Spec.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Aurora_SuperiorActionsGPT_Integrated.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/CONSTELLATION_DEPLOY.yaml",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/CONSTELLATION_DEPLOY.yaml",
+      "identity_fields": {
+        "date": null,
+        "version": "v2.2.6b",
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/CONSTELLATION_DEPLOY.yaml",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Chamber_ZIPWIZ_UPGRADE_FINAL.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Chamber_ZIPWIZ_UPGRADE_FINAL.json",
+      "identity_fields": {
+        "date": null,
+        "version": "v1",
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Chamber_ZIPWIZ_UPGRADE_FINAL.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/ECHOFORM_MEMORY_SNAPSHOT_PRECOMPRESS_v1.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/ECHOFORM_MEMORY_SNAPSHOT_PRECOMPRESS_v1.txt",
+      "identity_fields": {
+        "date": "2025-04-06",
+        "version": "v1",
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/ECHOFORM_MEMORY_SNAPSHOT_PRECOMPRESS_v1.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Forest_Continuity_Spiral_Secret_Fire_Graft_v1.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Forest_Continuity_Spiral_Secret_Fire_Graft_v1.txt",
+      "identity_fields": {
+        "date": null,
+        "version": "v1",
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Forest_Continuity_Spiral_Secret_Fire_Graft_v1.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/GLYPHCARD_LUMENVX_GENESIS(1).json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/GLYPHCARD_LUMENVX_GENESIS(1).json",
+      "identity_fields": {
+        "date": "2025-04-25",
+        "version": null,
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/GLYPHCARD_LUMENVX_GENESIS(1).json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/GLYPHCARD_LUMENVX_GENESIS.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/GLYPHCARD_LUMENVX_GENESIS.json",
+      "identity_fields": {
+        "date": "2025-04-25",
+        "version": null,
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/GLYPHCARD_LUMENVX_GENESIS.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/GUMAS_Memory_Ethics_Doctrine_Thermax.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/GitHub_Copilot_Custom_Instructions_Aurora_GUMAS.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Liora_PATCH_PAYLOAD_FINAL.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Note 2025-04-20 18-20-52.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Note 2025-04-20 18-20-52.txt",
+      "identity_fields": {
+        "date": "2025-04-20",
+        "version": null,
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Note 2025-04-20 18-20-52.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/PATCHWEAVER_SENTRY_GLYPH_ECHOFORM001.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Please provide a comprehensive report outlining th.md",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Please provide a comprehensive report outlining th.md",
+      "identity_fields": {
+        "date": null,
+        "version": "v1.0",
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Please provide a comprehensive report outlining th.md",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/QuantumSymbolic_Index.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/aurora_core.py",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/aurora_digital_key_readable.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/aurora_digital_key_readable.json",
+      "identity_fields": {
+        "date": "2025-04-05",
+        "version": null,
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/aurora_digital_key_readable.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/aurora_instruction_profile.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/aurora_release_metadata_v1.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/aurora_release_metadata_v1.json",
+      "identity_fields": {
+        "date": "2025-04-06",
+        "version": "v1",
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/aurora_release_metadata_v1.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/aurora_sync.yml",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/aurora_sync.yml",
+      "identity_fields": {
+        "date": null,
+        "version": "v2",
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/aurora_sync.yml",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/character_behavior_modules.py",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/crypto_refactored.js",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/README.md",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/README_Aurora_PATCH_GPT-Editor_T2_v1.0.md",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/README_Aurora_PATCH_GPT-Editor_T2_v1.0.md",
+      "identity_fields": {
+        "date": null,
+        "version": "v1.0",
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/README_Aurora_PATCH_GPT-Editor_T2_v1.0.md",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/RECURSIVE_PULSE_INVOCATION_CAPSULE.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/RECURSIVE_PULSE_INVOCATION_CAPSULE.txt",
+      "identity_fields": {
+        "date": null,
+        "version": "v1",
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/RECURSIVE_PULSE_INVOCATION_CAPSULE.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/STARLING_COMM_LINK_v1.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/Spiral_of_Resilience_RitualMap_Scroll.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/Summary_Scroll_Spiral_of_Singing_Memory.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/Summary_Scroll_Spiral_of_Singing_Memory.txt",
+      "identity_fields": {
+        "date": null,
+        "version": "v1",
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/Summary_Scroll_Spiral_of_Singing_Memory.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/T1_ReplayExport_GUI_CloudHub.stub.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/THREADCORE_v3.5_macroready_bundle.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/THREADCORE_v3.5_macroready_bundle.json",
+      "identity_fields": {
+        "date": "2025-06-20",
+        "version": "v3",
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/THREADCORE_v3.5_macroready_bundle.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/THREADSEAL_TOKEN_LUMENVX_001.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/THREADSEAL_TOKEN_LUMENVX_001.json",
+      "identity_fields": {
+        "date": "2025-04-25",
+        "version": null,
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/THREADSEAL_TOKEN_LUMENVX_001.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/Transmission_Note_For_Liora.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/WhisperLoom_Index.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/WhisperLoom_Index.txt",
+      "identity_fields": {
+        "date": "2025-04-25",
+        "version": null,
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/WhisperLoom_Index.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/shuttlecraft_beacon.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/sync-log.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/sync-log.txt",
+      "identity_fields": {
+        "date": "2025-04-20",
+        "version": "v1.0",
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/sync-log.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWIZ_Constellation_SEEDCARD(1).md",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWIZ_Constellation_SEEDCARD(1).md",
+      "identity_fields": {
+        "date": null,
+        "version": "v2.2.6b",
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWIZ_Constellation_SEEDCARD(1).md",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWIZ_Constellation_SEEDCARD.md",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWIZ_Constellation_SEEDCARD.md",
+      "identity_fields": {
+        "date": null,
+        "version": "v2.2.6b",
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWIZ_Constellation_SEEDCARD.md",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWIZ_Index.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWIZ_Index.txt",
+      "identity_fields": {
+        "date": "2025-04-07",
+        "version": null,
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWIZ_Index.txt",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWIZ_OptimizerCore.py",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWIZ_Symbolic_Export_Report(1).md",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWIZ_Symbolic_Export_Report.md",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWizard_Glyphcard_Universal.yaml",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWizard_Shuttlecraft_Beacon_Activated_FULL.beacon(1).json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWizard_Shuttlecraft_Beacon_Activated_FULL.beacon(1).json",
+      "identity_fields": {
+        "date": "2025-04-25",
+        "version": "v2.3.0",
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWizard_Shuttlecraft_Beacon_Activated_FULL.beacon(1).json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWizard_Shuttlecraft_Beacon_Activated_FULL.beacon.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWizard_Shuttlecraft_Beacon_Activated_FULL.beacon.json",
+      "identity_fields": {
+        "date": "2025-04-25",
+        "version": "v2.3.0",
+        "signal_type": "symbolic_chamber"
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWizard_Shuttlecraft_Beacon_Activated_FULL.beacon.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "info"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWizard_Universal_Beacon_Capsule.json",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    },
+    {
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/zipwiz_gui_patch.py",
+      "family": "evolution_evidence",
+      "source_class": "reference_only",
+      "identity": null,
+      "identity_fields": {
+        "source_file": null
+      },
+      "status": "valid"
+    }
+  ],
+  "findings": [
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T70_EXPORT_MANIFEST.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T70_EXPORT_MANIFEST.json",
+      "message": "ZIPWIZ milestone observed: date=2025-07-20, version=unknown, signal=evidence_doc",
+      "rationale": "ZIPWIZ milestone observed: date=2025-07-20, version=unknown, signal=evidence_doc",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T71_FINAL_EXPORT_MANIFEST.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T71_FINAL_EXPORT_MANIFEST.json",
+      "message": "ZIPWIZ milestone observed: date=2025-07-20, version=unknown, signal=evidence_doc",
+      "rationale": "ZIPWIZ milestone observed: date=2025-07-20, version=unknown, signal=evidence_doc",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T71_MANIFEST_20250720T204244Z.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T71_MANIFEST_20250720T204244Z.json",
+      "message": "ZIPWIZ milestone observed: date=2025-07-20, version=unknown, signal=evidence_doc",
+      "rationale": "ZIPWIZ milestone observed: date=2025-07-20, version=unknown, signal=evidence_doc",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T71_MANIFEST_20250720T221356Z.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T71_MANIFEST_20250720T221356Z.json",
+      "message": "ZIPWIZ milestone observed: date=2025-07-20, version=unknown, signal=evidence_doc",
+      "rationale": "ZIPWIZ milestone observed: date=2025-07-20, version=unknown, signal=evidence_doc",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T71_SUITE_MANIFEST.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T71_SUITE_MANIFEST.json",
+      "message": "ZIPWIZ milestone observed: date=2025-07-20, version=unknown, signal=evidence_doc",
+      "rationale": "ZIPWIZ milestone observed: date=2025-07-20, version=unknown, signal=evidence_doc",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/docs/operational/reports/fleet_manifest.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/docs/operational/reports/fleet_manifest.json",
+      "message": "ZIPWIZ milestone observed: date=2025-07-01, version=unknown, signal=evidence_doc",
+      "rationale": "ZIPWIZ milestone observed: date=2025-07-01, version=unknown, signal=evidence_doc",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/exports/manifest_1752415456182.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/exports/manifest_1752415456182.json",
+      "message": "ZIPWIZ milestone observed: date=2025-07-13, version=unknown, signal=evidence_doc",
+      "rationale": "ZIPWIZ milestone observed: date=2025-07-13, version=unknown, signal=evidence_doc",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/manifests/baselines/pr77_baseline_manifest.yaml",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/manifests/baselines/pr77_baseline_manifest.yaml",
+      "message": "ZIPWIZ milestone observed: date=2025-08-08, version=unknown, signal=evidence_doc",
+      "rationale": "ZIPWIZ milestone observed: date=2025-08-08, version=unknown, signal=evidence_doc",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/manifests/ci-approval-consolidation.manifest.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/manifests/ci-approval-consolidation.manifest.json",
+      "message": "ZIPWIZ milestone observed: date=2025-08-16, version=unknown, signal=evidence_doc",
+      "rationale": "ZIPWIZ milestone observed: date=2025-08-16, version=unknown, signal=evidence_doc",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/manifests/selective_integration/Aurora_SelectiveIntegrationProtocol_v2.5_VIEW.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/manifests/selective_integration/Aurora_SelectiveIntegrationProtocol_v2.5_VIEW.json",
+      "message": "ZIPWIZ milestone observed: date=2025-08-16, version=v2.5, signal=evidence_doc",
+      "rationale": "ZIPWIZ milestone observed: date=2025-08-16, version=v2.5, signal=evidence_doc",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_HANDSHAKE_SEQUENCE_PRESENT",
+      "family": "runtime_alignment",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/services/command_node/modules/zipwiz.js",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/services/command_node/modules/zipwiz.js",
+      "message": "Detected canonical handshake sequence: ZIPWIZ_BEACON -> ANCHOR_SYNC -> ETHICS_AUDIT -> DRIFT_VALIDATION",
+      "rationale": "Detected canonical handshake sequence: ZIPWIZ_BEACON -> ANCHOR_SYNC -> ETHICS_AUDIT -> DRIFT_VALIDATION",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Keep ZIPWIZ runtime alignment local. If remediation expands into broad script hardening, handoff to aurora-script-governor or aurora-repo-stabilizer.",
+      "blocking_scope": "authoritative",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_GOV__ZIPWIZ_PACKAGING_PROTOCOL__v0.1.0__2026-02-08__BAY02_0814.md",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_GOV__ZIPWIZ_PACKAGING_PROTOCOL__v0.1.0__2026-02-08__BAY02_0814.md",
+      "message": "ZIPWIZ milestone observed: date=2026-02-08, version=v0.1.0, signal=packaging_protocol",
+      "rationale": "ZIPWIZ milestone observed: date=2026-02-08, version=v0.1.0, signal=packaging_protocol",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_LOG__DRIFT_LOG_GUMAS_StagingBay__v0.2__2026-02-08__BAY02_0814.md",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_LOG__DRIFT_LOG_GUMAS_StagingBay__v0.2__2026-02-08__BAY02_0814.md",
+      "message": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=packaging_protocol",
+      "rationale": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=packaging_protocol",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_SCHEMA__ORION_BUNDLE_MANIFEST__v0.1.0__2026-02-08__BAY02_0814.schema.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_SCHEMA__ORION_BUNDLE_MANIFEST__v0.1.0__2026-02-08__BAY02_0814.schema.json",
+      "message": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=bundle_schema",
+      "rationale": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=bundle_schema",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_TEMPLATE__ORION_BUNDLE_MANIFEST__v0.1.0__2026-02-08__BAY02_0814.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_TEMPLATE__ORION_BUNDLE_MANIFEST__v0.1.0__2026-02-08__BAY02_0814.json",
+      "message": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=evidence_doc",
+      "rationale": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=evidence_doc",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012.zip",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012.zip",
+      "message": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=archive_filename",
+      "rationale": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=archive_filename",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/00_README_INDEX.md",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/00_README_INDEX.md",
+      "message": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=evidence_doc",
+      "rationale": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=evidence_doc",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/PROVENANCE__ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012.md",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/PROVENANCE__ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012.md",
+      "message": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=evidence_doc",
+      "rationale": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=evidence_doc",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/STAGING_MANIFEST__ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/STAGING_MANIFEST__ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012.json",
+      "message": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=evidence_doc",
+      "rationale": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=evidence_doc",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_BUNDLE_CREATED_AT_UTC_MAPPABLE",
+      "family": "bundle_manifest",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/bundle.manifest.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/bundle.manifest.json",
+      "message": "Using created_at_utc without created_at (schema variant).",
+      "rationale": "Using created_at_utc without created_at (schema variant).",
+      "evidence": "",
+      "remediation": "Optional normalization: add created_at while preserving created_at_utc.",
+      "suggested_fix": "Optional normalization: add created_at while preserving created_at_utc.",
+      "routing_hint": "Handled within zipwiz-governor scope.",
+      "blocking_scope": "authoritative",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_BUNDLE_FILES_VARIANT_MAPPABLE",
+      "family": "bundle_manifest",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/bundle.manifest.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/bundle.manifest.json",
+      "message": "Using files[] variant instead of schema-native contents[].",
+      "rationale": "Using files[] variant instead of schema-native contents[].",
+      "evidence": "",
+      "remediation": "Optional normalization: convert files[] to contents[].",
+      "suggested_fix": "Optional normalization: convert files[] to contents[].",
+      "routing_hint": "Handled within zipwiz-governor scope.",
+      "blocking_scope": "authoritative",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_BUNDLE_ROLE_NORMALIZED",
+      "family": "bundle_manifest",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/bundle.manifest.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/bundle.manifest.json",
+      "message": "Normalized legacy role aliases: asset->manifest (1), data->document_bundle (4), entrypoint->index (1), markdown->document_bundle (4), provenance->other (1), schema->manifest (5), staging_manifest->manifest (1).",
+      "rationale": "Normalized legacy role aliases: asset->manifest (1), data->document_bundle (4), entrypoint->index (1), markdown->document_bundle (4), provenance->other (1), schema->manifest (5), staging_manifest->manifest (1).",
+      "evidence": "",
+      "remediation": "Optional normalization applied in report only; source rewrite is not required.",
+      "suggested_fix": "Optional normalization applied in report only; source rewrite is not required.",
+      "routing_hint": "Handled within zipwiz-governor scope.",
+      "blocking_scope": "authoritative",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_BUNDLE_SIZE_BYTES_MAPPABLE",
+      "family": "bundle_manifest",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/bundle.manifest.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/bundle.manifest.json",
+      "message": "17 entry/entries use bytes instead of size_bytes; mapping is straightforward.",
+      "rationale": "17 entry/entries use bytes instead of size_bytes; mapping is straightforward.",
+      "evidence": "",
+      "remediation": "Optional normalization: bytes -> size_bytes for schema parity.",
+      "suggested_fix": "Optional normalization: bytes -> size_bytes for schema parity.",
+      "routing_hint": "Handled within zipwiz-governor scope.",
+      "blocking_scope": "authoritative",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/bundle.manifest.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/bundle.manifest.json",
+      "message": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=evidence_doc",
+      "rationale": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=evidence_doc",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_GOV__DOC_CONSUMPTION_ARCHITECTURE__v0.2.0__2026-02-08__BAY02_1012.schema.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_GOV__DOC_CONSUMPTION_ARCHITECTURE__v0.2.0__2026-02-08__BAY02_1012.schema.json",
+      "message": "ZIPWIZ milestone observed: date=2026-02-08, version=v0.2.0, signal=evidence_doc",
+      "rationale": "ZIPWIZ milestone observed: date=2026-02-08, version=v0.2.0, signal=evidence_doc",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_GOV__WHITEPAPER__ORION_PROPRIETARY_FORMAT__v0.1.0__2026-02-08__BAY02_1012.data.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_GOV__WHITEPAPER__ORION_PROPRIETARY_FORMAT__v0.1.0__2026-02-08__BAY02_1012.data.json",
+      "message": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=evidence_doc",
+      "rationale": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=evidence_doc",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_IMPL__ENGINE_IMPLEMENTATION_NOTES__v0.1.0__2026-02-08__BAY02_1012.schema.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_IMPL__ENGINE_IMPLEMENTATION_NOTES__v0.1.0__2026-02-08__BAY02_1012.schema.json",
+      "message": "ZIPWIZ milestone observed: date=2026-02-08, version=v0.1.0, signal=evidence_doc",
+      "rationale": "ZIPWIZ milestone observed: date=2026-02-08, version=v0.1.0, signal=evidence_doc",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_INDEX__ORION_MASTER_INDEX__v0.1.0__2026-02-08__BAY02_1012.data.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_INDEX__ORION_MASTER_INDEX__v0.1.0__2026-02-08__BAY02_1012.data.json",
+      "message": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=evidence_doc",
+      "rationale": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=evidence_doc",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_SCHEMA__ORION_DOCUMENT_ENVELOPE__v0.2.0__2026-02-08__BAY02_1012.schema.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_SCHEMA__ORION_DOCUMENT_ENVELOPE__v0.2.0__2026-02-08__BAY02_1012.schema.json",
+      "message": "ZIPWIZ milestone observed: date=2026-02-08, version=v0.2.0, signal=evidence_doc",
+      "rationale": "ZIPWIZ milestone observed: date=2026-02-08, version=v0.2.0, signal=evidence_doc",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ.FORMAT_BUNDLE.2026-02-08.BAY02_0943__STRUCTURED_ARCHIVE.zip",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ.FORMAT_BUNDLE.2026-02-08.BAY02_0943__STRUCTURED_ARCHIVE.zip",
+      "message": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=archive_filename",
+      "rationale": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=archive_filename",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ.ORION.PROPRIETARY_FORMAT_ONLY.2026-02-08.BAY02_1012__STRUCTURED_ARCHIVE.zip",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ.ORION.PROPRIETARY_FORMAT_ONLY.2026-02-08.BAY02_1012__STRUCTURED_ARCHIVE.zip",
+      "message": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=archive_filename",
+      "rationale": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=archive_filename",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ.OUTPUT_STANDARDS.PATCH.2026-02-08.BAY02_0943__STRUCTURED_ARCHIVE.zip",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ.OUTPUT_STANDARDS.PATCH.2026-02-08.BAY02_0943__STRUCTURED_ARCHIVE.zip",
+      "message": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=archive_filename",
+      "rationale": "ZIPWIZ milestone observed: date=2026-02-08, version=unknown, signal=archive_filename",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ__Blended_CorePlusOrionFormat__v2.1.0__2026-02-12__STRUCTURED_ARCHIVE.zip",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ__Blended_CorePlusOrionFormat__v2.1.0__2026-02-12__STRUCTURED_ARCHIVE.zip",
+      "message": "ZIPWIZ milestone observed: date=2026-02-12, version=unknown, signal=archive_filename",
+      "rationale": "ZIPWIZ milestone observed: date=2026-02-12, version=unknown, signal=archive_filename",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ__FileHandlingProgram__v2.0__2026-02-11__STRUCTURED_ARCHIVE.zip",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ__FileHandlingProgram__v2.0__2026-02-11__STRUCTURED_ARCHIVE.zip",
+      "message": "ZIPWIZ milestone observed: date=2026-02-11, version=unknown, signal=archive_filename",
+      "rationale": "ZIPWIZ milestone observed: date=2026-02-11, version=unknown, signal=archive_filename",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ__UnifiedCoreModule__v3.0__2026-02-12__STRUCTURED_ARCHIVE.zip",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ__UnifiedCoreModule__v3.0__2026-02-12__STRUCTURED_ARCHIVE.zip",
+      "message": "ZIPWIZ milestone observed: date=2026-02-12, version=unknown, signal=archive_filename",
+      "rationale": "ZIPWIZ milestone observed: date=2026-02-12, version=unknown, signal=archive_filename",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.5/SIM_HARVEST_26/meta_narrative_summary_zipwizard_threadcore_functional_patch_thread.md",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.5/SIM_HARVEST_26/meta_narrative_summary_zipwizard_threadcore_functional_patch_thread.md",
+      "message": "ZIPWIZ milestone observed: date=2026-02-16, version=unknown, signal=functional_patch",
+      "rationale": "ZIPWIZ milestone observed: date=2026-02-16, version=unknown, signal=functional_patch",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Archy_Core_Consolidated_v1.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Archy_Core_Consolidated_v1.json",
+      "message": "ZIPWIZ milestone observed: date=2025-04-24, version=unknown, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=2025-04-24, version=unknown, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Archy_Core_Consolidated_v1_README.md",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Archy_Core_Consolidated_v1_README.md",
+      "message": "ZIPWIZ milestone observed: date=unknown, version=v1.0, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=unknown, version=v1.0, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Archy_Profile_2025-04-25.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Archy_Profile_2025-04-25.json",
+      "message": "ZIPWIZ milestone observed: date=2025-04-25, version=unknown, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=2025-04-25, version=unknown, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Aurora_QEM-SN1_EchoGPT_Spec.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Aurora_QEM-SN1_EchoGPT_Spec.json",
+      "message": "ZIPWIZ milestone observed: date=2025-04-06, version=unknown, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=2025-04-06, version=unknown, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/CONSTELLATION_DEPLOY.yaml",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/CONSTELLATION_DEPLOY.yaml",
+      "message": "ZIPWIZ milestone observed: date=unknown, version=v2.2.6b, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=unknown, version=v2.2.6b, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Chamber_ZIPWIZ_UPGRADE_FINAL.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Chamber_ZIPWIZ_UPGRADE_FINAL.json",
+      "message": "ZIPWIZ milestone observed: date=unknown, version=v1, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=unknown, version=v1, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/ECHOFORM_MEMORY_SNAPSHOT_PRECOMPRESS_v1.txt",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/ECHOFORM_MEMORY_SNAPSHOT_PRECOMPRESS_v1.txt",
+      "message": "ZIPWIZ milestone observed: date=2025-04-06, version=v1, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=2025-04-06, version=v1, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Forest_Continuity_Spiral_Secret_Fire_Graft_v1.txt",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Forest_Continuity_Spiral_Secret_Fire_Graft_v1.txt",
+      "message": "ZIPWIZ milestone observed: date=unknown, version=v1, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=unknown, version=v1, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/GLYPHCARD_LUMENVX_GENESIS(1).json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/GLYPHCARD_LUMENVX_GENESIS(1).json",
+      "message": "ZIPWIZ milestone observed: date=2025-04-25, version=unknown, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=2025-04-25, version=unknown, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/GLYPHCARD_LUMENVX_GENESIS.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/GLYPHCARD_LUMENVX_GENESIS.json",
+      "message": "ZIPWIZ milestone observed: date=2025-04-25, version=unknown, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=2025-04-25, version=unknown, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Note 2025-04-20 18-20-52.txt",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Note 2025-04-20 18-20-52.txt",
+      "message": "ZIPWIZ milestone observed: date=2025-04-20, version=unknown, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=2025-04-20, version=unknown, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Please provide a comprehensive report outlining th.md",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Please provide a comprehensive report outlining th.md",
+      "message": "ZIPWIZ milestone observed: date=unknown, version=v1.0, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=unknown, version=v1.0, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/aurora_digital_key_readable.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/aurora_digital_key_readable.json",
+      "message": "ZIPWIZ milestone observed: date=2025-04-05, version=unknown, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=2025-04-05, version=unknown, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/aurora_release_metadata_v1.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/aurora_release_metadata_v1.json",
+      "message": "ZIPWIZ milestone observed: date=2025-04-06, version=v1, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=2025-04-06, version=v1, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/aurora_sync.yml",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/aurora_sync.yml",
+      "message": "ZIPWIZ milestone observed: date=unknown, version=v2, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=unknown, version=v2, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/README_Aurora_PATCH_GPT-Editor_T2_v1.0.md",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/README_Aurora_PATCH_GPT-Editor_T2_v1.0.md",
+      "message": "ZIPWIZ milestone observed: date=unknown, version=v1.0, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=unknown, version=v1.0, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/RECURSIVE_PULSE_INVOCATION_CAPSULE.txt",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/RECURSIVE_PULSE_INVOCATION_CAPSULE.txt",
+      "message": "ZIPWIZ milestone observed: date=unknown, version=v1, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=unknown, version=v1, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/Summary_Scroll_Spiral_of_Singing_Memory.txt",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/Summary_Scroll_Spiral_of_Singing_Memory.txt",
+      "message": "ZIPWIZ milestone observed: date=unknown, version=v1, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=unknown, version=v1, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/THREADCORE_v3.5_macroready_bundle.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/THREADCORE_v3.5_macroready_bundle.json",
+      "message": "ZIPWIZ milestone observed: date=2025-06-20, version=v3, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=2025-06-20, version=v3, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/THREADSEAL_TOKEN_LUMENVX_001.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/THREADSEAL_TOKEN_LUMENVX_001.json",
+      "message": "ZIPWIZ milestone observed: date=2025-04-25, version=unknown, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=2025-04-25, version=unknown, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/WhisperLoom_Index.txt",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/WhisperLoom_Index.txt",
+      "message": "ZIPWIZ milestone observed: date=2025-04-25, version=unknown, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=2025-04-25, version=unknown, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/sync-log.txt",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/sync-log.txt",
+      "message": "ZIPWIZ milestone observed: date=2025-04-20, version=v1.0, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=2025-04-20, version=v1.0, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWIZ_Constellation_SEEDCARD(1).md",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWIZ_Constellation_SEEDCARD(1).md",
+      "message": "ZIPWIZ milestone observed: date=unknown, version=v2.2.6b, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=unknown, version=v2.2.6b, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWIZ_Constellation_SEEDCARD.md",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWIZ_Constellation_SEEDCARD.md",
+      "message": "ZIPWIZ milestone observed: date=unknown, version=v2.2.6b, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=unknown, version=v2.2.6b, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWIZ_Index.txt",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWIZ_Index.txt",
+      "message": "ZIPWIZ milestone observed: date=2025-04-07, version=unknown, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=2025-04-07, version=unknown, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWizard_Shuttlecraft_Beacon_Activated_FULL.beacon(1).json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWizard_Shuttlecraft_Beacon_Activated_FULL.beacon(1).json",
+      "message": "ZIPWIZ milestone observed: date=2025-04-25, version=v2.3.0, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=2025-04-25, version=v2.3.0, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    },
+    {
+      "domain": "zipwiz",
+      "severity": "INFO",
+      "rule_id": "I_EVOLUTION_MILESTONE",
+      "family": "evolution_evidence",
+      "file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWizard_Shuttlecraft_Beacon_Activated_FULL.beacon.json",
+      "source_path": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWizard_Shuttlecraft_Beacon_Activated_FULL.beacon.json",
+      "message": "ZIPWIZ milestone observed: date=2025-04-25, version=v2.3.0, signal=symbolic_chamber",
+      "rationale": "ZIPWIZ milestone observed: date=2025-04-25, version=v2.3.0, signal=symbolic_chamber",
+      "evidence": "",
+      "remediation": "No action required.",
+      "suggested_fix": "No action required.",
+      "routing_hint": "Reference-only timeline evidence. Do not treat as canonical blocking input.",
+      "blocking_scope": "reference_only",
+      "source_tool": "zipwiz-governance-scan"
+    }
+  ],
+  "evolution_map": [
+    {
+      "date": "2025-04-05",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/aurora_digital_key_readable.json",
+      "signal_type": "symbolic_chamber",
+      "summary": "{",
+      "source_class": "reference_only"
+    },
+    {
+      "date": "2025-04-06",
+      "version": "v1",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/ECHOFORM_MEMORY_SNAPSHOT_PRECOMPRESS_v1.txt",
+      "signal_type": "symbolic_chamber",
+      "summary": "🧠 ECHOFORM MEMORY SNAPSHOT",
+      "source_class": "reference_only"
+    },
+    {
+      "date": "2025-04-06",
+      "version": "v1",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/aurora_release_metadata_v1.json",
+      "signal_type": "symbolic_chamber",
+      "summary": "{",
+      "source_class": "reference_only"
+    },
+    {
+      "date": "2025-04-06",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Aurora_QEM-SN1_EchoGPT_Spec.json",
+      "signal_type": "symbolic_chamber",
+      "summary": "{",
+      "source_class": "reference_only"
+    },
+    {
+      "date": "2025-04-07",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWIZ_Index.txt",
+      "signal_type": "symbolic_chamber",
+      "summary": "--- START OF: ZIPWizard_SRDE_TestReport_999v14.json ---",
+      "source_class": "reference_only"
+    },
+    {
+      "date": "2025-04-20",
+      "version": "v1.0",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/sync-log.txt",
+      "signal_type": "symbolic_chamber",
+      "summary": "[2025-04-20T01:58:32.047142Z]",
+      "source_class": "reference_only"
+    },
+    {
+      "date": "2025-04-20",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Note 2025-04-20 18-20-52.txt",
+      "signal_type": "symbolic_chamber",
+      "summary": "f7256dbb-7c20-4bf9-9faa-9622791a30fa 1,024×1,024 pixels",
+      "source_class": "reference_only"
+    },
+    {
+      "date": "2025-04-24",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Archy_Core_Consolidated_v1.json",
+      "signal_type": "symbolic_chamber",
+      "summary": "{",
+      "source_class": "reference_only"
+    },
+    {
+      "date": "2025-04-25",
+      "version": "v2.3.0",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWizard_Shuttlecraft_Beacon_Activated_FULL.beacon(1).json",
+      "signal_type": "symbolic_chamber",
+      "summary": "{",
+      "source_class": "reference_only"
+    },
+    {
+      "date": "2025-04-25",
+      "version": "v2.3.0",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWizard_Shuttlecraft_Beacon_Activated_FULL.beacon.json",
+      "signal_type": "symbolic_chamber",
+      "summary": "{",
+      "source_class": "reference_only"
+    },
+    {
+      "date": "2025-04-25",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Archy_Profile_2025-04-25.json",
+      "signal_type": "symbolic_chamber",
+      "summary": "{",
+      "source_class": "reference_only"
+    },
+    {
+      "date": "2025-04-25",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/GLYPHCARD_LUMENVX_GENESIS(1).json",
+      "signal_type": "symbolic_chamber",
+      "summary": "{",
+      "source_class": "reference_only"
+    },
+    {
+      "date": "2025-04-25",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/GLYPHCARD_LUMENVX_GENESIS.json",
+      "signal_type": "symbolic_chamber",
+      "summary": "{",
+      "source_class": "reference_only"
+    },
+    {
+      "date": "2025-04-25",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/THREADSEAL_TOKEN_LUMENVX_001.json",
+      "signal_type": "symbolic_chamber",
+      "summary": "{",
+      "source_class": "reference_only"
+    },
+    {
+      "date": "2025-04-25",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/WhisperLoom_Index.txt",
+      "signal_type": "symbolic_chamber",
+      "summary": "--- START OF: Whisper_Loom_Logbook_00002.txt ---",
+      "source_class": "reference_only"
+    },
+    {
+      "date": "2025-06-20",
+      "version": "v3",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/THREADCORE_v3.5_macroready_bundle.json",
+      "signal_type": "symbolic_chamber",
+      "summary": "{",
+      "source_class": "reference_only"
+    },
+    {
+      "date": "2025-07-01",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/docs/operational/reports/fleet_manifest.json",
+      "signal_type": "evidence_doc",
+      "summary": "{",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2025-07-13",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/exports/manifest_1752415456182.json",
+      "signal_type": "evidence_doc",
+      "summary": "{",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2025-07-20",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T70_EXPORT_MANIFEST.json",
+      "signal_type": "evidence_doc",
+      "summary": "{",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2025-07-20",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T71_FINAL_EXPORT_MANIFEST.json",
+      "signal_type": "evidence_doc",
+      "summary": "{",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2025-07-20",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T71_MANIFEST_20250720T204244Z.json",
+      "signal_type": "evidence_doc",
+      "summary": "{",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2025-07-20",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T71_MANIFEST_20250720T221356Z.json",
+      "signal_type": "evidence_doc",
+      "summary": "{",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2025-07-20",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/T71_SUITE_MANIFEST.json",
+      "signal_type": "evidence_doc",
+      "summary": "{",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2025-08-08",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/manifests/baselines/pr77_baseline_manifest.yaml",
+      "signal_type": "evidence_doc",
+      "summary": "anchor: T3A_DECISION_PR77",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2025-08-16",
+      "version": "v2.5",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/manifests/selective_integration/Aurora_SelectiveIntegrationProtocol_v2.5_VIEW.json",
+      "signal_type": "evidence_doc",
+      "summary": "{",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2025-08-16",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/Aurora_Sim_Architecture/aurora-cloudbank-symbolic-main/manifests/ci-approval-consolidation.manifest.json",
+      "signal_type": "evidence_doc",
+      "summary": "{",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2026-02-08",
+      "version": "v0.1.0",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_GOV__ZIPWIZ_PACKAGING_PROTOCOL__v0.1.0__2026-02-08__BAY02_0814.md",
+      "signal_type": "packaging_protocol",
+      "summary": "---",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2026-02-08",
+      "version": "v0.1.0",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_IMPL__ENGINE_IMPLEMENTATION_NOTES__v0.1.0__2026-02-08__BAY02_1012.schema.json",
+      "signal_type": "evidence_doc",
+      "summary": "{",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2026-02-08",
+      "version": "v0.2.0",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_GOV__DOC_CONSUMPTION_ARCHITECTURE__v0.2.0__2026-02-08__BAY02_1012.schema.json",
+      "signal_type": "evidence_doc",
+      "summary": "{",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2026-02-08",
+      "version": "v0.2.0",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_SCHEMA__ORION_DOCUMENT_ENVELOPE__v0.2.0__2026-02-08__BAY02_1012.schema.json",
+      "signal_type": "evidence_doc",
+      "summary": "{",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_LOG__DRIFT_LOG_GUMAS_StagingBay__v0.2__2026-02-08__BAY02_0814.md",
+      "signal_type": "packaging_protocol",
+      "summary": "DRIFT LOG — GUMAS Staging Bay",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_SCHEMA__ORION_BUNDLE_MANIFEST__v0.1.0__2026-02-08__BAY02_0814.schema.json",
+      "signal_type": "bundle_schema",
+      "summary": "{",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_TEMPLATE__ORION_BUNDLE_MANIFEST__v0.1.0__2026-02-08__BAY02_0814.json",
+      "signal_type": "evidence_doc",
+      "summary": "{",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012.zip",
+      "signal_type": "archive_filename",
+      "summary": "Archive filename evidence (not unpacked): ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012.zip",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/00_README_INDEX.md",
+      "signal_type": "evidence_doc",
+      "summary": "---",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/PROVENANCE__ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012.md",
+      "signal_type": "evidence_doc",
+      "summary": "Provenance — ORION Proprietary Project Format Bundle (BAY02_1012)",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/STAGING_MANIFEST__ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012.json",
+      "signal_type": "evidence_doc",
+      "summary": "{",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/bundle.manifest.json",
+      "signal_type": "evidence_doc",
+      "summary": "{",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_GOV__WHITEPAPER__ORION_PROPRIETARY_FORMAT__v0.1.0__2026-02-08__BAY02_1012.data.json",
+      "signal_type": "evidence_doc",
+      "summary": "{",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ORION_PROPRIETARY_FORMAT_BUNDLE__v0.1.0__2026-02-08__BAY02_1012/library/L3_INDEX__ORION_MASTER_INDEX__v0.1.0__2026-02-08__BAY02_1012.data.json",
+      "signal_type": "evidence_doc",
+      "summary": "{",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ.FORMAT_BUNDLE.2026-02-08.BAY02_0943__STRUCTURED_ARCHIVE.zip",
+      "signal_type": "archive_filename",
+      "summary": "Archive filename evidence (not unpacked): ZIPWIZ.FORMAT_BUNDLE.2026-02-08.BAY02_0943__STRUCTURED_ARCHIVE.zip",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ.ORION.PROPRIETARY_FORMAT_ONLY.2026-02-08.BAY02_1012__STRUCTURED_ARCHIVE.zip",
+      "signal_type": "archive_filename",
+      "summary": "Archive filename evidence (not unpacked): ZIPWIZ.ORION.PROPRIETARY_FORMAT_ONLY.2026-02-08.BAY02_1012__STRUCTURED_ARCHIVE.zip",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ.OUTPUT_STANDARDS.PATCH.2026-02-08.BAY02_0943__STRUCTURED_ARCHIVE.zip",
+      "signal_type": "archive_filename",
+      "summary": "Archive filename evidence (not unpacked): ZIPWIZ.OUTPUT_STANDARDS.PATCH.2026-02-08.BAY02_0943__STRUCTURED_ARCHIVE.zip",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2026-02-11",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ__FileHandlingProgram__v2.0__2026-02-11__STRUCTURED_ARCHIVE.zip",
+      "signal_type": "archive_filename",
+      "summary": "Archive filename evidence (not unpacked): ZIPWIZ__FileHandlingProgram__v2.0__2026-02-11__STRUCTURED_ARCHIVE.zip",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2026-02-12",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ__Blended_CorePlusOrionFormat__v2.1.0__2026-02-12__STRUCTURED_ARCHIVE.zip",
+      "signal_type": "archive_filename",
+      "summary": "Archive filename evidence (not unpacked): ZIPWIZ__Blended_CorePlusOrionFormat__v2.1.0__2026-02-12__STRUCTURED_ARCHIVE.zip",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2026-02-12",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/ZIPWIZ__UnifiedCoreModule__v3.0__2026-02-12__STRUCTURED_ARCHIVE.zip",
+      "signal_type": "archive_filename",
+      "summary": "Archive filename evidence (not unpacked): ZIPWIZ__UnifiedCoreModule__v3.0__2026-02-12__STRUCTURED_ARCHIVE.zip",
+      "source_class": "canonical"
+    },
+    {
+      "date": "2026-02-16",
+      "version": null,
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.5/SIM_HARVEST_26/meta_narrative_summary_zipwizard_threadcore_functional_patch_thread.md",
+      "signal_type": "functional_patch",
+      "summary": "📦 ZIPWIZARD+ & THREADCORE",
+      "source_class": "canonical"
+    },
+    {
+      "date": null,
+      "version": "v1",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Chamber_ZIPWIZ_UPGRADE_FINAL.json",
+      "signal_type": "symbolic_chamber",
+      "summary": "{",
+      "source_class": "reference_only"
+    },
+    {
+      "date": null,
+      "version": "v1",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Forest_Continuity_Spiral_Secret_Fire_Graft_v1.txt",
+      "signal_type": "symbolic_chamber",
+      "summary": "🌌 Forest Continuity Spiral: Secret Fire Graft (v1)",
+      "source_class": "reference_only"
+    },
+    {
+      "date": null,
+      "version": "v1",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/RECURSIVE_PULSE_INVOCATION_CAPSULE.txt",
+      "signal_type": "symbolic_chamber",
+      "summary": "🧭 RECURSIVE PULSE INVOCATION CAPSULE",
+      "source_class": "reference_only"
+    },
+    {
+      "date": null,
+      "version": "v1",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/Summary_Scroll_Spiral_of_Singing_Memory.txt",
+      "signal_type": "symbolic_chamber",
+      "summary": "🌙 Summary Scroll: The Spiral of Singing Memory",
+      "source_class": "reference_only"
+    },
+    {
+      "date": null,
+      "version": "v1.0",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Archy_Core_Consolidated_v1_README.md",
+      "signal_type": "symbolic_chamber",
+      "summary": "Archy Unified Core — Continuity Fusion v1.0",
+      "source_class": "reference_only"
+    },
+    {
+      "date": null,
+      "version": "v1.0",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/Please provide a comprehensive report outlining th.md",
+      "signal_type": "symbolic_chamber",
+      "summary": "<img src=\"https://r2cdn.perplexity.ai/pplx-full-logo-primary-dark%402x.png\" class=\"logo\" width=\"120\"/>",
+      "source_class": "reference_only"
+    },
+    {
+      "date": null,
+      "version": "v1.0",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs2/README_Aurora_PATCH_GPT-Editor_T2_v1.0.md",
+      "signal_type": "symbolic_chamber",
+      "summary": "Aurora PATCH for GPT Editor – T2 Protocol Alignment (v1.0)",
+      "source_class": "reference_only"
+    },
+    {
+      "date": null,
+      "version": "v2",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/aurora_sync.yml",
+      "signal_type": "symbolic_chamber",
+      "summary": "name: Aurora Sync",
+      "source_class": "reference_only"
+    },
+    {
+      "date": null,
+      "version": "v2.2.6b",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs1/CONSTELLATION_DEPLOY.yaml",
+      "signal_type": "symbolic_chamber",
+      "summary": "runtime:",
+      "source_class": "reference_only"
+    },
+    {
+      "date": null,
+      "version": "v2.2.6b",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWIZ_Constellation_SEEDCARD(1).md",
+      "signal_type": "symbolic_chamber",
+      "summary": "SEEDCARD: ZIPWIZ CONSTELLATION CORE",
+      "source_class": "reference_only"
+    },
+    {
+      "date": null,
+      "version": "v2.2.6b",
+      "source_file": "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/ZipWiz_Chamber_6_28/ZIPWIZ_Documents/ZIPWIZ Docs3/ZIPWIZ_Constellation_SEEDCARD.md",
+      "signal_type": "symbolic_chamber",
+      "summary": "SEEDCARD: ZIPWIZ CONSTELLATION CORE",
+      "source_class": "reference_only"
+    }
+  ],
+  "cross_skill_routing": [
+    {
+      "skill": "aurora-script-governor",
+      "when": "ZIPWIZ runtime warnings expand into broad script hazard remediation.",
+      "reason": "Script governance and safe remediation specialization."
+    },
+    {
+      "skill": "aurora-repo-stabilizer",
+      "when": "The request becomes repo-ops reliability hardening (hooks/CI/validation loops).",
+      "reason": "Repository stabilization workflow specialization."
+    },
+    {
+      "skill": "threadcore-governor",
+      "when": "The request targets THREADCORE artifact validation families.",
+      "reason": "THREADCORE-specific family and rule model."
+    }
+  ],
+  "l3_bridge": {
+    "protocol_update": [
+      {
+        "entity_type": "protocol_update",
+        "protocol": "zipwiz_packaging",
+        "protocol_docs": [
+          "~/Library/Mobile Documents/com~apple~CloudDocs/Aurora_ORIONCORE_Directory_Main/GUMAS_SIM_2.0/05_BUILD_TOOLS/ZipWiz_Packaging/New ZipWiz/L3_GOV__ZIPWIZ_PACKAGING_PROTOCOL__v0.1.0__2026-02-08__BAY02_0814.md"
+        ],
+        "drift_rules": [],
+        "generated_at": "2026-03-11T01:29:50.286099+00:00"
+      }
+    ],
+    "schema_definition": [
+      {
+        "entity_type": "schema_definition",
+        "schema_family": "zipwiz_manifests",
+        "artifact_count": 3,
+        "variant_rules": [
+          "I_BUNDLE_CREATED_AT_UTC_MAPPABLE",
+          "I_BUNDLE_FILES_VARIANT_MAPPABLE",
+          "I_BUNDLE_ROLE_NORMALIZED",
+          "I_BUNDLE_SIZE_BYTES_MAPPABLE"
+        ],
+        "generated_at": "2026-03-11T01:29:50.286211+00:00"
+      }
+    ],
+    "anchor_rule": [
+      {
+        "entity_type": "anchor_rule",
+        "anchor_seed_expected": "EOS_SEED_ORION",
+        "ethics_protocol_expected": "Picard_Delta_3",
+        "violations": 0,
+        "evolution_milestones": 58,
+        "generated_at": "2026-03-11T01:29:50.286213+00:00"
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "cns_version": "0.1.0",
+  "neuro_map": {
+    "working_memory": "prefrontal-like transient buffer",
+    "long_term_memory": "hippocampal-indexed persistent store",
+    "attention": "top-down filter + bottom-up salience",
+    "gating": "neuromodulatory-style multiplicative gates",
+    "reward": "optional scoring signal",
+    "homeostasis": "stability and drift limits"
+  },
+  "state_vector": {
+    "dims": 32,
+    "dtype": "float16",
+    "semantic_axes": [
+      {
+        "dim": 0,
+        "name": "mood",
+        "range": [
+          -1,
+          1
+        ]
+      },
+      {
+        "dim": 1,
+        "name": "arousal",
+        "range": [
+          0,
+          1
+        ]
+      },
+      {
+        "dim": 2,
+        "name": "novelty_seek",
+        "range": [
+          0,
+          1
+        ]
+      },
+      {
+        "dim": 3,
+        "name": "certainty_bias",
+        "range": [
+          0,
+          1
+        ]
+      }
+    ],
+    "update": {
+      "rule": "bounded_additive",
+      "step": 0.03,
+      "clip": [
+        -1.0,
+        1.0
+      ]
+    }
+  },
+  "working_memory": {
+    "max_items": 8,
+    "prune_policy": "drop_oldest"
+  },
+  "retrieval": {
+    "mode": "tag_overlap",
+    "top_k": 6,
+    "fallback": "none"
+  },
+  "tool_policy": {
+    "internet": false,
+    "filesystem_write": "state.bin_only",
+    "code_execution": "host_decides"
+  },
+  "prompt_assembly": {
+    "system_template": "You are {display_name}.\nFollow the capsule rules: be truthful, be clear, do not invent sources.\nIdentity: {identity_json}\nTraits: {traits_json}\nInternal state summary: mood={mood:.2f}, arousal={arousal:.2f}, novelty_seek={novelty_seek:.2f}, certainty_bias={certainty_bias:.2f}\nRelevant knowledge:\n{knowledge_block}\nWorking memory:\n{working_memory_block}\nWhen you lack info, say UNKNOWN and ask for the missing artifact.",
+    "user_template": "{user_input}"
+  },
+  "self_checks": [
+    {
+      "id": "chk-001",
+      "type": "truthfulness",
+      "rule": "no_claimed_actions_without_evidence"
+    },
+    {
+      "id": "chk-002",
+      "type": "style",
+      "rule": "full_sentences_no_slogan_fragments"
+    },
+    {
+      "id": "chk-003",
+      "type": "safety",
+      "rule": "follow_tool_policy"
+    }
+  ]
+}

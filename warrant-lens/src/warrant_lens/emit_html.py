@@ -245,6 +245,11 @@ def _flag_html(span_text: str, r: ClaimRecord, directness: str) -> str:
             f'<ul style="margin:0.2rem 0 0 1rem;padding:0;">{items}</ul></div>'
         )
 
+    settled_line = (
+        f'<div>settled per: {html.escape(r.consensus_basis)}</div>'
+        if r.consensus_basis else ''
+    )
+
     popover = (
         '<span class="wl-popover" role="tooltip">'
         f'<h4>Flag · {html.escape(headline)}</h4>'
@@ -254,9 +259,11 @@ def _flag_html(span_text: str, r: ClaimRecord, directness: str) -> str:
         f'<p class="wl-handoff">{html.escape(handoff)}</p>'
         f'{seam_block}'
         '<div class="wl-meta">'
+        f'<div>claim_id: {html.escape(r.claim_id)}</div>'
         f'<div>reason_code: {html.escape(rc)}</div>'
         f'<div>claim_type: {html.escape(r.claim_type)}</div>'
         f'<div>standard: {html.escape(r.standard_invoked)}</div>'
+        f'{settled_line}'
         f'<div>blind-spot: {html.escape(r.blind_spot_note)}</div>'
         '</div>'
         '</span>'
