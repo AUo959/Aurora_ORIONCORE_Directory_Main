@@ -40,18 +40,33 @@ def inbox_item(identity, title, priority, action):
     }
 
 
+QUEUE_CONTRACT = {
+    "schema_version": 1,
+    "authority": "advisory_only_no_queue_transition",
+    "scope": "explicit_github_refs_only_no_task_completion_inference",
+    "local_claim_coverage": "not_checked",
+}
+LABELS = ADVISORIES.keys() | OTHER
+EVIDENCE_REVIEWS = {"review_landed_scope_against_acceptance",
+                    "review_closed_reference_not_completion",
+                    "inspect_existing_pr_before_work"}
+
+
+def valid_task(key, label, seen):
+    """A task id is a new non-empty string and its label is known."""
+    return isinstance(key, str) and bool(key) and key not in seen and label in LABELS
+
+
 def validate_queue(report):
-    if (report.get("schema_version") != 1
-            or report.get("authority") != "advisory_only_no_queue_transition"
-            or report.get("scope") != "explicit_github_refs_only_no_task_completion_inference"
-            or report.get("local_claim_coverage") != "not_checked"):
+    """Check the reconciliation contract and count recommendations per label."""
+    if any(report.get(field) != value for field, value in QUEUE_CONTRACT.items()):
         raise ValueError("unsupported continuity queue report")
     seen = set()
     counts = Counter()
     for item in report["items"]:
         key = item["task_id"]
         label = item["recommendation"]
-        if not isinstance(key, str) or not key or key in seen or label not in ADVISORIES.keys() | OTHER:
+        if not valid_task(key, label, seen):
             raise ValueError("invalid or duplicate task")
         seen.add(key)
         counts[label] += 1
@@ -60,31 +75,42 @@ def validate_queue(report):
     return counts
 
 
-def project(report, now, current_queue_updated):
-    counts = validate_queue(report)
-    # A newly generated overlay cannot refresh the evidence that produced it.
-    usable = (fresh(report.get("evaluated_at"), now)
-              and isinstance(current_queue_updated, str) and bool(current_queue_updated)
-              and report.get("queue_last_updated") == current_queue_updated)
-    if usable:
-        for item in report["items"]:
-            if item["recommendation"] in {"review_landed_scope_against_acceptance",
-                                          "review_closed_reference_not_completion",
-                                          "inspect_existing_pr_before_work"}:
-                evidence = item.get("evidence", [])
-                if not evidence or any(not fresh(e.get("observed_at"), now) for e in evidence):
-                    usable = False
-                    break
-    candidates = []
+def matches_queue(report, now, current_queue_updated):
+    """The report is fresh and was built from the current queue revision."""
+    return bool(fresh(report.get("evaluated_at"), now)
+                and isinstance(current_queue_updated, str) and bool(current_queue_updated)
+                and report.get("queue_last_updated") == current_queue_updated)
+
+
+def evidence_fresh(item, now):
+    """Every evidence row behind a review recommendation is fresh."""
+    evidence = item.get("evidence", [])
+    return bool(evidence) and all(fresh(e.get("observed_at"), now) for e in evidence)
+
+
+def report_usable(report, now, current_queue_updated):
+    """A newly generated overlay cannot refresh the evidence that produced it."""
+    if not matches_queue(report, now, current_queue_updated):
+        return False
+    return all(evidence_fresh(item, now) for item in report["items"]
+               if item["recommendation"] in EVIDENCE_REVIEWS)
+
+
+def advisory_rows(counts, usable):
+    """One refresh row when stale; otherwise one row per advisory label present."""
     if not usable:
-        candidates.append(inbox_item("refresh", "Continuity evidence is stale or queue revision differs",
-                                     "P2", "Recollect exact publication evidence and reconcile against the current queue; do not infer clearance."))
-    else:
-        for label, (priority, title) in ADVISORIES.items():
-            count = counts[label]
-            if count:
-                candidates.append(inbox_item(label, f"{count} task(s): {title}", priority,
-                                             "Inspect the source reconciliation report, acceptance criteria and current claims before acting. Never auto-close a task."))
+        return [inbox_item("refresh", "Continuity evidence is stale or queue revision differs",
+                           "P2", "Recollect exact publication evidence and reconcile against the current queue; do not infer clearance.")]
+    return [inbox_item(label, f"{counts[label]} task(s): {title}", priority,
+                       "Inspect the source reconciliation report, acceptance criteria and current claims before acting. Never auto-close a task.")
+            for label, (priority, title) in ADVISORIES.items() if counts[label]]
+
+
+def project(report, now, current_queue_updated):
+    """Project reconciliation advisories as Mission Control inbox candidates."""
+    counts = validate_queue(report)
+    usable = report_usable(report, now, current_queue_updated)
+    candidates = advisory_rows(counts, usable)
     context = report.get("coordination_context")
     # The prior tool verifies a receipt at its evaluation time only. No local
     # observations or claim identities are copied or trusted as live clearance.
@@ -124,13 +150,24 @@ def receipt_projection(receipt, now, verifier):
     return [inbox_item("fragile-work", title, "P2", action)], "fresh_observation_only"
 
 
-def integrate(base, queue_report, manifest, current_state, now, mission, receipt=None, verifier=None):
-    if (base.get("schema_version") != 1 or base.get("tool") != "aurora_mission_control"
-            or base.get("run_mode") != "read_only" or base.get("mutation_posture") != "advisory_only"
+BASE_CONTRACT = {
+    "schema_version": 1, "tool": "aurora_mission_control", "run_mode": "read_only",
+    "mutation_posture": "advisory_only",
+}
+RANK = {"ready": 0, "attention": 1, "blocked": 2}
+
+
+def check_base(base):
+    """Accept only an original, read-only Mission Control report."""
+    if (any(base.get(field) != value for field, value in BASE_CONTRACT.items())
             or base.get("nested_repo_mutation") is not False):
         raise ValueError("unsupported Mission Control report")
     if SOURCE in base["source_reports"] or any(i["source"] == SOURCE for i in base["operator_inbox"]):
         raise ValueError("already projected; use original Mission Control report")
+
+
+def queue_revision(queue_report, current_state):
+    """The current queue's timestamp, only when the report covers exactly its tasks."""
     if current_state.get("schema_version") != 3:
         raise ValueError("unsupported current queue")
     items = list(current_state["task_queue"])
@@ -139,7 +176,21 @@ def integrate(base, queue_report, manifest, current_state, now, mission, receipt
     current = {(item["id"], item.get("status")) for item in items}
     observed = {(item["task_id"], item["queue_status"]) for item in queue_report["items"]}
     matching = current == observed and len(current) == len(items)
-    rows, source = project(queue_report, now, current_state.get("last_updated") if matching else None)
+    return current_state.get("last_updated") if matching else None
+
+
+def overall_status(base, mission, combined, rows, source):
+    """Never downgrade readiness/blocking from the pre-existing report."""
+    own = "attention" if rows or source["base_report_freshness"] != "fresh" else "ready"
+    return max((base["status"], mission.report_status(combined, base["build_lanes"]), own),
+               key=RANK.__getitem__)
+
+
+def integrate(base, queue_report, manifest, current_state, now, mission, receipt=None, verifier=None):
+    """Add continuity advisories to a Mission Control report without changing its inputs."""
+    check_base(base)
+    revision = queue_revision(queue_report, current_state)
+    rows, source = project(queue_report, now, revision)
     receipt_rows, receipt_status = receipt_projection(receipt, now, verifier)
     rows.extend(receipt_rows)
     source["receipt_reverification"] = receipt_status
@@ -148,16 +199,12 @@ def integrate(base, queue_report, manifest, current_state, now, mission, receipt
         source["status"] = "attention"
     source["projected_at"] = now.isoformat()
     source["base_report_freshness"] = "fresh" if fresh(base["generated_at"], now) else "stale_or_unknown"
-    existing = base["operator_inbox"]
-    combined = mission.sort_and_limit_inbox([*existing, *rows], manifest)
+    combined = mission.sort_and_limit_inbox([*base["operator_inbox"], *rows], manifest)
     source["surfaced_count"] = sum(item["source"] == SOURCE for item in combined)
     sources = {**base["source_reports"], SOURCE: source}
     summary = {**base["summary"], **mission.summarize_inbox(combined),
                "source_count": len(sources)}
-    # Never downgrade readiness/blocking from the pre-existing report.
-    rank = {"ready": 0, "attention": 1, "blocked": 2}
-    status = max((base["status"], mission.report_status(combined, base["build_lanes"]),
-                  "attention" if rows or source["base_report_freshness"] != "fresh" else "ready"), key=rank.__getitem__)
+    status = overall_status(base, mission, combined, rows, source)
     return {**base, "status": status, "summary": summary,
             "source_reports": sources, "operator_inbox": combined}
 

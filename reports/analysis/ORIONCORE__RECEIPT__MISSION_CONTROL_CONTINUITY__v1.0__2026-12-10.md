@@ -1,6 +1,6 @@
 # Mission Control continuity projection — implementation receipt
 
-Base c126cd5d30518cc340b3adab1c7e7cbc5b4eba2d. Follow-on to #191–#193. Additive adapter into the existing Mission Control report/inbox, not a second inbox or a new authority surface. Existing Mission Control files, manifest, queue and generated reports remain untouched.
+Base c126cd5d30518cc340b3adab1c7e7cbc5b4eba2d. Follow-on to #191–#193 (#191 closed on 2026-12-21; its worktree inventory is now `tools/worktree_sweep.py --inventory`). Additive adapter into the existing Mission Control report/inbox, not a second inbox or a new authority surface. Existing Mission Control files, manifest, queue and generated reports remain untouched.
 
 ## Use
 
