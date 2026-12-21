@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import json
+import math
 import sys
 from pathlib import Path
+from unittest import TestCase
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-import asm_trace_compare as compare  # noqa: E402
+import asm_trace_compare as compare
+
+CHECK = TestCase()
 
 BASE = {
     "network": {"network_hash": "sha256:aa", "agent_count": 551},
@@ -40,31 +44,29 @@ def _variant(**changes):
 def test_identical_shards_are_byte_identical(tmp_path):
     left = _write(tmp_path, "a.jsonl", [BASE])
     report = compare.compare(left, _write(tmp_path, "b.jsonl", [BASE]))
-    assert report["byte_identical"] and report["equivalent"]
+    CHECK.assertTrue(report["byte_identical"] and report["equivalent"])
 
 
 def test_last_place_float_and_network_hash_differences_are_equivalent(tmp_path):
-    import math
-
     moved = math.nextafter(BASE["snapshots"][0]["aggregate_beliefs"][0]["belief_mean"], 1.0)
     left = _write(tmp_path, "a.jsonl", [BASE])
     right = _write(tmp_path, "b.jsonl", [_variant(mean=moved, hash="sha256:bb")])
     report = compare.compare(left, right)
-    assert not report["byte_identical"]
-    assert report["equivalent"]
-    assert report["platform_field_differences"] == {"/network/network_hash": 1}
-    assert 0 < report["max_float_gap_within_tolerance"] < 1e-15
+    CHECK.assertFalse(report["byte_identical"])
+    CHECK.assertTrue(report["equivalent"])
+    CHECK.assertEqual(report["platform_field_differences"], {"/network/network_hash": 1})
+    CHECK.assertTrue(0 < report["max_float_gap_within_tolerance"] < 1e-15)
 
 
 def test_a_real_difference_is_not_equivalent(tmp_path):
     left = _write(tmp_path, "a.jsonl", [BASE])
     report = compare.compare(left, _write(tmp_path, "b.jsonl", [_variant(probability=0.65)]))
-    assert not report["equivalent"]
-    assert report["mismatches"] == {"/forecast/outcomes[]/probability": 1}
+    CHECK.assertFalse(report["equivalent"])
+    CHECK.assertEqual(report["mismatches"], {"/forecast/outcomes[]/probability": 1})
 
 
 def test_extra_keys_or_records_are_not_equivalent(tmp_path):
     left = _write(tmp_path, "a.jsonl", [BASE])
-    assert not compare.compare(left, _write(tmp_path, "b.jsonl", [_variant(extra=1)]))["equivalent"]
-    assert not compare.compare(left, _write(tmp_path, "c.jsonl", [BASE, BASE]))["equivalent"]
-    assert compare.main([str(left), str(_write(tmp_path, "d.jsonl", [_variant(probability=0.5)]))]) == 1
+    CHECK.assertFalse(compare.compare(left, _write(tmp_path, "b.jsonl", [_variant(extra=1)]))["equivalent"])
+    CHECK.assertFalse(compare.compare(left, _write(tmp_path, "c.jsonl", [BASE, BASE]))["equivalent"])
+    CHECK.assertEqual(compare.main([str(left), str(_write(tmp_path, "d.jsonl", [_variant(probability=0.5)]))]), 1)

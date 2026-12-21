@@ -1,4 +1,5 @@
-"""Compare two ASM traces.jsonl shards across platforms.
+"""
+Compare two ASM traces.jsonl shards across platforms.
 
 Traces carry unrounded QSFE floats (aggregate belief means and variances, polarization,
 forecast probabilities). numpy's Generator.beta draws the QSFE population's epistemic
@@ -18,14 +19,15 @@ import argparse
 import hashlib
 import json
 import sys
+from collections.abc import Iterator, Sequence
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Optional, Sequence, Tuple
+from typing import Any
 
 DEFAULT_TOLERANCE = 1e-12
 PLATFORM_FIELDS = frozenset({"/network/network_hash"})
 
 
-def _leaves(value: Any, path: str = "") -> Iterator[Tuple[str, Any]]:
+def _leaves(value: Any, path: str = "") -> Iterator[tuple[str, Any]]:
     if isinstance(value, dict):
         yield (path + "{}", sorted(value))
         for key in sorted(value):
@@ -38,7 +40,7 @@ def _leaves(value: Any, path: str = "") -> Iterator[Tuple[str, Any]]:
         yield (path, value)
 
 
-def _differs(left: Any, right: Any, tolerance: float) -> Optional[float]:
+def _differs(left: Any, right: Any, tolerance: float) -> float | None:
     """Return None when equal, the absolute difference for two floats, or inf otherwise."""
     if left == right and type(left) is type(right):
         return None
@@ -48,7 +50,7 @@ def _differs(left: Any, right: Any, tolerance: float) -> Optional[float]:
     return float("inf")
 
 
-def _read(path: Path) -> List[Dict[str, Any]]:
+def _read(path: Path) -> list[dict[str, Any]]:
     with path.open(encoding="utf-8") as handle:
         return [json.loads(line) for line in handle if line.strip()]
 
@@ -57,9 +59,28 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def compare(left: Path, right: Path, tolerance: float = DEFAULT_TOLERANCE) -> Dict[str, Any]:
+def _tally(a: list[dict[str, Any]], b: list[dict[str, Any]], tolerance: float) -> dict[str, Any]:
+    """Count differences record by record: real mismatches, platform fields, and the largest tolerated gap."""
+    mismatches: dict[str, int] = {}
+    platform_fields: dict[str, int] = {}
+    max_float_gap = 0.0
+    for x, y in zip(a, b, strict=False):
+        for (p, u), (q, v) in zip(_leaves(x), _leaves(y), strict=False):
+            gap = _differs(u, v, tolerance) if p == q else float("inf")
+            if gap is None:
+                continue
+            bucket = platform_fields if p in PLATFORM_FIELDS else mismatches if gap > 0 else None
+            if bucket is None:
+                max_float_gap = max(max_float_gap, -gap)
+            else:
+                key = p if p == q else "structure"
+                bucket[key] = bucket.get(key, 0) + 1
+    return {"mismatches": mismatches, "platform_fields": platform_fields, "max_float_gap": max_float_gap}
+
+
+def compare(left: Path, right: Path, tolerance: float = DEFAULT_TOLERANCE) -> dict[str, Any]:
     """Compare two trace shards and return a JSON-ready report."""
-    report: Dict[str, Any] = {
+    report: dict[str, Any] = {
         "left_sha256": _sha256(left),
         "right_sha256": _sha256(right),
         "tolerance": tolerance,
@@ -67,32 +88,16 @@ def compare(left: Path, right: Path, tolerance: float = DEFAULT_TOLERANCE) -> Di
     report["byte_identical"] = report["left_sha256"] == report["right_sha256"]
     a, b = _read(left), _read(right)
     report["records"] = [len(a), len(b)]
-    mismatches: Dict[str, int] = {}
-    platform_fields: Dict[str, int] = {}
-    max_float_gap = 0.0
-    for x, y in zip(a, b):
-        for (p, u), (q, v) in zip(_leaves(x), _leaves(y)):
-            if p != q:
-                mismatches["structure"] = mismatches.get("structure", 0) + 1
-                break
-            gap = _differs(u, v, tolerance)
-            if gap is None:
-                continue
-            if p in PLATFORM_FIELDS:
-                platform_fields[p] = platform_fields.get(p, 0) + 1
-            elif gap < 0:
-                max_float_gap = max(max_float_gap, -gap)
-            else:
-                mismatches[p] = mismatches.get(p, 0) + 1
-    report["max_float_gap_within_tolerance"] = max_float_gap
-    report["platform_field_differences"] = platform_fields
-    report["mismatches"] = mismatches
-    report["equivalent"] = report["byte_identical"] or (len(a) == len(b) and not mismatches)
+    tally = _tally(a, b, tolerance)
+    report["max_float_gap_within_tolerance"] = tally["max_float_gap"]
+    report["platform_field_differences"] = tally["platform_fields"]
+    report["mismatches"] = tally["mismatches"]
+    report["equivalent"] = report["byte_identical"] or (len(a) == len(b) and not tally["mismatches"])
     return report
 
 
-def main(argv: Optional[Sequence[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
     parser.add_argument("left", type=Path, help="sealed traces.jsonl")
     parser.add_argument("right", type=Path, help="regenerated traces.jsonl")
     parser.add_argument("--tolerance", type=float, default=DEFAULT_TOLERANCE)
