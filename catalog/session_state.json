@@ -940,21 +940,6 @@
       "progress_note": "2026-12-19: all B1 #1369 children now have phase 1 merged in CloudBank: #1370 entity/anchor reconciliation (#1819), #1380 policy + #1371 interpretive memory (#1824), #1378 replay/inheritance (#1825), #1379 relay + offline transfer planning (#1826), #1373 typed command contracts (#1827), #1372 presentation profile (#1828). Earlier: #1368 and #1374 DONE (2026-12-13).\n2026-12-20: owner-call list retired per Travis (decide through processes): crew nature human, L3 frameworks software, Aurora layer ALL, HALO/relays L1 from canon (CloudBank #1838); #46 adopted via Claude review of Codex #119 (ORIONCORE #338); B6 ordered by the #196 plan."
     },
     {
-      "id": "aurora-llm-asm-trace-determinism",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "root",
-      "description": "asm-002b traces.jsonl regenerated on macOS arm64 differs from the Linux seal (episodes and splits byte-identical). Find the float source and make traces cross-platform byte-stable, or record traces as platform-scoped in the manifest.",
-      "created_at": "2026-12-12T20:47:47Z",
-      "updated_at": "2026-12-12T20:47:47Z",
-      "review_at": "2026-12-12T20:47:47Z",
-      "next_action": "asm-002b traces.jsonl regenerated on macOS arm64 differs from the Linux seal (episodes and splits byte-identical). Find the float source and make traces cross-platform byte-stable, or record traces as platform-scoped in the manifest.",
-      "definition_of_done": "The described work is completed and validated.",
-      "approval_required": false
-    },
-    {
       "id": "aurora-llm-asm-nightly-battery",
       "status": "ready",
       "priority": "medium",
@@ -1826,9 +1811,16 @@
       "completed_at": "2026-11-30T00:54:03Z",
       "platform": "codex",
       "detail": "Completed independent review of Claude root #148 summary and eight-case cc65c919 re-baseline. 42 focused tests and all artifact checks pass; decoded replay and committed control identity match. Returned consumer corrections, attribution conflicts and P1 matrix. Review receipt: reports/analysis/peer_reviews/pr-20261129-gumas-class-kit-audit.json. Data: reports/analysis/simulation_rebaseline_20261129/. Landed 2026-12-21 via ORIONCORE #149 as evidence only; its queue items were superseded by the class/kit packets item (P1 merged as CloudBank #1753)."
+    },
+    {
+      "id": "aurora-llm-asm-trace-determinism",
+      "status": "completed",
+      "completed_at": "2026-12-21T08:30:50Z",
+      "platform": "claude-code",
+      "detail": "Mac traces differ from the Linux seal because numpy Generator.beta in the QSFE population reaches the platform libm (one-ulp differences); a one-ulp probe on Linux reproduces the Mac pattern exactly (episodes and splits identical, traces differ by at most 6.7e-16 plus the network hash). Traces recorded as platform-scoped (generator limitation and receipt host); tools/asm_trace_compare.py checks equivalence. Receipt: reports/analysis/aurora_llm/ASM_TRACE_DETERMINISM_RECEIPT__2026-12-21.md"
     }
   ],
-  "last_updated": "2026-12-21T07:55:14Z",
+  "last_updated": "2026-12-21T08:30:50Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {

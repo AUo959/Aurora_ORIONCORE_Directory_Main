@@ -28,6 +28,7 @@ import hashlib
 import importlib
 import json
 import math
+import platform
 import sys
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -422,11 +423,19 @@ SEED_POLICY: Dict[str, Any] = {
     "derivation": "Explicit grid seeds per scope; fresh GUMAS and QSFE engines per stream; no shared RNG.",
 }
 
+# Traces hash per platform: numpy's Generator.beta reaches the platform libm, which can move a QSFE
+# population draw by one ulp (ASM trace determinism receipt, 2026-12-21). Episodes and splits do not.
+TRACE_PLATFORM_LIMITATION = (
+    "traces.jsonl sha256 is platform-scoped (see generation_receipt host); another platform's traces may differ "
+    "in the network hash and float last places only. Check with tools/asm_trace_compare.py."
+)
+
 ASM_001_LIMITATIONS = [
     "One scenario family: G2 cannot pass and the split leakage check is not_run (contract first_slice, f1).",
     "Episode count is per turn record (12 streams x 20 turns); the 12 governed episodes are the streams.",
     "Traces are restricted_simulation, so the manifest takes that classification.",
     "Shards live outside Git at the owner-chosen data home; only hashes are committed.",
+    TRACE_PLATFORM_LIMITATION,
 ]
 
 FAMILY_LIMITATIONS = [
@@ -435,6 +444,7 @@ FAMILY_LIMITATIONS = [
     "Traces are restricted_simulation, so the manifest takes that classification.",
     "Shards and splits.json live outside Git at the owner-chosen data home; only hashes are committed.",
     "One intervention family (mediation offer); counterfactual pairs are world-only and recorded in the receipt.",
+    TRACE_PLATFORM_LIMITATION,
 ]
 
 
@@ -619,6 +629,7 @@ def run(api: bridge.QsfeApi, options: RunOptions, semantic: Any) -> Dict[str, An
         "qsfe_version": api.version,
         "semantic_validator": semantic.VALIDATOR_VERSION,
         "training_authorized": False,
+        "host": host_platform(),
         "quality_gates": gates,
         "epistemic_signal": epistemic_signal(results),
         "streams": streams,
@@ -628,6 +639,18 @@ def run(api: bridge.QsfeApi, options: RunOptions, semantic: Any) -> Dict[str, An
         receipt["counterfactual_pairs"] = counterfactual_pairs(spec)
     _write_json(options.out / "generation_receipt.json", receipt)
     return receipt
+
+
+def host_platform() -> Dict[str, str]:
+    """Return the platform facts that scope the traces hash."""
+    import numpy
+
+    return {
+        "system": platform.system(),
+        "machine": platform.machine(),
+        "python": platform.python_version(),
+        "numpy": numpy.__version__,
+    }
 
 
 def _write_json(path: Path, value: Dict[str, Any]) -> None:
