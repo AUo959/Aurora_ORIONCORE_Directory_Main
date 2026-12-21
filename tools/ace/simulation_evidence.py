@@ -146,6 +146,7 @@ def field_context(root: Path, artifact_ref: str, target_ref: str) -> dict[str, A
         "updates": {row["field"]: row["value"] for row in rows},
         "field_certainties": {row["field"]: row["certainty"] for row in rows if "certainty" in row},
         "resolve_undetermined": [item for row in rows for item in row.get("resolves_undetermined", [])],
+        "remove_fields": list(dict.fromkeys(item for row in rows for item in row.get("retires_fields", []))),
         "source_refs": [f"ORIONCORE:{run['artifact_ref']}@{run['commit']}#sha256={run['sha256']}"],
         "basis": _basis(run, rows),
     }

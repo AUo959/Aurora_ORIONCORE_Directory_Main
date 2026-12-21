@@ -96,6 +96,12 @@
           "resolves_undetermined": {
             "type": "array",
             "items": {"$ref": "#/$defs/text"}
+          },
+          "retires_fields": {
+            "description": "Fields the value makes obsolete, such as a note that the value is unknown. ACE removes them in the same revision.",
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"type": "string", "pattern": "^[a-z0-9_]+$"}
           }
         }
       }
