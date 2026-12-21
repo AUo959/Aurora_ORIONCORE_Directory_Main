@@ -14,6 +14,9 @@
 # Registered repos whose clone is absent are listed as unchecked, not as findings.
 #
 # It never changes anything. ``--strict`` exits 1 when anything is reported.
+# ``--inventory`` instead prints every worktree, clean ones included, in the
+# schema-1 local-observation contract that coordination_observation_receipt.py
+# reads (originally from the closed #191). It is local evidence, not a lease.
 # Queue item: worktree-uncommitted-sweep.
 
 from __future__ import annotations
@@ -21,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -187,6 +191,66 @@ def sweep_repo(name: str, repo: Path) -> list[dict[str, Any]]:
     return [finding for finding in findings if finding]
 
 
+def _ahead_count(path: Path, base: str | None) -> int | None:
+    """Commits on HEAD beyond ``base``, or None when there is nothing to compare."""
+    if not base:
+        return None
+    ahead = _git(path, "rev-list", "--count", f"{base}..HEAD")
+    if ahead.returncode != 0 or not ahead.stdout.strip().isdigit():
+        return None
+    return int(ahead.stdout.strip())
+
+
+def _unobserved(row: dict[str, Any]) -> bool:
+    """True when git lists the worktree but its state cannot be read here."""
+    return bool(row["bare"] or row["prunable"] or not Path(row["path"]).is_dir())
+
+
+def inventory_tree(wt: dict[str, Any], base: str | None) -> dict[str, Any]:
+    """Observe one worktree without reading file names or contents."""
+    path = Path(wt["path"])
+    row: dict[str, Any] = {
+        "path": str(path), "head": wt.get("head"), "branch": wt.get("branch"),
+        "temporary": _volatile_issue(path) is not None, "prunable": bool(wt.get("prunable")),
+        "bare": bool(wt.get("bare")), "status": "unknown", "dirty": None, "unique_commits": None,
+    }
+    if _unobserved(row):
+        return row
+    status = _git(path, "status", "--porcelain", "--untracked-files=all")
+    if status.returncode != 0:
+        return row
+    row.update(status="observed", dirty=bool(status.stdout.strip()),
+               unique_commits=_ahead_count(path, base))
+    return row
+
+
+def inventory_repo(name: str, repo: Path) -> dict[str, Any]:
+    """Observe every worktree of ``repo``, the main one included."""
+    listed = _git(repo, "worktree", "list", "--porcelain")
+    if listed.returncode != 0:
+        return {"repo": name, "status": "unknown", "reason": "worktree list failed", "worktrees": []}
+    base = _base_ref(repo)
+    trees = [inventory_tree(wt, base) for wt in parse_worktree_list(listed.stdout)]
+    observed = trees and all(tree["status"] == "observed" for tree in trees)
+    return {"repo": name, "status": "observed" if observed else ("partial" if trees else "unknown"),
+            "comparison_ref": base, "worktrees": trees}
+
+
+def inventory(repos: list[tuple[str, Path]], unchecked: list[dict[str, str]]) -> dict[str, Any]:
+    """Return the schema-1 local-observation contract for every worktree."""
+    reports = [inventory_repo(name, path) for name, path in repos]
+    reports.extend({"repo": u["repo"], "status": "unknown", "reason": u["reason"], "worktrees": []}
+                   for u in unchecked)
+    return {
+        "schema_version": 1,
+        "observed_at": datetime.now(timezone.utc).isoformat(),
+        "mutation_posture": "read_only",
+        "evidence_scope": "local_checkout_only_not_a_claim_or_global_clearance",
+        "comparison_scope": "local_origin_tracking_ref_or_local_base_not_live_remote",
+        "repositories": reports,
+    }
+
+
 def _print_report(findings: list[dict[str, Any]], repo_count: int,
                   unchecked: list[dict[str, str]] | None = None) -> None:
     """Print findings, then any registered repos the sweep could not see."""
@@ -206,10 +270,15 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="print findings as JSON")
     parser.add_argument("--strict", action="store_true", help="exit 1 when anything is reported")
+    parser.add_argument("--inventory", action="store_true",
+                        help="print every worktree in the schema-1 observation contract")
     args = parser.parse_args(argv)
 
     repos = registered_repos()
     unchecked = unchecked_repos()
+    if args.inventory:
+        print(json.dumps(inventory(repos, unchecked), indent=2))
+        return 0
     findings: list[dict[str, Any]] = []
     for name, path in repos:
         findings.extend(sweep_repo(name, path))

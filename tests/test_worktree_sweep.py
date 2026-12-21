@@ -109,6 +109,38 @@ class WorktreeSweepTests(unittest.TestCase):
             [{"repo": "gone", "reason": "checkout not present locally"}],
         )
         self.assertEqual(worktree_sweep.registered_repos(root, registry), [("root", root)])
+    def test_inventory_lists_clean_and_dirty_worktrees(self):
+        """The inventory observes every worktree, the main one and clean ones included."""
+        repo, wt = self._with_worktree()
+        (wt / "b.txt").write_text("b\n")
+        report = worktree_sweep.inventory_repo("repo", repo)
+        self.assertEqual(report["status"], "observed")
+        dirty = {Path(t["path"]).resolve(): t["dirty"] for t in report["worktrees"]}
+        self.assertEqual(dirty, {repo.resolve(): False, wt.resolve(): True})
+        self.assertTrue(all(t["status"] == "observed" for t in report["worktrees"]))
+
+    def test_inventory_marks_prunable_worktree_unknown(self):
+        """A worktree whose directory is gone is unknown, so the repo is partial."""
+        import shutil
+
+        repo, wt = self._with_worktree()
+        shutil.rmtree(wt)
+        report = worktree_sweep.inventory_repo("repo", repo)
+        self.assertEqual(report["status"], "partial")
+        gone = [t for t in report["worktrees"] if t["prunable"]]
+        self.assertEqual(len(gone), 1)
+        self.assertIsNone(gone[0]["dirty"])
+
+    def test_inventory_contract_header_and_unchecked_repos(self):
+        """Unchecked registry repos appear as unknown with no worktrees."""
+        repo = _repo(self.base, "solo")
+        report = worktree_sweep.inventory(
+            [("root", repo)], [{"repo": "gone", "reason": "checkout not present locally"}])
+        self.assertEqual(report["schema_version"], 1)
+        self.assertEqual(report["evidence_scope"],
+                         "local_checkout_only_not_a_claim_or_global_clearance")
+        self.assertEqual([r["status"] for r in report["repositories"]], ["observed", "unknown"])
+        self.assertEqual(report["repositories"][1]["worktrees"], [])
 
 if __name__ == "__main__":
     unittest.main()
