@@ -30,6 +30,7 @@ import json
 import math
 import platform
 import sys
+from collections import Counter
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
@@ -193,6 +194,66 @@ def event_information(streams: Sequence[Sequence[List[str]]]) -> Dict[str, Any]:
     }
 
 
+def _entropy(counts: Iterable[int], total: int) -> float:
+    return -sum(n / total * math.log2(n / total) for n in counts if n)
+
+
+def _tier_vector(episode: Dict[str, Any]) -> Tuple[float, ...]:
+    targets = sorted(episode["targets"]["probability_targets"], key=lambda t: t["target_id"])
+    return tuple(round(float(t["probability"]), 6) for t in targets)
+
+
+def _mask_information(streams: Sequence[Sequence[Tuple[float, ...]]]) -> Dict[str, Any]:
+    flat = [v for s in streams for v in s]
+    pairs = [(s[i - 1], s[i]) for s in streams for i in range(1, len(s))]
+    previous = Counter(before for before, _ in pairs)
+    joint = Counter(pairs)
+    conditional = -sum(n / len(pairs) * math.log2(n / previous[k[0]]) for k, n in joint.items()) if pairs else 0.0
+    counts = Counter(flat)
+    return {
+        "turn_records": len(flat),
+        "distinct_vectors": len(counts),
+        "joint_entropy_bits": round(_entropy(counts.values(), len(flat)), 6) + 0.0,
+        "conditional_entropy_bits": round(conditional, 6) + 0.0,
+        "changed_turns": sum(1 for before, now in pairs if before != now),
+        "transitions": len(pairs),
+    }
+
+
+def probability_target_information(streams_by_mask: Dict[str, Sequence[Sequence[Tuple[float, ...]]]]) -> Dict[str, Any]:
+    """Return, per evidence mask, the entropy of the QSFE tier-probability vector (queue F1 / G1.5).
+
+    Joint entropy is over all turn records; conditional entropy is given the same stream's previous
+    turn, the same baseline as event_information. Values are rounded to 6 dp before counting.
+    """
+    return {mask: _mask_information(streams) for mask, streams in sorted(streams_by_mask.items())}
+
+
+def _probability_section(results: Sequence[StreamResult]) -> Dict[str, Any]:
+    by_mask: Dict[str, List[List[Tuple[float, ...]]]] = {}
+    for result in results:
+        by_mask.setdefault(result.config.mask.mask_id, []).append([_tier_vector(e) for e, _ in result.pairs])
+    return probability_target_information(by_mask)
+
+
+def probability_target_decision(info: Dict[str, Any]) -> str:
+    """Route F1: keep probability targets only under masks that clear the predeclared G1.5 floor."""
+    keep = [m for m, row in info.items() if row["conditional_entropy_bits"] >= MIN_CONDITIONAL_ENTROPY_BITS]
+    drop = [m for m in info if m not in keep]
+    measured = "; ".join(
+        f"{m} {row['conditional_entropy_bits']:.4f} bits given previous turn "
+        f"({row['distinct_vectors']} distinct of {row['turn_records']})"
+        for m, row in info.items()
+    )
+    return (
+        f"Probability targets (QSFE tiers): {measured}. Decision against the {MIN_CONDITIONAL_ENTROPY_BITS} bit floor: "
+        f"use as a signal under {', '.join(keep) or 'no mask'}; under {', '.join(drop) or 'no mask'} the target "
+        "carries no teacher signal, so it is not a training target there and probability_mae there is not "
+        "evidence of skill. No QSFE change: the L2 learner drops these targets from run 4 on "
+        "(RULING-2026-12-13-AURORA-LLM-LAYERS), and a fix would be a QSFE major bump that re-seals every dataset."
+    )
+
+
 def macro_vector(world_state: Dict[str, Any]) -> List[float]:
     """Return the faction-mean of each macro field of a world slice."""
     factions = list(world_state["factions"].values())
@@ -251,12 +312,16 @@ def _spread_section(worlds: Sequence[List[Dict[str, Any]]]) -> Dict[str, Any]:
     }
 
 
-def _report_limitations(spec: GridSpec, worlds: Sequence[List[Dict[str, Any]]]) -> List[str]:
+def _report_limitations(
+    spec: GridSpec, worlds: Sequence[List[Dict[str, Any]]], results: Sequence[StreamResult] = ()
+) -> List[str]:
     notes = [f"Unique world trajectories measured: {len(worlds)} (masks and epistemic seeds do not change the world)."]
     if spec.families == (None,):
         notes.append("ASM-001 has one scenario family by design; diversity routes to the ASM-002A compiler.")
     else:
         notes.append("Non-canonical families are ASM-002A generator choices (knob positions), not canon.")
+    if results:
+        notes.append(probability_target_decision(_probability_section(results)))
     return notes
 
 
@@ -294,7 +359,7 @@ def teacher_report(results: Sequence[StreamResult], created_at: str, spec: GridS
             "required_before": "repo_local_adapter_expansion_or_training",
             "evidence_refs": ["GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_001_generator.py"],
         },
-        "known_limitations": _report_limitations(spec, worlds),
+        "known_limitations": _report_limitations(spec, worlds, results),
         "promotion": {"eligible": False, "reason": adapter.PROMOTION_REASON},
     }
 

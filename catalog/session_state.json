@@ -873,21 +873,6 @@
       ]
     },
     {
-      "id": "gumas-propellant-model",
-      "status": "ready",
-      "priority": "low",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "AUo959/aurora-cloudbank-symbolic",
-      "description": "GUMAS battle runtime has no propellant/delta-v budget. Speed caps (4 km/s tactical, amendment 2026-11-28b) bound guidance but WITHDRAW_VECTOR still burns at full throttle with no cost.",
-      "created_at": "2026-11-28T17:25:37Z",
-      "updated_at": "2026-11-28T17:25:37Z",
-      "review_at": "2026-12-12T00:00:00Z",
-      "next_action": "Draft a Phase-5 propellant/delta-v amendment (per-class budget from canon, throttle draws it down, empty tanks force HOLD/coast) and assess evidence impact.",
-      "definition_of_done": "Spec amendment and implementation merged in CloudBank with regenerated evidence, or a recorded decision that propellant is out of scope for v2.",
-      "approval_required": false
-    },
-    {
       "id": "gumas-class-kit-fidelity-packets",
       "status": "ready",
       "priority": "high",
@@ -901,24 +886,6 @@
       "next_action": "P1 merged (CloudBank #1753), P2 merged (#1823, opt-in size tiers), P3 merged (#1841, point defence and target profile, Phase-6 v1.4.0). P4 merged (#1852, 999ec23c, Phase-6 v1.5.0): opt-in weapon_mounts; one attempt per mount with its share of salvo and cost; kinds only from CANON text (Judicator Prime six plasma-lance mounts from its CANON kit), else UNKNOWN; count from CANON text else size-tier calibration; fire mode massed or split; guided mounts interceptable by point defence only at a scenario-stated rate (no guided weapon in pinned canon). Unmounted runs identical to v1.4.0 with the source hash held fixed. Single-seed paired runs cannot show an outcome shift; Codex multi-seed measurement wanted (Codex review on #1852 did not run: usage limit). P5 merged (#1854, 0b32fd45, Phase-6 v1.6.0): opt-in embarked Sentinel detachments (scenario assumption with basis, no default) and mission lifecycle PREPARE/SUPPRESS/INSERT/SECURE|ABORT/RECOVER with reserve floor, survival-window feasibility, CANON recovery lattice, fire restriction during INSERT with logged self-defence. Finding: at the default 8 km/s insertion speed no mission is feasible at ~3,100 km engagement range (63 refusals); an assumed 25 km/s variant runs the lifecycle. Not modelled: hull/weapons fire split, multi-step assault, non-seizure objectives, cell launch cap, counter-boarding. Codex review on #1852/#1854 did not complete. P6 merged (#1855, 943078f7, Phase-6 v1.7.0, Phase-7 v1.3.0): opt-in logistics calibration writes resupply, repair_drones and air_screen only where CANON text states them (RELIANT-01 resupply; PALISADE-01 repair drones and fighters; LOY-JUDICATOR-01 tactical interceptors). Resupply refills the neediest friendly in range, ammunition before energy, from the supplier's supply; repair restores armor (never hull, never damage state) on unhit friendlies; screen lowers hit chance 40/1000, no stacking. Runs without the calibration unchanged (100-step equivalence vs 0b32fd4). Run 0 evidence regenerated: all controls pass, 382 steps. Not modelled: fighter losses or launch/recovery, resupply of suppliers. All six packets implemented. Remaining: Codex multi-seed measurement of P3 to P6 outcome effects (Codex review on #1852/#1854/#1855 did not complete).",
       "definition_of_done": "The described work is completed and validated.",
       "approval_required": false
-    },
-    {
-      "id": "aurora-llm-asm-g15-tier-saturation",
-      "status": "ready",
-      "priority": "low",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "Aurora_ORIONCORE_Directory_Main",
-      "description": "G1.5 input: QSFE tier probabilities sit on the tier-bound corner (0.66/0.25/0.09) on every turn under mask-full and mask-factions, so probability_targets carry no per-turn signal there (finding F1 in the ASM-002 QSFE bridge receipt). Belief-delta targets do vary.",
-      "created_at": "2026-12-09T04:05:18Z",
-      "updated_at": "2026-12-09T04:05:18Z",
-      "review_at": "2026-12-23T00:00:00Z",
-      "next_action": "Measure in the ASM-001 G1.5 teacher-sufficiency report; if a QSFE change is warranted, route it to CloudBank as a forecast-changing change (QSFE major bump), not an adapter tweak.",
-      "definition_of_done": "G1.5 report states the probability-target entropy per mask and a routed decision (accept, drop the target, or CloudBank change).",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/ASM_002_QSFE_BRIDGE_RECEIPT__2026-12-09.md"
-      ]
     },
     {
       "id": "lost-intent-tier-b-revival",
@@ -1818,9 +1785,26 @@
       "completed_at": "2026-12-21T08:30:50Z",
       "platform": "claude-code",
       "detail": "Mac traces differ from the Linux seal because numpy Generator.beta in the QSFE population reaches the platform libm (one-ulp differences); a one-ulp probe on Linux reproduces the Mac pattern exactly (episodes and splits identical, traces differ by at most 6.7e-16 plus the network hash). Traces recorded as platform-scoped (generator limitation and receipt host); tools/asm_trace_compare.py checks equivalence. Receipt: reports/analysis/aurora_llm/ASM_TRACE_DETERMINISM_RECEIPT__2026-12-21.md"
+    },
+    {
+      "id": "gumas-propellant-model",
+      "status": "completed",
+      "completed_at": "2026-12-21T09:01:25Z",
+      "platform": "claude-code",
+      "detail": "Merged CloudBank #1856 (786364d2, Phase-5 v1.2.0): opt-in delta-v budget per ship; thrust is capped by what one substep can pay for, the trapezoid of the two thrust samples is charged, and an empty budget coasts under gravity. CanonRec leaves the fuel model open (Judicator Prime propulsion spec), so budgets come only from a scenario propellant block as a SCENARIO_ASSUMPTION with a required basis. Unbudgeted runs unchanged (100-step equivalence vs 943078f); Run 0 evidence regenerated, all controls pass. Single-seed P3 comparison: no budget 342 steps loyalist rout; 5 km/s budget (just below the 5.6 km/s median spend) 611 steps standoff stalemate, 16 of 38 ships ran dry. Not modelled: command policy blind to remaining delta-v; no refuelling."
+    },
+    {
+      "id": "aurora-llm-asm-g15-tier-saturation",
+      "status": "completed",
+      "completed_at": "2026-12-21T09:13:14Z",
+      "platform": "claude-code",
+      "detail": "Probability-target entropy per mask measured (receipt reports/analysis/aurora_llm/ASM_G15_PROBABILITY_TARGET_ENTROPY__2026-12-21.md): constant under mask-full and mask-factions (0 bits; asm-002b and all 3,000 asm-002e records), 0.508 bits given previous turn under mask-conflicts-treaties. Decision: accept, scoped to mask-conflicts-treaties; no CloudBank change (learner drops these targets since run 4; a fix would be a QSFE major bump). New G1.5 reports carry the measurement and decision.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/ASM_002_QSFE_BRIDGE_RECEIPT__2026-12-09.md"
+      ]
     }
   ],
-  "last_updated": "2026-12-21T08:30:50Z",
+  "last_updated": "2026-12-21T09:13:14Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
