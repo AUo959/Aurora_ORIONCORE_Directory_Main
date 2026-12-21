@@ -1,4 +1,4 @@
-.PHONY: help setup test verify scan sync-audit sync-audit-all gh-auth-check pr-packet lint health devkit-check devkit-report devkit-install-plan skills-check skills-install session-claims session-claim-check session-state-check project-focus cloudbank-broker cloudbank-broker-check recovery-index recovery-report recommendations recommendations-report mission-control mission-control-report stack-validation stack-validation-report command-intent-snapshot command-intent-snapshot-report simulation-readiness simulation-readiness-report simulation-smoke-report demo-readiness demo-readiness-report kubernetes-readiness kubernetes-readiness-report operator-snapshot operator-snapshot-report confidence-audit confidence-audit-report integration-gate l2-scenario-uptake l2-scenario-fixtures l2-scenario-fixtures-check l2-scenario-fixtures-run ace-check ace-live-check ace-acceptance ace-acceptance-report clean queue-health queue-health-report
+.PHONY: help setup test verify scan sync-audit sync-audit-all gh-auth-check pr-packet lint health devkit-check devkit-report devkit-install-plan skills-check skills-install session-claims session-claim-check session-state-check project-focus cloudbank-broker cloudbank-broker-check recovery-index recovery-report recommendations recommendations-report mission-control mission-control-report stack-validation stack-validation-report command-intent-snapshot command-intent-snapshot-report simulation-readiness simulation-readiness-report simulation-smoke-report demo-readiness demo-readiness-report kubernetes-readiness kubernetes-readiness-report operator-snapshot operator-snapshot-report confidence-audit confidence-audit-report integration-gate l2-scenario-uptake l2-scenario-fixtures l2-scenario-fixtures-check l2-scenario-fixtures-run ace-check ace-live-check ace-acceptance ace-acceptance-report clean queue-health queue-health-report worktree-sweep
 
 PYTHON ?= python3
 PYTEST ?= pytest
@@ -197,6 +197,9 @@ registry-sync: ## Refresh nested-repo head_sha pins in catalog/repo_registry.yam
 
 registry-sync-check: ## Report stale nested-repo pins without writing (exit 1 on drift)
 	$(PYTHON) tools/registry_sync_heads.py --check
+
+worktree-sweep: ## Report dirty, zero-commit or temp-dir git worktrees across registered repos (read-only)
+	$(PYTHON) tools/worktree_sweep.py
 
 sync-audit: ## Run sync audit for root repo
 	$(PYTHON) skills/gitwiz-github-manager/scripts/gitwiz_sync_audit.py --repo root --check-gh-auth

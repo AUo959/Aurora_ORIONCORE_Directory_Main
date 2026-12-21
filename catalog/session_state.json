@@ -438,21 +438,6 @@
       "approval_required": false
     },
     {
-      "id": "worktree-uncommitted-sweep",
-      "status": "ready",
-      "assigned_to": "either",
-      "priority": "medium",
-      "kind": "work",
-      "repo": "root",
-      "description": "Uncommitted work in /private/tmp worktrees is invisible to every status check that looks at the main tree, and /private/tmp is subject to OS cleanup. The L1 embodiment work sat there with zero commits on its branch and was nearly lost. Add a check (Stop hook or make target) that walks 'git worktree list' for every registered repo and reports dirty worktrees plus branches with zero commits, so fragile work surfaces automatically instead of by chance.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-09-10T20:06:05Z",
-      "next_action": "[migrated] Uncommitted work in /private/tmp worktrees is invisible to every status check that looks at the main tree, and /private/tmp is subject to OS cleanup.",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false
-    },
-    {
       "id": "trade-coalition-gtc-identity",
       "status": "ready",
       "assigned_to": "either",
@@ -540,21 +525,6 @@
       "review_at": "2026-08-27T20:06:05Z",
       "next_action": "[migrated] Publish the coordinated integration/connectivity-pass-2026-08-19 stack after explicit nested-repo scope is confirmed: CloudBank cb35bfc5, qgia-knowledge-library 4f3a8bd1, qgia-knowledge-spine 7856e43a, then root 6349b1f8.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false
-    },
-    {
-      "id": "prose-ledger-outcome-vocabulary-normalization",
-      "status": "ready",
-      "priority": "low",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "root",
-      "description": "Normalize prose_ledger_triage.outcome across the 25 records triaged before the vocabulary existed: 23 carry no outcome key and 2 carry prose sentences instead of a term. Derive each from the content already in the record (enriched / corroborated / no_content / misresolved); do not re-triage. Found by the 2026-09-01 audit of 02d6a40, which backfilled the 8 same-shaped records from that commit. Exit condition: every record with a triage block has an outcome drawn from the vocabulary, and a test asserts it.",
-      "created_at": "2026-09-01T16:51:49Z",
-      "updated_at": "2026-09-01T16:51:49Z",
-      "review_at": "2026-09-01T16:51:49Z",
-      "next_action": "Normalize prose_ledger_triage.outcome across the 25 records triaged before the vocabulary existed: 23 carry no outcome key and 2 carry prose sentences instead of a term. Derive each from the content already in the record (enriched / corroborated / no_content / misresolved); do not re-triage. Found by the 2026-09-01 audit of 02d6a40, which backfilled the 8 same-shaped records from that commit. Exit condition: every record with a triage block has an outcome drawn from the vocabulary, and a test asserts it.",
-      "definition_of_done": "The described work is completed and validated.",
       "approval_required": false
     },
     {
@@ -1880,9 +1850,23 @@
       "evidence_refs": [
         "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1534"
       ]
+    },
+    {
+      "id": "worktree-uncommitted-sweep",
+      "status": "completed",
+      "completed_at": "2026-12-21T01:17:01Z",
+      "platform": "claude-code",
+      "detail": "tools/worktree_sweep.py + make worktree-sweep: read-only sweep of git worktree list for the root and every locally present registry repo; reports dirty worktrees, branches with no commits beyond the base branch, and worktrees under temporary directories (--strict exits 1, --json). Tests in tests/test_worktree_sweep.py."
+    },
+    {
+      "id": "prose-ledger-outcome-vocabulary-normalization",
+      "status": "completed",
+      "completed_at": "2026-12-21T01:17:33Z",
+      "platform": "claude-code",
+      "detail": "CanonRec #38 (230934ea): 25 L2 records normalized from existing content (23 enriched, 2 misresolved with the original sentence kept as outcome_note), each marked outcome_backfilled; test_prose_ledger_outcomes.py enforces the vocabulary; DRIFT_LOG entry added."
     }
   ],
-  "last_updated": "2026-12-20T18:30:42Z",
+  "last_updated": "2026-12-21T01:17:33Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
