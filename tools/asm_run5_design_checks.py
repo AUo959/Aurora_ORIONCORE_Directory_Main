@@ -74,21 +74,27 @@ def _proxy_rollout(stream: Sequence[Episode], increment: float, clamp: bool) -> 
     return out
 
 
+def _horizon_table(runs: Sequence[List[Tuple[bool, float]]]) -> Dict[str, Dict[str, Any]]:
+    table = {}
+    for h in HORIZONS:
+        at = [run[h - 1] for run in runs]
+        table[f"h{h}"] = {"streams_out_of_bounds": sum(out for out, _ in at),
+                          "field_mae": round(statistics.mean(err for _, err in at), 4)}
+    return table
+
+
 def bounds_check(streams: Dict[str, List[Episode]]) -> Dict[str, Any]:
     """Saturation of the field, and a proxy rollout with and without a bounds-aware update."""
     episodes = [e for s in streams.values() for e in s]
     at_cap = [v >= 1.0 for e in episodes for v in _field(e["input"]["world_state_before"]).values()]
     increment = _mean_increment(episodes)
-    result: Dict[str, Any] = {"field": SATURATING_FIELD, "share_at_cap": round(sum(at_cap) / len(at_cap), 4),
-                              "proxy_increment": round(increment, 4)}
-    for clamp in (False, True):
-        runs = [_proxy_rollout(s, increment, clamp) for s in streams.values()]
-        result["clamped" if clamp else "unclamped"] = {
-            f"h{h}": {"streams_out_of_bounds": sum(r[h - 1][0] for r in runs),
-                      "field_mae": round(statistics.mean(r[h - 1][1] for r in runs), 4)}
-            for h in HORIZONS
-        }
-    return result
+    return {
+        "field": SATURATING_FIELD,
+        "share_at_cap": round(sum(at_cap) / len(at_cap), 4),
+        "proxy_increment": round(increment, 4),
+        "unclamped": _horizon_table([_proxy_rollout(s, increment, False) for s in streams.values()]),
+        "clamped": _horizon_table([_proxy_rollout(s, increment, True) for s in streams.values()]),
+    }
 
 
 def _transitions(streams: Dict[str, List[Episode]]) -> List[Tuple[set, set]]:
@@ -104,11 +110,11 @@ def event_check(streams: Dict[str, List[Episode]]) -> Dict[str, Any]:
     """Brier of per-label rates: unconditional, given the true previous labels, and fed its own guesses."""
     pairs = _transitions(streams)
     vocab = sorted({label for _, now in pairs for label in now})
-    rate = {l: sum(l in now for _, now in pairs) / len(pairs) for l in vocab}
-    cond = {l: _conditional_rates(pairs, l, rate[l]) for l in vocab}
+    rate = {label: sum(label in now for _, now in pairs) / len(pairs) for label in vocab}
+    cond = {label: _conditional_rates(pairs, label, rate[label]) for label in vocab}
 
     def given(prev: set) -> Dict[str, float]:
-        return {l: cond[l][0] if l in prev else cond[l][1] for l in vocab}
+        return {label: cond[label][0] if label in prev else cond[label][1] for label in vocab}
 
     unconditional = _brier([(rate, now) for _, now in pairs], vocab)
     true_prev = _brier([(given(prev), now) for prev, now in pairs], vocab)
