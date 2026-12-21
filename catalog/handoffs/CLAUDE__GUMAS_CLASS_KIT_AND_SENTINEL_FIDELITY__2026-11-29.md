@@ -39,10 +39,10 @@ The owner said, in this conversation:
 > "boarding action has to be tactical and strategic"
 >
 > "in an all out fight, they are capable assets to keep in your back pocket"
-
+>
 > "a 48 sentinel deployment is because the command ship was the flag ship of
 > the union. it represents, massive, mobile, overwhelming concentration of force"
-
+>
 > "the ships cant be abstracted to such an extreme degree. it the class, kit,
 > etc matters immensely"
 
