@@ -438,21 +438,6 @@
       "approval_required": false
     },
     {
-      "id": "worktree-uncommitted-sweep",
-      "status": "ready",
-      "assigned_to": "either",
-      "priority": "medium",
-      "kind": "work",
-      "repo": "root",
-      "description": "Uncommitted work in /private/tmp worktrees is invisible to every status check that looks at the main tree, and /private/tmp is subject to OS cleanup. The L1 embodiment work sat there with zero commits on its branch and was nearly lost. Add a check (Stop hook or make target) that walks 'git worktree list' for every registered repo and reports dirty worktrees plus branches with zero commits, so fragile work surfaces automatically instead of by chance.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-09-10T20:06:05Z",
-      "next_action": "[migrated] Uncommitted work in /private/tmp worktrees is invisible to every status check that looks at the main tree, and /private/tmp is subject to OS cleanup.",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false
-    },
-    {
       "id": "trade-coalition-gtc-identity",
       "status": "ready",
       "assigned_to": "either",
@@ -1880,9 +1865,16 @@
       "evidence_refs": [
         "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1534"
       ]
+    },
+    {
+      "id": "worktree-uncommitted-sweep",
+      "status": "completed",
+      "completed_at": "2026-12-21T01:17:01Z",
+      "platform": "claude-code",
+      "detail": "tools/worktree_sweep.py + make worktree-sweep: read-only sweep of git worktree list for the root and every locally present registry repo; reports dirty worktrees, branches with no commits beyond the base branch, and worktrees under temporary directories (--strict exits 1, --json). Tests in tests/test_worktree_sweep.py."
     }
   ],
-  "last_updated": "2026-12-20T18:30:42Z",
+  "last_updated": "2026-12-21T01:17:01Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
