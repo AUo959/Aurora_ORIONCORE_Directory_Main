@@ -120,6 +120,11 @@ class ClaimRecord:
     """Principle 7 self-seam marking: places where the tool extended rather
     than restated the claim. Empty when the restatement is purely a paraphrase."""
 
+    consensus_basis: Optional[str] = None
+    """SPEC §7: which encoded settled question made this claim count as
+    settled ("<id>: <consensus artifact>"). None when no config entry matched
+    or the caller supplied settledness itself."""
+
     timestamp: str = field(
         default_factory=lambda: datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     )

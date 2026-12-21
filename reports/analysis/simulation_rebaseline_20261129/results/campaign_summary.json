@@ -1,0 +1,4553 @@
+{
+  "artifact_validation": [
+    {
+      "case": "class_substitution",
+      "final_state_hash": true,
+      "ledger_continuity": true,
+      "ledger_entry_hashes": true,
+      "trace_rows": 257,
+      "trace_summary_parity": true
+    },
+    {
+      "case": "control",
+      "final_state_hash": true,
+      "ledger_continuity": true,
+      "ledger_entry_hashes": true,
+      "trace_rows": 308,
+      "trace_summary_parity": true
+    },
+    {
+      "case": "control_replay",
+      "final_state_hash": true,
+      "ledger_continuity": true,
+      "ledger_entry_hashes": true,
+      "trace_rows": 308,
+      "trace_summary_parity": true
+    },
+    {
+      "case": "polity_substitution",
+      "final_state_hash": true,
+      "ledger_continuity": true,
+      "ledger_entry_hashes": true,
+      "trace_rows": 308,
+      "trace_summary_parity": true
+    },
+    {
+      "case": "seed_1337",
+      "final_state_hash": true,
+      "ledger_continuity": true,
+      "ledger_entry_hashes": true,
+      "trace_rows": 256,
+      "trace_summary_parity": true
+    },
+    {
+      "case": "seed_42",
+      "final_state_hash": true,
+      "ledger_continuity": true,
+      "ledger_entry_hashes": true,
+      "trace_rows": 306,
+      "trace_summary_parity": true
+    },
+    {
+      "case": "velar_derived",
+      "final_state_hash": true,
+      "ledger_continuity": true,
+      "ledger_entry_hashes": true,
+      "trace_rows": 236,
+      "trace_summary_parity": true
+    },
+    {
+      "case": "velar_record",
+      "final_state_hash": true,
+      "ledger_continuity": true,
+      "ledger_entry_hashes": true,
+      "trace_rows": 235,
+      "trace_summary_parity": true
+    }
+  ],
+  "cases": [
+    {
+      "accepted_control_evidence": false,
+      "active_combat_ms": 860000,
+      "artifact_inventory": [
+        {
+          "bytes": 24836,
+          "name": "final_checkpoint.json.gz",
+          "sha256": "07ec4782f2f5dc693a2419096561a3879cf20ce077415c588e738bab04cabc0b"
+        },
+        {
+          "bytes": 122787,
+          "name": "final_state.json",
+          "sha256": "3e3ece88bf0938e920f5efdf305b69f94f3905f4968ce8d919a2d798f330bb99"
+        },
+        {
+          "bytes": 2283,
+          "name": "first_fire_sample.json",
+          "sha256": "208d714ea6113c0974346279f43af6a3dcea1fbe0d8532ffc790e286cb638c70"
+        },
+        {
+          "bytes": 343107,
+          "name": "inputs.json",
+          "sha256": "581a374cddbaff4777ca3031d6925c5bf6b2e16adf82589323799a2b83c72c9d"
+        },
+        {
+          "bytes": 15664,
+          "name": "summary.json",
+          "sha256": "779b4f78755a864b5443a813cdaae731c4adeef0f8ff805b42c5c37174970513"
+        },
+        {
+          "bytes": 246332,
+          "name": "trace.ndjson.gz",
+          "sha256": "2f848d4cc326edf95e1e9d5104cf3677a6f2e86a7a022c217043b28348ba5a20"
+        }
+      ],
+      "boarding_arrivals": [],
+      "boarding_launches": [],
+      "boarding_still_in_flight": 0,
+      "canon_promotion": false,
+      "canonrec_sha": "dc629a566b2f42fa1c652140b9eef72a4fb0d58a",
+      "case": "class_substitution",
+      "classification": "exploratory_non_canon",
+      "cloudbank_sha": "cc65c919a181077c5e71d8f645d0b4b29dbc808f",
+      "decoded_trace_sha256": "02bb13ec7fa93fffccfaf02312dee61917af08bb35d5cad502f3ee02e16ae3f7",
+      "disposition_changes": [
+        {
+          "elapsed_ms": 1890000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1920000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1960000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 1960000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1980000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1980000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1980000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 1980000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 1990000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2000000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2060000,
+          "from": "combat_capable",
+          "role": "heavy_carrier",
+          "ship_id": "LOY-PALISADE-01",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2060000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2060000,
+          "from": "combat_capable",
+          "role": "heavy_carrier",
+          "ship_id": "REB-PALISADE-01",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2100000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2140000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-03",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2150000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2220000,
+          "from": "combat_capable",
+          "role": "orbital_defense",
+          "ship_id": "LOY-BASTION-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2240000,
+          "from": "degraded",
+          "role": "orbital_defense",
+          "ship_id": "LOY-BASTION-01",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2240000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2240000,
+          "from": "combat_capable",
+          "role": "orbital_defense",
+          "ship_id": "REB-BASTION-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2260000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-02",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2260000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-03",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2260000,
+          "from": "degraded",
+          "role": "orbital_defense",
+          "ship_id": "REB-BASTION-01",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2300000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2320000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2320000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-04",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2350000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2360000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-04",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2360000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2370000,
+          "from": "combat_capable",
+          "role": "logistics",
+          "ship_id": "REB-RELIANT-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2380000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2380000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2410000,
+          "from": "degraded",
+          "role": "logistics",
+          "ship_id": "REB-RELIANT-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2420000,
+          "from": "combat_capable",
+          "role": "flagship_command",
+          "ship_id": "LOY-JUDICATOR-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2430000,
+          "from": "combat_capable",
+          "role": "flagship_command",
+          "ship_id": "REB-JUDICATOR-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2450000,
+          "from": "degraded",
+          "role": "flagship_command",
+          "ship_id": "REB-JUDICATOR-01",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2480000,
+          "from": "combat_capable",
+          "role": "logistics",
+          "ship_id": "LOY-RELIANT-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2480000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-04",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2490000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2490000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2500000,
+          "from": "degraded",
+          "role": "logistics",
+          "ship_id": "LOY-RELIANT-01",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2510000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2540000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-05",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2550000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-05",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2560000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-04",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2560000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-05",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2570000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-05",
+          "to": "destroyed"
+        }
+      ],
+      "elapsed_ms": 2570000,
+      "engine_source_identity": {
+        "frozen_input_sources": {
+          "simulation/runtime/canonrec_tactical/resolver.py": "b494dae352e0a7e8db6a8e285dd5399287a5396868af29548a22ff8a706bf20c",
+          "simulation/runtime/gumas_physical_t0/constructor.py": "01dd9f1ed08ebc1822e42c28d038e2fff742fe8d0421c342198fbebf56208f6f"
+        },
+        "phase10_reporter": {
+          "bundle_sha256": "b973a4ff1b74ad68743906c50c23aebb115da653c8b25893ee8af4555e411358",
+          "module_sha256": {
+            "__init__.py": "78fe5c97a0c0303a0931e06fdd293dd826a54af12081f4aa017f332f86b28e12",
+            "constants.py": "bd1945eff9a4bc92365af2d0eea5f33370afd9be102d8ccf7e95df7f98c4a2dc",
+            "exporter.py": "3c1bedb42f9eabd4aef2f673f293b026c39d2f881a7646cab10d30faa79abf00",
+            "identity.py": "0b573fa29f43eecba416fbf3651b9ea4751073fa2cf050b349671b5c12dc6cb8",
+            "projection.py": "f2b70d68c8e9a11ed7a7b2e0e88f316d6c6a013c67d7a426703f7249ec44a11e",
+            "rendering.py": "630f1a2e3e4f4bfb028b08d09c49ba162b9c9dc66da0af114ce2054618463995",
+            "validation.py": "fc96e833abfb2fb5582d23e3e8eccaccf4dcc72e04a92060b8a6323eb7062c55"
+          }
+        },
+        "phase11_controls": {
+          "bundle_sha256": "224e5b25bbc1c99a3d627e7966ab55e9d5bccb5bcf4389b24376d96947e6a418",
+          "module_sha256": {
+            "__init__.py": "56260705d3e58caadb0f5a48d7f67c53a3fa2e7a3b0e78093577efd05267628c",
+            "authority.py": "b326c00fff35e00bc43cf4b4e88cada333f4e023fd4285c3e251df4c86a7668d",
+            "constants.py": "b9d9368aeb4efab389c341dd90f89f9f2b92b17f58cc49d7a5dc0ac00ed57708",
+            "controls.py": "c5157eb119179850e411248c2af56ef6455156055772188ea1fbec0b152399d6",
+            "identity.py": "8b13ad14c4f067acddeaffdb72469bc69ca38e08ba7892938095f74c692a2b33",
+            "inputs.py": "193354410d241fb2f8481f19f5f9f34495d30e75e03447567fb362c39aa93329",
+            "runner.py": "b72e47337ce50a7bd849f2c1e586087396036713d1c8dd735c95cd5c15530ea8"
+          }
+        },
+        "phase4_to_phase9": {
+          "phase4_command_policy": {
+            "bundle_sha256": "a6f56850cf7c7f2d711c29c8ec992c57a7c56b510ccb779d05cb57a3006721d9",
+            "coefficient_table_sha256": "12901b82e79d5602ac9df9a0f3d9ecdd5f1f03e8ad45e08b5d719007003f5739",
+            "policy_module_sha256": "0797a3eb10281278300becde55249501bb67e248dc9041a521570dcdadb102a2"
+          },
+          "phase5_movement_geometry": {
+            "bundle_sha256": "916b0d67c96a5649ba03fd2a035e5d782f0c53648347a65d0b2182a384a0bc8b",
+            "module_sha256": {
+              "constants.py": "9d0be37155174e7ce39152352a77536772fd5457c0611caa3c942e3c8e01bdd8",
+              "geometry.py": "37995ef3e26bd8c787fbb5133db7b15f7f5f0db009911dc73c022a53b212163e",
+              "kernel.py": "82909e26af5aeb629997cc3cd107fddaedccea40208f0469bd1c3cecc84108aa"
+            }
+          },
+          "phase6_sensing_weapons": {
+            "bundle_sha256": "e73f7c59db00106f192ead8bed7ed38d557a59a32fd286ce7295a93a8b7867db",
+            "module_sha256": {
+              "boarding.py": "8e1d27a508ef00b6c34238a7da8adbd8bf2b99e2fb3f27b738b8fe742d28fca0",
+              "constants.py": "ccecc7d4cb5bb99932ac65063632d7474afe86a48cfce3a322fd1c7fe9e35dd6",
+              "kernel.py": "561a610eedfea5322f35a0e2ed626dacd97b325d1f9d3c311d16552359dfdfd2",
+              "thermal.py": "bd4dc51c7df13b92bc57cb883b2a9c2d5208d5ffe4677271038907b6d8cee737"
+            }
+          },
+          "phase7_damage_disposition": {
+            "composite_source_sha256": "ac79c09297fdd312c57daf5d975d9bca0ac1fb411b4acac0e9be783bade52204",
+            "damage_core_source_identity": {
+              "bundle_sha256": "0b36495426a18a655247308a78b0c47edbb73dc0e2ab22a43d28820a241a18e9",
+              "module_sha256": {
+                "constants.py": "d5780a988e33a8b010edcc4c78bf9b79a0cd83d68de3f932a333bac8df4faafa",
+                "kernel.py": "f04dddb375bc94e92274802c51506b3bfa34e55152926da1ea49b49c0f6316ad",
+                "regen.py": "c8ceec8352c58d86e4f33b5ed7f63480105a1a8f404f7bbfc1b420e97a06c7d8"
+              }
+            },
+            "semantic_normalizer_source_identity": {
+              "bundle_sha256": "ad9f5ad8217813db66796cd2960d0788e140bfae1fe7ad2ce263695be2ccfefe",
+              "module_sha256": {
+                "__init__.py": "350a1311e62c8fbd90f4f1e2eb89cf78e6a809ee30189e14481e32c4b9f6589a",
+                "normalization.py": "56f83746bb20d4c39f74802f76a37c6edc7fe5f751ece186c84c1f77710e755d"
+              }
+            }
+          },
+          "phase8_morale_resolution": {
+            "composite_source_sha256": "464a97e1399ee9a3a83c20d7172bdac376ec12ee5f593f166ff7f95adf43f13f",
+            "phase8_boundary_source_identity": {
+              "bundle_sha256": "6096d1c1249f6c4881fceb0b39d1dbbf9c8d7598ef34996c9f1e3ea294bb6990",
+              "module_sha256": {
+                "__init__.py": "0eb7b7e334a5403d5f05c91eab8f62317338953135f578ed61389f53673895a2",
+                "boundary.py": "8699292d66ac51aabac0a547411a4ad2704cc8c3caf6c05e1ffcaac0329db34c"
+              }
+            },
+            "resolution_core_source_identity": {
+              "bundle_sha256": "54b3ab667b8898b66d1bdc4ccb8dc5e5de6105db28add5de0fe8a26d59dd9040",
+              "module_sha256": {
+                "constants.py": "47043fb30a66d60e3ba63deda44c14468d35cefc826c0385b15552cfc47c1cca",
+                "kernel.py": "84b197d33451b50bf12eb5bd3903af5660dcd653a8a73ed9139f9fa554b49b52"
+              }
+            }
+          },
+          "phase9_orchestrator": {
+            "bundle_sha256": "ae9e396b9abf04fff8efd82210314c64eab09ce5b0652ace5deadf27ab75e718",
+            "module_sha256": {
+              "__init__.py": "45ae2c8f4c7ad74d435ac3f56bd47846a421107da0a4c5c39d2df06b81b0b28e",
+              "constants.py": "cc464e21eddd644044d733953fffd964a9269ebe8f129b1739c36cd726c610af",
+              "identity.py": "c1ccec77e984c4ffbe341d2dacd9e364c274c22e057e13527cedeadeba8b1674",
+              "live_observation.py": "63db00475b6224aeb1f482b6d113baa2e0fa8e9260bb358fb331a59f51bd68be",
+              "orchestrator.py": "caadd52c7899b99af2670b790210d7e523449f05f4666c148e8c066889242c8f"
+            }
+          }
+        }
+      },
+      "final_state_sha256": "896357b98febe198ed22c15a543c326301421a8c7c33facb27fd9a05d6b35dc3",
+      "first_contact_ms": 10000,
+      "first_fire_ms": 1710000,
+      "initial_state_sha256": "762a8c034a86e7ae3d61e68530bd9f66477ea0889c4a8bce6913998492e7f7a9",
+      "ledger_chain_sha256": "a68cc142a9777801a764f94f93486dca24bac003515622d5a5864eafb22333db",
+      "ledger_head_sha256": "265aecdd3ee0dcb2974315f9638f789d9a4b6a193bfabd596ec942a795773e1d",
+      "macrosteps": 257,
+      "non_evidence_reasons": [],
+      "peak_attempts_per_step": 11,
+      "run_identity_sha256": "207ab0722bf4e2107f270f04ced532f7aba38a6bd942e8e4a7d463333f60d101",
+      "seed_u64": 1593560554842931876,
+      "sides": {
+        "loyalist": {
+          "damage_state": {
+            "armor_damaged": 1,
+            "critical_damage": 6,
+            "destroyed": 6,
+            "hull_damaged": 1,
+            "major_damage": 1,
+            "undamaged": 4
+          },
+          "disposition": {
+            "combat_capable": 6,
+            "degraded": 2,
+            "destroyed": 6,
+            "disabled": 5
+          },
+          "vessels": 19
+        },
+        "rebel": {
+          "damage_state": {
+            "armor_damaged": 2,
+            "critical_damage": 4,
+            "destroyed": 10,
+            "shield_damaged": 1,
+            "undamaged": 2
+          },
+          "disposition": {
+            "combat_capable": 5,
+            "destroyed": 10,
+            "disabled": 4
+          },
+          "vessels": 19
+        }
+      },
+      "status": "completed",
+      "t0_sha256": "707b7fad8723ea28bcd48b4d90ed586059d57c6b1b6914a1b2915fcf3ae43441",
+      "terminal_outcome": {
+        "annihilated_side_ids": [],
+        "incapacitated_side_ids": [],
+        "local_control_side_id": "loyalist",
+        "reason_code": "rout",
+        "routed_side_ids": [
+          "rebel"
+        ],
+        "stalemate": false,
+        "surrendered_side_ids": [],
+        "terminated": true,
+        "termination_mode": "rout",
+        "victor_side_id": "loyalist",
+        "withdrawn_side_ids": []
+      },
+      "terminal_standoff": {
+        "last_effect_elapsed_ms": 2570000,
+        "quiet_ms": 0,
+        "standoff": false,
+        "window_ms": 3600000
+      },
+      "wall_seconds": 148.844,
+      "weapon_attempts": 617
+    },
+    {
+      "accepted_control_evidence": false,
+      "active_combat_ms": 1370000,
+      "artifact_inventory": [
+        {
+          "bytes": 17938,
+          "name": "final_checkpoint.json.gz",
+          "sha256": "3e27eb8b6f0823ed44e356d0fb9b4b0da49dc795871c1a2688fe7e15163545e8"
+        },
+        {
+          "bytes": 123967,
+          "name": "final_state.json",
+          "sha256": "d0e5694cc93839e20a69fb95a332a6b29d6aaa761b67cc1e9eb35be66da8fee7"
+        },
+        {
+          "bytes": 2283,
+          "name": "first_fire_sample.json",
+          "sha256": "4b0ce31cf6bc5a52d0cfe6a6969629781960bde54f03b892bbdad282326d509e"
+        },
+        {
+          "bytes": 340782,
+          "name": "inputs.json",
+          "sha256": "8befe2bcf55cd87f7323fb83494a18aba41625d90b9e4deaf6b6e009aa7c0f66"
+        },
+        {
+          "bytes": 18093,
+          "name": "summary.json",
+          "sha256": "ca179a6b6687eaf4817d5e21ed54da468cbc1ec441e41ea733f4551a662d9a45"
+        },
+        {
+          "bytes": 298116,
+          "name": "trace.ndjson.gz",
+          "sha256": "e0ef6b58130a705c968fa77daad5e0354b4967ae3f4fcf43186cd61ed5e66808"
+        }
+      ],
+      "boarding_arrivals": [],
+      "boarding_launches": [
+        {
+          "contact_sha256": "aacd312af88152d03a6e2efa59a28b8c5f2b6e9c8cc22578173e5f009075171f",
+          "launch_distance_um": 3363356794433,
+          "launch_elapsed_ms": 2790000,
+          "launch_macrostep_index": 279,
+          "observed_elapsed_ms": 2790000,
+          "operation_id": "9316b9c654a7616f8182046a2f1948ecf40aee6402f2bec69ca677379287ad68",
+          "party_strength_q1000": 990,
+          "remaining_um": 3363356794433,
+          "source_ship_id": "LOY-SENTINEL-02",
+          "target_ship_id": "REB-JUDICATOR-01"
+        },
+        {
+          "contact_sha256": "68ada6f6a249ec81bf3288f1cacb4d09dbdff916deefdd730a4b720eb3141643",
+          "launch_distance_um": 3294148335677,
+          "launch_elapsed_ms": 2890000,
+          "launch_macrostep_index": 289,
+          "observed_elapsed_ms": 2890000,
+          "operation_id": "a63841c10d65dc6a240a1d99e9316dbd052188ac19179ce35fb3c834f56bb015",
+          "party_strength_q1000": 990,
+          "remaining_um": 3294148335677,
+          "source_ship_id": "REB-SENTINEL-02",
+          "target_ship_id": "LOY-JUDICATOR-01"
+        },
+        {
+          "contact_sha256": "0846627580bd783229eeb1865391dfeb1092627f03b0504ffe99f897ddf11e63",
+          "launch_distance_um": 3111808047967,
+          "launch_elapsed_ms": 2940000,
+          "launch_macrostep_index": 294,
+          "observed_elapsed_ms": 2940000,
+          "operation_id": "85eaafa0fc20c59f383d5bf1e82426b0b55e27ec25fa8986f81cca1b5c265c52",
+          "party_strength_q1000": 990,
+          "remaining_um": 3111808047967,
+          "source_ship_id": "LOY-SENTINEL-01",
+          "target_ship_id": "REB-JUDICATOR-01"
+        },
+        {
+          "contact_sha256": "1f3bd9aa0cb6d86d60ea6f7b1b55621dd4b71250d2f87c99ea7e0d7a9bea1c25",
+          "launch_distance_um": 2998036475366,
+          "launch_elapsed_ms": 2940000,
+          "launch_macrostep_index": 294,
+          "observed_elapsed_ms": 2940000,
+          "operation_id": "3f27f6ff0fa9f73589cd437d3f0c6f32b4447afce879108146db50274374fe20",
+          "party_strength_q1000": 990,
+          "remaining_um": 2998036475366,
+          "source_ship_id": "REB-SENTINEL-01",
+          "target_ship_id": "LOY-JUDICATOR-01"
+        }
+      ],
+      "boarding_still_in_flight": 4,
+      "canon_promotion": false,
+      "canonrec_sha": "dc629a566b2f42fa1c652140b9eef72a4fb0d58a",
+      "case": "control",
+      "classification": "exploratory_non_canon",
+      "cloudbank_sha": "cc65c919a181077c5e71d8f645d0b4b29dbc808f",
+      "decoded_trace_sha256": "4d74c5902cce3149e06af900b1589cde2ca7adbffee330a32f179f52e6faa91b",
+      "disposition_changes": [
+        {
+          "elapsed_ms": 1920000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1960000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1980000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-01",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 1980000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 1980000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2000000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2000000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2060000,
+          "from": "combat_capable",
+          "role": "heavy_carrier",
+          "ship_id": "LOY-PALISADE-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2080000,
+          "from": "combat_capable",
+          "role": "heavy_carrier",
+          "ship_id": "REB-PALISADE-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2100000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2100000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2120000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2160000,
+          "from": "combat_capable",
+          "role": "logistics",
+          "ship_id": "LOY-RELIANT-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2170000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-02",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2180000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-03",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2240000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2250000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2260000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-02",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2280000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2300000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2300000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2310000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2330000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-04",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2360000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2380000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2380000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2390000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2400000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2400000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2400000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-06",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2420000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-06",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2450000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-05",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2460000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-06",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2470000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2480000,
+          "from": "combat_capable",
+          "role": "logistics",
+          "ship_id": "REB-RELIANT-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2490000,
+          "from": "degraded",
+          "role": "logistics",
+          "ship_id": "REB-RELIANT-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2510000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-06",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2520000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2520000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-05",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2560000,
+          "from": "degraded",
+          "role": "logistics",
+          "ship_id": "LOY-RELIANT-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2740000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2870000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2890000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2900000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-05",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2940000,
+          "from": "combat_capable",
+          "role": "flagship_command",
+          "ship_id": "REB-JUDICATOR-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2950000,
+          "from": "degraded",
+          "role": "flagship_command",
+          "ship_id": "REB-JUDICATOR-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2960000,
+          "from": "combat_capable",
+          "role": "flagship_command",
+          "ship_id": "LOY-JUDICATOR-01",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2970000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 3040000,
+          "from": "combat_capable",
+          "role": "stealth_destroyer",
+          "ship_id": "LOY-OBSIDIAN-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 3060000,
+          "from": "degraded",
+          "role": "stealth_destroyer",
+          "ship_id": "LOY-OBSIDIAN-01",
+          "to": "destroyed"
+        }
+      ],
+      "elapsed_ms": 3080000,
+      "engine_source_identity": {
+        "frozen_input_sources": {
+          "simulation/runtime/canonrec_tactical/resolver.py": "b494dae352e0a7e8db6a8e285dd5399287a5396868af29548a22ff8a706bf20c",
+          "simulation/runtime/gumas_physical_t0/constructor.py": "01dd9f1ed08ebc1822e42c28d038e2fff742fe8d0421c342198fbebf56208f6f"
+        },
+        "phase10_reporter": {
+          "bundle_sha256": "b973a4ff1b74ad68743906c50c23aebb115da653c8b25893ee8af4555e411358",
+          "module_sha256": {
+            "__init__.py": "78fe5c97a0c0303a0931e06fdd293dd826a54af12081f4aa017f332f86b28e12",
+            "constants.py": "bd1945eff9a4bc92365af2d0eea5f33370afd9be102d8ccf7e95df7f98c4a2dc",
+            "exporter.py": "3c1bedb42f9eabd4aef2f673f293b026c39d2f881a7646cab10d30faa79abf00",
+            "identity.py": "0b573fa29f43eecba416fbf3651b9ea4751073fa2cf050b349671b5c12dc6cb8",
+            "projection.py": "f2b70d68c8e9a11ed7a7b2e0e88f316d6c6a013c67d7a426703f7249ec44a11e",
+            "rendering.py": "630f1a2e3e4f4bfb028b08d09c49ba162b9c9dc66da0af114ce2054618463995",
+            "validation.py": "fc96e833abfb2fb5582d23e3e8eccaccf4dcc72e04a92060b8a6323eb7062c55"
+          }
+        },
+        "phase11_controls": {
+          "bundle_sha256": "224e5b25bbc1c99a3d627e7966ab55e9d5bccb5bcf4389b24376d96947e6a418",
+          "module_sha256": {
+            "__init__.py": "56260705d3e58caadb0f5a48d7f67c53a3fa2e7a3b0e78093577efd05267628c",
+            "authority.py": "b326c00fff35e00bc43cf4b4e88cada333f4e023fd4285c3e251df4c86a7668d",
+            "constants.py": "b9d9368aeb4efab389c341dd90f89f9f2b92b17f58cc49d7a5dc0ac00ed57708",
+            "controls.py": "c5157eb119179850e411248c2af56ef6455156055772188ea1fbec0b152399d6",
+            "identity.py": "8b13ad14c4f067acddeaffdb72469bc69ca38e08ba7892938095f74c692a2b33",
+            "inputs.py": "193354410d241fb2f8481f19f5f9f34495d30e75e03447567fb362c39aa93329",
+            "runner.py": "b72e47337ce50a7bd849f2c1e586087396036713d1c8dd735c95cd5c15530ea8"
+          }
+        },
+        "phase4_to_phase9": {
+          "phase4_command_policy": {
+            "bundle_sha256": "a6f56850cf7c7f2d711c29c8ec992c57a7c56b510ccb779d05cb57a3006721d9",
+            "coefficient_table_sha256": "12901b82e79d5602ac9df9a0f3d9ecdd5f1f03e8ad45e08b5d719007003f5739",
+            "policy_module_sha256": "0797a3eb10281278300becde55249501bb67e248dc9041a521570dcdadb102a2"
+          },
+          "phase5_movement_geometry": {
+            "bundle_sha256": "916b0d67c96a5649ba03fd2a035e5d782f0c53648347a65d0b2182a384a0bc8b",
+            "module_sha256": {
+              "constants.py": "9d0be37155174e7ce39152352a77536772fd5457c0611caa3c942e3c8e01bdd8",
+              "geometry.py": "37995ef3e26bd8c787fbb5133db7b15f7f5f0db009911dc73c022a53b212163e",
+              "kernel.py": "82909e26af5aeb629997cc3cd107fddaedccea40208f0469bd1c3cecc84108aa"
+            }
+          },
+          "phase6_sensing_weapons": {
+            "bundle_sha256": "e73f7c59db00106f192ead8bed7ed38d557a59a32fd286ce7295a93a8b7867db",
+            "module_sha256": {
+              "boarding.py": "8e1d27a508ef00b6c34238a7da8adbd8bf2b99e2fb3f27b738b8fe742d28fca0",
+              "constants.py": "ccecc7d4cb5bb99932ac65063632d7474afe86a48cfce3a322fd1c7fe9e35dd6",
+              "kernel.py": "561a610eedfea5322f35a0e2ed626dacd97b325d1f9d3c311d16552359dfdfd2",
+              "thermal.py": "bd4dc51c7df13b92bc57cb883b2a9c2d5208d5ffe4677271038907b6d8cee737"
+            }
+          },
+          "phase7_damage_disposition": {
+            "composite_source_sha256": "ac79c09297fdd312c57daf5d975d9bca0ac1fb411b4acac0e9be783bade52204",
+            "damage_core_source_identity": {
+              "bundle_sha256": "0b36495426a18a655247308a78b0c47edbb73dc0e2ab22a43d28820a241a18e9",
+              "module_sha256": {
+                "constants.py": "d5780a988e33a8b010edcc4c78bf9b79a0cd83d68de3f932a333bac8df4faafa",
+                "kernel.py": "f04dddb375bc94e92274802c51506b3bfa34e55152926da1ea49b49c0f6316ad",
+                "regen.py": "c8ceec8352c58d86e4f33b5ed7f63480105a1a8f404f7bbfc1b420e97a06c7d8"
+              }
+            },
+            "semantic_normalizer_source_identity": {
+              "bundle_sha256": "ad9f5ad8217813db66796cd2960d0788e140bfae1fe7ad2ce263695be2ccfefe",
+              "module_sha256": {
+                "__init__.py": "350a1311e62c8fbd90f4f1e2eb89cf78e6a809ee30189e14481e32c4b9f6589a",
+                "normalization.py": "56f83746bb20d4c39f74802f76a37c6edc7fe5f751ece186c84c1f77710e755d"
+              }
+            }
+          },
+          "phase8_morale_resolution": {
+            "composite_source_sha256": "464a97e1399ee9a3a83c20d7172bdac376ec12ee5f593f166ff7f95adf43f13f",
+            "phase8_boundary_source_identity": {
+              "bundle_sha256": "6096d1c1249f6c4881fceb0b39d1dbbf9c8d7598ef34996c9f1e3ea294bb6990",
+              "module_sha256": {
+                "__init__.py": "0eb7b7e334a5403d5f05c91eab8f62317338953135f578ed61389f53673895a2",
+                "boundary.py": "8699292d66ac51aabac0a547411a4ad2704cc8c3caf6c05e1ffcaac0329db34c"
+              }
+            },
+            "resolution_core_source_identity": {
+              "bundle_sha256": "54b3ab667b8898b66d1bdc4ccb8dc5e5de6105db28add5de0fe8a26d59dd9040",
+              "module_sha256": {
+                "constants.py": "47043fb30a66d60e3ba63deda44c14468d35cefc826c0385b15552cfc47c1cca",
+                "kernel.py": "84b197d33451b50bf12eb5bd3903af5660dcd653a8a73ed9139f9fa554b49b52"
+              }
+            }
+          },
+          "phase9_orchestrator": {
+            "bundle_sha256": "ae9e396b9abf04fff8efd82210314c64eab09ce5b0652ace5deadf27ab75e718",
+            "module_sha256": {
+              "__init__.py": "45ae2c8f4c7ad74d435ac3f56bd47846a421107da0a4c5c39d2df06b81b0b28e",
+              "constants.py": "cc464e21eddd644044d733953fffd964a9269ebe8f129b1739c36cd726c610af",
+              "identity.py": "c1ccec77e984c4ffbe341d2dacd9e364c274c22e057e13527cedeadeba8b1674",
+              "live_observation.py": "63db00475b6224aeb1f482b6d113baa2e0fa8e9260bb358fb331a59f51bd68be",
+              "orchestrator.py": "caadd52c7899b99af2670b790210d7e523449f05f4666c148e8c066889242c8f"
+            }
+          }
+        }
+      },
+      "final_state_sha256": "3a7b3481e5a0e79f41aa4e69f1c889a0e82e0923e352c5dadda86718a8902963",
+      "first_contact_ms": 10000,
+      "first_fire_ms": 1710000,
+      "initial_state_sha256": "68b44b31f42369608215d8542d4351b9fd1770e2315df915e9403a59d5af2d7e",
+      "ledger_chain_sha256": "c3c66ce40794a432b7c8c553eb379205d82ae354678836348b5a021c149a7061",
+      "ledger_head_sha256": "c5e5c651933273ec8aa2ab3254f58fdf1c4495ccb4d70cb9c6ba30c87db8302b",
+      "macrosteps": 308,
+      "non_evidence_reasons": [],
+      "peak_attempts_per_step": 12,
+      "run_identity_sha256": "f34a8f2d0da97c3c390daa0c1d37027e4bc2a9cda79077a6e52b6fae9a3fff04",
+      "seed_u64": 1593560554842931876,
+      "sides": {
+        "loyalist": {
+          "damage_state": {
+            "critical_damage": 4,
+            "destroyed": 13,
+            "undamaged": 2
+          },
+          "disposition": {
+            "combat_capable": 2,
+            "destroyed": 13,
+            "disabled": 4
+          },
+          "vessels": 19
+        },
+        "rebel": {
+          "damage_state": {
+            "armor_damaged": 1,
+            "critical_damage": 1,
+            "destroyed": 15,
+            "shield_damaged": 1,
+            "undamaged": 1
+          },
+          "disposition": {
+            "combat_capable": 3,
+            "destroyed": 15,
+            "disabled": 1
+          },
+          "vessels": 19
+        }
+      },
+      "status": "completed",
+      "t0_sha256": "05634f702bd888ce17e7d6586a06cc071d2e41e6e47191dc5b857b429942a444",
+      "terminal_outcome": {
+        "annihilated_side_ids": [],
+        "incapacitated_side_ids": [],
+        "local_control_side_id": "rebel",
+        "reason_code": "rout",
+        "routed_side_ids": [
+          "loyalist"
+        ],
+        "stalemate": false,
+        "surrendered_side_ids": [],
+        "terminated": true,
+        "termination_mode": "rout",
+        "victor_side_id": "rebel",
+        "withdrawn_side_ids": []
+      },
+      "terminal_standoff": {
+        "last_effect_elapsed_ms": 3060000,
+        "quiet_ms": 20000,
+        "standoff": false,
+        "window_ms": 3600000
+      },
+      "wall_seconds": 142.169,
+      "weapon_attempts": 710
+    },
+    {
+      "accepted_control_evidence": false,
+      "active_combat_ms": 1370000,
+      "artifact_inventory": [
+        {
+          "bytes": 17938,
+          "name": "final_checkpoint.json.gz",
+          "sha256": "3e27eb8b6f0823ed44e356d0fb9b4b0da49dc795871c1a2688fe7e15163545e8"
+        },
+        {
+          "bytes": 123967,
+          "name": "final_state.json",
+          "sha256": "d0e5694cc93839e20a69fb95a332a6b29d6aaa761b67cc1e9eb35be66da8fee7"
+        },
+        {
+          "bytes": 2283,
+          "name": "first_fire_sample.json",
+          "sha256": "4b0ce31cf6bc5a52d0cfe6a6969629781960bde54f03b892bbdad282326d509e"
+        },
+        {
+          "bytes": 340782,
+          "name": "inputs.json",
+          "sha256": "8befe2bcf55cd87f7323fb83494a18aba41625d90b9e4deaf6b6e009aa7c0f66"
+        },
+        {
+          "bytes": 18100,
+          "name": "summary.json",
+          "sha256": "e16231631ab8f4daff9acf837602068d81c6a14f1a659f3362916e71fd7e6a87"
+        },
+        {
+          "bytes": 298116,
+          "name": "trace.ndjson.gz",
+          "sha256": "fff6fad8bcf76d8503340478f62e6fe919a3f3d7eed87a2fbce83220cdcf0a49"
+        }
+      ],
+      "boarding_arrivals": [],
+      "boarding_launches": [
+        {
+          "contact_sha256": "aacd312af88152d03a6e2efa59a28b8c5f2b6e9c8cc22578173e5f009075171f",
+          "launch_distance_um": 3363356794433,
+          "launch_elapsed_ms": 2790000,
+          "launch_macrostep_index": 279,
+          "observed_elapsed_ms": 2790000,
+          "operation_id": "9316b9c654a7616f8182046a2f1948ecf40aee6402f2bec69ca677379287ad68",
+          "party_strength_q1000": 990,
+          "remaining_um": 3363356794433,
+          "source_ship_id": "LOY-SENTINEL-02",
+          "target_ship_id": "REB-JUDICATOR-01"
+        },
+        {
+          "contact_sha256": "68ada6f6a249ec81bf3288f1cacb4d09dbdff916deefdd730a4b720eb3141643",
+          "launch_distance_um": 3294148335677,
+          "launch_elapsed_ms": 2890000,
+          "launch_macrostep_index": 289,
+          "observed_elapsed_ms": 2890000,
+          "operation_id": "a63841c10d65dc6a240a1d99e9316dbd052188ac19179ce35fb3c834f56bb015",
+          "party_strength_q1000": 990,
+          "remaining_um": 3294148335677,
+          "source_ship_id": "REB-SENTINEL-02",
+          "target_ship_id": "LOY-JUDICATOR-01"
+        },
+        {
+          "contact_sha256": "0846627580bd783229eeb1865391dfeb1092627f03b0504ffe99f897ddf11e63",
+          "launch_distance_um": 3111808047967,
+          "launch_elapsed_ms": 2940000,
+          "launch_macrostep_index": 294,
+          "observed_elapsed_ms": 2940000,
+          "operation_id": "85eaafa0fc20c59f383d5bf1e82426b0b55e27ec25fa8986f81cca1b5c265c52",
+          "party_strength_q1000": 990,
+          "remaining_um": 3111808047967,
+          "source_ship_id": "LOY-SENTINEL-01",
+          "target_ship_id": "REB-JUDICATOR-01"
+        },
+        {
+          "contact_sha256": "1f3bd9aa0cb6d86d60ea6f7b1b55621dd4b71250d2f87c99ea7e0d7a9bea1c25",
+          "launch_distance_um": 2998036475366,
+          "launch_elapsed_ms": 2940000,
+          "launch_macrostep_index": 294,
+          "observed_elapsed_ms": 2940000,
+          "operation_id": "3f27f6ff0fa9f73589cd437d3f0c6f32b4447afce879108146db50274374fe20",
+          "party_strength_q1000": 990,
+          "remaining_um": 2998036475366,
+          "source_ship_id": "REB-SENTINEL-01",
+          "target_ship_id": "LOY-JUDICATOR-01"
+        }
+      ],
+      "boarding_still_in_flight": 4,
+      "canon_promotion": false,
+      "canonrec_sha": "dc629a566b2f42fa1c652140b9eef72a4fb0d58a",
+      "case": "control_replay",
+      "classification": "exploratory_non_canon",
+      "cloudbank_sha": "cc65c919a181077c5e71d8f645d0b4b29dbc808f",
+      "decoded_trace_sha256": "4d74c5902cce3149e06af900b1589cde2ca7adbffee330a32f179f52e6faa91b",
+      "disposition_changes": [
+        {
+          "elapsed_ms": 1920000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1960000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1980000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-01",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 1980000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 1980000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2000000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2000000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2060000,
+          "from": "combat_capable",
+          "role": "heavy_carrier",
+          "ship_id": "LOY-PALISADE-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2080000,
+          "from": "combat_capable",
+          "role": "heavy_carrier",
+          "ship_id": "REB-PALISADE-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2100000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2100000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2120000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2160000,
+          "from": "combat_capable",
+          "role": "logistics",
+          "ship_id": "LOY-RELIANT-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2170000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-02",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2180000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-03",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2240000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2250000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2260000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-02",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2280000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2300000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2300000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2310000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2330000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-04",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2360000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2380000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2380000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2390000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2400000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2400000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2400000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-06",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2420000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-06",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2450000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-05",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2460000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-06",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2470000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2480000,
+          "from": "combat_capable",
+          "role": "logistics",
+          "ship_id": "REB-RELIANT-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2490000,
+          "from": "degraded",
+          "role": "logistics",
+          "ship_id": "REB-RELIANT-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2510000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-06",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2520000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2520000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-05",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2560000,
+          "from": "degraded",
+          "role": "logistics",
+          "ship_id": "LOY-RELIANT-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2740000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2870000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2890000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2900000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-05",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2940000,
+          "from": "combat_capable",
+          "role": "flagship_command",
+          "ship_id": "REB-JUDICATOR-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2950000,
+          "from": "degraded",
+          "role": "flagship_command",
+          "ship_id": "REB-JUDICATOR-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2960000,
+          "from": "combat_capable",
+          "role": "flagship_command",
+          "ship_id": "LOY-JUDICATOR-01",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2970000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 3040000,
+          "from": "combat_capable",
+          "role": "stealth_destroyer",
+          "ship_id": "LOY-OBSIDIAN-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 3060000,
+          "from": "degraded",
+          "role": "stealth_destroyer",
+          "ship_id": "LOY-OBSIDIAN-01",
+          "to": "destroyed"
+        }
+      ],
+      "elapsed_ms": 3080000,
+      "engine_source_identity": {
+        "frozen_input_sources": {
+          "simulation/runtime/canonrec_tactical/resolver.py": "b494dae352e0a7e8db6a8e285dd5399287a5396868af29548a22ff8a706bf20c",
+          "simulation/runtime/gumas_physical_t0/constructor.py": "01dd9f1ed08ebc1822e42c28d038e2fff742fe8d0421c342198fbebf56208f6f"
+        },
+        "phase10_reporter": {
+          "bundle_sha256": "b973a4ff1b74ad68743906c50c23aebb115da653c8b25893ee8af4555e411358",
+          "module_sha256": {
+            "__init__.py": "78fe5c97a0c0303a0931e06fdd293dd826a54af12081f4aa017f332f86b28e12",
+            "constants.py": "bd1945eff9a4bc92365af2d0eea5f33370afd9be102d8ccf7e95df7f98c4a2dc",
+            "exporter.py": "3c1bedb42f9eabd4aef2f673f293b026c39d2f881a7646cab10d30faa79abf00",
+            "identity.py": "0b573fa29f43eecba416fbf3651b9ea4751073fa2cf050b349671b5c12dc6cb8",
+            "projection.py": "f2b70d68c8e9a11ed7a7b2e0e88f316d6c6a013c67d7a426703f7249ec44a11e",
+            "rendering.py": "630f1a2e3e4f4bfb028b08d09c49ba162b9c9dc66da0af114ce2054618463995",
+            "validation.py": "fc96e833abfb2fb5582d23e3e8eccaccf4dcc72e04a92060b8a6323eb7062c55"
+          }
+        },
+        "phase11_controls": {
+          "bundle_sha256": "224e5b25bbc1c99a3d627e7966ab55e9d5bccb5bcf4389b24376d96947e6a418",
+          "module_sha256": {
+            "__init__.py": "56260705d3e58caadb0f5a48d7f67c53a3fa2e7a3b0e78093577efd05267628c",
+            "authority.py": "b326c00fff35e00bc43cf4b4e88cada333f4e023fd4285c3e251df4c86a7668d",
+            "constants.py": "b9d9368aeb4efab389c341dd90f89f9f2b92b17f58cc49d7a5dc0ac00ed57708",
+            "controls.py": "c5157eb119179850e411248c2af56ef6455156055772188ea1fbec0b152399d6",
+            "identity.py": "8b13ad14c4f067acddeaffdb72469bc69ca38e08ba7892938095f74c692a2b33",
+            "inputs.py": "193354410d241fb2f8481f19f5f9f34495d30e75e03447567fb362c39aa93329",
+            "runner.py": "b72e47337ce50a7bd849f2c1e586087396036713d1c8dd735c95cd5c15530ea8"
+          }
+        },
+        "phase4_to_phase9": {
+          "phase4_command_policy": {
+            "bundle_sha256": "a6f56850cf7c7f2d711c29c8ec992c57a7c56b510ccb779d05cb57a3006721d9",
+            "coefficient_table_sha256": "12901b82e79d5602ac9df9a0f3d9ecdd5f1f03e8ad45e08b5d719007003f5739",
+            "policy_module_sha256": "0797a3eb10281278300becde55249501bb67e248dc9041a521570dcdadb102a2"
+          },
+          "phase5_movement_geometry": {
+            "bundle_sha256": "916b0d67c96a5649ba03fd2a035e5d782f0c53648347a65d0b2182a384a0bc8b",
+            "module_sha256": {
+              "constants.py": "9d0be37155174e7ce39152352a77536772fd5457c0611caa3c942e3c8e01bdd8",
+              "geometry.py": "37995ef3e26bd8c787fbb5133db7b15f7f5f0db009911dc73c022a53b212163e",
+              "kernel.py": "82909e26af5aeb629997cc3cd107fddaedccea40208f0469bd1c3cecc84108aa"
+            }
+          },
+          "phase6_sensing_weapons": {
+            "bundle_sha256": "e73f7c59db00106f192ead8bed7ed38d557a59a32fd286ce7295a93a8b7867db",
+            "module_sha256": {
+              "boarding.py": "8e1d27a508ef00b6c34238a7da8adbd8bf2b99e2fb3f27b738b8fe742d28fca0",
+              "constants.py": "ccecc7d4cb5bb99932ac65063632d7474afe86a48cfce3a322fd1c7fe9e35dd6",
+              "kernel.py": "561a610eedfea5322f35a0e2ed626dacd97b325d1f9d3c311d16552359dfdfd2",
+              "thermal.py": "bd4dc51c7df13b92bc57cb883b2a9c2d5208d5ffe4677271038907b6d8cee737"
+            }
+          },
+          "phase7_damage_disposition": {
+            "composite_source_sha256": "ac79c09297fdd312c57daf5d975d9bca0ac1fb411b4acac0e9be783bade52204",
+            "damage_core_source_identity": {
+              "bundle_sha256": "0b36495426a18a655247308a78b0c47edbb73dc0e2ab22a43d28820a241a18e9",
+              "module_sha256": {
+                "constants.py": "d5780a988e33a8b010edcc4c78bf9b79a0cd83d68de3f932a333bac8df4faafa",
+                "kernel.py": "f04dddb375bc94e92274802c51506b3bfa34e55152926da1ea49b49c0f6316ad",
+                "regen.py": "c8ceec8352c58d86e4f33b5ed7f63480105a1a8f404f7bbfc1b420e97a06c7d8"
+              }
+            },
+            "semantic_normalizer_source_identity": {
+              "bundle_sha256": "ad9f5ad8217813db66796cd2960d0788e140bfae1fe7ad2ce263695be2ccfefe",
+              "module_sha256": {
+                "__init__.py": "350a1311e62c8fbd90f4f1e2eb89cf78e6a809ee30189e14481e32c4b9f6589a",
+                "normalization.py": "56f83746bb20d4c39f74802f76a37c6edc7fe5f751ece186c84c1f77710e755d"
+              }
+            }
+          },
+          "phase8_morale_resolution": {
+            "composite_source_sha256": "464a97e1399ee9a3a83c20d7172bdac376ec12ee5f593f166ff7f95adf43f13f",
+            "phase8_boundary_source_identity": {
+              "bundle_sha256": "6096d1c1249f6c4881fceb0b39d1dbbf9c8d7598ef34996c9f1e3ea294bb6990",
+              "module_sha256": {
+                "__init__.py": "0eb7b7e334a5403d5f05c91eab8f62317338953135f578ed61389f53673895a2",
+                "boundary.py": "8699292d66ac51aabac0a547411a4ad2704cc8c3caf6c05e1ffcaac0329db34c"
+              }
+            },
+            "resolution_core_source_identity": {
+              "bundle_sha256": "54b3ab667b8898b66d1bdc4ccb8dc5e5de6105db28add5de0fe8a26d59dd9040",
+              "module_sha256": {
+                "constants.py": "47043fb30a66d60e3ba63deda44c14468d35cefc826c0385b15552cfc47c1cca",
+                "kernel.py": "84b197d33451b50bf12eb5bd3903af5660dcd653a8a73ed9139f9fa554b49b52"
+              }
+            }
+          },
+          "phase9_orchestrator": {
+            "bundle_sha256": "ae9e396b9abf04fff8efd82210314c64eab09ce5b0652ace5deadf27ab75e718",
+            "module_sha256": {
+              "__init__.py": "45ae2c8f4c7ad74d435ac3f56bd47846a421107da0a4c5c39d2df06b81b0b28e",
+              "constants.py": "cc464e21eddd644044d733953fffd964a9269ebe8f129b1739c36cd726c610af",
+              "identity.py": "c1ccec77e984c4ffbe341d2dacd9e364c274c22e057e13527cedeadeba8b1674",
+              "live_observation.py": "63db00475b6224aeb1f482b6d113baa2e0fa8e9260bb358fb331a59f51bd68be",
+              "orchestrator.py": "caadd52c7899b99af2670b790210d7e523449f05f4666c148e8c066889242c8f"
+            }
+          }
+        }
+      },
+      "final_state_sha256": "3a7b3481e5a0e79f41aa4e69f1c889a0e82e0923e352c5dadda86718a8902963",
+      "first_contact_ms": 10000,
+      "first_fire_ms": 1710000,
+      "initial_state_sha256": "68b44b31f42369608215d8542d4351b9fd1770e2315df915e9403a59d5af2d7e",
+      "ledger_chain_sha256": "c3c66ce40794a432b7c8c553eb379205d82ae354678836348b5a021c149a7061",
+      "ledger_head_sha256": "c5e5c651933273ec8aa2ab3254f58fdf1c4495ccb4d70cb9c6ba30c87db8302b",
+      "macrosteps": 308,
+      "non_evidence_reasons": [],
+      "peak_attempts_per_step": 12,
+      "run_identity_sha256": "f34a8f2d0da97c3c390daa0c1d37027e4bc2a9cda79077a6e52b6fae9a3fff04",
+      "seed_u64": 1593560554842931876,
+      "sides": {
+        "loyalist": {
+          "damage_state": {
+            "critical_damage": 4,
+            "destroyed": 13,
+            "undamaged": 2
+          },
+          "disposition": {
+            "combat_capable": 2,
+            "destroyed": 13,
+            "disabled": 4
+          },
+          "vessels": 19
+        },
+        "rebel": {
+          "damage_state": {
+            "armor_damaged": 1,
+            "critical_damage": 1,
+            "destroyed": 15,
+            "shield_damaged": 1,
+            "undamaged": 1
+          },
+          "disposition": {
+            "combat_capable": 3,
+            "destroyed": 15,
+            "disabled": 1
+          },
+          "vessels": 19
+        }
+      },
+      "status": "completed",
+      "t0_sha256": "05634f702bd888ce17e7d6586a06cc071d2e41e6e47191dc5b857b429942a444",
+      "terminal_outcome": {
+        "annihilated_side_ids": [],
+        "incapacitated_side_ids": [],
+        "local_control_side_id": "rebel",
+        "reason_code": "rout",
+        "routed_side_ids": [
+          "loyalist"
+        ],
+        "stalemate": false,
+        "surrendered_side_ids": [],
+        "terminated": true,
+        "termination_mode": "rout",
+        "victor_side_id": "rebel",
+        "withdrawn_side_ids": []
+      },
+      "terminal_standoff": {
+        "last_effect_elapsed_ms": 3060000,
+        "quiet_ms": 20000,
+        "standoff": false,
+        "window_ms": 3600000
+      },
+      "wall_seconds": 162.603,
+      "weapon_attempts": 710
+    },
+    {
+      "accepted_control_evidence": false,
+      "active_combat_ms": 1370000,
+      "artifact_inventory": [
+        {
+          "bytes": 17838,
+          "name": "final_checkpoint.json.gz",
+          "sha256": "39c04e8e6b586704354d2aafd8dc955e4516c7af106f1992c991ef373ba5c8fd"
+        },
+        {
+          "bytes": 124120,
+          "name": "final_state.json",
+          "sha256": "10929e02095a4b50cabd55c2c10ab4a0bf383830863d52281cd45beea82fe1dd"
+        },
+        {
+          "bytes": 2283,
+          "name": "first_fire_sample.json",
+          "sha256": "485b2c9c2b9349403766699e1e837be03e20ed0766843ed2527f74de21484f8d"
+        },
+        {
+          "bytes": 341016,
+          "name": "inputs.json",
+          "sha256": "7da67f438ec836fad22641645328b989886276e1d89f40b0a9a58e0cfe439fe9"
+        },
+        {
+          "bytes": 18105,
+          "name": "summary.json",
+          "sha256": "53e584f1844969d0e518669b8dd5eca82e2331ae73b3f967b43ad085a9721455"
+        },
+        {
+          "bytes": 298142,
+          "name": "trace.ndjson.gz",
+          "sha256": "04db7ec2b31992e8cc662109c49338b74fceb51695595769396e5a4063b46683"
+        }
+      ],
+      "boarding_arrivals": [],
+      "boarding_launches": [
+        {
+          "contact_sha256": "05468f7d12df572077ff570a55b6aa6a125eef4110c28346b470dc0afbffa64c",
+          "launch_distance_um": 3363356745453,
+          "launch_elapsed_ms": 2790000,
+          "launch_macrostep_index": 279,
+          "observed_elapsed_ms": 2790000,
+          "operation_id": "9316b9c654a7616f8182046a2f1948ecf40aee6402f2bec69ca677379287ad68",
+          "party_strength_q1000": 990,
+          "remaining_um": 3363356745453,
+          "source_ship_id": "LOY-SENTINEL-02",
+          "target_ship_id": "REB-JUDICATOR-01"
+        },
+        {
+          "contact_sha256": "05bd78ebb7823f3ef160cfe61f404b5cef697739ed353f5dfcaf093a1f746f9e",
+          "launch_distance_um": 3294148299903,
+          "launch_elapsed_ms": 2890000,
+          "launch_macrostep_index": 289,
+          "observed_elapsed_ms": 2890000,
+          "operation_id": "a63841c10d65dc6a240a1d99e9316dbd052188ac19179ce35fb3c834f56bb015",
+          "party_strength_q1000": 990,
+          "remaining_um": 3294148299903,
+          "source_ship_id": "REB-SENTINEL-02",
+          "target_ship_id": "LOY-JUDICATOR-01"
+        },
+        {
+          "contact_sha256": "f2eea8e88cb07d4f6d8487e9d642483cfff0b43aa42b7a2d0cf4b86402650d1b",
+          "launch_distance_um": 3111808041852,
+          "launch_elapsed_ms": 2940000,
+          "launch_macrostep_index": 294,
+          "observed_elapsed_ms": 2940000,
+          "operation_id": "85eaafa0fc20c59f383d5bf1e82426b0b55e27ec25fa8986f81cca1b5c265c52",
+          "party_strength_q1000": 990,
+          "remaining_um": 3111808041852,
+          "source_ship_id": "LOY-SENTINEL-01",
+          "target_ship_id": "REB-JUDICATOR-01"
+        },
+        {
+          "contact_sha256": "a9b1055aad46e201803cbfeb92e113b94ff4bb619597c85ba973da8c0a2c82eb",
+          "launch_distance_um": 2998036457455,
+          "launch_elapsed_ms": 2940000,
+          "launch_macrostep_index": 294,
+          "observed_elapsed_ms": 2940000,
+          "operation_id": "3f27f6ff0fa9f73589cd437d3f0c6f32b4447afce879108146db50274374fe20",
+          "party_strength_q1000": 990,
+          "remaining_um": 2998036457455,
+          "source_ship_id": "REB-SENTINEL-01",
+          "target_ship_id": "LOY-JUDICATOR-01"
+        }
+      ],
+      "boarding_still_in_flight": 4,
+      "canon_promotion": false,
+      "canonrec_sha": "dc629a566b2f42fa1c652140b9eef72a4fb0d58a",
+      "case": "polity_substitution",
+      "classification": "exploratory_non_canon",
+      "cloudbank_sha": "cc65c919a181077c5e71d8f645d0b4b29dbc808f",
+      "decoded_trace_sha256": "d3d02476f8ef51bc5f897af6eb410888aef5c5f06123ac388bb0578808253dfe",
+      "disposition_changes": [
+        {
+          "elapsed_ms": 1920000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1960000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1980000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-01",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 1980000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 1980000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2000000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2000000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2060000,
+          "from": "combat_capable",
+          "role": "heavy_carrier",
+          "ship_id": "LOY-PALISADE-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2080000,
+          "from": "combat_capable",
+          "role": "heavy_carrier",
+          "ship_id": "REB-PALISADE-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2100000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2100000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2120000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2160000,
+          "from": "combat_capable",
+          "role": "logistics",
+          "ship_id": "LOY-RELIANT-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2170000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-02",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2180000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-03",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2240000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2250000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2260000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-02",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2280000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2300000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2300000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2310000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2330000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-04",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2360000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2380000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2380000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2390000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2400000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2400000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2400000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-06",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2420000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-06",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2450000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-05",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2460000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-06",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2470000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2480000,
+          "from": "combat_capable",
+          "role": "logistics",
+          "ship_id": "REB-RELIANT-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2490000,
+          "from": "degraded",
+          "role": "logistics",
+          "ship_id": "REB-RELIANT-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2510000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-06",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2520000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2520000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-05",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2560000,
+          "from": "degraded",
+          "role": "logistics",
+          "ship_id": "LOY-RELIANT-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2740000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2870000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2890000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2900000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-05",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2940000,
+          "from": "combat_capable",
+          "role": "flagship_command",
+          "ship_id": "REB-JUDICATOR-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2950000,
+          "from": "degraded",
+          "role": "flagship_command",
+          "ship_id": "REB-JUDICATOR-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2960000,
+          "from": "combat_capable",
+          "role": "flagship_command",
+          "ship_id": "LOY-JUDICATOR-01",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2970000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 3040000,
+          "from": "combat_capable",
+          "role": "stealth_destroyer",
+          "ship_id": "LOY-OBSIDIAN-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 3060000,
+          "from": "degraded",
+          "role": "stealth_destroyer",
+          "ship_id": "LOY-OBSIDIAN-01",
+          "to": "destroyed"
+        }
+      ],
+      "elapsed_ms": 3080000,
+      "engine_source_identity": {
+        "frozen_input_sources": {
+          "simulation/runtime/canonrec_tactical/resolver.py": "b494dae352e0a7e8db6a8e285dd5399287a5396868af29548a22ff8a706bf20c",
+          "simulation/runtime/gumas_physical_t0/constructor.py": "01dd9f1ed08ebc1822e42c28d038e2fff742fe8d0421c342198fbebf56208f6f"
+        },
+        "phase10_reporter": {
+          "bundle_sha256": "b973a4ff1b74ad68743906c50c23aebb115da653c8b25893ee8af4555e411358",
+          "module_sha256": {
+            "__init__.py": "78fe5c97a0c0303a0931e06fdd293dd826a54af12081f4aa017f332f86b28e12",
+            "constants.py": "bd1945eff9a4bc92365af2d0eea5f33370afd9be102d8ccf7e95df7f98c4a2dc",
+            "exporter.py": "3c1bedb42f9eabd4aef2f673f293b026c39d2f881a7646cab10d30faa79abf00",
+            "identity.py": "0b573fa29f43eecba416fbf3651b9ea4751073fa2cf050b349671b5c12dc6cb8",
+            "projection.py": "f2b70d68c8e9a11ed7a7b2e0e88f316d6c6a013c67d7a426703f7249ec44a11e",
+            "rendering.py": "630f1a2e3e4f4bfb028b08d09c49ba162b9c9dc66da0af114ce2054618463995",
+            "validation.py": "fc96e833abfb2fb5582d23e3e8eccaccf4dcc72e04a92060b8a6323eb7062c55"
+          }
+        },
+        "phase11_controls": {
+          "bundle_sha256": "224e5b25bbc1c99a3d627e7966ab55e9d5bccb5bcf4389b24376d96947e6a418",
+          "module_sha256": {
+            "__init__.py": "56260705d3e58caadb0f5a48d7f67c53a3fa2e7a3b0e78093577efd05267628c",
+            "authority.py": "b326c00fff35e00bc43cf4b4e88cada333f4e023fd4285c3e251df4c86a7668d",
+            "constants.py": "b9d9368aeb4efab389c341dd90f89f9f2b92b17f58cc49d7a5dc0ac00ed57708",
+            "controls.py": "c5157eb119179850e411248c2af56ef6455156055772188ea1fbec0b152399d6",
+            "identity.py": "8b13ad14c4f067acddeaffdb72469bc69ca38e08ba7892938095f74c692a2b33",
+            "inputs.py": "193354410d241fb2f8481f19f5f9f34495d30e75e03447567fb362c39aa93329",
+            "runner.py": "b72e47337ce50a7bd849f2c1e586087396036713d1c8dd735c95cd5c15530ea8"
+          }
+        },
+        "phase4_to_phase9": {
+          "phase4_command_policy": {
+            "bundle_sha256": "a6f56850cf7c7f2d711c29c8ec992c57a7c56b510ccb779d05cb57a3006721d9",
+            "coefficient_table_sha256": "12901b82e79d5602ac9df9a0f3d9ecdd5f1f03e8ad45e08b5d719007003f5739",
+            "policy_module_sha256": "0797a3eb10281278300becde55249501bb67e248dc9041a521570dcdadb102a2"
+          },
+          "phase5_movement_geometry": {
+            "bundle_sha256": "916b0d67c96a5649ba03fd2a035e5d782f0c53648347a65d0b2182a384a0bc8b",
+            "module_sha256": {
+              "constants.py": "9d0be37155174e7ce39152352a77536772fd5457c0611caa3c942e3c8e01bdd8",
+              "geometry.py": "37995ef3e26bd8c787fbb5133db7b15f7f5f0db009911dc73c022a53b212163e",
+              "kernel.py": "82909e26af5aeb629997cc3cd107fddaedccea40208f0469bd1c3cecc84108aa"
+            }
+          },
+          "phase6_sensing_weapons": {
+            "bundle_sha256": "e73f7c59db00106f192ead8bed7ed38d557a59a32fd286ce7295a93a8b7867db",
+            "module_sha256": {
+              "boarding.py": "8e1d27a508ef00b6c34238a7da8adbd8bf2b99e2fb3f27b738b8fe742d28fca0",
+              "constants.py": "ccecc7d4cb5bb99932ac65063632d7474afe86a48cfce3a322fd1c7fe9e35dd6",
+              "kernel.py": "561a610eedfea5322f35a0e2ed626dacd97b325d1f9d3c311d16552359dfdfd2",
+              "thermal.py": "bd4dc51c7df13b92bc57cb883b2a9c2d5208d5ffe4677271038907b6d8cee737"
+            }
+          },
+          "phase7_damage_disposition": {
+            "composite_source_sha256": "ac79c09297fdd312c57daf5d975d9bca0ac1fb411b4acac0e9be783bade52204",
+            "damage_core_source_identity": {
+              "bundle_sha256": "0b36495426a18a655247308a78b0c47edbb73dc0e2ab22a43d28820a241a18e9",
+              "module_sha256": {
+                "constants.py": "d5780a988e33a8b010edcc4c78bf9b79a0cd83d68de3f932a333bac8df4faafa",
+                "kernel.py": "f04dddb375bc94e92274802c51506b3bfa34e55152926da1ea49b49c0f6316ad",
+                "regen.py": "c8ceec8352c58d86e4f33b5ed7f63480105a1a8f404f7bbfc1b420e97a06c7d8"
+              }
+            },
+            "semantic_normalizer_source_identity": {
+              "bundle_sha256": "ad9f5ad8217813db66796cd2960d0788e140bfae1fe7ad2ce263695be2ccfefe",
+              "module_sha256": {
+                "__init__.py": "350a1311e62c8fbd90f4f1e2eb89cf78e6a809ee30189e14481e32c4b9f6589a",
+                "normalization.py": "56f83746bb20d4c39f74802f76a37c6edc7fe5f751ece186c84c1f77710e755d"
+              }
+            }
+          },
+          "phase8_morale_resolution": {
+            "composite_source_sha256": "464a97e1399ee9a3a83c20d7172bdac376ec12ee5f593f166ff7f95adf43f13f",
+            "phase8_boundary_source_identity": {
+              "bundle_sha256": "6096d1c1249f6c4881fceb0b39d1dbbf9c8d7598ef34996c9f1e3ea294bb6990",
+              "module_sha256": {
+                "__init__.py": "0eb7b7e334a5403d5f05c91eab8f62317338953135f578ed61389f53673895a2",
+                "boundary.py": "8699292d66ac51aabac0a547411a4ad2704cc8c3caf6c05e1ffcaac0329db34c"
+              }
+            },
+            "resolution_core_source_identity": {
+              "bundle_sha256": "54b3ab667b8898b66d1bdc4ccb8dc5e5de6105db28add5de0fe8a26d59dd9040",
+              "module_sha256": {
+                "constants.py": "47043fb30a66d60e3ba63deda44c14468d35cefc826c0385b15552cfc47c1cca",
+                "kernel.py": "84b197d33451b50bf12eb5bd3903af5660dcd653a8a73ed9139f9fa554b49b52"
+              }
+            }
+          },
+          "phase9_orchestrator": {
+            "bundle_sha256": "ae9e396b9abf04fff8efd82210314c64eab09ce5b0652ace5deadf27ab75e718",
+            "module_sha256": {
+              "__init__.py": "45ae2c8f4c7ad74d435ac3f56bd47846a421107da0a4c5c39d2df06b81b0b28e",
+              "constants.py": "cc464e21eddd644044d733953fffd964a9269ebe8f129b1739c36cd726c610af",
+              "identity.py": "c1ccec77e984c4ffbe341d2dacd9e364c274c22e057e13527cedeadeba8b1674",
+              "live_observation.py": "63db00475b6224aeb1f482b6d113baa2e0fa8e9260bb358fb331a59f51bd68be",
+              "orchestrator.py": "caadd52c7899b99af2670b790210d7e523449f05f4666c148e8c066889242c8f"
+            }
+          }
+        }
+      },
+      "final_state_sha256": "45283c0ce9d07385403b0b9e82139a938a58cd00e9dcd8e2b01fea349b5d81d5",
+      "first_contact_ms": 10000,
+      "first_fire_ms": 1710000,
+      "initial_state_sha256": "9f66cb68ed319e4a3ce218d69e9be45192996005931ec57a6968789413fc4c6f",
+      "ledger_chain_sha256": "8cadc3b97515d7ab6eebbc9d4d373660f95e2577c275e0ec2f03eba34477b84b",
+      "ledger_head_sha256": "30ac89ce7b802af160b93788fd2d0cc84d3ffccc12fd28f5c74a5a7c06c8a762",
+      "macrosteps": 308,
+      "non_evidence_reasons": [],
+      "peak_attempts_per_step": 12,
+      "run_identity_sha256": "dd2484feb947171bb65ddde20cf30010e84350e388d745567607851ace944aa4",
+      "seed_u64": 1593560554842931876,
+      "sides": {
+        "loyalist": {
+          "damage_state": {
+            "critical_damage": 4,
+            "destroyed": 13,
+            "undamaged": 2
+          },
+          "disposition": {
+            "combat_capable": 2,
+            "destroyed": 13,
+            "disabled": 4
+          },
+          "vessels": 19
+        },
+        "rebel": {
+          "damage_state": {
+            "armor_damaged": 1,
+            "critical_damage": 1,
+            "destroyed": 15,
+            "shield_damaged": 1,
+            "undamaged": 1
+          },
+          "disposition": {
+            "combat_capable": 3,
+            "destroyed": 15,
+            "disabled": 1
+          },
+          "vessels": 19
+        }
+      },
+      "status": "completed",
+      "t0_sha256": "7ce6450ffa0fb17608c76e3f7e69597ecee2905eb4f6a55ff2f668feca4b22cd",
+      "terminal_outcome": {
+        "annihilated_side_ids": [],
+        "incapacitated_side_ids": [],
+        "local_control_side_id": "rebel",
+        "reason_code": "rout",
+        "routed_side_ids": [
+          "loyalist"
+        ],
+        "stalemate": false,
+        "surrendered_side_ids": [],
+        "terminated": true,
+        "termination_mode": "rout",
+        "victor_side_id": "rebel",
+        "withdrawn_side_ids": []
+      },
+      "terminal_standoff": {
+        "last_effect_elapsed_ms": 3060000,
+        "quiet_ms": 20000,
+        "standoff": false,
+        "window_ms": 3600000
+      },
+      "wall_seconds": 148.673,
+      "weapon_attempts": 710
+    },
+    {
+      "accepted_control_evidence": false,
+      "active_combat_ms": 850000,
+      "artifact_inventory": [
+        {
+          "bytes": 21780,
+          "name": "final_checkpoint.json.gz",
+          "sha256": "7a30c17acf60ed5511d445d836e4ce163942c7b13bb23dcc8cd2d114353184d8"
+        },
+        {
+          "bytes": 122462,
+          "name": "final_state.json",
+          "sha256": "6fdf805a089d050c2f79b3ba247c07f1fbe78cba62b71ca80362face144a8ed8"
+        },
+        {
+          "bytes": 2287,
+          "name": "first_fire_sample.json",
+          "sha256": "46a24558cd0b8511f313d43e0a8a9dfc27909c62c667ef165156e0d7006c4718"
+        },
+        {
+          "bytes": 340752,
+          "name": "inputs.json",
+          "sha256": "58d6d961ddeeedffb17a9c741742519ea896f7fa7b8cc007ef353c10e0b43833"
+        },
+        {
+          "bytes": 15105,
+          "name": "summary.json",
+          "sha256": "8fc8349cc6bdd70a21567364dc072676c3cdb4f88f0c04dd466975ce6652b20c"
+        },
+        {
+          "bytes": 244250,
+          "name": "trace.ndjson.gz",
+          "sha256": "69ed84ea57b3f7c843d5b9f338996fd80204bd46e45e2937f6fe64eaca966ce4"
+        }
+      ],
+      "boarding_arrivals": [],
+      "boarding_launches": [],
+      "boarding_still_in_flight": 0,
+      "canon_promotion": false,
+      "canonrec_sha": "dc629a566b2f42fa1c652140b9eef72a4fb0d58a",
+      "case": "seed_1337",
+      "classification": "exploratory_non_canon",
+      "cloudbank_sha": "cc65c919a181077c5e71d8f645d0b4b29dbc808f",
+      "decoded_trace_sha256": "3ad095660b86033dae2f3e319602fdf6434c816d6a23ab494c30191b44a3a288",
+      "disposition_changes": [
+        {
+          "elapsed_ms": 1960000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1960000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1980000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 1980000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1980000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 1980000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2000000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2000000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2020000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-01",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2020000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2020000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2080000,
+          "from": "combat_capable",
+          "role": "heavy_carrier",
+          "ship_id": "LOY-PALISADE-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2100000,
+          "from": "degraded",
+          "role": "heavy_carrier",
+          "ship_id": "LOY-PALISADE-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2120000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-03",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2120000,
+          "from": "combat_capable",
+          "role": "heavy_carrier",
+          "ship_id": "REB-PALISADE-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2140000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2140000,
+          "from": "degraded",
+          "role": "heavy_carrier",
+          "ship_id": "REB-PALISADE-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2160000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2160000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2180000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2180000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2200000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-04",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2230000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2250000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2270000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2280000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-04",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2280000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-04",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2310000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2320000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2320000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-04",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2340000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2340000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2360000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2370000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-06",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2380000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-06",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2400000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-01",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2430000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-06",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2440000,
+          "from": "combat_capable",
+          "role": "logistics",
+          "ship_id": "LOY-RELIANT-01",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2460000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-05",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2460000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-06",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2470000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-05",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2480000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2490000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2560000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-05",
+          "to": "degraded"
+        }
+      ],
+      "elapsed_ms": 2560000,
+      "engine_source_identity": {
+        "frozen_input_sources": {
+          "simulation/runtime/canonrec_tactical/resolver.py": "b494dae352e0a7e8db6a8e285dd5399287a5396868af29548a22ff8a706bf20c",
+          "simulation/runtime/gumas_physical_t0/constructor.py": "01dd9f1ed08ebc1822e42c28d038e2fff742fe8d0421c342198fbebf56208f6f"
+        },
+        "phase10_reporter": {
+          "bundle_sha256": "b973a4ff1b74ad68743906c50c23aebb115da653c8b25893ee8af4555e411358",
+          "module_sha256": {
+            "__init__.py": "78fe5c97a0c0303a0931e06fdd293dd826a54af12081f4aa017f332f86b28e12",
+            "constants.py": "bd1945eff9a4bc92365af2d0eea5f33370afd9be102d8ccf7e95df7f98c4a2dc",
+            "exporter.py": "3c1bedb42f9eabd4aef2f673f293b026c39d2f881a7646cab10d30faa79abf00",
+            "identity.py": "0b573fa29f43eecba416fbf3651b9ea4751073fa2cf050b349671b5c12dc6cb8",
+            "projection.py": "f2b70d68c8e9a11ed7a7b2e0e88f316d6c6a013c67d7a426703f7249ec44a11e",
+            "rendering.py": "630f1a2e3e4f4bfb028b08d09c49ba162b9c9dc66da0af114ce2054618463995",
+            "validation.py": "fc96e833abfb2fb5582d23e3e8eccaccf4dcc72e04a92060b8a6323eb7062c55"
+          }
+        },
+        "phase11_controls": {
+          "bundle_sha256": "224e5b25bbc1c99a3d627e7966ab55e9d5bccb5bcf4389b24376d96947e6a418",
+          "module_sha256": {
+            "__init__.py": "56260705d3e58caadb0f5a48d7f67c53a3fa2e7a3b0e78093577efd05267628c",
+            "authority.py": "b326c00fff35e00bc43cf4b4e88cada333f4e023fd4285c3e251df4c86a7668d",
+            "constants.py": "b9d9368aeb4efab389c341dd90f89f9f2b92b17f58cc49d7a5dc0ac00ed57708",
+            "controls.py": "c5157eb119179850e411248c2af56ef6455156055772188ea1fbec0b152399d6",
+            "identity.py": "8b13ad14c4f067acddeaffdb72469bc69ca38e08ba7892938095f74c692a2b33",
+            "inputs.py": "193354410d241fb2f8481f19f5f9f34495d30e75e03447567fb362c39aa93329",
+            "runner.py": "b72e47337ce50a7bd849f2c1e586087396036713d1c8dd735c95cd5c15530ea8"
+          }
+        },
+        "phase4_to_phase9": {
+          "phase4_command_policy": {
+            "bundle_sha256": "a6f56850cf7c7f2d711c29c8ec992c57a7c56b510ccb779d05cb57a3006721d9",
+            "coefficient_table_sha256": "12901b82e79d5602ac9df9a0f3d9ecdd5f1f03e8ad45e08b5d719007003f5739",
+            "policy_module_sha256": "0797a3eb10281278300becde55249501bb67e248dc9041a521570dcdadb102a2"
+          },
+          "phase5_movement_geometry": {
+            "bundle_sha256": "916b0d67c96a5649ba03fd2a035e5d782f0c53648347a65d0b2182a384a0bc8b",
+            "module_sha256": {
+              "constants.py": "9d0be37155174e7ce39152352a77536772fd5457c0611caa3c942e3c8e01bdd8",
+              "geometry.py": "37995ef3e26bd8c787fbb5133db7b15f7f5f0db009911dc73c022a53b212163e",
+              "kernel.py": "82909e26af5aeb629997cc3cd107fddaedccea40208f0469bd1c3cecc84108aa"
+            }
+          },
+          "phase6_sensing_weapons": {
+            "bundle_sha256": "e73f7c59db00106f192ead8bed7ed38d557a59a32fd286ce7295a93a8b7867db",
+            "module_sha256": {
+              "boarding.py": "8e1d27a508ef00b6c34238a7da8adbd8bf2b99e2fb3f27b738b8fe742d28fca0",
+              "constants.py": "ccecc7d4cb5bb99932ac65063632d7474afe86a48cfce3a322fd1c7fe9e35dd6",
+              "kernel.py": "561a610eedfea5322f35a0e2ed626dacd97b325d1f9d3c311d16552359dfdfd2",
+              "thermal.py": "bd4dc51c7df13b92bc57cb883b2a9c2d5208d5ffe4677271038907b6d8cee737"
+            }
+          },
+          "phase7_damage_disposition": {
+            "composite_source_sha256": "ac79c09297fdd312c57daf5d975d9bca0ac1fb411b4acac0e9be783bade52204",
+            "damage_core_source_identity": {
+              "bundle_sha256": "0b36495426a18a655247308a78b0c47edbb73dc0e2ab22a43d28820a241a18e9",
+              "module_sha256": {
+                "constants.py": "d5780a988e33a8b010edcc4c78bf9b79a0cd83d68de3f932a333bac8df4faafa",
+                "kernel.py": "f04dddb375bc94e92274802c51506b3bfa34e55152926da1ea49b49c0f6316ad",
+                "regen.py": "c8ceec8352c58d86e4f33b5ed7f63480105a1a8f404f7bbfc1b420e97a06c7d8"
+              }
+            },
+            "semantic_normalizer_source_identity": {
+              "bundle_sha256": "ad9f5ad8217813db66796cd2960d0788e140bfae1fe7ad2ce263695be2ccfefe",
+              "module_sha256": {
+                "__init__.py": "350a1311e62c8fbd90f4f1e2eb89cf78e6a809ee30189e14481e32c4b9f6589a",
+                "normalization.py": "56f83746bb20d4c39f74802f76a37c6edc7fe5f751ece186c84c1f77710e755d"
+              }
+            }
+          },
+          "phase8_morale_resolution": {
+            "composite_source_sha256": "464a97e1399ee9a3a83c20d7172bdac376ec12ee5f593f166ff7f95adf43f13f",
+            "phase8_boundary_source_identity": {
+              "bundle_sha256": "6096d1c1249f6c4881fceb0b39d1dbbf9c8d7598ef34996c9f1e3ea294bb6990",
+              "module_sha256": {
+                "__init__.py": "0eb7b7e334a5403d5f05c91eab8f62317338953135f578ed61389f53673895a2",
+                "boundary.py": "8699292d66ac51aabac0a547411a4ad2704cc8c3caf6c05e1ffcaac0329db34c"
+              }
+            },
+            "resolution_core_source_identity": {
+              "bundle_sha256": "54b3ab667b8898b66d1bdc4ccb8dc5e5de6105db28add5de0fe8a26d59dd9040",
+              "module_sha256": {
+                "constants.py": "47043fb30a66d60e3ba63deda44c14468d35cefc826c0385b15552cfc47c1cca",
+                "kernel.py": "84b197d33451b50bf12eb5bd3903af5660dcd653a8a73ed9139f9fa554b49b52"
+              }
+            }
+          },
+          "phase9_orchestrator": {
+            "bundle_sha256": "ae9e396b9abf04fff8efd82210314c64eab09ce5b0652ace5deadf27ab75e718",
+            "module_sha256": {
+              "__init__.py": "45ae2c8f4c7ad74d435ac3f56bd47846a421107da0a4c5c39d2df06b81b0b28e",
+              "constants.py": "cc464e21eddd644044d733953fffd964a9269ebe8f129b1739c36cd726c610af",
+              "identity.py": "c1ccec77e984c4ffbe341d2dacd9e364c274c22e057e13527cedeadeba8b1674",
+              "live_observation.py": "63db00475b6224aeb1f482b6d113baa2e0fa8e9260bb358fb331a59f51bd68be",
+              "orchestrator.py": "caadd52c7899b99af2670b790210d7e523449f05f4666c148e8c066889242c8f"
+            }
+          }
+        }
+      },
+      "final_state_sha256": "8390c462b8ae8e5e4be11c35766ceaac261ca63d2eff0f56e9e44df1adf36bf0",
+      "first_contact_ms": 10000,
+      "first_fire_ms": 1710000,
+      "initial_state_sha256": "7bb2d891049ac173c02849732b57987538fef00812ed3749ddb7af2d913cf71b",
+      "ledger_chain_sha256": "f573dbf33d139db40b0eff812788e36555db4d363b721f84b1c30125b535ab10",
+      "ledger_head_sha256": "4a62c14a0b77985aa913c7a4b50448894c6ccbfd93be142328640fa665998935",
+      "macrosteps": 256,
+      "non_evidence_reasons": [],
+      "peak_attempts_per_step": 11,
+      "run_identity_sha256": "f6372360755df927a621c140bf058fb01ef399b8d2a219df95754218f8a87e89",
+      "seed_u64": 1337,
+      "sides": {
+        "loyalist": {
+          "damage_state": {
+            "armor_damaged": 1,
+            "critical_damage": 4,
+            "destroyed": 10,
+            "undamaged": 4
+          },
+          "disposition": {
+            "combat_capable": 5,
+            "destroyed": 10,
+            "disabled": 4
+          },
+          "vessels": 19
+        },
+        "rebel": {
+          "damage_state": {
+            "armor_damaged": 2,
+            "critical_damage": 2,
+            "destroyed": 8,
+            "hull_damaged": 1,
+            "major_damage": 1,
+            "undamaged": 5
+          },
+          "disposition": {
+            "combat_capable": 8,
+            "degraded": 1,
+            "destroyed": 8,
+            "disabled": 2
+          },
+          "vessels": 19
+        }
+      },
+      "status": "completed",
+      "t0_sha256": "dd70ed23212cf5addc2c57530ffa74196078295f5935e639f7b63a42c0cadae6",
+      "terminal_outcome": {
+        "annihilated_side_ids": [],
+        "incapacitated_side_ids": [],
+        "local_control_side_id": "rebel",
+        "reason_code": "rout",
+        "routed_side_ids": [
+          "loyalist"
+        ],
+        "stalemate": false,
+        "surrendered_side_ids": [],
+        "terminated": true,
+        "termination_mode": "rout",
+        "victor_side_id": "rebel",
+        "withdrawn_side_ids": []
+      },
+      "terminal_standoff": {
+        "last_effect_elapsed_ms": 2560000,
+        "quiet_ms": 0,
+        "standoff": false,
+        "window_ms": 3600000
+      },
+      "wall_seconds": 153.306,
+      "weapon_attempts": 561
+    },
+    {
+      "accepted_control_evidence": false,
+      "active_combat_ms": 1350000,
+      "artifact_inventory": [
+        {
+          "bytes": 23102,
+          "name": "final_checkpoint.json.gz",
+          "sha256": "d1ba490e93d59b8b2b012e88541b2d18473768923c12b88d71064f18b0c74470"
+        },
+        {
+          "bytes": 123803,
+          "name": "final_state.json",
+          "sha256": "4c087950098bb512fc22e24595f546665bb40a86e6d4b964dfff16b5e9e3c5d5"
+        },
+        {
+          "bytes": 2283,
+          "name": "first_fire_sample.json",
+          "sha256": "f26f11b7343a8142b3bd432b216708e0c415a6c7b99ba6c50644e277e334f920"
+        },
+        {
+          "bytes": 340748,
+          "name": "inputs.json",
+          "sha256": "e621676ea6ba514f355e3eaf0550fdae3ddc931efe95db7d9d519a5934c8a37f"
+        },
+        {
+          "bytes": 19562,
+          "name": "summary.json",
+          "sha256": "00e04d2fe7ba5e515a69ed21ce6a6b24a50f66306b50594ce4db9a5a794ed138"
+        },
+        {
+          "bytes": 298960,
+          "name": "trace.ndjson.gz",
+          "sha256": "3aec2c214751914237c7edcba407f4fb52cbdc96370c44206e5164d9166e1c97"
+        }
+      ],
+      "boarding_arrivals": [
+        {
+          "contact_sha256": "6080a9e6c4bc7c803260e59e3b9be41426c7186b8750fef103b1143f2e6ce6b3",
+          "launch_distance_um": 3080979619594,
+          "launch_elapsed_ms": 2600000,
+          "launch_macrostep_index": 260,
+          "observed_elapsed_ms": 2990000,
+          "operation_id": "9caf89927f28d10a67a22bca68df69776e17cb1a7c75a3a6899d3051ff8e552b",
+          "outcome": "target_out_of_action",
+          "party_strength_q1000": 990,
+          "remaining_um": 0,
+          "source_ship_id": "LOY-SENTINEL-01",
+          "target_ship_id": "REB-JUDICATOR-01"
+        },
+        {
+          "contact_sha256": "4a68e850672a58df97790d5bc25f367df8cf968da77186bf80f4648bcc9ca386",
+          "launch_distance_um": 3060540319371,
+          "launch_elapsed_ms": 2670000,
+          "launch_macrostep_index": 267,
+          "observed_elapsed_ms": 3060000,
+          "operation_id": "48dc3bedcdb97e6245fa1d821d96b70392c1d4b7e6a8376ffa58e19ab6e02324",
+          "outcome": "target_out_of_action",
+          "party_strength_q1000": 990,
+          "remaining_um": 0,
+          "source_ship_id": "REB-SENTINEL-01",
+          "target_ship_id": "LOY-JUDICATOR-01"
+        }
+      ],
+      "boarding_launches": [
+        {
+          "contact_sha256": "6080a9e6c4bc7c803260e59e3b9be41426c7186b8750fef103b1143f2e6ce6b3",
+          "launch_distance_um": 3080979619594,
+          "launch_elapsed_ms": 2600000,
+          "launch_macrostep_index": 260,
+          "observed_elapsed_ms": 2600000,
+          "operation_id": "9caf89927f28d10a67a22bca68df69776e17cb1a7c75a3a6899d3051ff8e552b",
+          "party_strength_q1000": 990,
+          "remaining_um": 3080979619594,
+          "source_ship_id": "LOY-SENTINEL-01",
+          "target_ship_id": "REB-JUDICATOR-01"
+        },
+        {
+          "contact_sha256": "4a68e850672a58df97790d5bc25f367df8cf968da77186bf80f4648bcc9ca386",
+          "launch_distance_um": 3060540319371,
+          "launch_elapsed_ms": 2670000,
+          "launch_macrostep_index": 267,
+          "observed_elapsed_ms": 2670000,
+          "operation_id": "48dc3bedcdb97e6245fa1d821d96b70392c1d4b7e6a8376ffa58e19ab6e02324",
+          "party_strength_q1000": 990,
+          "remaining_um": 3060540319371,
+          "source_ship_id": "REB-SENTINEL-01",
+          "target_ship_id": "LOY-JUDICATOR-01"
+        },
+        {
+          "contact_sha256": "d5f321d33e342d88af2850d1b6226c93f5c895e839ff77e257d5d6cfaf005143",
+          "launch_distance_um": 3378979096036,
+          "launch_elapsed_ms": 2670000,
+          "launch_macrostep_index": 267,
+          "observed_elapsed_ms": 2670000,
+          "operation_id": "999c6084da5c72d7589d57884a493ab2b643d1c778212132100c5cb05b8be2db",
+          "party_strength_q1000": 990,
+          "remaining_um": 3378979096036,
+          "source_ship_id": "REB-SENTINEL-02",
+          "target_ship_id": "LOY-JUDICATOR-01"
+        }
+      ],
+      "boarding_still_in_flight": 1,
+      "canon_promotion": false,
+      "canonrec_sha": "dc629a566b2f42fa1c652140b9eef72a4fb0d58a",
+      "case": "seed_42",
+      "classification": "exploratory_non_canon",
+      "cloudbank_sha": "cc65c919a181077c5e71d8f645d0b4b29dbc808f",
+      "decoded_trace_sha256": "6840e14780fbfc01cac1a1c4ac34c7d61242e1262e935e2b7525032258940f0f",
+      "disposition_changes": [
+        {
+          "elapsed_ms": 1920000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1940000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 1940000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1960000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 1960000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1960000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1960000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 1980000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2000000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-03",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2000000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2000000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-04",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2020000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-03",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2140000,
+          "from": "combat_capable",
+          "role": "heavy_carrier",
+          "ship_id": "LOY-PALISADE-01",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2140000,
+          "from": "combat_capable",
+          "role": "heavy_carrier",
+          "ship_id": "REB-PALISADE-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2150000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2160000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2180000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2200000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2200000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-03",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2220000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2230000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2230000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2260000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-AEGIS-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2260000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2290000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2310000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-04",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2320000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2330000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2330000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-06",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2340000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-04",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2380000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2390000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-06",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2410000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-06",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2420000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-06",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2420000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2440000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2450000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2460000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2480000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2490000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VANGUARD-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2500000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2500000,
+          "from": "combat_capable",
+          "role": "logistics",
+          "ship_id": "REB-RELIANT-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2520000,
+          "from": "degraded",
+          "role": "logistics",
+          "ship_id": "REB-RELIANT-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2540000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2600000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "LOY-AEGIS-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2600000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-05",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2620000,
+          "from": "combat_capable",
+          "role": "logistics",
+          "ship_id": "LOY-RELIANT-01",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2620000,
+          "from": "combat_capable",
+          "role": "flagship_command",
+          "ship_id": "REB-JUDICATOR-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2680000,
+          "from": "combat_capable",
+          "role": "flagship_command",
+          "ship_id": "LOY-JUDICATOR-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2700000,
+          "from": "degraded",
+          "role": "flagship_command",
+          "ship_id": "LOY-JUDICATOR-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2710000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-PEREGRINE-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2750000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-05",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2830000,
+          "from": "combat_capable",
+          "role": "stealth_destroyer",
+          "ship_id": "REB-OBSIDIAN-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2850000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "LOY-PEREGRINE-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2870000,
+          "from": "degraded",
+          "role": "stealth_destroyer",
+          "ship_id": "REB-OBSIDIAN-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2940000,
+          "from": "combat_capable",
+          "role": "special_operations",
+          "ship_id": "REB-SENTINEL-01",
+          "to": "disabled"
+        }
+      ],
+      "elapsed_ms": 3060000,
+      "engine_source_identity": {
+        "frozen_input_sources": {
+          "simulation/runtime/canonrec_tactical/resolver.py": "b494dae352e0a7e8db6a8e285dd5399287a5396868af29548a22ff8a706bf20c",
+          "simulation/runtime/gumas_physical_t0/constructor.py": "01dd9f1ed08ebc1822e42c28d038e2fff742fe8d0421c342198fbebf56208f6f"
+        },
+        "phase10_reporter": {
+          "bundle_sha256": "b973a4ff1b74ad68743906c50c23aebb115da653c8b25893ee8af4555e411358",
+          "module_sha256": {
+            "__init__.py": "78fe5c97a0c0303a0931e06fdd293dd826a54af12081f4aa017f332f86b28e12",
+            "constants.py": "bd1945eff9a4bc92365af2d0eea5f33370afd9be102d8ccf7e95df7f98c4a2dc",
+            "exporter.py": "3c1bedb42f9eabd4aef2f673f293b026c39d2f881a7646cab10d30faa79abf00",
+            "identity.py": "0b573fa29f43eecba416fbf3651b9ea4751073fa2cf050b349671b5c12dc6cb8",
+            "projection.py": "f2b70d68c8e9a11ed7a7b2e0e88f316d6c6a013c67d7a426703f7249ec44a11e",
+            "rendering.py": "630f1a2e3e4f4bfb028b08d09c49ba162b9c9dc66da0af114ce2054618463995",
+            "validation.py": "fc96e833abfb2fb5582d23e3e8eccaccf4dcc72e04a92060b8a6323eb7062c55"
+          }
+        },
+        "phase11_controls": {
+          "bundle_sha256": "224e5b25bbc1c99a3d627e7966ab55e9d5bccb5bcf4389b24376d96947e6a418",
+          "module_sha256": {
+            "__init__.py": "56260705d3e58caadb0f5a48d7f67c53a3fa2e7a3b0e78093577efd05267628c",
+            "authority.py": "b326c00fff35e00bc43cf4b4e88cada333f4e023fd4285c3e251df4c86a7668d",
+            "constants.py": "b9d9368aeb4efab389c341dd90f89f9f2b92b17f58cc49d7a5dc0ac00ed57708",
+            "controls.py": "c5157eb119179850e411248c2af56ef6455156055772188ea1fbec0b152399d6",
+            "identity.py": "8b13ad14c4f067acddeaffdb72469bc69ca38e08ba7892938095f74c692a2b33",
+            "inputs.py": "193354410d241fb2f8481f19f5f9f34495d30e75e03447567fb362c39aa93329",
+            "runner.py": "b72e47337ce50a7bd849f2c1e586087396036713d1c8dd735c95cd5c15530ea8"
+          }
+        },
+        "phase4_to_phase9": {
+          "phase4_command_policy": {
+            "bundle_sha256": "a6f56850cf7c7f2d711c29c8ec992c57a7c56b510ccb779d05cb57a3006721d9",
+            "coefficient_table_sha256": "12901b82e79d5602ac9df9a0f3d9ecdd5f1f03e8ad45e08b5d719007003f5739",
+            "policy_module_sha256": "0797a3eb10281278300becde55249501bb67e248dc9041a521570dcdadb102a2"
+          },
+          "phase5_movement_geometry": {
+            "bundle_sha256": "916b0d67c96a5649ba03fd2a035e5d782f0c53648347a65d0b2182a384a0bc8b",
+            "module_sha256": {
+              "constants.py": "9d0be37155174e7ce39152352a77536772fd5457c0611caa3c942e3c8e01bdd8",
+              "geometry.py": "37995ef3e26bd8c787fbb5133db7b15f7f5f0db009911dc73c022a53b212163e",
+              "kernel.py": "82909e26af5aeb629997cc3cd107fddaedccea40208f0469bd1c3cecc84108aa"
+            }
+          },
+          "phase6_sensing_weapons": {
+            "bundle_sha256": "e73f7c59db00106f192ead8bed7ed38d557a59a32fd286ce7295a93a8b7867db",
+            "module_sha256": {
+              "boarding.py": "8e1d27a508ef00b6c34238a7da8adbd8bf2b99e2fb3f27b738b8fe742d28fca0",
+              "constants.py": "ccecc7d4cb5bb99932ac65063632d7474afe86a48cfce3a322fd1c7fe9e35dd6",
+              "kernel.py": "561a610eedfea5322f35a0e2ed626dacd97b325d1f9d3c311d16552359dfdfd2",
+              "thermal.py": "bd4dc51c7df13b92bc57cb883b2a9c2d5208d5ffe4677271038907b6d8cee737"
+            }
+          },
+          "phase7_damage_disposition": {
+            "composite_source_sha256": "ac79c09297fdd312c57daf5d975d9bca0ac1fb411b4acac0e9be783bade52204",
+            "damage_core_source_identity": {
+              "bundle_sha256": "0b36495426a18a655247308a78b0c47edbb73dc0e2ab22a43d28820a241a18e9",
+              "module_sha256": {
+                "constants.py": "d5780a988e33a8b010edcc4c78bf9b79a0cd83d68de3f932a333bac8df4faafa",
+                "kernel.py": "f04dddb375bc94e92274802c51506b3bfa34e55152926da1ea49b49c0f6316ad",
+                "regen.py": "c8ceec8352c58d86e4f33b5ed7f63480105a1a8f404f7bbfc1b420e97a06c7d8"
+              }
+            },
+            "semantic_normalizer_source_identity": {
+              "bundle_sha256": "ad9f5ad8217813db66796cd2960d0788e140bfae1fe7ad2ce263695be2ccfefe",
+              "module_sha256": {
+                "__init__.py": "350a1311e62c8fbd90f4f1e2eb89cf78e6a809ee30189e14481e32c4b9f6589a",
+                "normalization.py": "56f83746bb20d4c39f74802f76a37c6edc7fe5f751ece186c84c1f77710e755d"
+              }
+            }
+          },
+          "phase8_morale_resolution": {
+            "composite_source_sha256": "464a97e1399ee9a3a83c20d7172bdac376ec12ee5f593f166ff7f95adf43f13f",
+            "phase8_boundary_source_identity": {
+              "bundle_sha256": "6096d1c1249f6c4881fceb0b39d1dbbf9c8d7598ef34996c9f1e3ea294bb6990",
+              "module_sha256": {
+                "__init__.py": "0eb7b7e334a5403d5f05c91eab8f62317338953135f578ed61389f53673895a2",
+                "boundary.py": "8699292d66ac51aabac0a547411a4ad2704cc8c3caf6c05e1ffcaac0329db34c"
+              }
+            },
+            "resolution_core_source_identity": {
+              "bundle_sha256": "54b3ab667b8898b66d1bdc4ccb8dc5e5de6105db28add5de0fe8a26d59dd9040",
+              "module_sha256": {
+                "constants.py": "47043fb30a66d60e3ba63deda44c14468d35cefc826c0385b15552cfc47c1cca",
+                "kernel.py": "84b197d33451b50bf12eb5bd3903af5660dcd653a8a73ed9139f9fa554b49b52"
+              }
+            }
+          },
+          "phase9_orchestrator": {
+            "bundle_sha256": "ae9e396b9abf04fff8efd82210314c64eab09ce5b0652ace5deadf27ab75e718",
+            "module_sha256": {
+              "__init__.py": "45ae2c8f4c7ad74d435ac3f56bd47846a421107da0a4c5c39d2df06b81b0b28e",
+              "constants.py": "cc464e21eddd644044d733953fffd964a9269ebe8f129b1739c36cd726c610af",
+              "identity.py": "c1ccec77e984c4ffbe341d2dacd9e364c274c22e057e13527cedeadeba8b1674",
+              "live_observation.py": "63db00475b6224aeb1f482b6d113baa2e0fa8e9260bb358fb331a59f51bd68be",
+              "orchestrator.py": "caadd52c7899b99af2670b790210d7e523449f05f4666c148e8c066889242c8f"
+            }
+          }
+        }
+      },
+      "final_state_sha256": "4f7c34abc21d0ec839d6722531f9230b26bcd530be145a0262f9e558fddf07f7",
+      "first_contact_ms": 10000,
+      "first_fire_ms": 1710000,
+      "initial_state_sha256": "e3d7f97adf419d88afa88193c81c8762669fd0933d78810a15cf80b4e5667591",
+      "ledger_chain_sha256": "1abd6aa915a26c6ab128da234bb6a43975458ad70fb059e08bcc8659fd95b5a4",
+      "ledger_head_sha256": "0de9e1ad9330c87e81652e4097467263a49739770e7db2e58660b635a02ae103",
+      "macrosteps": 306,
+      "non_evidence_reasons": [],
+      "peak_attempts_per_step": 13,
+      "run_identity_sha256": "b47cb8a9a22e06840807781a89b410c688da69237c8e1bf23de557eb9d30409c",
+      "seed_u64": 42,
+      "sides": {
+        "loyalist": {
+          "damage_state": {
+            "armor_damaged": 1,
+            "critical_damage": 4,
+            "destroyed": 12,
+            "undamaged": 2
+          },
+          "disposition": {
+            "combat_capable": 3,
+            "destroyed": 12,
+            "disabled": 4
+          },
+          "vessels": 19
+        },
+        "rebel": {
+          "damage_state": {
+            "critical_damage": 4,
+            "destroyed": 14,
+            "hull_damaged": 1
+          },
+          "disposition": {
+            "combat_capable": 1,
+            "destroyed": 14,
+            "disabled": 4
+          },
+          "vessels": 19
+        }
+      },
+      "status": "completed",
+      "t0_sha256": "fcd2fe619df4372d289d3e716e1752348ffabce70ffece289a5ce1efe1022555",
+      "terminal_outcome": {
+        "annihilated_side_ids": [],
+        "incapacitated_side_ids": [],
+        "local_control_side_id": "loyalist",
+        "reason_code": "rout",
+        "routed_side_ids": [
+          "rebel"
+        ],
+        "stalemate": false,
+        "surrendered_side_ids": [],
+        "terminated": true,
+        "termination_mode": "rout",
+        "victor_side_id": "loyalist",
+        "withdrawn_side_ids": []
+      },
+      "terminal_standoff": {
+        "last_effect_elapsed_ms": 3060000,
+        "quiet_ms": 0,
+        "standoff": false,
+        "window_ms": 3600000
+      },
+      "wall_seconds": 144.092,
+      "weapon_attempts": 837
+    },
+    {
+      "accepted_control_evidence": false,
+      "active_combat_ms": 750000,
+      "artifact_inventory": [
+        {
+          "bytes": 47819,
+          "name": "final_checkpoint.json.gz",
+          "sha256": "6f0dedb0660e98d941fb41ea796ced0873cdf2e72ce1be8d900f9fabb9d11f91"
+        },
+        {
+          "bytes": 131565,
+          "name": "final_state.json",
+          "sha256": "f81256a8904464cbc1d9b878c22d81ffab07dbb448006b14d6395a90a1ae6d1a"
+        },
+        {
+          "bytes": 1131,
+          "name": "first_fire_sample.json",
+          "sha256": "61693166a7d0075d31ed87a8de56c972391eeeb19c03c3b555f8ffafcbf6bdb3"
+        },
+        {
+          "bytes": 353878,
+          "name": "inputs.json",
+          "sha256": "b8fe7807469dadb525aa3b5312e9d25fe09dd025fb0e40c809c33e941bc0de77"
+        },
+        {
+          "bytes": 13629,
+          "name": "summary.json",
+          "sha256": "67381db0627ce900f479b86d3e8518b443fe27866f949ac2a25517fa5b4727b5"
+        },
+        {
+          "bytes": 228492,
+          "name": "trace.ndjson.gz",
+          "sha256": "76ca875b361061e28ce8aeb689159929d48e7d3ee7710a5aacdf00c6f3f9f570"
+        }
+      ],
+      "boarding_arrivals": [],
+      "boarding_launches": [
+        {
+          "contact_sha256": "33b03bad8be2b3b3cf2c0788760cdb5766dea8ff95a36d246a0392aaf8889eab",
+          "launch_distance_um": 4784577791039,
+          "launch_elapsed_ms": 2070000,
+          "launch_macrostep_index": 207,
+          "observed_elapsed_ms": 2070000,
+          "operation_id": "b4f3195aa7912c5ebcd58e0ec46eb67c288c7f514374b85ae07e60f8f2d2f2de",
+          "party_strength_q1000": 990,
+          "remaining_um": 4784577791039,
+          "source_ship_id": "LOY-SENTINEL-01",
+          "target_ship_id": "REB-VLFLAG-01"
+        }
+      ],
+      "boarding_still_in_flight": 1,
+      "canon_promotion": false,
+      "canonrec_sha": "dc629a566b2f42fa1c652140b9eef72a4fb0d58a",
+      "case": "velar_derived",
+      "classification": "exploratory_non_canon",
+      "cloudbank_sha": "cc65c919a181077c5e71d8f645d0b4b29dbc808f",
+      "decoded_trace_sha256": "0ef9457b7f0bfe66676ac20706e4b88648496df210c21c36ddb394597a475c2e",
+      "disposition_changes": [
+        {
+          "elapsed_ms": 1700000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-VLLINE-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1710000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-VLLINE-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 1830000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-VLLINE-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1840000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-VLLINE-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 1880000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1900000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 1920000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-VLLINE-05",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 1970000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-VLOUT-04",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2070000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-06",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2070000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-VLLINE-04",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2080000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-VLLINE-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2090000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-06",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2100000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2100000,
+          "from": "combat_capable",
+          "role": "flagship_command",
+          "ship_id": "REB-VLFLAG-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2110000,
+          "from": "degraded",
+          "role": "flagship_command",
+          "ship_id": "REB-VLFLAG-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2120000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2150000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2150000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-05",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2180000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "REB-VLOUT-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2190000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2220000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-VLLINE-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2230000,
+          "from": "combat_capable",
+          "role": "logistics",
+          "ship_id": "REB-VLTEND-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2240000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2240000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-VLLINE-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2250000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2280000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-04",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2290000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2300000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2310000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2320000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-VLOUT-02",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2330000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-VLOUT-06",
+          "to": "destroyed"
+        }
+      ],
+      "elapsed_ms": 2360000,
+      "engine_source_identity": {
+        "frozen_input_sources": {
+          "simulation/runtime/canonrec_tactical/resolver.py": "b494dae352e0a7e8db6a8e285dd5399287a5396868af29548a22ff8a706bf20c",
+          "simulation/runtime/gumas_physical_t0/constructor.py": "01dd9f1ed08ebc1822e42c28d038e2fff742fe8d0421c342198fbebf56208f6f"
+        },
+        "phase10_reporter": {
+          "bundle_sha256": "b973a4ff1b74ad68743906c50c23aebb115da653c8b25893ee8af4555e411358",
+          "module_sha256": {
+            "__init__.py": "78fe5c97a0c0303a0931e06fdd293dd826a54af12081f4aa017f332f86b28e12",
+            "constants.py": "bd1945eff9a4bc92365af2d0eea5f33370afd9be102d8ccf7e95df7f98c4a2dc",
+            "exporter.py": "3c1bedb42f9eabd4aef2f673f293b026c39d2f881a7646cab10d30faa79abf00",
+            "identity.py": "0b573fa29f43eecba416fbf3651b9ea4751073fa2cf050b349671b5c12dc6cb8",
+            "projection.py": "f2b70d68c8e9a11ed7a7b2e0e88f316d6c6a013c67d7a426703f7249ec44a11e",
+            "rendering.py": "630f1a2e3e4f4bfb028b08d09c49ba162b9c9dc66da0af114ce2054618463995",
+            "validation.py": "fc96e833abfb2fb5582d23e3e8eccaccf4dcc72e04a92060b8a6323eb7062c55"
+          }
+        },
+        "phase11_controls": {
+          "bundle_sha256": "224e5b25bbc1c99a3d627e7966ab55e9d5bccb5bcf4389b24376d96947e6a418",
+          "module_sha256": {
+            "__init__.py": "56260705d3e58caadb0f5a48d7f67c53a3fa2e7a3b0e78093577efd05267628c",
+            "authority.py": "b326c00fff35e00bc43cf4b4e88cada333f4e023fd4285c3e251df4c86a7668d",
+            "constants.py": "b9d9368aeb4efab389c341dd90f89f9f2b92b17f58cc49d7a5dc0ac00ed57708",
+            "controls.py": "c5157eb119179850e411248c2af56ef6455156055772188ea1fbec0b152399d6",
+            "identity.py": "8b13ad14c4f067acddeaffdb72469bc69ca38e08ba7892938095f74c692a2b33",
+            "inputs.py": "193354410d241fb2f8481f19f5f9f34495d30e75e03447567fb362c39aa93329",
+            "runner.py": "b72e47337ce50a7bd849f2c1e586087396036713d1c8dd735c95cd5c15530ea8"
+          }
+        },
+        "phase4_to_phase9": {
+          "phase4_command_policy": {
+            "bundle_sha256": "a6f56850cf7c7f2d711c29c8ec992c57a7c56b510ccb779d05cb57a3006721d9",
+            "coefficient_table_sha256": "12901b82e79d5602ac9df9a0f3d9ecdd5f1f03e8ad45e08b5d719007003f5739",
+            "policy_module_sha256": "0797a3eb10281278300becde55249501bb67e248dc9041a521570dcdadb102a2"
+          },
+          "phase5_movement_geometry": {
+            "bundle_sha256": "916b0d67c96a5649ba03fd2a035e5d782f0c53648347a65d0b2182a384a0bc8b",
+            "module_sha256": {
+              "constants.py": "9d0be37155174e7ce39152352a77536772fd5457c0611caa3c942e3c8e01bdd8",
+              "geometry.py": "37995ef3e26bd8c787fbb5133db7b15f7f5f0db009911dc73c022a53b212163e",
+              "kernel.py": "82909e26af5aeb629997cc3cd107fddaedccea40208f0469bd1c3cecc84108aa"
+            }
+          },
+          "phase6_sensing_weapons": {
+            "bundle_sha256": "e73f7c59db00106f192ead8bed7ed38d557a59a32fd286ce7295a93a8b7867db",
+            "module_sha256": {
+              "boarding.py": "8e1d27a508ef00b6c34238a7da8adbd8bf2b99e2fb3f27b738b8fe742d28fca0",
+              "constants.py": "ccecc7d4cb5bb99932ac65063632d7474afe86a48cfce3a322fd1c7fe9e35dd6",
+              "kernel.py": "561a610eedfea5322f35a0e2ed626dacd97b325d1f9d3c311d16552359dfdfd2",
+              "thermal.py": "bd4dc51c7df13b92bc57cb883b2a9c2d5208d5ffe4677271038907b6d8cee737"
+            }
+          },
+          "phase7_damage_disposition": {
+            "composite_source_sha256": "ac79c09297fdd312c57daf5d975d9bca0ac1fb411b4acac0e9be783bade52204",
+            "damage_core_source_identity": {
+              "bundle_sha256": "0b36495426a18a655247308a78b0c47edbb73dc0e2ab22a43d28820a241a18e9",
+              "module_sha256": {
+                "constants.py": "d5780a988e33a8b010edcc4c78bf9b79a0cd83d68de3f932a333bac8df4faafa",
+                "kernel.py": "f04dddb375bc94e92274802c51506b3bfa34e55152926da1ea49b49c0f6316ad",
+                "regen.py": "c8ceec8352c58d86e4f33b5ed7f63480105a1a8f404f7bbfc1b420e97a06c7d8"
+              }
+            },
+            "semantic_normalizer_source_identity": {
+              "bundle_sha256": "ad9f5ad8217813db66796cd2960d0788e140bfae1fe7ad2ce263695be2ccfefe",
+              "module_sha256": {
+                "__init__.py": "350a1311e62c8fbd90f4f1e2eb89cf78e6a809ee30189e14481e32c4b9f6589a",
+                "normalization.py": "56f83746bb20d4c39f74802f76a37c6edc7fe5f751ece186c84c1f77710e755d"
+              }
+            }
+          },
+          "phase8_morale_resolution": {
+            "composite_source_sha256": "464a97e1399ee9a3a83c20d7172bdac376ec12ee5f593f166ff7f95adf43f13f",
+            "phase8_boundary_source_identity": {
+              "bundle_sha256": "6096d1c1249f6c4881fceb0b39d1dbbf9c8d7598ef34996c9f1e3ea294bb6990",
+              "module_sha256": {
+                "__init__.py": "0eb7b7e334a5403d5f05c91eab8f62317338953135f578ed61389f53673895a2",
+                "boundary.py": "8699292d66ac51aabac0a547411a4ad2704cc8c3caf6c05e1ffcaac0329db34c"
+              }
+            },
+            "resolution_core_source_identity": {
+              "bundle_sha256": "54b3ab667b8898b66d1bdc4ccb8dc5e5de6105db28add5de0fe8a26d59dd9040",
+              "module_sha256": {
+                "constants.py": "47043fb30a66d60e3ba63deda44c14468d35cefc826c0385b15552cfc47c1cca",
+                "kernel.py": "84b197d33451b50bf12eb5bd3903af5660dcd653a8a73ed9139f9fa554b49b52"
+              }
+            }
+          },
+          "phase9_orchestrator": {
+            "bundle_sha256": "ae9e396b9abf04fff8efd82210314c64eab09ce5b0652ace5deadf27ab75e718",
+            "module_sha256": {
+              "__init__.py": "45ae2c8f4c7ad74d435ac3f56bd47846a421107da0a4c5c39d2df06b81b0b28e",
+              "constants.py": "cc464e21eddd644044d733953fffd964a9269ebe8f129b1739c36cd726c610af",
+              "identity.py": "c1ccec77e984c4ffbe341d2dacd9e364c274c22e057e13527cedeadeba8b1674",
+              "live_observation.py": "63db00475b6224aeb1f482b6d113baa2e0fa8e9260bb358fb331a59f51bd68be",
+              "orchestrator.py": "caadd52c7899b99af2670b790210d7e523449f05f4666c148e8c066889242c8f"
+            }
+          }
+        }
+      },
+      "final_state_sha256": "512a1c0eb4cb326b87f4dd6783a67ed0bdb870075232610b537876cd13cea329",
+      "first_contact_ms": 10000,
+      "first_fire_ms": 1610000,
+      "initial_state_sha256": "ad59902c356e3cb9b63f67aa6646ec8404a5b6720151dbd5a6283cc89a732070",
+      "ledger_chain_sha256": "796f6823eae9119f7b4a3ce56d542801d9e9fdf6d8d601594bb04cbdc016c79e",
+      "ledger_head_sha256": "1ded8d4cc2d929d97429ade3906a10c9266575d504435c5902d518121354fd03",
+      "macrosteps": 236,
+      "non_evidence_reasons": [
+        "rebel fleet uses DRAFT classes ['cls_draft_velar_house_flagship', 'cls_draft_velar_house_tender', 'cls_draft_velar_line_cruiser', 'cls_draft_velar_margrave_escort', 'cls_draft_velar_outrider']"
+      ],
+      "peak_attempts_per_step": 12,
+      "run_identity_sha256": "74cd17ef04aaf1ddc9361c77d0d59b543efe6309c0f4a1d3aee5208bce938571",
+      "seed_u64": 1593560554842931876,
+      "sides": {
+        "loyalist": {
+          "damage_state": {
+            "armor_damaged": 2,
+            "destroyed": 2,
+            "hull_damaged": 1,
+            "shield_damaged": 1,
+            "undamaged": 13
+          },
+          "disposition": {
+            "combat_capable": 17,
+            "destroyed": 2
+          },
+          "vessels": 19
+        },
+        "rebel": {
+          "damage_state": {
+            "armor_damaged": 1,
+            "critical_damage": 2,
+            "destroyed": 14,
+            "undamaged": 2
+          },
+          "disposition": {
+            "combat_capable": 3,
+            "destroyed": 14,
+            "disabled": 2
+          },
+          "vessels": 19
+        }
+      },
+      "status": "completed",
+      "t0_sha256": "dcf6d5e746c59b58832f100f5097cdeeb674ea7e99b7a2fbba13b32d0fbc76fa",
+      "terminal_outcome": {
+        "annihilated_side_ids": [],
+        "incapacitated_side_ids": [],
+        "local_control_side_id": "loyalist",
+        "reason_code": "rout",
+        "routed_side_ids": [
+          "rebel"
+        ],
+        "stalemate": false,
+        "surrendered_side_ids": [],
+        "terminated": true,
+        "termination_mode": "rout",
+        "victor_side_id": "loyalist",
+        "withdrawn_side_ids": []
+      },
+      "terminal_standoff": {
+        "last_effect_elapsed_ms": 2350000,
+        "quiet_ms": 10000,
+        "standoff": false,
+        "window_ms": 3600000
+      },
+      "wall_seconds": 127.423,
+      "weapon_attempts": 497
+    },
+    {
+      "accepted_control_evidence": false,
+      "active_combat_ms": 740000,
+      "artifact_inventory": [
+        {
+          "bytes": 47669,
+          "name": "final_checkpoint.json.gz",
+          "sha256": "8d660858b740cfa54cee6bdd8906212ec52e332dc49b7a2ca80a38cea49fad4d"
+        },
+        {
+          "bytes": 131533,
+          "name": "final_state.json",
+          "sha256": "7fdb8f6c197a3f1d3a0188aa117abc84d49ca0d46f1ae461b87b26251ea566d5"
+        },
+        {
+          "bytes": 1131,
+          "name": "first_fire_sample.json",
+          "sha256": "61693166a7d0075d31ed87a8de56c972391eeeb19c03c3b555f8ffafcbf6bdb3"
+        },
+        {
+          "bytes": 355383,
+          "name": "inputs.json",
+          "sha256": "4fa9dfd7ef5a88710bcf279b5ce95309a233e7ff86b1762cfcd28c0faad18759"
+        },
+        {
+          "bytes": 13791,
+          "name": "summary.json",
+          "sha256": "1fa6120f4ff26ba6f2be905e2b76a4441ca3257517f223e211d54530f5450960"
+        },
+        {
+          "bytes": 227606,
+          "name": "trace.ndjson.gz",
+          "sha256": "622d294e77b2cdfd7699538252626596d50be6d5ddd3bbd4f36a37d28ea20187"
+        }
+      ],
+      "boarding_arrivals": [],
+      "boarding_launches": [
+        {
+          "contact_sha256": "33b03bad8be2b3b3cf2c0788760cdb5766dea8ff95a36d246a0392aaf8889eab",
+          "launch_distance_um": 4784577791039,
+          "launch_elapsed_ms": 2070000,
+          "launch_macrostep_index": 207,
+          "observed_elapsed_ms": 2070000,
+          "operation_id": "b4f3195aa7912c5ebcd58e0ec46eb67c288c7f514374b85ae07e60f8f2d2f2de",
+          "party_strength_q1000": 990,
+          "remaining_um": 4784577791039,
+          "source_ship_id": "LOY-SENTINEL-01",
+          "target_ship_id": "REB-VLFLAG-01"
+        }
+      ],
+      "boarding_still_in_flight": 1,
+      "canon_promotion": false,
+      "canonrec_sha": "dc629a566b2f42fa1c652140b9eef72a4fb0d58a",
+      "case": "velar_record",
+      "classification": "exploratory_non_canon",
+      "cloudbank_sha": "cc65c919a181077c5e71d8f645d0b4b29dbc808f",
+      "decoded_trace_sha256": "2ecba2a6b0fe8f46ee51358568d1b1005a9eb3b8d7e4e8b16e1cdf5fd2bd4420",
+      "disposition_changes": [
+        {
+          "elapsed_ms": 1700000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-VLLINE-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1710000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-VLLINE-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 1830000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-VLLINE-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1840000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-VLLINE-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 1880000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 1900000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 1920000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-VLLINE-05",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 1970000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-VLOUT-04",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2070000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-06",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2070000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-VLLINE-04",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2080000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-VLLINE-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2090000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-06",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2100000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2100000,
+          "from": "combat_capable",
+          "role": "flagship_command",
+          "ship_id": "REB-VLFLAG-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2110000,
+          "from": "degraded",
+          "role": "flagship_command",
+          "ship_id": "REB-VLFLAG-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2120000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2150000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-03",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2150000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-05",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2180000,
+          "from": "degraded",
+          "role": "interceptor",
+          "ship_id": "REB-VLOUT-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2190000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "LOY-VANGUARD-03",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2220000,
+          "from": "combat_capable",
+          "role": "battlecruiser",
+          "ship_id": "REB-VLLINE-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2230000,
+          "from": "combat_capable",
+          "role": "logistics",
+          "ship_id": "REB-VLTEND-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2240000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-01",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2240000,
+          "from": "degraded",
+          "role": "battlecruiser",
+          "ship_id": "REB-VLLINE-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2250000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-01",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2280000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-04",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2290000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-04",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2300000,
+          "from": "combat_capable",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-02",
+          "to": "degraded"
+        },
+        {
+          "elapsed_ms": 2310000,
+          "from": "degraded",
+          "role": "frigate",
+          "ship_id": "REB-VLESC-02",
+          "to": "destroyed"
+        },
+        {
+          "elapsed_ms": 2320000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-VLOUT-02",
+          "to": "disabled"
+        },
+        {
+          "elapsed_ms": 2330000,
+          "from": "combat_capable",
+          "role": "interceptor",
+          "ship_id": "REB-VLOUT-06",
+          "to": "destroyed"
+        }
+      ],
+      "elapsed_ms": 2350000,
+      "engine_source_identity": {
+        "frozen_input_sources": {
+          "simulation/runtime/canonrec_tactical/resolver.py": "b494dae352e0a7e8db6a8e285dd5399287a5396868af29548a22ff8a706bf20c",
+          "simulation/runtime/gumas_physical_t0/constructor.py": "01dd9f1ed08ebc1822e42c28d038e2fff742fe8d0421c342198fbebf56208f6f"
+        },
+        "phase10_reporter": {
+          "bundle_sha256": "b973a4ff1b74ad68743906c50c23aebb115da653c8b25893ee8af4555e411358",
+          "module_sha256": {
+            "__init__.py": "78fe5c97a0c0303a0931e06fdd293dd826a54af12081f4aa017f332f86b28e12",
+            "constants.py": "bd1945eff9a4bc92365af2d0eea5f33370afd9be102d8ccf7e95df7f98c4a2dc",
+            "exporter.py": "3c1bedb42f9eabd4aef2f673f293b026c39d2f881a7646cab10d30faa79abf00",
+            "identity.py": "0b573fa29f43eecba416fbf3651b9ea4751073fa2cf050b349671b5c12dc6cb8",
+            "projection.py": "f2b70d68c8e9a11ed7a7b2e0e88f316d6c6a013c67d7a426703f7249ec44a11e",
+            "rendering.py": "630f1a2e3e4f4bfb028b08d09c49ba162b9c9dc66da0af114ce2054618463995",
+            "validation.py": "fc96e833abfb2fb5582d23e3e8eccaccf4dcc72e04a92060b8a6323eb7062c55"
+          }
+        },
+        "phase11_controls": {
+          "bundle_sha256": "224e5b25bbc1c99a3d627e7966ab55e9d5bccb5bcf4389b24376d96947e6a418",
+          "module_sha256": {
+            "__init__.py": "56260705d3e58caadb0f5a48d7f67c53a3fa2e7a3b0e78093577efd05267628c",
+            "authority.py": "b326c00fff35e00bc43cf4b4e88cada333f4e023fd4285c3e251df4c86a7668d",
+            "constants.py": "b9d9368aeb4efab389c341dd90f89f9f2b92b17f58cc49d7a5dc0ac00ed57708",
+            "controls.py": "c5157eb119179850e411248c2af56ef6455156055772188ea1fbec0b152399d6",
+            "identity.py": "8b13ad14c4f067acddeaffdb72469bc69ca38e08ba7892938095f74c692a2b33",
+            "inputs.py": "193354410d241fb2f8481f19f5f9f34495d30e75e03447567fb362c39aa93329",
+            "runner.py": "b72e47337ce50a7bd849f2c1e586087396036713d1c8dd735c95cd5c15530ea8"
+          }
+        },
+        "phase4_to_phase9": {
+          "phase4_command_policy": {
+            "bundle_sha256": "a6f56850cf7c7f2d711c29c8ec992c57a7c56b510ccb779d05cb57a3006721d9",
+            "coefficient_table_sha256": "12901b82e79d5602ac9df9a0f3d9ecdd5f1f03e8ad45e08b5d719007003f5739",
+            "policy_module_sha256": "0797a3eb10281278300becde55249501bb67e248dc9041a521570dcdadb102a2"
+          },
+          "phase5_movement_geometry": {
+            "bundle_sha256": "916b0d67c96a5649ba03fd2a035e5d782f0c53648347a65d0b2182a384a0bc8b",
+            "module_sha256": {
+              "constants.py": "9d0be37155174e7ce39152352a77536772fd5457c0611caa3c942e3c8e01bdd8",
+              "geometry.py": "37995ef3e26bd8c787fbb5133db7b15f7f5f0db009911dc73c022a53b212163e",
+              "kernel.py": "82909e26af5aeb629997cc3cd107fddaedccea40208f0469bd1c3cecc84108aa"
+            }
+          },
+          "phase6_sensing_weapons": {
+            "bundle_sha256": "e73f7c59db00106f192ead8bed7ed38d557a59a32fd286ce7295a93a8b7867db",
+            "module_sha256": {
+              "boarding.py": "8e1d27a508ef00b6c34238a7da8adbd8bf2b99e2fb3f27b738b8fe742d28fca0",
+              "constants.py": "ccecc7d4cb5bb99932ac65063632d7474afe86a48cfce3a322fd1c7fe9e35dd6",
+              "kernel.py": "561a610eedfea5322f35a0e2ed626dacd97b325d1f9d3c311d16552359dfdfd2",
+              "thermal.py": "bd4dc51c7df13b92bc57cb883b2a9c2d5208d5ffe4677271038907b6d8cee737"
+            }
+          },
+          "phase7_damage_disposition": {
+            "composite_source_sha256": "ac79c09297fdd312c57daf5d975d9bca0ac1fb411b4acac0e9be783bade52204",
+            "damage_core_source_identity": {
+              "bundle_sha256": "0b36495426a18a655247308a78b0c47edbb73dc0e2ab22a43d28820a241a18e9",
+              "module_sha256": {
+                "constants.py": "d5780a988e33a8b010edcc4c78bf9b79a0cd83d68de3f932a333bac8df4faafa",
+                "kernel.py": "f04dddb375bc94e92274802c51506b3bfa34e55152926da1ea49b49c0f6316ad",
+                "regen.py": "c8ceec8352c58d86e4f33b5ed7f63480105a1a8f404f7bbfc1b420e97a06c7d8"
+              }
+            },
+            "semantic_normalizer_source_identity": {
+              "bundle_sha256": "ad9f5ad8217813db66796cd2960d0788e140bfae1fe7ad2ce263695be2ccfefe",
+              "module_sha256": {
+                "__init__.py": "350a1311e62c8fbd90f4f1e2eb89cf78e6a809ee30189e14481e32c4b9f6589a",
+                "normalization.py": "56f83746bb20d4c39f74802f76a37c6edc7fe5f751ece186c84c1f77710e755d"
+              }
+            }
+          },
+          "phase8_morale_resolution": {
+            "composite_source_sha256": "464a97e1399ee9a3a83c20d7172bdac376ec12ee5f593f166ff7f95adf43f13f",
+            "phase8_boundary_source_identity": {
+              "bundle_sha256": "6096d1c1249f6c4881fceb0b39d1dbbf9c8d7598ef34996c9f1e3ea294bb6990",
+              "module_sha256": {
+                "__init__.py": "0eb7b7e334a5403d5f05c91eab8f62317338953135f578ed61389f53673895a2",
+                "boundary.py": "8699292d66ac51aabac0a547411a4ad2704cc8c3caf6c05e1ffcaac0329db34c"
+              }
+            },
+            "resolution_core_source_identity": {
+              "bundle_sha256": "54b3ab667b8898b66d1bdc4ccb8dc5e5de6105db28add5de0fe8a26d59dd9040",
+              "module_sha256": {
+                "constants.py": "47043fb30a66d60e3ba63deda44c14468d35cefc826c0385b15552cfc47c1cca",
+                "kernel.py": "84b197d33451b50bf12eb5bd3903af5660dcd653a8a73ed9139f9fa554b49b52"
+              }
+            }
+          },
+          "phase9_orchestrator": {
+            "bundle_sha256": "ae9e396b9abf04fff8efd82210314c64eab09ce5b0652ace5deadf27ab75e718",
+            "module_sha256": {
+              "__init__.py": "45ae2c8f4c7ad74d435ac3f56bd47846a421107da0a4c5c39d2df06b81b0b28e",
+              "constants.py": "cc464e21eddd644044d733953fffd964a9269ebe8f129b1739c36cd726c610af",
+              "identity.py": "c1ccec77e984c4ffbe341d2dacd9e364c274c22e057e13527cedeadeba8b1674",
+              "live_observation.py": "63db00475b6224aeb1f482b6d113baa2e0fa8e9260bb358fb331a59f51bd68be",
+              "orchestrator.py": "caadd52c7899b99af2670b790210d7e523449f05f4666c148e8c066889242c8f"
+            }
+          }
+        }
+      },
+      "final_state_sha256": "542aac9331ebd4d948f8b9047e6004df8a15dcb94c092d19ee5188b8e308fb28",
+      "first_contact_ms": 10000,
+      "first_fire_ms": 1610000,
+      "initial_state_sha256": "ad59902c356e3cb9b63f67aa6646ec8404a5b6720151dbd5a6283cc89a732070",
+      "ledger_chain_sha256": "ea2462f535ad093c52e4dba82668a9e6a0ecd91eca4b4ecb290cf53c02393e62",
+      "ledger_head_sha256": "ec079e92ee61197503161b10a646573df957bb7d4fd030825337d1146d23b0ff",
+      "macrosteps": 235,
+      "non_evidence_reasons": [
+        "rebel fleet uses DRAFT classes ['cls_draft_velar_house_flagship', 'cls_draft_velar_house_tender', 'cls_draft_velar_line_cruiser', 'cls_draft_velar_margrave_escort', 'cls_draft_velar_outrider']",
+        "rebel: doctrine record DOCTRINE-VELAR-IMPERIAL-LOYALIST-v0.1 certainty is DRAFT",
+        "rebel: standing guidance withdrawal_hull_preservation_q1000 is DRAFT"
+      ],
+      "peak_attempts_per_step": 12,
+      "run_identity_sha256": "17ac46d3363c944acf187627cf1e6bd276621efdd0c037a5ad0d44cd50ee92e8",
+      "seed_u64": 1593560554842931876,
+      "sides": {
+        "loyalist": {
+          "damage_state": {
+            "armor_damaged": 2,
+            "destroyed": 2,
+            "hull_damaged": 1,
+            "shield_damaged": 1,
+            "undamaged": 13
+          },
+          "disposition": {
+            "combat_capable": 17,
+            "destroyed": 2
+          },
+          "vessels": 19
+        },
+        "rebel": {
+          "damage_state": {
+            "armor_damaged": 1,
+            "critical_damage": 2,
+            "destroyed": 14,
+            "undamaged": 2
+          },
+          "disposition": {
+            "combat_capable": 3,
+            "destroyed": 14,
+            "disabled": 2
+          },
+          "vessels": 19
+        }
+      },
+      "status": "completed",
+      "t0_sha256": "dcf6d5e746c59b58832f100f5097cdeeb674ea7e99b7a2fbba13b32d0fbc76fa",
+      "terminal_outcome": {
+        "annihilated_side_ids": [],
+        "incapacitated_side_ids": [],
+        "local_control_side_id": "loyalist",
+        "reason_code": "rout",
+        "routed_side_ids": [
+          "rebel"
+        ],
+        "stalemate": false,
+        "surrendered_side_ids": [],
+        "terminated": true,
+        "termination_mode": "rout",
+        "victor_side_id": "loyalist",
+        "withdrawn_side_ids": []
+      },
+      "terminal_standoff": {
+        "last_effect_elapsed_ms": 2350000,
+        "quiet_ms": 0,
+        "standoff": false,
+        "window_ms": 3600000
+      },
+      "wall_seconds": 125.776,
+      "weapon_attempts": 490
+    }
+  ],
+  "classification": "exploratory_non_canon",
+  "committed_baseline_match": {
+    "final_state_sha256": true,
+    "ledger_chain_sha256": true,
+    "terminal_outcome": true
+  },
+  "failures": [],
+  "formal_phase11_report_exports_verified": false,
+  "repeatability": {
+    "decoded_trace_sha256": true,
+    "final_state_sha256": true,
+    "ledger_chain_sha256": true,
+    "run_identity_sha256": true,
+    "t0_sha256": true,
+    "terminal_outcome": true
+  },
+  "schema": "aurora_exploratory_campaign_v1"
+}

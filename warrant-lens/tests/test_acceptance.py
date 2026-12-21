@@ -13,9 +13,20 @@ import pytest
 
 from warrant_lens.config_loader import load_app_config, load_fit_table, load_taxonomy
 from warrant_lens.emit_inline import render as render_inline
-from warrant_lens.emit_trace import records_to_jsonable, trace_filename, write_trace
+from warrant_lens.emit_trace import (
+    archive_version_tag,
+    records_to_jsonable,
+    trace_filename,
+    write_trace,
+)
 from warrant_lens.pipeline import analyze, flagged_claims
 from warrant_lens.warrant import ClaimContext
+
+
+def _expect(condition: object, message: object = "expectation failed") -> None:
+    """Fail the test with message when condition is falsy."""
+    if not condition:
+        pytest.fail(str(message))
 
 
 # ---------- shared fixtures ----------
@@ -374,7 +385,7 @@ def test_T_CALIB_jsonl_trace_supports_offline_precision_scoring(
     path = write_trace(result.records, tmp_path, topic="climate-demo")
     assert path.exists()
     # Filename convention.
-    assert path.name.startswith("WARRANTLENS__TRACE__climate-demo__v1.0__")
+    _expect(path.name.startswith(f"WARRANTLENS__TRACE__climate-demo__{archive_version_tag()}__"), path.name)
     assert path.name.endswith(".jsonl")
 
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -393,7 +404,7 @@ def test_T_CALIB_jsonl_trace_supports_offline_precision_scoring(
 
 
 def test_trace_filename_convention():
-    """Sanity: filename follows WARRANTLENS__TRACE__[topic]__v1.0__YYYY-MM-DD.jsonl."""
+    """Sanity: filename follows WARRANTLENS__TRACE__[topic]__vX.X__YYYY-MM-DD.jsonl."""
     name = trace_filename("climate-2026")
-    assert name.startswith("WARRANTLENS__TRACE__climate-2026__v1.0__")
+    _expect(name.startswith(f"WARRANTLENS__TRACE__climate-2026__{archive_version_tag()}__"), name)
     assert name.endswith(".jsonl")

@@ -1,0 +1,126 @@
+{
+  "artifacts": [
+    {
+      "media_type": "application/x-ndjson",
+      "path": "asm-001/0.1.0/episodes.jsonl",
+      "record_count": 240,
+      "sha256": "9fdc1a65fecba1eb30d8e430d7ea02767313b00fcc8d1355f1115449c9958e30"
+    },
+    {
+      "media_type": "application/x-ndjson",
+      "path": "asm-001/0.1.0/traces.jsonl",
+      "record_count": 240,
+      "sha256": "a393058359c2f688e53722396608c26be9d811f060150112dc00d66d25941e93"
+    }
+  ],
+  "authority": "simulation",
+  "authority_counts": {
+    "simulation": 240
+  },
+  "created_at": "2026-12-12T00:00:00Z",
+  "dataset_id": "asm.dataset.asm-001",
+  "episode_count": 240,
+  "generators": [
+    {
+      "component": "asm-001-generator",
+      "config_hash": "sha256:40e657d51230cbdf5b7c6f997f3b31428554723878deb96accb9b71d3b57afcd",
+      "version": "0.1.0"
+    }
+  ],
+  "governance": {
+    "classification": "restricted_simulation",
+    "licenses_resolved": false,
+    "public_release_eligible": false,
+    "review_refs": [
+      "reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md"
+    ],
+    "telemetry_role": "observation_only",
+    "training_mode": "offline_frozen_manifest"
+  },
+  "known_limitations": [
+    "One scenario family: G2 cannot pass and the split leakage check is not_run (contract first_slice, f1).",
+    "Episode count is per turn record (12 streams x 20 turns); the 12 governed episodes are the streams.",
+    "Traces are restricted_simulation, so the manifest takes that classification.",
+    "Shards live outside Git at the owner-chosen data home; only hashes are committed."
+  ],
+  "promotion": {
+    "eligible": false,
+    "reason": "Draft ASM-001 manifest; G2 not run and not a training dataset."
+  },
+  "quality_gates": [
+    {
+      "evidence_refs": [
+        "tests/test_aurora_state_model_contract.py"
+      ],
+      "id": "G0",
+      "status": "passed"
+    },
+    {
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_001/generation_receipt.json"
+      ],
+      "id": "G1",
+      "status": "passed"
+    },
+    {
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_001/teacher_sufficiency_report.json"
+      ],
+      "id": "G1.5",
+      "status": "failed"
+    },
+    {
+      "evidence_refs": [
+        "catalog/contracts/aurora_state_model_contract_v0_2.json#first_slice"
+      ],
+      "id": "G2",
+      "status": "not_run"
+    }
+  ],
+  "record_type": "aurora_dataset_manifest",
+  "scenario_families": [
+    "gumas_canonical_v1"
+  ],
+  "schema_version": 2,
+  "schemas": {
+    "episode": "catalog/schemas/aurora_state_episode_v2.schema.json",
+    "epistemic_trace": "catalog/schemas/aurora_epistemic_trace_v2.schema.json"
+  },
+  "seed_policy": {
+    "derivation": "Explicit grid seeds per scope; fresh GUMAS and QSFE engines per stream; no shared RNG.",
+    "isolated_per_episode": true,
+    "records_post_initialization_rng_state_fingerprint": true,
+    "records_realized_seeds": true,
+    "scopes": [
+      "world",
+      "epistemic",
+      "intervention",
+      "serialization"
+    ]
+  },
+  "source_repositories": [
+    {
+      "github_head_revision": "567b13d6825fe94c052eb727119b8c3608437105",
+      "inspected_revision": "567b13d6825fe94c052eb727119b8c3608437105",
+      "relation": "github_unverified",
+      "repo": "Aurora_ORIONCORE_Directory_Main"
+    },
+    {
+      "github_head_revision": "33b781029be0aa300065d9befb6940d83b4606b5",
+      "inspected_revision": "33b781029be0aa300065d9befb6940d83b4606b5",
+      "relation": "github_unverified",
+      "repo": "aurora-cloudbank-symbolic-main"
+    }
+  ],
+  "split_policy": {
+    "group_keys": [
+      "scenario_family",
+      "generator_version",
+      "intervention_lineage"
+    ],
+    "leakage_check": "not_run",
+    "strategy": "grouped_by_scenario_family"
+  },
+  "status": "draft",
+  "version": "0.1.0"
+}
