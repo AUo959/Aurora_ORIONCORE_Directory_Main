@@ -62,9 +62,37 @@ pytest -m tier1           # only the two principle-protecting tests (T-CLIMATE, 
 
 ```bash
 warrant-lens analyze path/to/input.txt --trace-dir traces/ --topic my-topic
-# emits: traces/WARRANTLENS__TRACE__my-topic__v1.0__YYYY-MM-DD.jsonl
+# emits: traces/WARRANTLENS__TRACE__my-topic__v1.1__YYYY-MM-DD.jsonl
 #        stdout: inline-annotated text
 ```
+
+The `v1.1` part is the installed package's major.minor version, so trace, benchmark and calibration files say which release wrote them.
+
+## Reject a restatement (SPEC §6)
+
+Every flag shows the claim the tool is testing ("Claim I am testing"). If that restatement is wrong, the flag is void:
+
+```bash
+warrant-lens dismiss traces/WARRANTLENS__TRACE__my-topic__v1.1__YYYY-MM-DD.jsonl \
+  --reject c_00073_00109 --note "the claim is about 2023 only"
+# emits: ...__YYYY-MM-DD.dismissed.jsonl   (same records, named flags voided)
+#        ...__YYYY-MM-DD.dismissals.jsonl  (log: rejected restatement + original flag)
+```
+
+The `claim_id` is in the JSONL trace and in each HTML viewer popover. Run later rounds against the `.dismissed.jsonl` file to keep one history. Dismissals never change what `analyze` flags on a later run.
+
+## Check flags against the precision target (SPEC §10)
+
+`precision_bias` in `config/config.yaml` (default 0.8) is the share of flagged claims that should turn out worth a human's attention. `calibrate` scores a labelled trace against it:
+
+```bash
+warrant-lens calibrate traces/WARRANTLENS__TRACE__my-topic__v1.1__YYYY-MM-DD.jsonl \
+  --labels labels.csv [--precision-bias 0.9]
+# report: overall precision vs target, plus precision per reason_code,
+#         naming the reason codes that fall below the target
+```
+
+The target never changes which claims `analyze` flags (Principle 3: a finding is never suppressed). It tells the operator which kind of flag is spending attention without earning it, so the fit table or heuristics can be tuned.
 
 ---
 
@@ -77,6 +105,10 @@ Three YAML files in `config/`:
 | `taxonomy.yaml` | Claim types + whether each makes an evidentiary demand | Yes — field convention |
 | `fit_table.yaml` | Source-type × claim-type fit, indexed by domain | Yes — field convention |
 | `config.yaml` | Delivery directness, precision bias, default standard | Yes — operator preference |
+
+### Settled claims (SPEC §7)
+
+A claim counts as settled only when it matches an entry under `settled_claim_markers.<domain>.settled_claims` in `fit_table.yaml`. Each entry names the field-internal artifact that settles it (`consensus_basis`) and term groups that must all appear in the claim (`match_all`). Matching names the settled question, not the side argued. Anything unmatched keeps the frontier handoff. Add entries deliberately and keep them narrow.
 
 Structural checks are fixed code in `src/warrant_lens/warrant.py`. The line between convention (data) and structural fact (code) is the architecture (Principle 6).
 

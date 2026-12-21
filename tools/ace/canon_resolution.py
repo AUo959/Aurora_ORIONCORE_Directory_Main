@@ -10,8 +10,8 @@ This module implements the non-mutating terminal states that precede generation:
   authorized deterministic reconciliation rule applies.
 
 The resolver never mutates CanonRec, activates L1 providers, or advances any
-simulation. It reads only explicitly scoped JSON evidence paths supplied by the
-query and records every source hash in the determination receipt.
+simulation. It reads only explicitly scoped JSON or YAML evidence paths supplied
+by the query and records every source hash in the determination receipt.
 """
 
 from __future__ import annotations
@@ -24,6 +24,8 @@ import tempfile
 import time
 from pathlib import Path
 from typing import Any, Mapping, NamedTuple
+
+import yaml
 
 from .core import (
     ACEError,
@@ -43,7 +45,7 @@ from .core import (
 )
 from .engine import _safe_output_path
 
-CANON_RESOLUTION_VERSION = "0.3.4"
+CANON_RESOLUTION_VERSION = "0.4.0"
 RETRIEVAL_CAPABILITY = "ace.capability.canonrec.retrieve.claims"
 DERIVATION_CAPABILITY = "ace.capability.canonrec.derive.claims"
 CONFLICT_POLICY_REF = "ace.policy.true-conflict.fail-closed.v1"
@@ -51,18 +53,42 @@ DERIVATION_POLICY_REF = "ace.policy.canon-deterministic-derivation.v1"
 FIELD_COMPLETION_CAPABILITY = "ace.capability.canonrec.complete.field"
 ALLOWED_DERIVATION_RULES = frozenset({"sorted_unique_union"})
 DEFAULT_CANON_CERTAINTIES = ("CANON",)
+EVIDENCE_SUFFIXES = frozenset({".json", ".yaml", ".yml"})
+YAML_SUFFIXES = frozenset({".yaml", ".yml"})
+# Committed L3 protocol files carry no certainty field. CanonRec's CERTAINTY_TAGS
+# defines CANON as "created only by Git commit" and its README files protocols and
+# validation contracts under canon/L3/, so an untagged record committed there is
+# read as CANON. The claim records that basis; an explicit tag always wins, and the
+# rule never covers L1 (Aurora's prerogative) or L2 (records carry their own tags).
+LOCATION_CERTAINTY_PREFIX = ("canon", "L3")
+LOCATION_CERTAINTY_BASIS = "committed_location:canon/L3 (untagged; CERTAINTY_TAGS: CANON is created by Git commit)"
 
 
 def _safe_rel_path(value: str) -> Path:
     rel = Path(value)
     if rel.is_absolute() or ".." in rel.parts or not rel.parts:
         raise ACEError(f"unsafe CanonRec evidence path: {value!r}", code="input_validation_failed")
-    if rel.suffix.casefold() != ".json":
+    if rel.suffix.casefold() not in EVIDENCE_SUFFIXES:
         raise ACEError(
-            "ACE v0.3 canon resolution currently accepts JSON CanonRec evidence only",
+            "ACE canon resolution accepts JSON or YAML CanonRec evidence only",
             code="input_validation_failed",
         )
     return rel
+
+
+def _parse_evidence(path: Path) -> Any:
+    """Parse one evidence file as YAML or JSON by its suffix."""
+    text = path.read_text(encoding="utf-8")
+    if path.suffix.casefold() in YAML_SUFFIXES:
+        return yaml.safe_load(text)
+    return json.loads(text)
+
+
+def _location_certainty(rel: Path) -> str | None:
+    """Return the certainty basis for an untagged record by its committed location, if any."""
+    if rel.parts[: len(LOCATION_CERTAINTY_PREFIX)] == LOCATION_CERTAINTY_PREFIX:
+        return LOCATION_CERTAINTY_BASIS
+    return None
 
 
 def _dot_get(payload: Any, path: str) -> Any:
@@ -345,10 +371,10 @@ def _read_evidence(canon_root: Path, ref: Any) -> tuple[Path, Path, Any]:
     if not path.is_file():
         raise ACEError(f"CanonRec evidence is missing: {rel.as_posix()}", code="target_unavailable")
     try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+        payload = _parse_evidence(path)
+    except (OSError, json.JSONDecodeError, yaml.YAMLError) as exc:
         raise ACEError(
-            f"CanonRec evidence is not readable JSON: {rel.as_posix()}",
+            f"CanonRec evidence is not readable JSON or YAML: {rel.as_posix()}",
             code="input_validation_failed",
         ) from exc
     return rel, path, payload
@@ -403,7 +429,7 @@ def _claim_at_path(
         reason = f"null value at claim_path {claim_path} (open field)"
         return None, {"source_ref": rel.as_posix(), "reason": reason, "open_field": claim_path}
     record_path = _record_certainty_path(claim_path, scope.primary_path, scope.certainty_path)
-    certainty = _optional_str(payload, record_path)
+    certainty, certainty_basis = _record_certainty(payload, rel, record_path)
     if certainty is None:
         return None, {"source_ref": rel.as_posix(), "reason": f"missing certainty_path {record_path}"}
     marker_path, field_certainty = _field_marker(payload, claim_path, record_path)
@@ -422,10 +448,30 @@ def _claim_at_path(
         "value_sha256": semantic_sha256(value),
         "canonical": canonical,
     }
+    _annotate_claim(claim, certainty_basis, marker_path, field_certainty)
+    return claim, None
+
+
+def _annotate_claim(
+    claim: dict[str, Any], certainty_basis: str | None, marker_path: str, field_certainty: str | None
+) -> None:
+    """Record a location-derived certainty basis and any field-level marker on the claim."""
+    if certainty_basis is not None:
+        claim["certainty_basis"] = certainty_basis
     if field_certainty is not None:
         claim["field_certainty_path"] = marker_path
         claim["field_certainty"] = field_certainty
-    return claim, None
+
+
+def _record_certainty(payload: Any, rel: Path, record_path: str) -> tuple[str | None, str | None]:
+    """Return (certainty, basis): the record's own tag, else a committed-location basis."""
+    certainty = _optional_str(payload, record_path)
+    if certainty is not None:
+        return certainty, None
+    basis = _location_certainty(rel)
+    if basis is None:
+        return None, None
+    return "CANON", basis
 
 
 def _field_marker_allows(field_certainty: str | None, accepted: frozenset[str]) -> bool:

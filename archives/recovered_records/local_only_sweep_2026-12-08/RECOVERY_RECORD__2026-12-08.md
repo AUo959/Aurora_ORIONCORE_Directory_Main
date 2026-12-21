@@ -102,3 +102,25 @@ Files already in history were dropped before this table: 10 in N6, 2 in N7, 1 in
 | `duelsim_lineage/README__original_2026-03-05.md` | renamed from `README.md` so the archive README can sit beside it | — |
 
 Still local after batch 2: all zips and PDFs above, the 11-28 carried-forward items (B2 `projects/Aurora_New_11_9/`, B9 intake remainder, B10 `intake/text_*`), and the never-commit list.
+
+## Batch 3: Aurora_New_11_9 (11-28 item B2), 2026-12-09
+
+Owner decision (2026-12-09): "Start here" on the Aurora_New_11_9 docs and specs. Same method as above.
+
+Source: `projects/Aurora_New_11_9/` in the local ORIONCORE clone → `archives/recovered_prototypes/aurora_new_11_9/`. Landed 39, converted from docx 2, already in history 38, excluded 18 (zips including a 2026-02-15 backup zip, PDFs, `.pyc`, one oversize PNG). Per-file map: [PATH_MAP__aurora_new_11_9.tsv](PATH_MAP__aurora_new_11_9.tsv).
+
+Advanced_HR v3.0 here is the predecessor of aurora-cloudbank-symbolic `modules/hr/`, which already holds a later `aurora_hr_module_advanced_v3.py`.
+
+| File (under `archives/recovered_prototypes/aurora_new_11_9/`) | Change | Original SHA-256 |
+|---|---|---|
+| `06_ARCHIVES/Legacy_Versions/Aurora_Reorganization_Implementation_Plan.md` | converted from `.docx` with pandoc (`-t gfm`) | `377f92b30ab957345a3d6d8a204d8937c542a0b986cba5d73fc644830e4eec86` |
+| `02_DOCUMENTATION/Aurora_Core/Current System Summary (Layered Architecture & Key Constraints).md` | converted from `.docx` with pandoc (`-t gfm`) | `d06b751474b59f9103749a2d63f4d1e2c5456363497fe28c769ba55e1c074ba6` |
+| `02_DOCUMENTATION/Aurora_Core/AURORA_COMPREHENSIVE_REFERENCE.md` | home path rewritten to ~ | `a219af4d1243f442fc4725e1930a58e5112e0ae2cec725ad62a8d8df3a2e6a3d` |
+| `workflow_output/skill_finder/skill_map_20260305T075738Z.md` | home path rewritten to ~ | `960437097ba28c9d48b3a0aa997b96c07b6d3c31fa2c677d976304bf97eca1c6` |
+| `workflow_output/skill_finder/skill_map_20260305T075738Z.json` | home path rewritten to ~ | `61289164f53f57bbfe64f38acb132843785a2e3fa0bc7a2efa41f69d5efd20d9` |
+| `06_ARCHIVES/Legacy_Versions/FINAL_FILE_REORGANIZATION_MAP.md` | name of a personal file replaced with [personal file omitted] | `9f59549bd45bd4ae7e3dbcd454fd6c5b1cca93a6ed5440cb982f1fc8c63bf20a` |
+| `06_ARCHIVES/Legacy_Versions/FINAL_REORGANIZATION_PLAN_VERIFIED.md` | name of a personal file replaced with [personal file omitted] | `10f1a5a6bab7835ebecc0e468ccfbbf12c57d9822883c7077a2c292bd61e22db` |
+| `07_INDICES/Getting_Started/FINAL_COMPLETE_REORGANIZATION_PLAN.md` | name of a personal file replaced with [personal file omitted] | `c7856a05099a1a0d7016720522ffbc1e02abb5cd0c22e915b4b98f90cd0f6762` |
+| `07_INDICES/Getting_Started/REORGANIZATION_EXECUTION_SUMMARY.md` | name of a personal file replaced with [personal file omitted] | `17712c642b8ecadc9d8000ce0f8668a9d3a9b83fcafb9d52a7f81a4e98e0072c` |
+
+The automation guide's SMTP password and API key are placeholders (`your-…`, `YOUR_…`) and were left as written.

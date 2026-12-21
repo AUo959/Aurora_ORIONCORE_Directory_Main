@@ -1,0 +1,145 @@
+--- oppy_advanced_system.js
++++ oppy_advanced_system.js (v2.1 inline)
+@@ -826,6 +826,142 @@
+ }
+ 
+ // Exports
++
++// === OPPY v2.1 Inline Augmentation Block (ethics, telemetry, HALO) ===
++// Adds operational ethics gating, a telemetry bus, and HALO heartbeat by
++// prototype-wrapping existing classes. Non-breaking; safe to remove.
++
++class EthicsGateV21 {
++  constructor({ policy='Picard_Delta_3', allow=true }={}){ this.policy=policy; this.allowByDefault=allow; }
++  validate({ actor, action, payload, context }){
++    const rationale=[]; let passed=this.allowByDefault;
++    try{
++      if(!context || !context.anchor || String(context.anchor).startsWith('EOS_SEED_ORION')===false){
++        passed=false; rationale.push('Missing/invalid anchor');
++      }
++      if(context && context.ethicsAuditActive && action && action.priority==='nonessential'){
++        passed=false; rationale.push('Audit lock for nonessential action');
++      }
++      if(!payload || !payload.intent){ rationale.push('No declared intent (soft warn)'); }
++    }catch(e){ passed=false; rationale.push('EthicsGate error:'+String(e)); }
++    return { passed, policy:this.policy, rationale, timestamp: Date.now() };
++  }
++}
++
++const TelemetryBusV21 = (()=>{
++  const EE = require('events');
++  class Bus extends EE {
++    emitFrame(type, data={}){
++      const frame = Object.assign({ type, t: Date.now() }, data);
++      this.emit(type, frame);
++      this.emit('frame:*', frame);
++      return frame;
++    }
++  }
++  return Bus;
++})();
++
++class HaloSyncChannelV21 {
++  constructor({ bus, nodeId='OPPY', intervalMs=60000 }={}){ this.bus=bus; this.nodeId=nodeId; this.intervalMs=intervalMs; this.timer=null; }
++  start(provider){
++    const crypto = require('crypto');
++    const tick = () => {
++      const snapshot = (typeof provider==='function'?provider():{}) || {};
++      const hash = crypto.createHash('sha256').update(JSON.stringify(snapshot)).digest('hex');
++      const frame = Object.assign({ node:this.nodeId, hash, t:Date.now() }, snapshot);
++      this.bus && this.bus.emitFrame && this.bus.emitFrame('halo:sync', frame);
++    };
++    this.stop(); tick(); this.timer = setInterval(tick, this.intervalMs);
++  }
++  stop(){ if(this.timer){ clearInterval(this.timer); this.timer=null; } }
++}
++
++// Idempotent guard
++if (typeof global.__OPPY_V21_PATCHED === 'undefined') {
++  global.__OPPY_V21_PATCHED = true;
++
++  // Shared singletons
++  const __bus = new TelemetryBusV21();
++  const __ethics = new EthicsGateV21({ policy: 'Picard_Delta_3', allow: true });
++  const __halo = new HaloSyncChannelV21({ bus: __bus, nodeId: 'OPPY', intervalMs: 60000 });
++
++  // 1) Wrap FleetRelayBridge.relayMessage
++  if (typeof FleetRelayBridge !== 'undefined' && FleetRelayBridge && FleetRelayBridge.prototype && !FleetRelayBridge.prototype.__v21_patched) {
++    const __origRelay = FleetRelayBridge.prototype.relayMessage;
++    FleetRelayBridge.prototype.__v21_patched = true;
++    FleetRelayBridge.prototype.relayMessage = async function(msg, ctx={}){
++      try{
++        this.bus = this.bus || __bus;
++        this.ethics = this.ethics || __ethics;
++        const intent = { actor:'FleetRelayBridge', action:{ kind:'relay', priority:'essential' }, payload:{ intent: (msg&&msg.intent)||'unspecified', size: JSON.stringify(msg||{}).length }, context: ctx };
++        const verdict = this.ethics.validate(intent);
++        this.bus.emitFrame('ethics:check', { component:'FleetRelayBridge', verdict, msgMeta:intent.payload });
++        if(!verdict.passed){ this.bus.emitFrame('relay:block', { reason: verdict.rationale, ctx }); throw new Error('EthicsGate blocked relay'); }
++        const crypto = require('crypto');
++        const frame = { msg, ctx, t: Date.now() };
++        frame.hash = crypto.createHash('sha256').update(JSON.stringify(frame)).digest('hex');
++        this.bus.emitFrame('relay:tx', { hash: frame.hash, to: ctx && ctx.target });
++        const ack = await __origRelay.apply(this, [msg, ctx]);
++        this.bus.emitFrame('relay:ack', { hash: frame.hash, ack });
++        return ack;
++      }catch(e){
++        __bus.emitFrame('relay:error', { error: String(e) });
++        throw e;
++      }
++    };
++  }
++
++  // 2) Wrap SpiralRejoinEngine.correctDrift
++  if (typeof SpiralRejoinEngine !== 'undefined' && SpiralRejoinEngine && SpiralRejoinEngine.prototype && !SpiralRejoinEngine.prototype.__v21_patched) {
++    const __origCorrect = SpiralRejoinEngine.prototype.correctDrift;
++    SpiralRejoinEngine.prototype.__v21_patched = true;
++    SpiralRejoinEngine.prototype.correctDrift = async function(metrics={}, ctx={}){
++      this.bus = this.bus || __bus;
++      this.bus.emitFrame('drift:correction:start', { metrics, ctx });
++      const res = await __origCorrect.apply(this, [metrics, ctx]);
++      this.bus.emitFrame('drift:correction:complete', { result: res });
++      return res;
++    };
++  }
++
++  // 3) Wrap OppyVectorLoader.ingest
++  if (typeof OppyVectorLoader !== 'undefined' && OppyVectorLoader && OppyVectorLoader.prototype && !OppyVectorLoader.prototype.__v21_patched) {
++    const __origIngest = OppyVectorLoader.prototype.ingest;
++    OppyVectorLoader.prototype.__v21_patched = true;
++    OppyVectorLoader.prototype.ingest = function(data){
++      const t0 = Date.now();
++      const vector = __origIngest.apply(this, [data]);
++      try{
++        this.currentDrift = (this.computeDrift ? this.computeDrift() : this.currentDrift);
++        (this.bus || __bus).emitFrame('vector:ingest', { latencyMs: Date.now()-t0, drift: this.currentDrift, count: this.count });
++      }catch(_){} // non-fatal
++      return vector;
++    };
++  }
++
++  // 4) Wrap OppySystemOrchestrator.init to start HALO + attach trace
++  if (typeof OppySystemOrchestrator !== 'undefined' && OppySystemOrchestrator && OppySystemOrchestrator.prototype && !OppySystemOrchestrator.prototype.__v21_patched) {
++    const __origInit = OppySystemOrchestrator.prototype.init;
++    OppySystemOrchestrator.prototype.__v21_patched = true;
++    OppySystemOrchestrator.prototype.init = async function(...args){
++      this.bus = this.bus || __bus;
++      this.ethics = this.ethics || __ethics;
++      if (this.traceMonitor && typeof this.traceMonitor.attach === 'function') {
++        this.traceMonitor.attach(this.bus);
++      }
++      const out = await __origInit.apply(this, args);
++      // Provide ops/health reporters if missing
++      if (typeof this.opsState !== 'function') this.opsState = () => ({ mode: this.mode, jobs: (this.queue && this.queue.length) || 0 });
++      if (typeof this.healthState !== 'function') this.healthState = () => ({ ok: true, warnings: this.warnings || [] });
++      __halo.start(() => ({ anchor: this.anchorSeed, drift: (this.vectorLoader && this.vectorLoader.currentDrift) || 0, ops: this.opsState(), health: this.healthState() }));
++      this.bus.emitFrame('system:ready', { version: '2.1-inline' });
++      return out;
++    };
++  }
++
++  // Optional: expose bus for external dashboards if needed
++  try { global.OPPY_V21_BUS = __bus; } catch(_) {}
++}
+ module.exports = {
+   OppyVectorLoader,
+   ThreadTraceMonitor,
