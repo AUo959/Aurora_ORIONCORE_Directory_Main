@@ -99,6 +99,7 @@ class ContinuityTests(unittest.TestCase):
     def test_fresh_fragile_receipt_changes_inbox_without_authority(self):
         from mission_control_continuity import receipt_projection
         receipt = {"payload": {"repositories": [{"temporary_dirty": 1, "dirty_zero_unique": 1}]}}
+
         def verifier(*_):
             return {"worktree_freshness": "fresh_at_evaluation"}
 
