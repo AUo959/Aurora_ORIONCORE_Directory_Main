@@ -359,21 +359,6 @@
       "approval_required": false
     },
     {
-      "id": "kaelors-rift-sentinel-command-overlap",
-      "status": "ready",
-      "assigned_to": "either",
-      "priority": "medium",
-      "kind": "work",
-      "repo": "root",
-      "description": "Canon lists Elias Radek as the Judicator Prime's Sentinel-Commander while the Kaelor's Rift log gives Colonel Idris Vale as Sentinel strike lead. Not a contradiction on its face (ship's company vs Marshal Intelligence Directorate strike lead) but the relationship is unstated. Route through aurora-canon-reconciler conflict scan.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-09-10T20:06:05Z",
-      "next_action": "[migrated] Canon lists Elias Radek as the Judicator Prime's Sentinel-Commander while the Kaelor's Rift log gives Colonel Idris Vale as Sentinel strike lead.",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false
-    },
-    {
       "id": "l2-location-subtype-classification",
       "status": "ready",
       "assigned_to": "either",
@@ -1827,9 +1812,16 @@
       "platform": "claude-code",
       "detail": "Settled by docs/AURORA_GOVERNANCE__REFERENCE__STATE_CLASSIFICATION_MODEL__v2.0__2026-07-27.md, which postdates the Canon Protocol 'tertiary' reading this item was framed against. Simulation is not a canon-status category (3.1): a simulated event can be Current Canon as a record only when it is stable, deterministic and committed with section 8 provenance (run ID, seed or replay key, baseline commit, tool version, roles). Whether the Sentinel roster is setting or run state does not decide it. The Omega9_Emergence_Log (2025-04 GUI prototype export, SimTime stamp, no run ID, seed or baseline commit) does not meet section 8, so it is reference_data (7): preserved in the archive, not promoted. Omega-9, Event.Kaelor_Chainfire.v1, Theta-4 and Epsilon-G stay out of canon unless a deterministic, provenance-complete replay produces them.",
       "trigger": "Owner reviews the queue and rules on this item."
+    },
+    {
+      "id": "kaelors-rift-sentinel-command-overlap",
+      "status": "completed",
+      "completed_at": "2026-12-21T04:19:42Z",
+      "platform": "claude-code",
+      "detail": "No conflict at the records. event_battle_of_kaelors_rift (CanonRec) names Colonel Idris Vale, Marshal Intelligence Directorate, as commander of the Sentinel strike teams; char_elias_radek holds the Sentinel-Commander office in the Judicator Prime's ship's company (JUDICATOR_PRIME_PROMOTION__2026-07-21) and is not a participant in that event. Distinct offices in distinct organisations, so nothing contradicts. No source states a command relationship between them, and Canon Protocol Rule 1 (do not invent closure) leaves it UNKNOWN rather than inferred."
     }
   ],
-  "last_updated": "2026-12-21T04:18:30Z",
+  "last_updated": "2026-12-21T04:19:42Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
