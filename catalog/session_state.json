@@ -908,21 +908,24 @@
     },
     {
       "id": "aurora-llm-asm-nightly-battery",
-      "status": "ready",
+      "status": "waiting",
       "priority": "medium",
-      "assigned_to": "claude-code",
-      "kind": "work",
+      "assigned_to": "owner",
+      "kind": "decision",
       "repo": "Aurora_ORIONCORE_Directory_Main",
       "description": "Design a nightly Mac job that runs engine-only GUMAS rollouts with event-odds sidecars into ~/dev/aurora-asm-data/ (outside Git), committing only manifests and hashes. Volume for run 5. Plan: reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md step D.",
       "created_at": "2026-12-14T12:50:01Z",
-      "updated_at": "2026-12-14T12:50:01Z",
+      "updated_at": "2026-12-21T10:00:00Z",
       "review_at": "2026-12-28T12:00:00Z",
-      "next_action": "Write the battery script and launchd plist proposal; dry-run in the cloud.",
+      "next_action": "Battery script, launchd proposal and cloud dry run are in (reports/analysis/aurora_llm/ASM_NIGHTLY_BATTERY_PROPOSAL__2026-12-21.md): engine-only, fresh seeds per night above every sealed grid, training families only, never overwrites, nothing auto-committed. Remaining: owner decides whether to install the LaunchAgent on the Mac (steps in the proposal).",
       "definition_of_done": "Battery script and schedule proposal merged; Travis approves installing it on the Mac.",
       "approval_required": false,
       "evidence_refs": [
+        "reports/analysis/aurora_llm/ASM_NIGHTLY_BATTERY_PROPOSAL__2026-12-21.md",
         "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
-      ]
+      ],
+      "waiting_on": "owner",
+      "trigger": "Owner says to install (or not to install) the nightly battery LaunchAgent on the Mac."
     },
     {
       "id": "orion-design-stack-landing",
@@ -1789,14 +1792,14 @@
     {
       "id": "gumas-propellant-model",
       "status": "completed",
-      "completed_at": "2026-12-21T09:01:25Z",
+      "completed_at": "2026-12-21T09:19:11Z",
       "platform": "claude-code",
       "detail": "Merged CloudBank #1856 (786364d2, Phase-5 v1.2.0): opt-in delta-v budget per ship; thrust is capped by what one substep can pay for, the trapezoid of the two thrust samples is charged, and an empty budget coasts under gravity. CanonRec leaves the fuel model open (Judicator Prime propulsion spec), so budgets come only from a scenario propellant block as a SCENARIO_ASSUMPTION with a required basis. Unbudgeted runs unchanged (100-step equivalence vs 943078f); Run 0 evidence regenerated, all controls pass. Single-seed P3 comparison: no budget 342 steps loyalist rout; 5 km/s budget (just below the 5.6 km/s median spend) 611 steps standoff stalemate, 16 of 38 ships ran dry. Not modelled: command policy blind to remaining delta-v; no refuelling."
     },
     {
       "id": "aurora-llm-asm-g15-tier-saturation",
       "status": "completed",
-      "completed_at": "2026-12-21T09:13:14Z",
+      "completed_at": "2026-12-21T09:19:11Z",
       "platform": "claude-code",
       "detail": "Probability-target entropy per mask measured (receipt reports/analysis/aurora_llm/ASM_G15_PROBABILITY_TARGET_ENTROPY__2026-12-21.md): constant under mask-full and mask-factions (0 bits; asm-002b and all 3,000 asm-002e records), 0.508 bits given previous turn under mask-conflicts-treaties. Decision: accept, scoped to mask-conflicts-treaties; no CloudBank change (learner drops these targets since run 4; a fix would be a QSFE major bump). New G1.5 reports carry the measurement and decision.",
       "evidence_refs": [
@@ -1804,7 +1807,7 @@
       ]
     }
   ],
-  "last_updated": "2026-12-21T09:13:14Z",
+  "last_updated": "2026-12-21T09:19:11Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
