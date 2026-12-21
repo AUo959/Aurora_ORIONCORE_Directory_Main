@@ -1,17 +1,15 @@
-"""
-Compare two ASM traces.jsonl shards across platforms.
+"""Compare two ASM traces.jsonl shards across platforms."""
 
-Traces carry unrounded QSFE floats (aggregate belief means and variances, polarization,
-forecast probabilities). numpy's Generator.beta draws the QSFE population's epistemic
-profiles through the platform's libm, so a different platform (macOS arm64 against the
-Linux x86_64 seals) can move a draw by one unit in the last place. That changes the
-network hash and the last digits of the floats, while episodes and splits stay
-byte-identical. See reports/analysis/aurora_llm/ASM_TRACE_DETERMINISM_RECEIPT__2026-12-21.md.
-
-This tool says whether two shards are byte-identical, and if not, whether they are
-equivalent: same record count, same keys, same non-float values except the network hash,
-and every float within an absolute tolerance. Exit 0 when byte-identical or equivalent.
-"""
+# Traces carry unrounded QSFE floats (aggregate belief means and variances, polarization,
+# forecast probabilities). numpy's Generator.beta draws the QSFE population's epistemic
+# profiles through the platform's libm, so a different platform (macOS arm64 against the
+# Linux x86_64 seals) can move a draw by one unit in the last place. That changes the
+# network hash and the last digits of the floats, while episodes and splits stay
+# byte-identical. See reports/analysis/aurora_llm/ASM_TRACE_DETERMINISM_RECEIPT__2026-12-21.md.
+#
+# This tool says whether two shards are byte-identical, and if not, whether they are
+# equivalent: same record count, same keys, same non-float values except the network hash,
+# and every float within an absolute tolerance. Exit 0 when byte-identical or equivalent.
 
 from __future__ import annotations
 
@@ -61,7 +59,7 @@ def _sha256(path: Path) -> str:
 
 def _tally_record(x: Any, y: Any, tolerance: float, tally: dict[str, Any]) -> None:
     """Add one record pair's differences to the tally."""
-    for (p, u), (q, v) in zip(_leaves(x), _leaves(y), strict=False):
+    for (p, u), (q, v) in zip(_leaves(x), _leaves(y)):  # noqa: B905 - Python 3.9; structure checked per leaf
         if p != q:
             _bump(tally["mismatches"], "structure")
             return
@@ -83,7 +81,7 @@ def _bump(counts: dict[str, int], key: str) -> None:
 def _tally(a: list[dict[str, Any]], b: list[dict[str, Any]], tolerance: float) -> dict[str, Any]:
     """Count differences record by record: real mismatches, platform fields, and the largest tolerated gap."""
     tally: dict[str, Any] = {"mismatches": {}, "platform_fields": {}, "max_float_gap": 0.0}
-    for x, y in zip(a, b, strict=False):
+    for x, y in zip(a, b):  # noqa: B905 - Python 3.9; lengths compared in compare()
         _tally_record(x, y, tolerance, tally)
     return tally
 
@@ -107,7 +105,7 @@ def compare(left: Path, right: Path, tolerance: float = DEFAULT_TOLERANCE) -> di
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("left", type=Path, help="sealed traces.jsonl")
     parser.add_argument("right", type=Path, help="regenerated traces.jsonl")
     parser.add_argument("--tolerance", type=float, default=DEFAULT_TOLERANCE)
