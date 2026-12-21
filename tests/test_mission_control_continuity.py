@@ -45,9 +45,10 @@ def base():
 
 
 class ContinuityTests(unittest.TestCase):
-    def run_overlay(self, b=None, q=None, s=None, now=NOW, manifest=MANIFEST):
+    def run_overlay(self, b=None, q=None, s=None, now=NOW, manifest=None):
         return integrate(b if b is not None else base(), q if q is not None else queue(),
-                         manifest, s if s is not None else state(), now, mission)
+                         manifest if manifest is not None else dict(MANIFEST),
+                         s if s is not None else state(), now, mission)
 
     def test_native_schema_and_read_only(self):
         b, q = base(), queue()
