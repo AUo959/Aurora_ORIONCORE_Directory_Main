@@ -898,7 +898,7 @@
       "created_at": "2026-11-30T00:28:58Z",
       "updated_at": "2026-12-19T23:00:00Z",
       "review_at": "2026-12-19T23:00:00Z",
-      "next_action": "P1 merged (CloudBank #1753), P2 merged (#1823, opt-in size tiers), P3 merged (#1841, 40c0877: opt-in point_defense scenario key, Phase-6 v1.4.0; size-tier target profile in hit chance; PD only where CANON text states it; suit-leg cut 21 permille (Dark Star 1/48); craft-leg rate UNKNOWN unless a scenario assumption; PD never intercepts salvos). Next: P4 multiple mounts with per-mount weapon kinds (gumas_sensing_weapons), where PD vs missile salvos belongs.",
+      "next_action": "P1 merged (CloudBank #1753), P2 merged (#1823, opt-in size tiers), P3 merged (#1841, point defence and target profile, Phase-6 v1.4.0). P4 merged (#1852, 999ec23c, Phase-6 v1.5.0): opt-in weapon_mounts; one attempt per mount with its share of salvo and cost; kinds only from CANON text (Judicator Prime six plasma-lance mounts from its CANON kit), else UNKNOWN; count from CANON text else size-tier calibration; fire mode massed or split; guided mounts interceptable by point defence only at a scenario-stated rate (no guided weapon in pinned canon). Unmounted runs identical to v1.4.0 with the source hash held fixed. Single-seed paired runs cannot show an outcome shift; Codex multi-seed measurement wanted (Codex review on #1852 did not run: usage limit). Next: P5 boarding mission lifecycle, then P6 resupply, repair and carrier screen.",
       "definition_of_done": "The described work is completed and validated.",
       "approval_required": false
     },
@@ -1828,7 +1828,7 @@
       "detail": "Completed independent review of Claude root #148 summary and eight-case cc65c919 re-baseline. 42 focused tests and all artifact checks pass; decoded replay and committed control identity match. Returned consumer corrections, attribution conflicts and P1 matrix. Review receipt: reports/analysis/peer_reviews/pr-20261129-gumas-class-kit-audit.json. Data: reports/analysis/simulation_rebaseline_20261129/. Landed 2026-12-21 via ORIONCORE #149 as evidence only; its queue items were superseded by the class/kit packets item (P1 merged as CloudBank #1753)."
     }
   ],
-  "last_updated": "2026-12-21T04:19:42Z",
+  "last_updated": "2026-12-21T06:10:16Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
