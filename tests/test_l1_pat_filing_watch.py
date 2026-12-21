@@ -1,10 +1,9 @@
 """A coordination receipt can route work but cannot support a decision."""
 
+from contextlib import redirect_stdout
 from copy import deepcopy
+import io
 import json
-from pathlib import Path
-import subprocess
-import sys
 import unittest
 
 from tools import l1_pat_deliberation as pat
@@ -167,9 +166,10 @@ class FilingWatchTests(unittest.TestCase):
         self.assertEqual(late["ledger"][-2]["event"], "coordination_handoff")
 
     def test_cli_reports_all_four_delivery_states(self):
-        script = Path(__file__).resolve().parents[1] / "tools/l1_pat_filing_watch.py"
         for args, state in (([], "delivered"), (["--finding-delay", "8"], "pending"),
                             (["--fail-delivery"], "failed"), (["--ttl", "1"], "expired")):
             with self.subTest(state=state):
-                output = subprocess.check_output([sys.executable, str(script), *args], text=True)
-                self.assertEqual(events(json.loads(output), "filing_status")[-1]["state"], state)
+                output = io.StringIO()
+                with redirect_stdout(output):
+                    filing.main(args)
+                self.assertEqual(events(json.loads(output.getvalue()), "filing_status")[-1]["state"], state)

@@ -22,6 +22,7 @@ class FilingWatch(pat.Watch):
     """One case in a disposable watch; the broker alone issues coordination receipts."""
 
     def __init__(self, *, case, relief, finding_delay, ttl, fail_delivery, evidence=None):
+        """Validate the case scope and watch timing before any PAT moves."""
         super().__init__(evidence, relief, challenge_delay=0)
         if not re.fullmatch(r"[a-z][a-z0-9-]{0,39}", case):
             raise ValueError("invalid case identifier")
