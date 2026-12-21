@@ -45,7 +45,9 @@ def _git(repo: Path, *args: str):
 def _entry_repo(root: Path, entry: dict[str, Any]) -> tuple[str, Path] | None:
     """Return (name, path) for a registry entry whose clone is present locally."""
     rel = str(entry.get("path") or "")
-    if not rel or rel.startswith("~"):
+    # "." is the root's own self-registration, which registered_repos already
+    # lists first; "~...~" paths are placeholders for repos not cloned here.
+    if not rel or rel == "." or rel.startswith("~"):
         return None
     path = (root / rel).resolve()
     if not (path / ".git").exists():

@@ -56,6 +56,19 @@ entries:
   status: managed
   batch_id: ''
   notes: Tracked Claude session hook configuration; keep at the repository root.
+- id: dot-aurora
+  kind: control_surface
+  current_path: .aurora
+  logical_zone: tools
+  planned_path: .aurora
+  git_boundary: root
+  storage_tier: workspace-control
+  retention_policy: versioned
+  owner: workspace-admin
+  status: managed
+  batch_id: ''
+  notes: Constellation node identity for ORIONCORE-CONTROL. The hub reads .aurora/constellation.json
+    by exact path, so this directory must stay at the repository root.
 - id: codacy-local
   kind: cache_or_local_artifact
   current_path: .codacy

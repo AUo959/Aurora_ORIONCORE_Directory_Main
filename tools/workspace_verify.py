@@ -247,10 +247,12 @@ def verify_repo_registry(root: Path) -> list[Finding]:
         return findings
 
     actual_repos = set(discover_nested_repos(root))
+    # "." is the root's self-registration (the control plane is a constellation
+    # node too); the root is not a nested repo, so it is never "discovered".
     configured_paths = {
         str(repo["path"])
         for repo in repo_entries
-        if isinstance(repo.get("path"), str)
+        if isinstance(repo.get("path"), str) and repo["path"] != "."
     }
     invalid_entries = [
         repo
@@ -288,7 +290,7 @@ def verify_repo_registry(root: Path) -> list[Finding]:
     env = clean_env()
     for repo in repo_entries:
         repo_rel = repo.get("path")
-        if not isinstance(repo_rel, str) or repo_rel in missing_from_context:
+        if not isinstance(repo_rel, str) or repo_rel == "." or repo_rel in missing_from_context:
             continue
 
         repo_path = root / repo_rel
