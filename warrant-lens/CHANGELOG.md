@@ -155,6 +155,64 @@ unit tests didn't surface — all fixed with regression tests locked in.
 
 ## [Unreleased]
 
+### Added — precision target in calibration (SPEC §10)
+
+- `precision_bias` (config.yaml, default 0.8) was loaded but unused. The
+  calibration report now checks overall precision against it and lists
+  precision per `reason_code`, naming the codes below the target, in the
+  markdown report and on the `calibrate` CLI.
+- `warrant-lens calibrate --precision-bias X` overrides the config value
+  for one run.
+- `precision_bias` outside (0, 1] now fails at config load.
+- The target does not change which claims `analyze` flags. v1 flags are
+  structural verdicts with no per-flag score (`confidence_signal` is null
+  until v2), so the threshold is applied where precision is measured.
+- `tests/test_precision_bias.py` — 26 tests.
+
+### Changed — archival version tag follows the package
+
+- Trace and benchmark filenames take `vX.X` from the package version
+  (`emit_trace.archive_version_tag`, major.minor) instead of a hardcoded
+  `v1.0`. With 1.1.0 installed, traces are now
+  `WARRANTLENS__TRACE__[topic]__v1.1__YYYY-MM-DD.jsonl`. Older `v1.0`
+  traces still load, calibrate and dismiss unchanged.
+
+### Added — settled claims from config (SPEC §7)
+
+- `settled_claim_markers.<domain>.settled_claims` in `config/fit_table.yaml`
+  lists the questions a field treats as settled, each with a
+  `consensus_basis` (the field-internal artifact) and `match_all` term
+  groups. A claim counts as settled only when it matches an entry and the
+  caller did not supply settledness itself. Everything else keeps the
+  frontier handoff (T-FRONTIER unchanged).
+- Matching names the settled question, not the side argued, so a claim and
+  its negation match the same entry (T-CLIMATE holds without caller context).
+- `ClaimRecord.consensus_basis` records which entry matched; shown in inline
+  metadata and as "settled per" in the HTML popover.
+- Seed entries: only the two claims the acceptance tests already treat as
+  settled (`global_surface_warming_since_1900`, `smoking_causes_lung_cancer`).
+- Malformed entries raise `SettledClaimConfigError` at load.
+- `tests/test_consensus.py` — 18 tests.
+- Behavior change: `examples/sample.txt` line 3 (smoking, cited to one study
+  with no known source class) now flags SOURCE_CATEGORY_MISMATCH instead of
+  FRONTIER_HANDOFF. `examples/mixed_corpus.txt` output is unchanged.
+
+### Added — restatement rejection and CI
+
+- `dismiss` — SPEC §6 restatement rejection. `warrant-lens dismiss TRACE
+  --reject CLAIM_ID [--note ...]` (or `--rejections CSV`) voids the named
+  flags and appends a dismissal log entry holding the rejected restatement
+  and the original flag. Writes `*.dismissed.jsonl` (voided trace, every
+  record kept) and `*.dismissals.jsonl` (log). Rejecting an unknown or
+  unflagged claim is an error. Dismissals never feed back into `analyze`
+  (SPEC §12: no tone hardening).
+- HTML viewer popovers now show `claim_id`, so a flag seen in the viewer can
+  be rejected from the CLI.
+- `tests/test_dismiss.py` — 15 tests for the above.
+- Root workflow `.github/workflows/warrant-lens.yml` runs this suite (tier-1
+  first, then full) on Python 3.10 and 3.12 for pushes and pull requests to
+  main. Previously the module's tests ran only locally.
+
 ### Planned for v2
 
 - Dialogic argue-back loop: rejection of `tool_restatement` opens a

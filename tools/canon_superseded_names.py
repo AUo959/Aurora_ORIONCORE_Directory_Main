@@ -56,8 +56,17 @@ RENAME = re.compile(
     re.IGNORECASE,
 )
 
+#: ``under the earlier title **"X"** ... subsequently retitled **Y**`` — the
+#: shape canon uses for Kael Durn's office (LEDGER-MARSHALS-0005).
+RETITLE = re.compile(
+    r'earlier title\s*\*\*"([^"]+)"\*\*'
+    r'(?:(?!earlier title).){0,600}?'
+    r'retitled\s*\*\*([^*]+)\*\*',
+    re.IGNORECASE,
+)
+
 #: Fields where a name is ASSERTED as this record's identity.
-IDENTITY_FIELDS = ("name", "role", "title")
+IDENTITY_FIELDS = ("name", "canonical_name", "role", "title")
 
 #: Fields where a superseded name is legitimately recorded rather than claimed:
 #: aliases preserve searchability, and conflict/history blocks are canon
@@ -79,14 +88,40 @@ def load_rulings(canon: Path = CANON_L2) -> list[dict]:
             body = " ".join(path.read_text(encoding="utf-8", errors="ignore").split())
         except Exception:
             continue
+        authority = str(path.relative_to(canon))
         for match in RENAME.finditer(body):
             rulings.append({
                 "kind": match.group(1).strip().lower(),
                 "superseded": match.group(2).strip(),
                 "canonical": match.group(3).strip(),
-                "authority": str(path.relative_to(canon)),
+                "authority": authority,
+            })
+        for match in RETITLE.finditer(body):
+            rulings.append({
+                "kind": "retitled office",
+                "superseded": match.group(1).strip(),
+                "canonical": match.group(2).strip(),
+                "authority": authority,
             })
     return rulings
+
+
+# A record may keep a superseded name in an identity field when it says the
+# name is history: char_sarina_vael's GSB directorship is canon as her tenure
+# under the agency's earlier name (owner ruling, 2026-11-30), recorded in an
+# office_tenure block marked ``former`` and a conflict block ``RESOLVED``.
+def documents_as_historical(data: dict, needle: str) -> bool:
+    """True when a non-identity field records the name as former or resolved."""
+    for field, value in data.items():
+        if field in IDENTITY_FIELDS or not isinstance(value, dict):
+            continue
+        if needle not in json.dumps(value, ensure_ascii=False).lower():
+            continue
+        if str(value.get("tenure", "")).lower() == "former":
+            return True
+        if str(value.get("status", "")).upper().startswith("RESOLVED"):
+            return True
+    return False
 
 
 def _records(canon: Path):
@@ -101,6 +136,16 @@ def _records(canon: Path):
             yield path, data
 
 
+def asserted_fields(data: dict, needle: str) -> list[str]:
+    """Identity fields that assert ``needle`` and are not documented as history."""
+    if documents_as_historical(data, needle):
+        return []
+    return [
+        field for field in IDENTITY_FIELDS
+        if isinstance(data.get(field), str) and needle in data[field].lower()
+    ]
+
+
 def find_violations(canon: Path = CANON_L2, rulings: list[dict] | None = None) -> list[dict]:
     """Records asserting a superseded name in an identity field."""
     rulings = load_rulings(canon) if rulings is None else rulings
@@ -109,46 +154,36 @@ def find_violations(canon: Path = CANON_L2, rulings: list[dict] | None = None) -
     out = []
     for path, data in _records(canon):
         for ruling in rulings:
-            needle = ruling["superseded"].lower()
-            for field in IDENTITY_FIELDS:
-                value = data.get(field)
-                if isinstance(value, str) and needle in value.lower():
-                    out.append({
-                        "entity_id": data.get("entity_id") or data.get("canonical_id"),
-                        "field": field,
-                        "value": value,
-                        "superseded": ruling["superseded"],
-                        "canonical": ruling["canonical"],
-                        "authority": ruling["authority"],
-                        "file": str(path.relative_to(canon)),
-                    })
+            for field in asserted_fields(data, ruling["superseded"].lower()):
+                out.append({
+                    "entity_id": data.get("entity_id") or data.get("canonical_id"),
+                    "field": field,
+                    "value": data[field],
+                    "superseded": ruling["superseded"],
+                    "canonical": ruling["canonical"],
+                    "authority": ruling["authority"],
+                    "file": str(path.relative_to(canon)),
+                })
     return out
 
 
+# Mentions are reported separately and never as violations: this is canon
+# recording its own drift, which is the behaviour we want. A name kept in an
+# identity field but documented as history counts here too.
 def find_annotations(canon: Path = CANON_L2, rulings: list[dict] | None = None) -> list[dict]:
-    """Records that MENTION a superseded name outside identity fields.
-
-    Reported separately and never as a violation: this is canon recording its
-    own drift, which is the behaviour we want.
-    """
+    """Records that mention a superseded name without asserting it."""
     rulings = load_rulings(canon) if rulings is None else rulings
     out = []
-    for path, data in _records(canon):
+    for _path, data in _records(canon):
         blob = json.dumps(data, ensure_ascii=False).lower()
         for ruling in rulings:
             needle = ruling["superseded"].lower()
-            if needle not in blob:
-                continue
-            if any(
-                isinstance(data.get(f), str) and needle in data[f].lower()
-                for f in IDENTITY_FIELDS
-            ):
-                continue  # counted as a violation instead
-            out.append({
-                "entity_id": data.get("entity_id") or data.get("canonical_id"),
-                "superseded": ruling["superseded"],
-                "canonical": ruling["canonical"],
-            })
+            if needle in blob and not asserted_fields(data, needle):
+                out.append({
+                    "entity_id": data.get("entity_id") or data.get("canonical_id"),
+                    "superseded": ruling["superseded"],
+                    "canonical": ruling["canonical"],
+                })
     return out
 
 

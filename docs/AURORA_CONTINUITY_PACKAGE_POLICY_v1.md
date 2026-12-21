@@ -1,6 +1,6 @@
 # Continuity Package Policy
 
-Version 1.0 · Proposed governance policy pending review
+Version 1.0 · Adopted 2026-12-20 (independent review: [approve-with-notes](../reports/analysis/peer_reviews/pr-20261220-continuity-package-policy.md); implemented in CloudBank #1824)
 
 ORIONCORE defines continuity policy for preservation, replay, inheritance, relay, and publication. CloudBank owns schemas, persistence, authenticated enforcement, and audit receipts. Apply this policy alongside the [State Classification Model](AURORA_GOVERNANCE__REFERENCE__STATE_CLASSIFICATION_MODEL__v2.0__2026-07-27.md). [Governance issue #46](https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/46) · [CloudBank implementation issue #1380](https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1380)
 

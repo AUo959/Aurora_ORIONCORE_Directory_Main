@@ -1,0 +1,29 @@
+{
+  "record_type": "asm_training_run_provenance",
+  "schema_version": 1,
+  "run_id": null,
+  "trainer_version": null,
+  "serializer_version": null,
+  "dataset_id": null,
+  "manifest_sha256": null,
+  "serialization_sha256": null,
+  "config_sha256": null,
+  "authorization": null,
+  "host": null,
+  "wall_clock_seconds": null,
+  "selected_alpha": null,
+  "alpha_sweep": null,
+  "checkpoint_sha256": null,
+  "evaluation_report_sha256": null,
+  "quality_gate": null,
+  "authority": "simulation",
+  "promotion": {
+    "eligible": false,
+    "reason": "Learner output carries simulation authority and is never canon (ASM-INV-011)."
+  },
+  "restrictions": {
+    "inherits_from_manifest": true,
+    "public_release_eligible": false,
+    "checkpoint_location": "owner data home only (TR-10)"
+  }
+}
