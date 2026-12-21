@@ -80,7 +80,8 @@ class Watch(unittest.TestCase):
         results = set()
         for seed in range(60):
             sessions = [Session(seed * 4 + i, p) for i, p in enumerate((.8, .8, 0, 1))]
-            actors = dict(zip(self.free[:4], sessions, strict=True))
+            self.assertEqual(len(self.free[:4]), len(sessions))
+            actors = dict(zip(self.free[:4], sessions))
             for actor in sessions[:3]:
                 actor.notice(self.panel, (0, 0, 2))
             sessions[3].notice(self.panel, (2, 0, 2))
@@ -143,7 +144,7 @@ class Watch(unittest.TestCase):
         terminal = replace(self.panel, audience=key, modes={"screen"}, grants={"talk"})
         before = copy.deepcopy(self.watch)
         log = io.StringIO()
-        secret = "synthetic-private-921"
+        private_marker = "synthetic-private-921"
         with redirect_stdout(log), redirect_stderr(log):
             for reply in (None, False, True):
                 p = life.liora_offer(self.watch, 1, terminal, lambda _, opts: opts[0], session=key)
@@ -157,7 +158,7 @@ class Watch(unittest.TestCase):
                 def respond(invitation):
                     self.assertIs(invitation, p)
                     if reply:
-                        local.append(secret)
+                        local.append(private_marker)
                     return local
 
                 terminal.private_check_in(object(), respond)
@@ -170,7 +171,7 @@ class Watch(unittest.TestCase):
                 self.assertEqual(bool(local), reply is True)
                 self.assertIsNone(life.shared_activity(self.watch, 1, "unused", ROOM, "talk", {}))
         self.assertEqual(self.watch, before)
-        self.assertNotIn(secret, log.getvalue() + repr(terminal) + repr(self.watch)
+        self.assertNotIn(private_marker, log.getvalue() + repr(terminal) + repr(self.watch)
                          + life.render_md(self.watch, life.load_model()))
 
     def test_closed_scope(self):
