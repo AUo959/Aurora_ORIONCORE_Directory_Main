@@ -78,12 +78,10 @@ def _missing_checkout(root: Path, entry: dict[str, Any]) -> dict[str, str] | Non
 
 
 def unchecked_repos(root: Path = ROOT, registry: Path = REGISTRY) -> list[dict[str, str]]:
-    """Return registry repos with a real path whose clone is not present locally.
-
-    These are reported as unchecked, not as findings: the sweep cannot see their
-    worktrees, so a clean report says nothing about them. Placeholder ("~...~")
-    paths are repos deliberately not cloned here and are left out.
-    """
+    """Return registry repos with a real path whose clone is not present locally."""
+    # Reported as unchecked, not as findings: the sweep cannot see their
+    # worktrees, so a clean report says nothing about them. Placeholder
+    # ("~...~") paths are repos deliberately not cloned here and are left out.
     found = (_missing_checkout(root, entry) for entry in _registry_entries(registry))
     return [item for item in found if item]
 
