@@ -854,25 +854,6 @@
       ]
     },
     {
-      "id": "gh-cloudbank-1711-provenance",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "[GitHub aurora-cloudbank-symbolic#1711, split 2026-11-28] Root/CanonRec provenance checks for the GUMAS Unified P0-P6 stack, carried over from gh-cloudbank-1711 after its Codacy half merged via CloudBank #1741. Scope in catalog/backlog_archive/cloudbank-1711.md (source authority / CanonRec reconciliation, root/CloudBank integration checks).",
-      "created_at": "2026-11-28T02:42:27Z",
-      "updated_at": "2026-11-28T02:42:27Z",
-      "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/cloudbank-1711.md, run the root/CanonRec provenance and integration checks against CloudBank main be83f040, and record the results with evidence.",
-      "definition_of_done": "Root/CanonRec provenance checks from catalog/backlog_archive/cloudbank-1711.md are recorded with evidence linked here.",
-      "approval_required": false,
-      "evidence_refs": [
-        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1711",
-        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1741"
-      ]
-    },
-    {
       "id": "gumas-class-kit-fidelity-packets",
       "status": "ready",
       "priority": "high",
@@ -1805,9 +1786,21 @@
       "evidence_refs": [
         "reports/analysis/aurora_llm/ASM_002_QSFE_BRIDGE_RECEIPT__2026-12-09.md"
       ]
+    },
+    {
+      "id": "gh-cloudbank-1711-provenance",
+      "status": "completed",
+      "completed_at": "2026-12-21T09:22:21Z",
+      "platform": "claude-code",
+      "detail": "Root/CanonRec provenance and integration checks recorded (reports/analysis/CLOUDBANK_1711_PROVENANCE_RECEIPT__2026-12-21.md), all six pass: registry CloudBank pin 33b78102 carries the whole P0-P6 stack and equals main for gumas_unified; CanonRec pin f12f14fd is on main; 209/209 unified tests pass on main 786364d2 and all five scenario outputs are byte-identical to P6 reference 2bfb38f3; no canon/L1/QGIA imports or I/O; no fixture id or name collides with CanonRec; CloudBank observe_ace_identity accepts root's ACE sandbox contract on real registry pins and refuses authority or missing-pin worlds. Codacy complexity debt on #1711 is outside this item.",
+      "evidence_refs": [
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1711",
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1741",
+        "reports/analysis/CLOUDBANK_1711_PROVENANCE_RECEIPT__2026-12-21.md"
+      ]
     }
   ],
-  "last_updated": "2026-12-21T09:19:11Z",
+  "last_updated": "2026-12-21T09:22:21Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
