@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aurora.local/schemas/aurora_ace_simulation_field_assignment.schema.json",
+  "title": "ACE simulation field assignment",
+  "description": "An operator's assignment for one bounded simulation run that settles named open fields on existing CanonRec L2 records. Only the operator writes it; tools/aurora_ace_field_sim.py reads it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["assignment_id", "authority_ref", "target_layer", "scenario_id", "fields"],
+  "properties": {
+    "assignment_id": {"$ref": "#/$defs/identifier"},
+    "authority_ref": {
+      "description": "The operator instruction that authorises this run.",
+      "$ref": "#/$defs/text"
+    },
+    "target_layer": {"const": "L2"},
+    "scenario_id": {"$ref": "#/$defs/identifier"},
+    "fields": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target_ref", "field"],
+        "properties": {
+          "target_ref": {
+            "type": "string",
+            "pattern": "^canon/L2/entities/[A-Za-z0-9_./-]+\\.json$"
+          },
+          "field": {"type": "string", "pattern": "^[a-z0-9_]+$"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "identifier": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"}
+  }
+}
