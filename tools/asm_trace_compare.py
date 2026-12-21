@@ -59,23 +59,33 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _tally_record(x: Any, y: Any, tolerance: float, tally: dict[str, Any]) -> None:
+    """Add one record pair's differences to the tally."""
+    for (p, u), (q, v) in zip(_leaves(x), _leaves(y), strict=False):
+        if p != q:
+            _bump(tally["mismatches"], "structure")
+            return
+        gap = _differs(u, v, tolerance)
+        if gap is None:
+            continue
+        if p in PLATFORM_FIELDS:
+            _bump(tally["platform_fields"], p)
+        elif gap < 0:
+            tally["max_float_gap"] = max(tally["max_float_gap"], -gap)
+        else:
+            _bump(tally["mismatches"], p)
+
+
+def _bump(counts: dict[str, int], key: str) -> None:
+    counts[key] = counts.get(key, 0) + 1
+
+
 def _tally(a: list[dict[str, Any]], b: list[dict[str, Any]], tolerance: float) -> dict[str, Any]:
     """Count differences record by record: real mismatches, platform fields, and the largest tolerated gap."""
-    mismatches: dict[str, int] = {}
-    platform_fields: dict[str, int] = {}
-    max_float_gap = 0.0
+    tally: dict[str, Any] = {"mismatches": {}, "platform_fields": {}, "max_float_gap": 0.0}
     for x, y in zip(a, b, strict=False):
-        for (p, u), (q, v) in zip(_leaves(x), _leaves(y), strict=False):
-            gap = _differs(u, v, tolerance) if p == q else float("inf")
-            if gap is None:
-                continue
-            bucket = platform_fields if p in PLATFORM_FIELDS else mismatches if gap > 0 else None
-            if bucket is None:
-                max_float_gap = max(max_float_gap, -gap)
-            else:
-                key = p if p == q else "structure"
-                bucket[key] = bucket.get(key, 0) + 1
-    return {"mismatches": mismatches, "platform_fields": platform_fields, "max_float_gap": max_float_gap}
+        _tally_record(x, y, tolerance, tally)
+    return tally
 
 
 def compare(left: Path, right: Path, tolerance: float = DEFAULT_TOLERANCE) -> dict[str, Any]:
