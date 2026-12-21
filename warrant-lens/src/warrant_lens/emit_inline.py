@@ -82,6 +82,7 @@ def render(
             "headline": headline,
             "tool_restatement": r.tool_restatement,
             "tool_extensions": list(r.tool_extensions),
+            "consensus_basis": r.consensus_basis,
             "human_handoff": r.attention_flag.human_handoff,
             "standard_invoked": r.standard_invoked,
             "blind_spot_note": r.blind_spot_note,

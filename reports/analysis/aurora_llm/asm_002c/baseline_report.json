@@ -1,0 +1,105 @@
+{
+  "dataset_id": "asm.dataset.asm-002c",
+  "episode_shard_sha256": "16f7d5741bc878dee5310841e31a6a13dcd0aa7a3d270c3c856b7ed4e318b6e9",
+  "g3_thresholds": {
+    "event_micro_f1_absolute_improvement_min": 0.02,
+    "invalid_transition_rate_max": 0.01,
+    "state_mae_relative_improvement_min": 0.05
+  },
+  "harness_version": "asm-eval-harness/0.1.1",
+  "metric_definitions": {
+    "belief_mae": "mean absolute error over belief_delta_summary keys of the target; a missing key predicts 0",
+    "event_micro_f1": "micro-averaged F1 of predicted event_labels against the teacher's labels",
+    "invalid_transition_rate": "share of episodes whose prediction is missing, whose state_delta cannot be applied to world_state_before, or whose next state removes a numeric leaf of world_state_before or makes a numeric leaf non-numeric",
+    "probability_mae": "mean absolute error over probability_targets matched by tier rank; scored when present",
+    "state_categorical_accuracy": "share of non-numeric leaves of the true next state that the prediction matches",
+    "state_mae": "mean over episodes of the mean absolute error over numeric leaves of the true next state; the predicted next state is world_state_before with the predicted state_delta applied"
+  },
+  "metric_version": "asm-eval-metrics/0.1.1",
+  "model_release_id": null,
+  "quality_gate": {
+    "id": "G3",
+    "reason": "no candidate predictions were scored",
+    "status": "not_run"
+  },
+  "record_type": "asm_evaluation_report",
+  "scores": {
+    "test": {
+      "baselines": {
+        "empirical_frequency": {
+          "belief_mae": 0.009805,
+          "episodes": 240,
+          "event_micro_f1": 0.822934,
+          "invalid_transition_rate": 0.0,
+          "probability_mae": 0.010146,
+          "state_categorical_accuracy": 0.913223,
+          "state_mae": 0.011435
+        },
+        "no_change": {
+          "belief_mae": 0.014333,
+          "episodes": 240,
+          "event_micro_f1": 0.0,
+          "invalid_transition_rate": 0.0,
+          "probability_mae": 0.333333,
+          "state_categorical_accuracy": 0.913223,
+          "state_mae": 0.014988
+        },
+        "persistence": {
+          "belief_mae": 0.000944,
+          "episodes": 240,
+          "event_micro_f1": 0.746318,
+          "invalid_transition_rate": 0.0,
+          "probability_mae": 0.017167,
+          "state_categorical_accuracy": 0.913223,
+          "state_mae": 0.007643
+        }
+      }
+    },
+    "validation": {
+      "baselines": {
+        "empirical_frequency": {
+          "belief_mae": 0.009355,
+          "episodes": 240,
+          "event_micro_f1": 0.79803,
+          "invalid_transition_rate": 0.0,
+          "probability_mae": 0.007465,
+          "state_categorical_accuracy": 0.893651,
+          "state_mae": 0.015214
+        },
+        "no_change": {
+          "belief_mae": 0.013468,
+          "episodes": 240,
+          "event_micro_f1": 0.0,
+          "invalid_transition_rate": 0.0,
+          "probability_mae": 0.333333,
+          "state_categorical_accuracy": 0.893651,
+          "state_mae": 0.019211
+        },
+        "persistence": {
+          "belief_mae": 0.001268,
+          "episodes": 240,
+          "event_micro_f1": 0.747664,
+          "invalid_transition_rate": 0.0,
+          "probability_mae": 0.017341,
+          "state_categorical_accuracy": 0.893651,
+          "state_mae": 0.008788
+        }
+      }
+    }
+  },
+  "split_families": {
+    "gumas_canonical_v1": "train",
+    "l2.scn-0005.summit-that-must-hold": "validation",
+    "l2.scn-0006.infiltration-test": "test",
+    "l2.scn-0009.disaster-with-a-human-cause": "train",
+    "l2.scn-0307.synthetic-personhood": "train",
+    "l2.scn-0805.ship-must-survive": "train",
+    "l2.scn-0903.war-nobody-names": "train"
+  },
+  "split_sizes": {
+    "test": 240,
+    "train": 1200,
+    "validation": 240
+  },
+  "training_authorized": false
+}

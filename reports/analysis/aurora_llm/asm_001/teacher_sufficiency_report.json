@@ -1,0 +1,153 @@
+{
+  "authority": "simulation",
+  "classification": "internal_simulation",
+  "created_at": "2026-12-12T00:00:00Z",
+  "event_information": {
+    "atom_count": 840,
+    "baseline": "copy_previous_turn",
+    "conditional_entropy_bits_per_atom": 0.471135,
+    "conditioning": "previous_turn",
+    "distinct_event_type_count": 21,
+    "joint_entropy_bits_per_atom": 0.521127,
+    "minimum_conditional_entropy_bits": 0.05,
+    "status": "passed"
+  },
+  "gate": {
+    "evidence_refs": [
+      "GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_001_generator.py"
+    ],
+    "id": "G1.5",
+    "name": "teacher_sufficiency",
+    "required_before": "repo_local_adapter_expansion_or_training",
+    "status": "failed"
+  },
+  "known_limitations": [
+    "Unique world trajectories measured: 2 (masks and epistemic seeds do not change the world).",
+    "ASM-001 has one scenario family by design; diversity routes to the ASM-002A compiler."
+  ],
+  "planned_generation_grid": {
+    "horizons": [
+      20
+    ],
+    "scenario_parameter_sets": [
+      "gumas_canonical_v1.default"
+    ],
+    "world_seeds": [
+      42,
+      1042
+    ]
+  },
+  "promotion": {
+    "eligible": false,
+    "reason": "simulation authority; ineligible by default (ASM authority_model)"
+  },
+  "record_type": "aurora_teacher_sufficiency_report",
+  "report_id": "asm.teacher-sufficiency.asm-001.0.1.0",
+  "scenario_diversity": {
+    "declared_family_count": 1,
+    "dedup_method": "canonical_world_transition_signature (before, delta, event types) then distinct scenario_family",
+    "effective_family_count": 1,
+    "minimum_effective_family_count": 2,
+    "status": "failed"
+  },
+  "schema_version": 2,
+  "source": {
+    "dataset_id": "asm.dataset.asm-001",
+    "generator_refs": [
+      "asm-001-generator/0.1.0",
+      "asm-002-qsfe-bridge/0.1.0",
+      "asm-002-gumas-world-adapter/0.1.0"
+    ],
+    "measurement_window": {
+      "turn_end": 20,
+      "turn_start": 0
+    }
+  },
+  "trajectory_spread": {
+    "metric": "mean_over_faction_macro_fields_of_range_across_unique_world_streams",
+    "minimum_meaningful_spread": 0.02,
+    "observations": [
+      {
+        "spread": 0.00733,
+        "turn": 1
+      },
+      {
+        "spread": 0.006935,
+        "turn": 2
+      },
+      {
+        "spread": 0.00538,
+        "turn": 3
+      },
+      {
+        "spread": 0.005385,
+        "turn": 4
+      },
+      {
+        "spread": 0.009297,
+        "turn": 5
+      },
+      {
+        "spread": 0.009424,
+        "turn": 6
+      },
+      {
+        "spread": 0.011838,
+        "turn": 7
+      },
+      {
+        "spread": 0.010336,
+        "turn": 8
+      },
+      {
+        "spread": 0.014173,
+        "turn": 9
+      },
+      {
+        "spread": 0.018577,
+        "turn": 10
+      },
+      {
+        "spread": 0.01662,
+        "turn": 11
+      },
+      {
+        "spread": 0.017111,
+        "turn": 12
+      },
+      {
+        "spread": 0.02036,
+        "turn": 13
+      },
+      {
+        "spread": 0.020406,
+        "turn": 14
+      },
+      {
+        "spread": 0.019142,
+        "turn": 15
+      },
+      {
+        "spread": 0.018727,
+        "turn": 16
+      },
+      {
+        "spread": 0.020987,
+        "turn": 17
+      },
+      {
+        "spread": 0.021356,
+        "turn": 18
+      },
+      {
+        "spread": 0.017624,
+        "turn": 19
+      },
+      {
+        "spread": 0.013649,
+        "turn": 20
+      }
+    ],
+    "status": "passed"
+  }
+}
