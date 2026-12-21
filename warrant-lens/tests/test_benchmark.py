@@ -9,10 +9,18 @@ from __future__ import annotations
 
 import json
 
+import pytest
 
 from warrant_lens.anthropic_client import MockClient
 from warrant_lens.benchmark import run_benchmark, write_benchmark
+from warrant_lens.emit_trace import archive_version_tag
 from warrant_lens.llm_client import HeuristicClient, Restatement
+
+
+def _expect(condition: object, message: object = "expectation failed") -> None:
+    """Fail the test with message when condition is falsy."""
+    if not condition:
+        pytest.fail(str(message))
 
 
 CORPUS = (
@@ -90,7 +98,7 @@ def test_benchmark_writes_json_and_markdown(tmp_path):
     assert json_path.exists()
     assert md_path.exists()
     # Filename convention check.
-    assert "WARRANTLENS__BENCHMARK__self-test__v1.0__" in json_path.name
+    _expect(f"WARRANTLENS__BENCHMARK__self-test__{archive_version_tag()}__" in json_path.name, json_path.name)
     assert json_path.name.endswith(".json")
     assert md_path.name.endswith(".md")
     # JSON is round-trippable.

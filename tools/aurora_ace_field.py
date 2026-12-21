@@ -9,6 +9,7 @@ from pathlib import Path
 
 from ace.core import ROOT, write_json
 from ace.field_completion import compile_field_completion_query
+from ace.simulation_evidence import compile_simulation_field_query
 from ace.field_completion_runtime import (
     field_revision_commit,
     field_revision_preview,
@@ -35,6 +36,12 @@ def parser() -> argparse.ArgumentParser:
     compile_p.add_argument("--context", required=True, help="JSON file: target_ref, updates, source_refs, basis, ...")
     compile_p.add_argument("--out-query", required=True)
 
+    sim_p = sub.add_parser("from-simulation", help="compile a request whose source is a committed simulation run")
+    sim_p.add_argument("--question", required=True)
+    sim_p.add_argument("--artifact", required=True, help="run artifact under reports/simulation/")
+    sim_p.add_argument("--target-ref", required=True, help="CanonRec record under canon/L2/entities/")
+    sim_p.add_argument("--out-query", required=True)
+
     resolve_p = sub.add_parser("resolve")
     resolve_p.add_argument("--query", required=True)
     resolve_p.add_argument("--output-name", required=True)
@@ -58,6 +65,9 @@ def main() -> None:
     RUNTIME_ROOT.mkdir(parents=True, exist_ok=True)
     if args.command == "compile":
         result = compile_field_completion_query(args.question, _load_json(args.context), root=ROOT)
+        write_json(Path(args.out_query), result)
+    elif args.command == "from-simulation":
+        result = compile_simulation_field_query(args.question, args.artifact, args.target_ref, root=ROOT)
         write_json(Path(args.out_query), result)
     elif args.command == "resolve":
         output = (RUNTIME_ROOT / args.output_name).resolve()

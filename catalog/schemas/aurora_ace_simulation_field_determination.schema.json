@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aurora.local/schemas/aurora_ace_simulation_field_determination.schema.json",
+  "title": "ACE simulation field determination",
+  "description": "A committed, deterministic simulation run's determinations for open fields on existing CanonRec L2 records. ACE field completion cites the run as the source of each value. Classification and provenance follow docs/AURORA_GOVERNANCE__REFERENCE__STATE_CLASSIFICATION_MODEL__v2.0__2026-07-27.md sections 2, 8 and 12.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_type",
+    "schema_version",
+    "state_classification",
+    "provenance",
+    "authority_ref",
+    "determinations"
+  ],
+  "properties": {
+    "record_type": {"const": "ace_simulation_field_determination"},
+    "schema_version": {"const": "1.0.0"},
+    "state_classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canon_status",
+        "layer",
+        "execution_mode",
+        "evidence_authority",
+        "data_treatment",
+        "real_world_interaction",
+        "independent_external_assurance",
+        "substitutes_for_real_world_review"
+      ],
+      "properties": {
+        "canon_status": {"const": "current_canon"},
+        "layer": {"const": "L2"},
+        "execution_mode": {"const": "not_applicable"},
+        "evidence_authority": {"const": "operational_simulation_evidence"},
+        "data_treatment": {"const": "first_class_operational_data"},
+        "real_world_interaction": {"const": false},
+        "independent_external_assurance": {"const": false},
+        "substitutes_for_real_world_review": {"const": false}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "run_id",
+        "scenario_id",
+        "deterministic",
+        "seed",
+        "baseline_commit",
+        "canonrec_commit",
+        "tool",
+        "tool_version",
+        "executed_at",
+        "operator"
+      ],
+      "properties": {
+        "event_id": {"$ref": "#/$defs/identifier"},
+        "run_id": {"$ref": "#/$defs/identifier"},
+        "scenario_id": {"$ref": "#/$defs/identifier"},
+        "deterministic": {"const": true},
+        "seed": {
+          "description": "Deterministic seed or replay key.",
+          "oneOf": [{"type": "integer"}, {"$ref": "#/$defs/identifier"}]
+        },
+        "baseline_commit": {"$ref": "#/$defs/sha"},
+        "canonrec_commit": {"$ref": "#/$defs/sha"},
+        "tool": {"$ref": "#/$defs/text"},
+        "tool_version": {"$ref": "#/$defs/text"},
+        "executed_at": {"type": "string", "format": "date-time"},
+        "operator": {"$ref": "#/$defs/text"}
+      }
+    },
+    "authority_ref": {
+      "description": "The operator-granted simulation assignment that authorised this run.",
+      "$ref": "#/$defs/text"
+    },
+    "determinations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target_ref", "field", "value", "basis"],
+        "properties": {
+          "target_ref": {
+            "type": "string",
+            "pattern": "^canon/L2/entities/[A-Za-z0-9_./-]+\\.json$"
+          },
+          "field": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "value": {},
+          "basis": {"$ref": "#/$defs/text"},
+          "certainty": {"$ref": "#/$defs/text"},
+          "resolves_undetermined": {
+            "type": "array",
+            "items": {"$ref": "#/$defs/text"}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "identifier": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"},
+    "sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+  }
+}
