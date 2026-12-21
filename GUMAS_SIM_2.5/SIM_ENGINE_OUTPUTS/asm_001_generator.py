@@ -203,29 +203,39 @@ def _tier_vector(episode: Dict[str, Any]) -> Tuple[float, ...]:
     return tuple(round(float(t["probability"]), 6) for t in targets)
 
 
-def _mask_information(streams: Sequence[Sequence[Tuple[float, ...]]]) -> Dict[str, Any]:
-    flat = [v for s in streams for v in s]
-    pairs = [(s[i - 1], s[i]) for s in streams for i in range(1, len(s))]
+Vector = Tuple[float, ...]
+
+
+def _turn_pairs(streams: Sequence[Sequence[Vector]]) -> List[Tuple[Vector, Vector]]:
+    return [(s[i - 1], s[i]) for s in streams for i in range(1, len(s))]
+
+
+def _conditional_bits(pairs: Sequence[Tuple[Vector, Vector]]) -> float:
+    if not pairs:
+        return 0.0
     previous = Counter(before for before, _ in pairs)
-    joint = Counter(pairs)
-    conditional = -sum(n / len(pairs) * math.log2(n / previous[k[0]]) for k, n in joint.items()) if pairs else 0.0
+    return -sum(n / len(pairs) * math.log2(n / previous[k[0]]) for k, n in Counter(pairs).items())
+
+
+def _mask_information(streams: Sequence[Sequence[Vector]]) -> Dict[str, Any]:
+    flat = [v for s in streams for v in s]
+    pairs = _turn_pairs(streams)
     counts = Counter(flat)
     return {
         "turn_records": len(flat),
         "distinct_vectors": len(counts),
         "joint_entropy_bits": round(_entropy(counts.values(), len(flat)), 6) + 0.0,
-        "conditional_entropy_bits": round(conditional, 6) + 0.0,
+        "conditional_entropy_bits": round(_conditional_bits(pairs), 6) + 0.0,
         "changed_turns": sum(1 for before, now in pairs if before != now),
         "transitions": len(pairs),
     }
 
 
-def probability_target_information(streams_by_mask: Dict[str, Sequence[Sequence[Tuple[float, ...]]]]) -> Dict[str, Any]:
-    """Return, per evidence mask, the entropy of the QSFE tier-probability vector (queue F1 / G1.5).
-
-    Joint entropy is over all turn records; conditional entropy is given the same stream's previous
-    turn, the same baseline as event_information. Values are rounded to 6 dp before counting.
-    """
+# Per evidence mask, the entropy of the QSFE tier-probability vector (queue F1 / G1.5). Joint entropy is over all
+# turn records; conditional entropy is given the same stream's previous turn, the same baseline as
+# event_information. Values are rounded to 6 dp before counting.
+def probability_target_information(streams_by_mask: Dict[str, Sequence[Sequence[Vector]]]) -> Dict[str, Any]:
+    """Return the per-mask entropy of the QSFE tier-probability vector."""
     return {mask: _mask_information(streams) for mask, streams in sorted(streams_by_mask.items())}
 
 
