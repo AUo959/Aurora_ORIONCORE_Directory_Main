@@ -1,12 +1,12 @@
 import copy
+import io
 import json
-import subprocess
-import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
-from tools.orion_frontier_watch import load_journal, project
+from tools.orion_frontier_watch import load_journal, main, project
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +14,13 @@ FIXTURE = ROOT / "tests/fixtures/orion_frontier_watch.jsonl"
 CASE = "gh-cloudbank-1361"
 OTHER = "gh-cloudbank-1526"
 EARLY = "2026-12-08T12:10:00Z"
+
+
+def run_cli(argv):
+    output = io.StringIO()
+    with redirect_stdout(output):
+        assert main(argv) == 0
+    return output.getvalue()
 
 
 def item(key, required=False):
@@ -80,15 +87,14 @@ class TestFrontierWatch(unittest.TestCase):
         self.assertEqual(self.view("command"), self.view("command"))
         self.assertEqual(before, (self.queue, self.log))
 
-    def test_cli_projects_fresh_process_without_rewriting_inputs(self):
+    def test_cli_projects_without_rewriting_inputs(self):
         with tempfile.TemporaryDirectory() as scratch:
             queue = Path(scratch) / "queue.json"
             queue.write_text(json.dumps(self.queue))
             original = queue.read_bytes(), FIXTURE.read_bytes()
-            argv = [sys.executable, str(ROOT / "tools/orion_frontier_watch.py"), "--queue", str(queue),
-                    "--journal", str(FIXTURE), "--role", "command", "--case", CASE]
-            early = json.loads(subprocess.check_output([*argv, "--through", EARLY]))
-            later = json.loads(subprocess.check_output(argv))
+            argv = ["--queue", str(queue), "--journal", str(FIXTURE), "--role", "command", "--case", CASE]
+            early = json.loads(run_cli([*argv, "--through", EARLY]))
+            later = json.loads(run_cli(argv))
             self.assertEqual(early["cases"][0]["observations"], [])
             self.assertEqual(len(later["cases"][0]["observations"]), 2)
             self.assertEqual(original, (queue.read_bytes(), FIXTURE.read_bytes()))

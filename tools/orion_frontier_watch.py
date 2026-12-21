@@ -59,62 +59,80 @@ def load_journal(path):
     return records
 
 
+def check_queue_item(item, items):
+    """Validate one root queue row and return its case key."""
+    if not isinstance(item, dict) or not isinstance(item.get("id"), str):
+        raise ValueError("invalid queue item")
+    key = item["id"]
+    if key in items:
+        raise ValueError(f"duplicate queue case: {key}")
+    if not isinstance(item.get("approval_required"), bool):
+        raise ValueError(f"invalid approval boundary: {key}")
+    for field in ("status", "assigned_to", "next_action", "repo"):
+        if not isinstance(item.get(field), str):
+            raise ValueError(f"invalid queue field: {key}/{field}")
+    return key
+
+
 def queue_cases(queue):
+    """Index the root queue's cases by id after validating each row."""
     items = {}
     rows = queue.get("task_queue") if isinstance(queue, dict) else None
     if not isinstance(rows, list):
         raise ValueError("expected root session state with task_queue")
     for item in rows:
-        if not isinstance(item, dict) or not isinstance(item.get("id"), str):
-            raise ValueError("invalid queue item")
-        key = item["id"]
-        if key in items:
-            raise ValueError(f"duplicate queue case: {key}")
-        if not isinstance(item.get("approval_required"), bool):
-            raise ValueError(f"invalid approval boundary: {key}")
-        for field in ("status", "assigned_to", "next_action", "repo"):
-            if not isinstance(item.get(field), str):
-                raise ValueError(f"invalid queue field: {key}/{field}")
-        items[key] = item
+        items[check_queue_item(item, items)] = item
     return items
 
 
-def validate_event(event, index, seen, last, cases):
+def check_shape(event, index):
+    """Require a known kind with exactly its fields, all strings."""
     if not isinstance(event, dict) or not all(isinstance(x, str) for x in event.values()):
         raise ValueError(f"journal event {index}: expected an object of strings")
     kind = event.get("kind")
     if kind not in FIELDS or event.keys() != FIELDS[kind]:
         raise ValueError(f"journal event {index}: invalid shape or type")
-    eid, key, role = event["id"], event["case"], event["by"]
-    if (
-        not TOKEN.fullmatch(eid) or eid in seen or not TOKEN.fullmatch(key)
-        or role not in ROLES or event["platform"] not in PLATFORMS
-    ):
+
+
+def check_identity(event, index, seen, cases):
+    """Require a fresh event id, a known watch and platform, and a live case."""
+    eid, key = event["id"], event["case"]
+    valid = (TOKEN.fullmatch(eid) and eid not in seen and TOKEN.fullmatch(key)
+             and event["by"] in ROLES and event["platform"] in PLATFORMS)
+    if not valid:
         raise ValueError(f"journal event {index}: invalid identity or duplicate event")
     if key not in cases:
         raise ValueError(f"journal event {index}: no active root queue case: {key}")
-    at = instant(event["at"])
-    if last is not None and at < last:
-        raise ValueError(f"journal event {index}: timestamps move backward")
+
+
+def valid_note(note):
+    """A note is short, printable and not blank."""
+    return bool(note.strip()) and len(note) <= 500 and all(c.isprintable() for c in note)
+
+
+def check_fields(event, index):
+    """Validate the optional reference, revision and note fields."""
     if "ref" in event and not SOURCE.fullmatch(event["ref"]):
         raise ValueError(f"journal event {index}: expected a GitHub evidence reference")
     if "revision" in event and not SHA.fullmatch(event["revision"]):
         raise ValueError(f"journal event {index}: expected a full revision")
-    if "note" in event and (
-        not event["note"].strip() or len(event["note"]) > 500
-        or any(not c.isprintable() for c in event["note"])
-    ):
+    if "note" in event and not valid_note(event["note"]):
         raise ValueError(f"journal event {index}: expected a short printable note")
+
+
+def validate_event(event, index, seen, last, cases):
+    """Validate one journal event in order and return its timestamp."""
+    check_shape(event, index)
+    check_identity(event, index, seen, cases)
+    at = instant(event["at"])
+    if last is not None and at < last:
+        raise ValueError(f"journal event {index}: timestamps move backward")
+    check_fields(event, index)
     return at
 
 
-def project(queue, journal, role, cutoff=None, case_ids=()):
-    if role not in ROLES:
-        raise ValueError("unknown watch")
-    cases = queue_cases(queue)
-    if set(case_ids) - cases.keys():
-        raise ValueError("requested case is not in the active root queue")
-    before = instant(cutoff) if cutoff is not None else None
+def replay(journal, cases, before):
+    """Apply every event to the full state, and those through the cutoff to the visible one."""
     seen = set()
     current = {}
     last = None
@@ -126,43 +144,71 @@ def project(queue, journal, role, cutoff=None, case_ids=()):
         apply(state["full"], event)
         if before is None or last <= before:
             apply(state["visible"], event)
+    return current
 
-    chosen = sorted(set(case_ids) if case_ids else {
-        key for key in cases if cases[key]["status"] in DRIVES or key in current
-    })
-    views = []
-    for key in chosen:
-        item = cases[key]
-        st = current[key]["visible"] if key in current else state_for_case()
-        visible = [
-            record for record in st["observations"].values()
-            if role in {"records", record["by"]} or role in st["deliveries"].get(record["id"], {})
-        ]
-        known_revision = next(
-            (record["revision"] for record in reversed(visible) if record["kind"] == "revision"),
-            None,
-        )
-        rows = []
-        for record in visible:
-            receipts = st["deliveries"].get(record["id"], {})
-            rows.append({
-                **{field: record[field] for field in ("id", "kind", "at", "by", "platform", "ref", "revision")},
-                **({"note": record["note"]} if "note" in record else {}),
-                "available_at": (
-                    record["at"] if role in {"records", record["by"]} else receipts[role]
-                ),
-                "matches_visible_revision": None if known_revision is None else (
-                    record["revision"] == known_revision
-                ),
-            })
-        views.append({
-            "case": key,
-            "queue": {field: item[field] for field in (
-                "status", "repo", "assigned_to", "next_action", "approval_required"
-            )},
-            "observations": rows,
-            "stillness": st["hold"],
-        })
+
+def can_see(role, record, deliveries):
+    """Records and the author see a record at once; other watches after delivery."""
+    return role in {"records", record["by"]} or role in deliveries.get(record["id"], {})
+
+
+def observation_row(role, record, deliveries, known_revision):
+    """Shape one visible observation for a watch."""
+    receipts = deliveries.get(record["id"], {})
+    own = role in {"records", record["by"]}
+    return {
+        **{field: record[field] for field in ("id", "kind", "at", "by", "platform", "ref", "revision")},
+        **({"note": record["note"]} if "note" in record else {}),
+        "available_at": record["at"] if own else receipts[role],
+        "matches_visible_revision": None if known_revision is None else (
+            record["revision"] == known_revision
+        ),
+    }
+
+
+def case_view(key, item, st, role):
+    """Project one queue case as the given watch may see it."""
+    deliveries = st["deliveries"]
+    visible = [record for record in st["observations"].values() if can_see(role, record, deliveries)]
+    known_revision = next(
+        (record["revision"] for record in reversed(visible) if record["kind"] == "revision"),
+        None,
+    )
+    return {
+        "case": key,
+        "queue": {field: item[field] for field in (
+            "status", "repo", "assigned_to", "next_action", "approval_required"
+        )},
+        "observations": [observation_row(role, record, deliveries, known_revision) for record in visible],
+        "stillness": st["hold"],
+    }
+
+
+def chosen_cases(cases, current, case_ids):
+    """Requested cases, or every driving case and any case the journal touched."""
+    if case_ids:
+        return sorted(set(case_ids))
+    return sorted(key for key in cases if cases[key]["status"] in DRIVES or key in current)
+
+
+def visible_state(current, key):
+    """The visible state for a case, or an empty one if the journal never touched it."""
+    return current[key]["visible"] if key in current else state_for_case()
+
+
+def project(queue, journal, role, cutoff=None, case_ids=()):
+    """Project the watch's view of the queue cases through an optional cutoff."""
+    if role not in ROLES:
+        raise ValueError("unknown watch")
+    cases = queue_cases(queue)
+    if set(case_ids) - cases.keys():
+        raise ValueError("requested case is not in the active root queue")
+    before = instant(cutoff) if cutoff is not None else None
+    current = replay(journal, cases, before)
+    views = [
+        case_view(key, cases[key], visible_state(current, key), role)
+        for key in chosen_cases(cases, current, case_ids)
+    ]
     return {
         "watch": role, "journal_through_utc": cutoff, "queue_snapshot_is_current_input": True,
         "authority": "read_only_unverified_input", "cases": views,
@@ -170,37 +216,58 @@ def project(queue, journal, role, cutoff=None, case_ids=()):
 
 
 def state_for_case():
+    """Return an empty per-case watch state."""
     return {"observations": {}, "deliveries": {}, "hold": None}
 
 
+def apply_observation(state, event):
+    """Record an observation; only Records may register a revision."""
+    if event["kind"] == "revision" and event["by"] != "records":
+        raise ValueError("only Records can register a revision for the watch")
+    state["observations"][event["id"]] = event
+
+
+def apply_delivery(state, event):
+    """Record that Records delivered a prior observation to one watch."""
+    eid, to = event["evidence"], event["to"]
+    if event["by"] != "records" or eid not in state["observations"] or to not in ROLES:
+        raise ValueError("delivery requires Records, a prior case observation and a known watch")
+    receipts = state["deliveries"].setdefault(eid, {})
+    if to in receipts:
+        raise ValueError("duplicate delivery")
+    receipts[to] = event["at"]
+
+
+def apply_hold(state, event):
+    """Open Command's single stillness record for the case."""
+    if event["by"] != "command" or state["hold"] is not None:
+        raise ValueError("only Command can open one stillness record per case")
+    if instant(event["next_review"]) < instant(event["at"]):
+        raise ValueError("review date predates the hold")
+    state["hold"] = {
+        "id": event["id"], "at": event["at"], "platform": event["platform"],
+        "note": event["note"], "next_review": event["next_review"],
+    }
+
+
+def apply_resume(state, event):
+    """Close the stillness record; only Command may resume."""
+    if event["by"] != "command" or state["hold"] is None:
+        raise ValueError("resume requires Command and a prior stillness record")
+    state["hold"] = None
+
+
+APPLY = {
+    "observe": apply_observation, "revision": apply_observation, "deliver": apply_delivery,
+    "hold": apply_hold, "resume": apply_resume,
+}
+
+
 def apply(state, event):
-    kind, role = event["kind"], event["by"]
-    if kind in {"observe", "revision"}:
-        if kind == "revision":
-            if role != "records":
-                raise ValueError("only Records can register a revision for the watch")
-        state["observations"][event["id"]] = event
-    elif kind == "deliver":
-        eid, to = event["evidence"], event["to"]
-        if role != "records" or eid not in state["observations"] or to not in ROLES:
-            raise ValueError("delivery requires Records, a prior case observation and a known watch")
-        receipts = state["deliveries"].setdefault(eid, {})
-        if to in receipts:
-            raise ValueError("duplicate delivery")
-        receipts[to] = event["at"]
-    elif kind == "hold":
-        if role != "command" or state["hold"] is not None:
-            raise ValueError("only Command can open one stillness record per case")
-        if instant(event["next_review"]) < instant(event["at"]):
-            raise ValueError("review date predates the hold")
-        state["hold"] = {
-            "id": event["id"], "at": event["at"], "platform": event["platform"],
-            "note": event["note"], "next_review": event["next_review"],
-        }
-    elif kind == "resume":
-        if role != "command" or state["hold"] is None:
-            raise ValueError("resume requires Command and a prior stillness record")
-        state["hold"] = None
+    """Apply one validated event to a case state."""
+    handler = APPLY.get(event["kind"])
+    if handler is not None:
+        handler(state, event)
 
 
 def main(argv=None):
