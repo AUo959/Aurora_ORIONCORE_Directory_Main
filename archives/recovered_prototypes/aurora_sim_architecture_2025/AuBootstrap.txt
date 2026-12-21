@@ -1,0 +1,30 @@
+/**
+ * AURORA Bootstrap Shim – v2.4.9-rc Lockpoint
+ * Ensures GPT session anchors to the THREADCORE checkpoint
+ * before executing downstream logic.
+ */
+
+import fs from "fs";
+import crypto from "crypto";
+
+const CHECKPOINT_FILE = "./THREADCORE_CHECKPOINT_v2.4.9-rc.json";
+const LOCKPOINT_BUNDLE = "./AURORA_v2.4.9-rc_Lockpoint_Bundle.zip";
+
+// Verify checksum matches manifest
+function verifyBundle(manifest, bundlePath) {
+  const data = fs.readFileSync(bundlePath);
+  const hash = crypto.createHash("sha256").update(data).digest("hex");
+  if (manifest.bundle.sha256 !== hash) {
+    throw new Error("❌ Lockpoint bundle hash mismatch – aborting boot.");
+  }
+  return true;
+}
+
+// Load manifest and enforce lockpoint
+export function aurora_bootstrap() {
+  const manifest = JSON.parse(fs.readFileSync(CHECKPOINT_FILE, "utf8"));
+  if (verifyBundle(manifest, LOCKPOINT_BUNDLE)) {
+    global.THREADCORE = manifest;
+    console.log(`✅ Anchored to lockpoint: ${manifest.checkpoint_id}`);
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "review_id": "pr-20261130-asm-root-contract-review",
+  "reviewed_debt_ids": [],
+  "target": {
+    "repository": "AUo959/Aurora_ORIONCORE_Directory_Main",
+    "queue_item": "aurora-llm-asm-root-contract-review",
+    "adoption_step": "review_root_contract",
+    "main_at_review": "81ada20",
+    "files": [
+      "catalog/contracts/aurora_state_model_contract_v0_1.json",
+      "catalog/schemas/aurora_state_episode_v1.schema.json",
+      "catalog/schemas/aurora_epistemic_trace_v1.schema.json",
+      "catalog/schemas/aurora_dataset_manifest_v1.schema.json",
+      "catalog/schemas/aurora_teacher_sufficiency_report_v1.schema.json",
+      "tests/fixtures/aurora_state_model/",
+      "tests/test_aurora_state_model_contract.py",
+      "docs/AURORA_STATE_MODEL_WHITE_PAPER_v0_1.md",
+      "docs/AURORA_STATE_MODEL_SYSTEM_SPEC_v0_1.md",
+      "docs/AURORA_STATE_MODEL_IMPLEMENTATION_PLAN_v0_1.md",
+      "reports/analysis/aurora_state_model_design_package__2026-08-01.json"
+    ],
+    "change_class": "significant",
+    "domain": "aurora-state-model-contract",
+    "review_basis": [
+      "Spec gates G0-G5 (system spec section 14)",
+      "CloudBank #1468 minimum architecture constraints (catalog/backlog_archive/cloudbank-1468.md), which the program charter maps onto ASM",
+      "Program charter section 2 governing rule"
+    ],
+    "notes": "Author platform is not recorded in the design receipt or commit metadata (the package arrived in the root import commit e1b07d3). Recorded as codex per its worktree-style receipt; the review stands either way because every finding is re-derived here."
+  },
+  "author_platform": "codex",
+  "reviewer_platform": "claude-code",
+  "reviewed_at": "2026-11-30T13:30:00Z",
+  "warrant_level": "artifact",
+  "verdict": "approve-with-notes",
+  "summary": "The package is sound for the next adoption step, read-only adapter discovery. G0 reproduces, the authority boundary holds (learner output simulation-only, promotion const false on all four record types, training not authorized), and the ASM-001 slice arithmetic is consistent. Three items must be fixed in a contract v0.2 before ASM-001 generation: the G2 pass rule contradicts the single-family slice, the #1468 learner constraints the charter relies on are absent from the contract, and 'exact source revisions' is not enforced. Cross-record semantics are unenforced by schema and become the requirement list for the CanonRec episode validator.",
+  "reverified_gates": [
+    {
+      "gate": "G0 contract tests",
+      "command": "python3 -m pytest -q tests/test_aurora_state_model_contract.py",
+      "result": "pass",
+      "evidence": "14 passed in 0.22s at 81ada20"
+    },
+    {
+      "gate": "metaschema and fixture conformance (independent)",
+      "command": "Draft202012Validator.check_schema + iter_errors with FormatChecker on each schema/fixture pair, written fresh for this review",
+      "result": "pass",
+      "evidence": "4/4 schemas valid Draft 2020-12; 4/4 fixtures produce zero errors"
+    },
+    {
+      "gate": "authority and promotion",
+      "command": "Read contract authority_model and each schema's authority enum and promotion.eligible",
+      "result": "pass",
+      "evidence": "All four schemas restrict authority to simulation|evaluation|synthetic_fixture and fix promotion.eligible to const false; manifest governance.public_release_eligible is const false; first_slice.model_training_authorized is false"
+    },
+    {
+      "gate": "ASM-001 slice arithmetic",
+      "command": "Compare contract first_slice with spec section 16",
+      "result": "pass",
+      "evidence": "3 evidence masks x 2 world seeds x 2 epistemic seeds = 12 = episode_count; 1 scenario, 20 turns, 1 intervention family match"
+    },
+    {
+      "gate": "provenance revisions resolve",
+      "command": "gh api repos/AUo959/<repo>/commits/<sha> for the fixture and design-receipt revisions (local clones are shallow)",
+      "result": "pass",
+      "evidence": "ORIONCORE 046fc1d3b9b0 and CloudBank b83b96802 both resolve on GitHub"
+    },
+    {
+      "gate": "negative probes",
+      "command": "Mutate fixtures and validate against the v1 schemas (probes P1-P10 in findings)",
+      "result": "fail",
+      "evidence": "P1, P2, P3, P4, P5, P9, P10 are accepted by the schemas; see findings f1, f3, f4"
+    },
+    {
+      "gate": "#1468 constraint coverage",
+      "command": "grep -ci for rivercycle, reward, memory, picard, ethic, telemetry, online across the spec, plan, white paper, and contract",
+      "result": "fail",
+      "evidence": "0 hits for every term in all four documents; see finding f2"
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "note",
+      "evidence": "contract first_slice.required_gates = [G0, G1, G2]; plan Phase 2 exit 'dataset manifest passes G0, G1, and G2'; spec section 13 'a single-family ASM-001 fixture MUST report not_run' for leakage_check; spec section 14 G2 'no split leakage'. Probe P1: a single-family manifest with G2 status 'passed' and leakage_check 'not_run' validates.",
+      "description": "G2 cannot be honestly passed by ASM-001 as specified, and the schema does not stop a dishonest pass. Either define G2 for a single-family slice (for example leakage_check 'not_applicable' with no held-out split, training still blocked by G1.5) or drop G2 from the ASM-001 required gates. Then make the manifest schema reject G2 'passed' unless that rule holds.",
+      "disposition": "must-fix"
+    },
+    {
+      "id": "f2",
+      "severity": "note",
+      "evidence": "catalog/backlog_archive/cloudbank-1468.md minimum architecture constraints and non-goals; charter section 1 'this charter treats ASM as the learner contract'; zero matches for rivercycle/reward/memory/picard/ethic/telemetry/online in the ASM documents and contract.",
+      "description": "The charter maps #1468 onto ASM, but the ASM contract has no invariant for: telemetry (RiverCycle) is observation-only and never a reward for the run it measures; no online, recursive, or self-modifying training; learner output never written to memory or live simulation state; telemetry as its own data class distinct from simulation episodes; the Picard_Delta_3/ethics review gate. Charter section 2 states these, but the contract is the authority adapters will build against. Add them as ASM-INV-009 onward in a v0.2 contract. This is floor-touching (contract invariants), so the revision needs mandatory peer review.",
+      "disposition": "must-fix"
+    },
+    {
+      "id": "f3",
+      "severity": "note",
+      "evidence": "ASM-INV-005 'exact source revisions'; episode provenance.source_revisions, trace producer.repository_revision, and manifest source_repositories revisions all use pattern ^[a-f0-9]{7,40}$. Probe P2: a 7-character revision validates.",
+      "description": "Abbreviated SHAs are not exact and can become ambiguous. Require 40 hex characters. Spec section 18 treats required-provenance changes as breaking, but no producer exists yet, so the cost is zero now and grows after ASM-001.",
+      "disposition": "must-fix"
+    },
+    {
+      "id": "f4",
+      "severity": "note",
+      "evidence": "Probes accepted by v1 schemas: P3 world_state_after inconsistent with world_state_before plus state_delta; P4 targets.state_delta and event_labels diverge from teacher; P5 turn_index 25 with total_turns 20; P9 effective_family_count 2 with declared_family_count 1; P10 G1.5 'passed' with conditional entropy 0.05 below a 0.1 minimum. test_aurora_state_model_contract.py checks only ID linkage across records.",
+      "description": "Cross-record and cross-field semantics are outside JSON Schema and are not tested. Spec G0 covers authority and promotion rules, not these, so they belong to adoption step implement_canonrec_episode_validator. Recorded as that validator's requirement list rather than a schema change.",
+      "disposition": "accepted-with-note"
+    },
+    {
+      "id": "f5",
+      "severity": "note",
+      "evidence": "Episode fixture targets.belief_delta_summary.readiness_success_mean = 0.08; the linked trace's member-weighted belief_mean moves 0.635 -> 0.72 (delta 0.085). The spec defines belief_delta_summary as a target (section 11) but gives no derivation from the trace.",
+      "description": "Define how belief_delta_summary is computed from the epistemic trace (weighting, rounding, keys). Resolve with D3 in the adapter-discovery item.",
+      "disposition": "accepted-with-note"
+    },
+    {
+      "id": "f6",
+      "severity": "note",
+      "evidence": "ASM-INV-001 requires every learning record to declare classification; the epistemic trace and teacher sufficiency report schemas have no classification field (probe P6). The manifest carries it under governance.",
+      "description": "State in the spec that a trace inherits classification from its linked episode, or add an optional classification field in a minor revision.",
+      "disposition": "must-fix"
+    },
+    {
+      "id": "f7",
+      "severity": "nit",
+      "evidence": "Contract event asm.episode.generated requires content_hash, which the episode schema does not define (probe P7). Event asm.episode.validated uses replay_classification while the episode schema uses validation.deterministic_replay (the trace uses replay_classification).",
+      "description": "Align event payload names with schema field names, or say where content_hash is computed.",
+      "disposition": "must-fix"
+    },
+    {
+      "id": "f8",
+      "severity": "note",
+      "evidence": "Teacher sufficiency schema minimum_effective_family_count minimum 2; ASM-001 is one scenario family; plan section 9 steps 7-8 route a diversity failure to ASM-002A; charter section 4 step 6 reads 'Stop after 12 episodes if G1.5 fails'.",
+      "description": "G1.5 fails on ASM-001 by construction (scenario diversity). The plan already expects this and routes to ASM-002A, but the charter wording reads as a program stop. Charter step 6 is corrected in this PR.",
+      "disposition": "accepted-with-note"
+    },
+    {
+      "id": "f9",
+      "severity": "note",
+      "evidence": "Episode fixture input.world_state_before includes /station/power_margin, which the linked trace lists in observation_mask.hidden_state_paths. Spec section 11 lists world_state_before and observation_view as learner inputs without saying which view the learner sees.",
+      "description": "The learner is implicitly a privileged observer (full world state plus the agents' masked view). That is a legitimate design but must be stated before G2, because it decides whether belief targets can leak hidden state.",
+      "disposition": "accepted-with-note"
+    }
+  ],
+  "follow_up_queue_items": [
+    "aurora-llm-asm-contract-v0-2",
+    "aurora-llm-asm-canonrec-validator-requirements"
+  ],
+  "state_changes": {
+    "contract_repository_roles.Aurora_ORIONCORE_Directory_Main.adoption_status": "proposal_committed -> reviewed",
+    "queue": "aurora-llm-asm-root-contract-review completed"
+  },
+  "not_changed": [
+    "No schema, invariant, or authority_model edit (f1, f2, f3, f6, f7 go to the v0.2 revision with mandatory review).",
+    "first_slice.model_training_authorized remains false.",
+    "No nested repository was modified."
+  ],
+  "verdict_scope": "Approves the root contract for adoption steps map_world_state_adapter and map_qsfe_epistemic_adapter (read-only discovery). Findings marked must-fix gate generate_asm_001, not discovery; they are not blocking for this verdict."
+}

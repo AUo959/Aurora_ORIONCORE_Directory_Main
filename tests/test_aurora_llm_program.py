@@ -117,7 +117,24 @@ class RegistryTests(unittest.TestCase):
         self.assertIn("Models reason; Aurora governs.", text)
         for gate in ("G0", "G1", "G1.5", "G2", "G3", "G4", "G5"):
             self.assertIn(f"| {gate} |", text)
-        self.assertIn("authorizing any model training run", text)
+        self.assertIn("authorizing each model training run", text)
+        self.assertIn("## 3.1 Path to the first training run", text)
+
+    def test_training_readiness_gates_match_the_receipt(self) -> None:
+        program = _load(PROGRAM)
+        readiness = program["training_readiness"]
+        receipt = (REPO_ROOT / readiness["receipt"]).read_text(encoding="utf-8")
+        ids = [gate["id"] for gate in readiness["gates"]]
+        self.assertEqual(ids, [f"TR-{n:02d}" for n in range(1, 14)])
+        for gate in readiness["gates"]:
+            self.assertIn(gate["state"], {"met", "partial", "missing", "owner"})
+            self.assertIn(f"| {gate['id']} |", receipt)
+        self.assertEqual(readiness["gates"][-1]["state"], "owner")
+        g15 = next(gate for gate in readiness["gates"] if gate["contract_link"] == "G1.5")
+        self.assertIn("passed", g15["name"])
+        clarification = program["owner_clarifications"][0]
+        self.assertEqual(clarification["id"], "OC-2026-12-12")
+        self.assertIn("explicit owner go", clarification["effect"])
 
 
 class CatalogTests(unittest.TestCase):
@@ -178,7 +195,11 @@ class ReportTests(unittest.TestCase):
 
     def test_next_adoption_step_never_skips_unevidenced_steps(self) -> None:
         contract = _load(REPO_ROOT / status.CONTRACT_PATH)
+        root = contract["repository_roles"]["Aurora_ORIONCORE_Directory_Main"]
+        root["adoption_status"] = "proposal_committed"
         self.assertEqual(status._next_adoption_step(contract), "review_root_contract")
+        root["adoption_status"] = "reviewed"
+        self.assertEqual(status._next_adoption_step(contract), "map_world_state_adapter")
         for repo in contract["repository_roles"].values():
             repo["adoption_status"] = "adopted"
         step = status._next_adoption_step(contract)

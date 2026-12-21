@@ -1,0 +1,53 @@
+{
+  "docid": "RUN_LOCK",
+  "version": "1.0.0",
+  "run_class": "RUN_WORKSHOP_BASE",
+  "anchor_seed": "EOS_SEED_ORION",
+  "seed": "EOS_SEED_ORION:2c4b6c86dfd66ce12e4a8fc4bd83e1361d07ec989a2268385eefe5a7c22dc88a",
+  "phases": [
+    "INTAKE",
+    "SCAN",
+    "DESIGN",
+    "BUILD",
+    "TEST",
+    "PACKAGE"
+  ],
+  "staged_inputs": [
+    {
+      "path": "/mnt/data/ORION.ENF.HOOKMAP.0001__v0.1.2__2026-02-14.json",
+      "sha256": "c86eb9c9df10490e1c545da2b0709de8e4540893d34c8b3813fa3e1a7725e1bb"
+    },
+    {
+      "path": "/mnt/data/ORION.ENF.REQUIRED_GATES.0001__v0.1.2__2026-02-14.json",
+      "sha256": "bb8cd50701eb89f43760ab67a8d39b960039429180116b3e62c9233c744335e3"
+    },
+    {
+      "path": "/mnt/data/ORION_PROJECT_SPACE_FRONT_DOOR__NAV__v1.7__2026-02-14.md",
+      "sha256": "b1a2fb77e6695ac25187d1cdcee738fa56ddf10e1942b17f690fa1a95b4febb2"
+    },
+    {
+      "path": "/mnt/data/deep-research-report (2).md",
+      "sha256": "ccf312996187c8ba81853977639bde53d0d058f903fc451a7586a71f85c1a448"
+    }
+  ],
+  "module_identifiers": [
+    {
+      "docid": "ORION.ENF.REQUIRED_GATES.0001",
+      "version": "0.1.2"
+    },
+    {
+      "docid": "ORION.ENF.HOOKMAP.0001",
+      "version": "0.1.2"
+    },
+    {
+      "docid": "Agent Capsule Architecture (deep research report)",
+      "version": "n/a",
+      "sha256": "ccf312996187c8ba81853977639bde53d0d058f903fc451a7586a71f85c1a448"
+    }
+  ],
+  "determinism": {
+    "stable_hash": "2c4b6c86dfd66ce12e4a8fc4bd83e1361d07ec989a2268385eefe5a7c22dc88a",
+    "ordering": "sorted_paths_then_sha256",
+    "wall_clock_dependence": "none (timestamps informational only)"
+  }
+}

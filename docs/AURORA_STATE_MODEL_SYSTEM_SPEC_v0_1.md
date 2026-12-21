@@ -173,7 +173,7 @@ authority.
 
 The canonical episode schema is:
 
-catalog/schemas/aurora_state_episode_v1.schema.json
+catalog/schemas/aurora_state_episode_v2.schema.json
 
 An episode MUST contain:
 
@@ -197,7 +197,7 @@ when the storage adapter preserves the same schema.
 
 The canonical trace schema is:
 
-catalog/schemas/aurora_epistemic_trace_v1.schema.json
+catalog/schemas/aurora_epistemic_trace_v2.schema.json
 
 A trace MUST preserve:
 
@@ -216,7 +216,7 @@ storage MUST be declared in the trace.
 
 The canonical manifest schema is:
 
-catalog/schemas/aurora_dataset_manifest_v1.schema.json
+catalog/schemas/aurora_dataset_manifest_v2.schema.json
 
 A manifest MUST preserve:
 
@@ -235,7 +235,7 @@ A manifest MUST preserve:
 
 The canonical teacher-sufficiency schema is:
 
-catalog/schemas/aurora_teacher_sufficiency_report_v1.schema.json
+catalog/schemas/aurora_teacher_sufficiency_report_v2.schema.json
 
 The report MUST preserve:
 
@@ -438,7 +438,9 @@ explicitly tests generalization across intervention families.
 
 ### Gate G2: dataset integrity
 
-- no split leakage
+- no split leakage: G2 cannot pass unless the manifest's leakage check passed,
+  so a single-family slice such as ASM-001 records G2 as `not_run`
+  (contract v0.2, enforced in the manifest schema)
 - content hashes verified
 - no synthetic truth-ledger writes
 - disclosure and license review recorded

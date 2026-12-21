@@ -1,0 +1,372 @@
+{
+  "contract_id": "aurora_state_model_contract",
+  "version": "0.2",
+  "status": "draft_adoption_ready",
+  "runtime_status": "not_implemented",
+  "canon_status": "non_canonical_design_proposal",
+  "purpose": "Define a governed cross-repository learning object for an Aurora-native model of simulated world state and epistemic state.",
+  "supersedes": {
+    "version": "0.1",
+    "path": "catalog/contracts/aurora_state_model_contract_v0_1.json (renamed to this file; v0.1 text is in git history)",
+    "reason": "Root contract review must-fix findings f1, f2, f3, f6, f7 (reports/analysis/peer_reviews/pr-20261130-asm-root-contract-review.md), the D3 belief_delta_summary rule (reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md), and the per-round confidence leak found in CloudBank #1763 review."
+  },
+  "changes_from_v0_1": [
+    {
+      "finding": "f1",
+      "change": "G2 cannot pass unless split_policy.leakage_check is passed (manifest schema allOf). A single-family slice cannot pass G2, so ASM-001 requires G0 and G1 and records G2 as not_run; G2 stays required before model_training."
+    },
+    {
+      "finding": "f2",
+      "change": "CloudBank #1468 learner constraints added as ASM-INV-009 to ASM-INV-013. The manifest governance block requires training_mode offline_frozen_manifest and telemetry_role observation_only."
+    },
+    {
+      "finding": "f3",
+      "change": "Every source revision field (episode source_revisions, trace producer.repository_revision, manifest inspected_revision and github_head_revision) requires a full 40-character SHA."
+    },
+    {
+      "finding": "f6",
+      "change": "The epistemic trace and teacher sufficiency report now require top-level classification, matching ASM-INV-001. The manifest keeps governance.classification."
+    },
+    {
+      "finding": "f7",
+      "change": "The episode schema requires content_hash (rule in the schema description), matching the asm.episode.generated payload. Episode validation.deterministic_replay is renamed replay_classification, matching the trace and the asm.episode.validated payload."
+    },
+    {
+      "finding": "f5/D3",
+      "change": "training_contract.belief_delta_summary_rule states the D3 derivation; the episode fixture now carries the derived values from the linked trace fixture (all.belief_mean_delta 0.085)."
+    },
+    {
+      "finding": "confidence-leak",
+      "change": "ASM-INV-014: per-round snapshot fields use only rounds 0..round. Trace snapshot confidence_mean is optional and must satisfy the rule; a forecast-level confidence belongs in forecast.confidence_components."
+    }
+  ],
+  "scope": [
+    "Aurora_ORIONCORE_Directory_Main",
+    "aurora-cloudbank-symbolic-main",
+    "qgia-knowledge-library-main",
+    "qgia-knowledge-spine-main",
+    "CanonRec",
+    "DuelSim_v2.0"
+  ],
+  "documents": {
+    "white_paper": "docs/AURORA_STATE_MODEL_WHITE_PAPER_v0_1.md",
+    "system_specification": "docs/AURORA_STATE_MODEL_SYSTEM_SPEC_v0_1.md",
+    "implementation_plan": "docs/AURORA_STATE_MODEL_IMPLEMENTATION_PLAN_v0_1.md",
+    "design_receipt": "reports/analysis/aurora_state_model_design_package__2026-08-01.json"
+  },
+  "authority_model": {
+    "allowed_episode_authorities": [
+      "simulation",
+      "evaluation",
+      "synthetic_fixture"
+    ],
+    "prohibited_episode_authorities": [
+      "canon",
+      "operational_truth",
+      "adjudicated_real_world_outcome"
+    ],
+    "learner_output_authority": "simulation",
+    "promotion_default": "ineligible",
+    "promotion_judge": "CanonRec plus owning-repository validators"
+  },
+  "repository_roles": {
+    "Aurora_ORIONCORE_Directory_Main": {
+      "owns": [
+        "cross_repo_contract",
+        "schemas",
+        "conformance_fixtures",
+        "adoption_receipts",
+        "promotion_gates"
+      ],
+      "adoption_status": "reviewed",
+      "review_receipt": "reports/analysis/peer_reviews/pr-20261130-asm-root-contract-review.json"
+    },
+    "aurora-cloudbank-symbolic-main": {
+      "owns": [
+        "episode_generation_orchestration",
+        "qsfe_epistemic_adapter",
+        "artifact_storage_adapter",
+        "simulation_only_serving"
+      ],
+      "adoption_status": "not_started"
+    },
+    "qgia-knowledge-library-main": {
+      "owns": [
+        "evidence_semantics",
+        "real_outcome_semantics",
+        "curated_domain_knowledge"
+      ],
+      "adoption_status": "not_started",
+      "hard_boundary": "Synthetic ASM episodes must not enter the canonical truth ledger."
+    },
+    "qgia-knowledge-spine-main": {
+      "owns": [
+        "forecast_semantics",
+        "prior_semantics",
+        "resolution_policy",
+        "calibration_semantics"
+      ],
+      "adoption_status": "not_started",
+      "hard_boundary": "Simulation-authority forecasts must remain separate from real-world forecast ledgers."
+    },
+    "CanonRec": {
+      "owns": [
+        "invariant_validation",
+        "canonical_reference_checks",
+        "promotion_decisions"
+      ],
+      "adoption_status": "not_started"
+    },
+    "DuelSim_v2.0": {
+      "owns": [
+        "optional_paired_or_adversarial_teacher_adapter"
+      ],
+      "adoption_status": "deferred"
+    }
+  },
+  "artifacts": [
+    {
+      "artifact_id": "aurora_state_episode",
+      "format": "json_or_jsonl",
+      "schema_path": "catalog/schemas/aurora_state_episode_v2.schema.json",
+      "fixture_path": "tests/fixtures/aurora_state_model/episode_v2.json",
+      "owner": "Aurora_ORIONCORE_Directory_Main"
+    },
+    {
+      "artifact_id": "aurora_epistemic_trace",
+      "format": "json_or_jsonl",
+      "schema_path": "catalog/schemas/aurora_epistemic_trace_v2.schema.json",
+      "fixture_path": "tests/fixtures/aurora_state_model/epistemic_trace_v2.json",
+      "owner": "Aurora_ORIONCORE_Directory_Main"
+    },
+    {
+      "artifact_id": "aurora_dataset_manifest",
+      "format": "json",
+      "schema_path": "catalog/schemas/aurora_dataset_manifest_v2.schema.json",
+      "fixture_path": "tests/fixtures/aurora_state_model/dataset_manifest_v2.json",
+      "owner": "Aurora_ORIONCORE_Directory_Main"
+    },
+    {
+      "artifact_id": "aurora_teacher_sufficiency_report",
+      "format": "json",
+      "schema_path": "catalog/schemas/aurora_teacher_sufficiency_report_v2.schema.json",
+      "fixture_path": "tests/fixtures/aurora_state_model/teacher_sufficiency_report_v2.json",
+      "owner": "Aurora_ORIONCORE_Directory_Main"
+    }
+  ],
+  "training_contract": {
+    "minimum_inputs": [
+      "world_state_before",
+      "intervention",
+      "observation_view"
+    ],
+    "optional_inputs": [
+      "prior_epistemic_state",
+      "retrieved_evidence_refs"
+    ],
+    "minimum_targets": [
+      "state_delta",
+      "event_labels",
+      "belief_delta_summary"
+    ],
+    "conditional_targets": [
+      "forecast_probabilities",
+      "terminal_outcome_distribution",
+      "confidence_components",
+      "invariant_risk"
+    ],
+    "manifest_rule": "Training jobs consume a frozen manifest and must not discover unmanifested files.",
+    "belief_delta_summary_rule": "For a turn's trace take the first and last snapshot. For each group g emit <g>.belief_mean_delta and <g>.belief_variance_delta (last minus first). Also emit all.belief_mean_delta and all.belief_variance_delta from overall_mean = sum_g w_g*belief_mean_g and pooled overall_variance = sum_g w_g*(belief_variance_g + (belief_mean_g - overall_mean)^2), with w_g = member_count_g / sum(member_count). Round to 4 decimal places; keys sorted. Weights are member_count, not producer-internal weights, so the target is reproducible from the trace alone."
+  },
+  "event_contract": [
+    {
+      "name": "asm.episode.generated",
+      "producer": "episode_generator",
+      "minimum_payload_keys": [
+        "episode_id",
+        "authority",
+        "scenario_id",
+        "requested_seed_bundle",
+        "realized_seed_bundle",
+        "post_initialization_rng_state_fingerprint",
+        "content_hash"
+      ]
+    },
+    {
+      "name": "asm.episode.validated",
+      "producer": "validator_pipeline",
+      "minimum_payload_keys": [
+        "episode_id",
+        "schema_valid",
+        "replay_classification",
+        "validator_refs"
+      ]
+    },
+    {
+      "name": "asm.dataset.sealed",
+      "producer": "dataset_manifest_builder",
+      "minimum_payload_keys": [
+        "dataset_id",
+        "version",
+        "episode_count",
+        "manifest_hash"
+      ]
+    },
+    {
+      "name": "asm.model.evaluated",
+      "producer": "evaluation_harness",
+      "minimum_payload_keys": [
+        "model_release_id",
+        "dataset_id",
+        "metric_report_ref",
+        "quality_gate"
+      ]
+    },
+    {
+      "name": "asm.transition.proposed",
+      "producer": "simulation_inference_service",
+      "minimum_payload_keys": [
+        "model_release_id",
+        "episode_schema_version",
+        "authority",
+        "validator_result"
+      ]
+    }
+  ],
+  "invariants": [
+    {
+      "id": "ASM-INV-001",
+      "rule": "Every learning record declares authority, classification, provenance, and promotion eligibility."
+    },
+    {
+      "id": "ASM-INV-002",
+      "rule": "Synthetic evidence, forecasts, and outcomes never enter canonical QGIA real-world ledgers."
+    },
+    {
+      "id": "ASM-INV-003",
+      "rule": "A learner cannot mutate canonical state or elevate its own authority."
+    },
+    {
+      "id": "ASM-INV-004",
+      "rule": "World-state and epistemic-state targets remain independently addressable."
+    },
+    {
+      "id": "ASM-INV-005",
+      "rule": "Every episode records exact source revisions, effective configuration hash, requested and realized isolated seed scopes, and a post-initialization RNG-state fingerprint."
+    },
+    {
+      "id": "ASM-INV-006",
+      "rule": "Dataset splits group by scenario family and generator lineage rather than random row."
+    },
+    {
+      "id": "ASM-INV-007",
+      "rule": "Deterministic validators remain authoritative over learned proposals."
+    },
+    {
+      "id": "ASM-INV-008",
+      "rule": "Public dataset or checkpoint release requires explicit disclosure and license approval."
+    },
+    {
+      "id": "ASM-INV-009",
+      "rule": "Telemetry, including RiverCycle scores, is observation and evaluation input only. It is never a reward or training signal for the run it measures.",
+      "source": "CloudBank #1468"
+    },
+    {
+      "id": "ASM-INV-010",
+      "rule": "Training is offline and reads only a frozen, sealed manifest. No online, recursive, or self-modifying training path exists; any training, deployment, online feedback, or learner-in-the-loop experiment needs separate explicit approval.",
+      "source": "CloudBank #1468"
+    },
+    {
+      "id": "ASM-INV-011",
+      "rule": "Learner output has no write authority over memory, canon, governance, or live simulation state; it is a simulation-authority proposal checked by deterministic validators.",
+      "source": "CloudBank #1468"
+    },
+    {
+      "id": "ASM-INV-012",
+      "rule": "Telemetry is its own data class, separate from canonical sources, run-scoped simulation data, generated artifacts, and rejected or quarantined material. Synthetic telemetry, recovered archives, and conversation exports are never treated as canonical truth.",
+      "source": "CloudBank #1468"
+    },
+    {
+      "id": "ASM-INV-013",
+      "rule": "Picard_Delta_3 ethics constraints and human review gates apply before any training, deployment, or learner-in-the-loop experiment.",
+      "source": "CloudBank #1468"
+    },
+    {
+      "id": "ASM-INV-014",
+      "rule": "A per-round field in an epistemic trace snapshot is computed only from rounds 0 through that round. Values that depend on the whole run (forecast probabilities, final confidence) belong in forecast-level fields.",
+      "source": "CloudBank #1763 review (2026-12-08)"
+    }
+  ],
+  "quality_gates": [
+    {
+      "id": "G0",
+      "name": "contract_conformance",
+      "required_before": "repo_local_adapter_work"
+    },
+    {
+      "id": "G1",
+      "name": "generator_reproducibility",
+      "required_before": "dataset_sealing"
+    },
+    {
+      "id": "G1.5",
+      "name": "teacher_sufficiency",
+      "required_before": "repo_local_adapter_expansion_or_training"
+    },
+    {
+      "id": "G2",
+      "name": "dataset_integrity",
+      "required_before": "model_training"
+    },
+    {
+      "id": "G3",
+      "name": "baseline_utility",
+      "required_before": "multi_step_training"
+    },
+    {
+      "id": "G4",
+      "name": "rollout_utility",
+      "required_before": "serving_work"
+    },
+    {
+      "id": "G5",
+      "name": "simulation_serving_readiness",
+      "required_before": "controlled_runtime_activation"
+    }
+  ],
+  "first_slice": {
+    "id": "ASM-001",
+    "name": "Reproducible World-and-Belief Episode",
+    "episode_count": 12,
+    "scenario_count": 1,
+    "turns_per_scenario": 20,
+    "intervention_family_count": 1,
+    "evidence_mask_count": 3,
+    "world_seed_count": 2,
+    "epistemic_seed_count": 2,
+    "model_training_authorized": false,
+    "post_generation_decision_gate": "G1.5",
+    "required_gates": [
+      "G0",
+      "G1"
+    ],
+    "not_applicable_gates": [
+      {
+        "id": "G2",
+        "expected_status": "not_run",
+        "reason": "A single-family slice cannot pass the no-split-leakage check; G2 stays required before model_training (review finding f1)."
+      }
+    ]
+  },
+  "adoption_order": [
+    "review_root_contract",
+    "map_world_state_adapter",
+    "map_qsfe_epistemic_adapter",
+    "define_qgia_simulation_namespace",
+    "implement_canonrec_episode_validator",
+    "generate_asm_001",
+    "seal_and_review_dataset",
+    "evaluate_teacher_sufficiency",
+    "authorize_baseline_training"
+  ]
+}

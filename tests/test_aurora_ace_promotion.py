@@ -98,7 +98,10 @@ def test_tampered_packet_refused(review, tmp_path):
     shutil.copytree(output / "packet", packet)
     original = json.loads((packet / "determination_receipt.json").read_text())
     candidate = packet / "candidate" / f"{result['entity_id']}.json"
-    candidate.write_text(candidate.read_text().replace("Jorenon", "Altered"))
+    record = json.loads(candidate.read_text())
+    # Tamper with the generated name itself; its value depends on the NameService seed.
+    record["canonical_name"] = f"Altered {record['canonical_name']}"
+    candidate.write_text(json.dumps(record))
     with pytest.raises(ACEError, match="artifact changed"):
         _assert_packet_integrity(packet, result["entity_id"], original)
 

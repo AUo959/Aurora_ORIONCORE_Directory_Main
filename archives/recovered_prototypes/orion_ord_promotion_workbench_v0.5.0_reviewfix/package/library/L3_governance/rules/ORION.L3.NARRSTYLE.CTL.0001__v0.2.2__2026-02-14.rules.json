@@ -1,0 +1,153 @@
+{
+  "module_id": "ORION.L3.NARRSTYLE.CTL.0001",
+  "name": "Cadence & Tone Linter (CTL)",
+  "version": "0.2.2",
+  "anchor_seed": "EOS_SEED_ORION",
+  "ethics_protocol": "Picard_Delta_3",
+  "policy": {
+    "always_on": true,
+    "has_modes": false,
+    "requires_activation_flag": false,
+    "requires_metadata": false,
+    "dialogue_parsing": {
+      "enabled": true,
+      "method": "infer_quotes",
+      "note": "Cadence rules apply everywhere; tone/meta rules apply to narration by default and downgrade to WARN inside dialogue unless meta-about-output phrasing is detected."
+    },
+    "global_allowlist": {
+      "enabled": true,
+      "source": "ORION.L3.NARRSTYLE.CTL.ALLOWLIST.0001 (optional sidecar)",
+      "note": "Per-run allowlist_terms may be merged, but CTL does not require it."
+    }
+  },
+  "scoring": {
+    "method": "APS",
+    "formula": "APS = Σ(weight * count)",
+    "thresholds": {
+      "rewrite_at": 3,
+      "fail_at": 7
+    },
+    "hard_overrides": {
+      "rewrite_if_hit": ["P001_NO_NO_JUST", "P301_CERTAINTY_INFLATION"],
+      "escalate_after_consecutive_fails": 2
+    }
+  },
+  "patterns": [
+    {
+      "id": "P001_NO_NO_JUST",
+      "family": "cadence",
+      "weight": 4,
+      "severity": "high",
+      "regex": "(?i)\\b(no|not)\\b[^\\n\\.]{0,60}\\b(no|not)\\b[^\\n\\.]{0,60}\\bjust\\b",
+      "rewrite": "merge_negation_triad"
+    },
+    {
+      "id": "P002_FRAGMENT_STACK",
+      "family": "cadence",
+      "weight": 3,
+      "severity": "medium",
+      "heuristic": {"type": "short_sentence_run", "min_sentences": 3, "max_chars_per_sentence": 18},
+      "rewrite": "merge_fragments"
+    },
+    {
+      "id": "P003_FAUX_DRAMA_SCAFFOLD",
+      "family": "cadence",
+      "weight": 2,
+      "severity": "medium",
+      "regex": "(?i)\\b(here'?s the twist|plot twist|but then|what happened next)\\b",
+      "rewrite": "remove_teaser_scaffold"
+    },
+    {
+      "id": "P004_LISTICLE_FRAME",
+      "family": "cadence",
+      "weight": 2,
+      "severity": "medium",
+      "regex": "(?i)\\b(top\\s+\\d+|\\d+\\s+ways\\s+to|\\d+\\s+things\\s+to|what\\s+you\\s+need\\s+to\\s+know)\\b",
+      "rewrite": "de_listicle"
+    },
+    {
+      "id": "P005_RULE_OF_THREE_OVERUSE",
+      "family": "cadence",
+      "weight": 1,
+      "severity": "low",
+      "heuristic": {"type": "triad_padding", "min_hits": 2},
+      "rewrite": "trim_padding_descriptors"
+    },
+    {
+      "id": "P101_META_NARRATION",
+      "family": "tone",
+      "weight": 3,
+      "severity": "high",
+      "regex": "(?i)\\b(notice how|now we see|let'?s unpack|as we build|as i build)\\b",
+      "rewrite": "remove_metacommentary",
+      "scope": "narration_preferred"
+    },
+    {
+      "id": "P102_HYPE_LEXICON",
+      "family": "tone",
+      "weight": 3,
+      "severity": "high",
+      "regex": "(?i)\\b(amazing|awesome|revolutionary|groundbreaking|game[- ]changing|ultimate|incredible|fantastic)\\b",
+      "rewrite": "neutralize_hype_words",
+      "scope": "narration_preferred"
+    },
+    {
+      "id": "P103_SECOND_PERSON_CHEERLEAD",
+      "family": "tone",
+      "weight": 2,
+      "severity": "medium",
+      "regex": "(?i)\\b(you(?:'re| are)\\s+going\\s+to|you(?:'ll| will)\\s+love|trust\\s+me)\\b",
+      "rewrite": "depersonalize_second_person",
+      "scope": "narration_preferred"
+    },
+    {
+      "id": "P104_EXCLAMATION_BUDGET",
+      "family": "tone",
+      "weight": 1,
+      "severity": "medium",
+      "regex": "!{1,}",
+      "rewrite": "remove_exclamation",
+      "scope": "narration_preferred"
+    },
+    {
+      "id": "P201_RHETORICAL_QUESTION",
+      "family": "rhetoric",
+      "weight": 2,
+      "severity": "medium",
+      "heuristic": {"type": "question_without_answer", "window_sentences": 1},
+      "rewrite": "convert_question_to_statement"
+    },
+    {
+      "id": "P301_CERTAINTY_INFLATION",
+      "family": "confidence",
+      "weight": 3,
+      "severity": "high",
+      "regex": "(?i)\\b(always|never|guarantee|100%|cannot fail|fails?afe)\\b",
+      "rewrite": "calibrate_certainty"
+    },
+    {
+      "id": "P302_PASSIVE_AGGRESSIVE_CHAT",
+      "family": "tone",
+      "weight": 2,
+      "severity": "medium",
+      "regex": "(?i)\\b(i guess|if you say so|well,? if|sure\\b.*\\bwhatever)\\b",
+      "rewrite": "neutralize_passive_aggression"
+    },
+    {
+      "id": "P303_VERBOSITY_REDUNDANCY",
+      "family": "clarity",
+      "weight": 2,
+      "severity": "medium",
+      "regex": "(?i)\\b(in order to|very unique|at this point in time|due to the fact that)\\b",
+      "rewrite": "remove_wordy_phrases"
+    },
+    {
+      "id": "P304_MISUSED_HEDGING",
+      "family": "confidence",
+      "weight": 2,
+      "severity": "medium",
+      "heuristic": {"type": "hedge_cluster", "min_hits_per_100_words": 4},
+      "rewrite": "recalibrate_hedges_or_escalate"
+    }
+  ]
+}

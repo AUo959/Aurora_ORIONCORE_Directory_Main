@@ -492,11 +492,11 @@ then train.
 - System specification: docs/AURORA_STATE_MODEL_SYSTEM_SPEC_v0_1.md
 - Implementation plan: docs/AURORA_STATE_MODEL_IMPLEMENTATION_PLAN_v0_1.md
 - Machine-readable contract:
-  catalog/contracts/aurora_state_model_contract_v0_1.json
-- Episode schema: catalog/schemas/aurora_state_episode_v1.schema.json
+  catalog/contracts/aurora_state_model_contract_v0_2.json
+- Episode schema: catalog/schemas/aurora_state_episode_v2.schema.json
 - Epistemic trace schema:
-  catalog/schemas/aurora_epistemic_trace_v1.schema.json
+  catalog/schemas/aurora_epistemic_trace_v2.schema.json
 - Dataset manifest schema:
-  catalog/schemas/aurora_dataset_manifest_v1.schema.json
+  catalog/schemas/aurora_dataset_manifest_v2.schema.json
 - Teacher sufficiency schema:
-  catalog/schemas/aurora_teacher_sufficiency_report_v1.schema.json
+  catalog/schemas/aurora_teacher_sufficiency_report_v2.schema.json

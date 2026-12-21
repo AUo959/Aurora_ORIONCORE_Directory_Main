@@ -66,6 +66,27 @@ CANONICAL_L2_KINDS = frozenset(
 )
 GENERIC_L2_KINDS = CANONICAL_L2_KINDS - {"character"}
 
+# CanonRec keeps these kinds in their own folders under canon/L2/entities/.
+# Kinds without an established folder stay at the entities root.
+KIND_TARGET_DIRS = {
+    "ship_class": "ship_classes",
+    "mobile_asset": "mobile_assets",
+    "equipment": "equipment",
+    "location": "locations",
+    "conflict": "conflicts",
+    "organization": "organizations",
+    "place": "places",
+    "polity": "polities",
+    "species": "species",
+    "report": "reports",
+}
+
+
+def generic_target_path(kind: str, entity_id: str) -> str:
+    """Return the CanonRec path a new generic entity of ``kind`` is written to."""
+    folder = GENERIC_TARGET_ROOT / KIND_TARGET_DIRS[kind] if kind in KIND_TARGET_DIRS else GENERIC_TARGET_ROOT
+    return (folder / f"{entity_id}.json").as_posix()
+
 NAME_LEXICON = {
     "location": (["Aster", "Cinder", "Helix", "Meridian", "Orison"], ["Reach", "Haven", "Basin", "Crossing", "March"]),
     "ship": (["Quiet", "Resolute", "Far", "Silver", "Patient"], ["Horizon", "Vector", "Lantern", "Promise", "Current"]),
@@ -142,7 +163,7 @@ def compile_generic_entity_query(
     entity_id = str(context.get("entity_id") or f"{kind}_{_slug(name)}_{identity_digest[:8]}")
     if re.fullmatch(r"[a-z0-9][a-z0-9_-]{2,127}", entity_id) is None:
         raise ACEError("generic entity_id must be a safe lowercase canonical identifier", code="input_validation_failed")
-    target = (GENERIC_TARGET_ROOT / f"{entity_id}.json").as_posix()
+    target = generic_target_path(kind, entity_id)
     query_suffix = semantic_sha256({"question": question.strip(), "kind": kind, "entity_id": entity_id, "context": dict(context), "seed": seed})[:20]
     return {
         "schema_version": SCHEMA_VERSION,
@@ -576,16 +597,17 @@ def materialize_generic_entity_packet(
     paths = receipt["materialization"]["target_paths"]
     if receipt["materialization"]["target_repository"] != SUPPORTED_TARGET_REPOSITORY or len(paths) != 1:
         raise ACEError("generic entity packet must target exactly one CanonRec path", code="target_unavailable")
-    target_rel = str(paths[0])
-    rel = Path(target_rel)
-    if rel.is_absolute() or ".." in rel.parts or rel.parent != GENERIC_TARGET_ROOT:
-        raise ACEError("generic entity target must be a flat native L2 entity record", code="target_unavailable")
-    target = (repo / rel).resolve()
-    if target.exists():
-        raise ACEError("generic entity materialization is new-entity-only; existing targets require reconciliation", code="transaction_conflict")
     candidate = json.loads(candidate_path.read_text(encoding="utf-8"))
     if not isinstance(candidate, Mapping) or candidate.get("entity_kind") not in GENERIC_L2_KINDS:
         raise ACEError("generic entity candidate kind is unsupported", code="input_validation_failed")
+    target_rel = str(paths[0])
+    rel = Path(target_rel)
+    native_target = generic_target_path(str(candidate["entity_kind"]), rel.stem)
+    if rel.is_absolute() or ".." in rel.parts or target_rel != native_target:
+        raise ACEError("generic entity target must be the native L2 path for its kind", code="target_unavailable")
+    target = (repo / rel).resolve()
+    if target.exists():
+        raise ACEError("generic entity materialization is new-entity-only; existing targets require reconciliation", code="transaction_conflict")
     if _identity_collisions(candidate, repo):
         raise ACEError("generic entity identity now collides with CanonRec; recompile/reconcile", code="transaction_conflict")
     _validator_report(candidate, str(candidate["entity_kind"]), root=root)

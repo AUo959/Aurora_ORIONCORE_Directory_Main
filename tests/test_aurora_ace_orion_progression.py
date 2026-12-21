@@ -33,7 +33,9 @@ RUN_ID = "11111111-1111-4111-8111-111111111111"
 # see reports/dependency_remediation_2026-11-08.md.
 # CI consolidation re-baseline: owner blob and simulation tree unchanged.
 # MCP SDK v2 re-baseline: unchanged simulation tree and runtime owner blob.
-CLOUDBANK_SHA = "b68c4717332f57b5bca0d07e06b448380ad3b76d"
+# ASM-003 export re-baseline 2026-12-09 (b68c4717 -> 33b78102): owner blob and
+# owner import closure unchanged; tools/ace_owner_contract_diff.py CONTRACT UNCHANGED.
+CLOUDBANK_SHA = "33b781029be0aa300065d9befb6940d83b4606b5"
 CANONREC_SHA = "dc629a566b2f42fa1c652140b9eef72a4fb0d58a"
 OWNER_BLOB = "5b6d93515fb219cb26d267db6c6df6c052413ae1"
 AUTHORITY_REF = "owner:orion-l1:test-authorization"

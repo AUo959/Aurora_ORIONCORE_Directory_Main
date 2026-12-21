@@ -164,7 +164,55 @@ def _slug(value: str) -> str:
     return normalized or "character"
 
 
+def _sourced_text(value: Any, message: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ACEError(message, code="input_validation_failed")
+    return value.strip()
+
+
+def validate_sourced_name(value: Any) -> dict[str, Any]:
+    """Validate a recovered-source character name supplied with provenance (issue #143)."""
+    if not isinstance(value, Mapping):
+        raise ACEError(
+            "sourced_name must be an object with name, source_refs and basis", code="input_validation_failed"
+        )
+    refs = value.get("source_refs")
+    refs_message = "sourced_name.source_refs must be a non-empty array of strings"
+    if not isinstance(refs, list) or not refs:
+        raise ACEError(refs_message, code="input_validation_failed")
+    validated = {
+        "name": _sourced_text(value.get("name"), "sourced_name.name must be a non-empty string"),
+        "basis": _sourced_text(value.get("basis"), "sourced_name.basis must state where the name comes from"),
+        "source_refs": [_sourced_text(item, refs_message) for item in refs],
+    }
+    validated.update(_sourced_identity_extras(value))
+    return validated
+
+
+def _sourced_identity_extras(value: Mapping[str, Any]) -> dict[str, Any]:
+    """Validate the optional staged aliases and canonical id carried with a sourced name."""
+    extras: dict[str, Any] = {}
+    aliases = value.get("aliases")
+    if aliases is not None:
+        message = "sourced_name.aliases must be an array of non-empty strings"
+        if not isinstance(aliases, list):
+            raise ACEError(message, code="input_validation_failed")
+        extras["aliases"] = list(dict.fromkeys(_sourced_text(item, message) for item in aliases))
+    entity_id = value.get("entity_id")
+    if entity_id is not None:
+        if not isinstance(entity_id, str) or re.fullmatch(r"char_[a-z0-9_]{2,60}", entity_id) is None:
+            raise ACEError("sourced_name.entity_id must match char_[a-z0-9_]{2,60}", code="input_validation_failed")
+        extras["entity_id"] = entity_id
+    return extras
+
+
 def allocate_character_id(question: str, context: Mapping[str, Any], seed: int | str) -> str:
+    """Return the character id: name-based for a recovered-source name, else role plus digest."""
+    sourced = context.get("sourced_name")
+    if isinstance(sourced, Mapping):
+        # A recovered character already has a name, so its id follows the
+        # CanonRec convention (char_<given>_<family>) instead of its duty role.
+        return str(sourced.get("entity_id") or f"char_{_slug(str(sourced['name']))[:60]}")
     material = {
         "question": question.strip(),
         "context": context,
@@ -215,6 +263,8 @@ def compile_character_query(
     for field in ("role", "faction_id", "location_type"):
         if not isinstance(context.get(field), str) or not str(context[field]).strip():
             raise ACEError(f"character context requires non-empty {field}", code="input_validation_failed")
+    if context.get("sourced_name") is not None:
+        context = {**dict(context), "sourced_name": validate_sourced_name(context["sourced_name"])}
 
     baselines = repository_baselines(root)
     entity_id = allocate_character_id(question, context, seed)

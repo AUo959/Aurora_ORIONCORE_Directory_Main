@@ -10,8 +10,8 @@ This module implements the non-mutating terminal states that precede generation:
   authorized deterministic reconciliation rule applies.
 
 The resolver never mutates CanonRec, activates L1 providers, or advances any
-simulation. It reads only explicitly scoped JSON evidence paths supplied by the
-query and records every source hash in the determination receipt.
+simulation. It reads only explicitly scoped JSON or YAML evidence paths supplied
+by the query and records every source hash in the determination receipt.
 """
 
 from __future__ import annotations
@@ -23,7 +23,9 @@ import shutil
 import tempfile
 import time
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Mapping, NamedTuple
+
+import yaml
 
 from .core import (
     ACEError,
@@ -43,25 +45,50 @@ from .core import (
 )
 from .engine import _safe_output_path
 
-CANON_RESOLUTION_VERSION = "0.3.0"
+CANON_RESOLUTION_VERSION = "0.4.0"
 RETRIEVAL_CAPABILITY = "ace.capability.canonrec.retrieve.claims"
 DERIVATION_CAPABILITY = "ace.capability.canonrec.derive.claims"
 CONFLICT_POLICY_REF = "ace.policy.true-conflict.fail-closed.v1"
 DERIVATION_POLICY_REF = "ace.policy.canon-deterministic-derivation.v1"
+FIELD_COMPLETION_CAPABILITY = "ace.capability.canonrec.complete.field"
 ALLOWED_DERIVATION_RULES = frozenset({"sorted_unique_union"})
 DEFAULT_CANON_CERTAINTIES = ("CANON",)
+EVIDENCE_SUFFIXES = frozenset({".json", ".yaml", ".yml"})
+YAML_SUFFIXES = frozenset({".yaml", ".yml"})
+# Committed L3 protocol files carry no certainty field. CanonRec's CERTAINTY_TAGS
+# defines CANON as "created only by Git commit" and its README files protocols and
+# validation contracts under canon/L3/, so an untagged record committed there is
+# read as CANON. The claim records that basis; an explicit tag always wins, and the
+# rule never covers L1 (Aurora's prerogative) or L2 (records carry their own tags).
+LOCATION_CERTAINTY_PREFIX = ("canon", "L3")
+LOCATION_CERTAINTY_BASIS = "committed_location:canon/L3 (untagged; CERTAINTY_TAGS: CANON is created by Git commit)"
 
 
 def _safe_rel_path(value: str) -> Path:
     rel = Path(value)
     if rel.is_absolute() or ".." in rel.parts or not rel.parts:
         raise ACEError(f"unsafe CanonRec evidence path: {value!r}", code="input_validation_failed")
-    if rel.suffix.casefold() != ".json":
+    if rel.suffix.casefold() not in EVIDENCE_SUFFIXES:
         raise ACEError(
-            "ACE v0.3 canon resolution currently accepts JSON CanonRec evidence only",
+            "ACE canon resolution accepts JSON or YAML CanonRec evidence only",
             code="input_validation_failed",
         )
     return rel
+
+
+def _parse_evidence(path: Path) -> Any:
+    """Parse one evidence file as YAML or JSON by its suffix."""
+    text = path.read_text(encoding="utf-8")
+    if path.suffix.casefold() in YAML_SUFFIXES:
+        return yaml.safe_load(text)
+    return json.loads(text)
+
+
+def _location_certainty(rel: Path) -> str | None:
+    """Return the certainty basis for an untagged record by its committed location, if any."""
+    if rel.parts[: len(LOCATION_CERTAINTY_PREFIX)] == LOCATION_CERTAINTY_PREFIX:
+        return LOCATION_CERTAINTY_BASIS
+    return None
 
 
 def _dot_get(payload: Any, path: str) -> Any:
@@ -73,6 +100,36 @@ def _dot_get(payload: Any, path: str) -> Any:
             raise KeyError(path)
         current = current[part]
     return current
+
+
+FIELD_CERTAINTY_SUFFIX = "_certainty"
+
+# Claim paths that state the same world fact in different CanonRec fields. A
+# query on one path also reads the others, so contradictory values surface as
+# TRUE_CONFLICT instead of each path retrieving its own "canon" (issue #145).
+# Callers may add pairs with ``context.equivalent_claim_paths``; they cannot
+# remove these defaults. An equivalent path is read only from a record that also
+# carries the primary path: the pairing states one entity's fact twice, so it
+# must not pull another entity's field into the answer (a class complement is
+# not a vessel's recovered crew string).
+DEFAULT_EQUIVALENT_CLAIM_PATHS: dict[str, tuple[str, ...]] = {
+    "typical_complement": ("recovered_profile.crew_complement",),
+    "recovered_profile.crew_complement": ("typical_complement",),
+}
+
+
+# Field markers that qualify a value's precision rather than its canon status.
+# ``crew_approx_certainty: APPROX`` says the committed number is approximate; it
+# does not demote the field, so the record-level certainty still governs.
+FIELD_PRECISION_QUALIFIERS = frozenset({"APPROX"})
+
+
+def _field_certainty_path(claim_path: str) -> str:
+    """Return the sibling field-level certainty marker path for ``claim_path``."""
+    # CanonRec marks individual fields with a sibling ``<field>_certainty`` key
+    # (for example ``typical_complement_certainty: SUPERSEDED``). That marker is
+    # narrower than any record-level certainty and must govern the claim.
+    return f"{claim_path}{FIELD_CERTAINTY_SUFFIX}"
 
 
 def compile_canon_query(
@@ -128,6 +185,8 @@ def compile_canon_query(
             code="input_validation_failed",
         )
 
+    equivalent_paths = _normalize_equivalent_paths(context.get("equivalent_claim_paths"), claim_path)
+
     canonical_values = context.get("canonical_certainty_values", list(DEFAULT_CANON_CERTAINTIES))
     if not isinstance(canonical_values, list) or not canonical_values or any(
         not isinstance(item, str) or not item for item in canonical_values
@@ -145,6 +204,7 @@ def compile_canon_query(
         "field_path": field_path,
         "claim_path": claim_path,
         "certainty_path": certainty_path,
+        "equivalent_claim_paths": equivalent_paths,
         "evidence_refs": normalized_refs,
         "canonical_certainty_values": canonical_values,
         "derivation_rule": derivation_rule,
@@ -207,6 +267,7 @@ def compile_canon_query(
                 "evidence_refs": normalized_refs,
                 "field_path": field_path,
                 "claim_path": claim_path,
+                "equivalent_claim_paths": equivalent_paths,
                 "certainty_path": certainty_path,
                 "canonical_certainty_values": canonical_values,
                 "derivation_rule": derivation_rule,
@@ -221,7 +282,7 @@ def compile_canon_query(
             }
         ],
         "answer_contract": {
-            "compiler_version": "ace-answer-contract-canon-resolution-0.3.0",
+            "compiler_version": f"ace-answer-contract-canon-resolution-{CANON_RESOLUTION_VERSION}",
             "interpretation_basis": [
                 "query:canon_resolution",
                 "evidence:explicit_canonrec_paths",
@@ -284,52 +345,254 @@ def _assert_query(query: Mapping[str, Any], root: Path) -> None:
         )
 
 
+def _normalize_equivalent_paths(raw: Any, claim_path: str) -> list[str]:
+    paths = raw or []
+    valid = isinstance(paths, list) and all(
+        isinstance(item, str) and re.fullmatch(r"[A-Za-z0-9_.-]+", item) for item in paths
+    )
+    if not valid:
+        raise ACEError("equivalent_claim_paths must be an array of dotted paths", code="input_validation_failed")
+    return list(dict.fromkeys(item for item in paths if item != claim_path))
+
+
+def _claim_paths(context: Mapping[str, Any]) -> list[str]:
+    """Return the primary claim path followed by every declared equivalent path."""
+    primary = str(context["claim_path"])
+    declared = list(DEFAULT_EQUIVALENT_CLAIM_PATHS.get(primary, ()))
+    declared.extend(str(item) for item in context.get("equivalent_claim_paths") or [])
+    return list(dict.fromkeys([primary, *declared]))
+
+
+def _read_evidence(canon_root: Path, ref: Any) -> tuple[Path, Path, Any]:
+    rel = _safe_rel_path(str(ref))
+    path = (canon_root / rel).resolve()
+    if path == canon_root or canon_root not in path.parents:
+        raise ACEError("CanonRec evidence path escapes repository", code="target_unavailable")
+    if not path.is_file():
+        raise ACEError(f"CanonRec evidence is missing: {rel.as_posix()}", code="target_unavailable")
+    try:
+        payload = _parse_evidence(path)
+    except (OSError, json.JSONDecodeError, yaml.YAMLError) as exc:
+        raise ACEError(
+            f"CanonRec evidence is not readable JSON or YAML: {rel.as_posix()}",
+            code="input_validation_failed",
+        ) from exc
+    return rel, path, payload
+
+
+def _optional_str(payload: Any, path: str) -> str | None:
+    try:
+        return str(_dot_get(payload, path))
+    except KeyError:
+        return None
+
+
+def _record_certainty_path(claim_path: str, primary_path: str, certainty_path: str) -> str:
+    """Return the caller's certainty path, unless it is the primary field's own marker."""
+    # A primary-field marker says nothing about an equivalent path, so those
+    # fall back to the record-level ``certainty``.
+    if claim_path != primary_path and certainty_path == _field_certainty_path(primary_path):
+        return "certainty"
+    return certainty_path
+
+
+class _ClaimScope(NamedTuple):
+    primary_path: str
+    certainty_path: str
+    canonical_values: frozenset[str]
+
+
+def _field_marker(payload: Any, claim_path: str, record_path: str) -> tuple[str, str | None]:
+    """Return the field marker path and its value, if the record carries one."""
+    marker_path = _field_certainty_path(claim_path)
+    if marker_path == record_path:
+        return marker_path, None
+    return marker_path, _optional_str(payload, marker_path)
+
+
+def _claim_at_path(
+    payload: Any,
+    source: tuple[Path, Path],
+    claim_path: str,
+    scope: _ClaimScope,
+) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
+    """Return (claim, skipped_entry) for one claim path in one evidence record."""
+    rel, path = source
+    is_primary = claim_path == scope.primary_path
+    try:
+        value = _dot_get(payload, claim_path)
+    except KeyError:
+        return None, _missing_claim(payload, rel, claim_path) if is_primary else None
+    if value is None:
+        # A null field is an open item on an existing record, not a canonical
+        # value of "nothing"; it routes to field completion (issue #144).
+        reason = f"null value at claim_path {claim_path} (open field)"
+        return None, {"source_ref": rel.as_posix(), "reason": reason, "open_field": claim_path}
+    record_path = _record_certainty_path(claim_path, scope.primary_path, scope.certainty_path)
+    certainty, certainty_basis = _record_certainty(payload, rel, record_path)
+    if certainty is None:
+        return None, {"source_ref": rel.as_posix(), "reason": f"missing certainty_path {record_path}"}
+    marker_path, field_certainty = _field_marker(payload, claim_path, record_path)
+    # A field-level marker can only narrow acceptance: a SUPERSEDED field in a
+    # CANON record is not canon, whichever certainty path was passed (#146).
+    canonical = certainty in scope.canonical_values and _field_marker_allows(field_certainty, scope.canonical_values)
+    claim = {
+        "claim_ref": f"CanonRec:{rel.as_posix()}#{claim_path}",
+        "source_ref": rel.as_posix(),
+        "source_sha256": file_sha256(path),
+        "claim_path": claim_path,
+        "equivalence": "primary" if is_primary else "declared_equivalent",
+        "certainty_path": record_path,
+        "certainty": certainty,
+        "value": value,
+        "value_sha256": semantic_sha256(value),
+        "canonical": canonical,
+    }
+    _annotate_claim(claim, certainty_basis, marker_path, field_certainty)
+    return claim, None
+
+
+def _annotate_claim(
+    claim: dict[str, Any], certainty_basis: str | None, marker_path: str, field_certainty: str | None
+) -> None:
+    """Record a location-derived certainty basis and any field-level marker on the claim."""
+    if certainty_basis is not None:
+        claim["certainty_basis"] = certainty_basis
+    if field_certainty is not None:
+        claim["field_certainty_path"] = marker_path
+        claim["field_certainty"] = field_certainty
+
+
+def _record_certainty(payload: Any, rel: Path, record_path: str) -> tuple[str | None, str | None]:
+    """Return (certainty, basis): the record's own tag, else a committed-location basis."""
+    certainty = _optional_str(payload, record_path)
+    if certainty is not None:
+        return certainty, None
+    basis = _location_certainty(rel)
+    if basis is None:
+        return None, None
+    return "CANON", basis
+
+
+def _field_marker_allows(field_certainty: str | None, accepted: frozenset[str]) -> bool:
+    """Return whether a field-level marker leaves the record-level certainty in force."""
+    return field_certainty is None or field_certainty in accepted or field_certainty in FIELD_PRECISION_QUALIFIERS
+
+
+def _mapping_list(container: Any, key: str) -> list[Mapping[str, Any]]:
+    """Return the mappings stored in ``container[key]``, ignoring malformed entries."""
+    items = container.get(key) if isinstance(container, Mapping) else None
+    return [item for item in items if isinstance(item, Mapping)] if isinstance(items, list) else []
+
+
+def _removes_field(change: Mapping[str, Any], field: str) -> bool:
+    """Return whether a revision change removed ``field`` from the record."""
+    return change.get("field") == field and change.get("value") is None and change.get("prior_value") is not None
+
+
+def _removing_ruling(payload: Any, claim_path: str) -> str | None:
+    """Return the ruling under which an ACE field revision removed ``claim_path``'s top-level field."""
+    field = claim_path.split(".", 1)[0]
+    for revision in reversed(_mapping_list(payload, "ace_field_revisions")):
+        if any(_removes_field(change, field) for change in _mapping_list(revision, "changes")):
+            return str(revision.get("ruling_ref") or revision.get("basis") or "an ACE field revision")
+    return None
+
+
+def _missing_claim(payload: Any, rel: Path, claim_path: str) -> dict[str, Any]:
+    """Describe a primary claim path that the record does not carry."""
+    entry: dict[str, Any] = {"source_ref": rel.as_posix(), "reason": f"missing claim_path {claim_path}"}
+    ruling = _removing_ruling(payload, claim_path)
+    if ruling is not None:
+        entry["reason"] += f" (removed by {ruling})"
+        entry["removed_by"] = ruling
+    return entry
+
+
+def _record_claim_paths(payload: Any, claim_paths: list[str]) -> list[str]:
+    """Return the claim paths to read from one record: equivalents only beside the primary."""
+    primary = claim_paths[0]
+    try:
+        _dot_get(payload, primary)
+    except KeyError:
+        return [primary]
+    return claim_paths
+
+
 def _load_claims(query: Mapping[str, Any], root: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     context = query["subject"]["context"]
-    claim_path = str(context["claim_path"])
-    certainty_path = str(context["certainty_path"])
-    canonical_values = {str(item) for item in context["canonical_certainty_values"]}
+    scope = _ClaimScope(
+        primary_path=str(context["claim_path"]),
+        certainty_path=str(context["certainty_path"]),
+        canonical_values=frozenset(str(item) for item in context["canonical_certainty_values"]),
+    )
+    claim_paths = _claim_paths(context)
     canon_root = (root / CANONREC_REL).resolve()
     claims: list[dict[str, Any]] = []
     skipped: list[dict[str, Any]] = []
 
     for ref in context["evidence_refs"]:
-        rel = _safe_rel_path(str(ref))
-        path = (canon_root / rel).resolve()
-        if path == canon_root or canon_root not in path.parents:
-            raise ACEError("CanonRec evidence path escapes repository", code="target_unavailable")
-        if not path.is_file():
-            raise ACEError(f"CanonRec evidence is missing: {rel.as_posix()}", code="target_unavailable")
-        try:
-            payload = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as exc:
-            raise ACEError(
-                f"CanonRec evidence is not readable JSON: {rel.as_posix()}",
-                code="input_validation_failed",
-            ) from exc
-        try:
-            value = _dot_get(payload, claim_path)
-        except KeyError:
-            skipped.append({"source_ref": rel.as_posix(), "reason": f"missing claim_path {claim_path}"})
-            continue
-        try:
-            certainty = str(_dot_get(payload, certainty_path))
-        except KeyError:
-            skipped.append({"source_ref": rel.as_posix(), "reason": f"missing certainty_path {certainty_path}"})
-            continue
-        claim = {
-            "claim_ref": f"CanonRec:{rel.as_posix()}#{claim_path}",
-            "source_ref": rel.as_posix(),
-            "source_sha256": file_sha256(path),
-            "claim_path": claim_path,
-            "certainty_path": certainty_path,
-            "certainty": certainty,
-            "value": value,
-            "value_sha256": semantic_sha256(value),
-            "canonical": certainty in canonical_values,
-        }
-        claims.append(claim)
+        rel, path, payload = _read_evidence(canon_root, ref)
+        for claim_path in _record_claim_paths(payload, claim_paths):
+            claim, skip = _claim_at_path(payload, (rel, path), claim_path, scope)
+            if claim is not None:
+                claims.append(claim)
+            if skip is not None:
+                skipped.append(skip)
     return claims, skipped
+
+
+def _field_marker_exclusions(claims: list[dict[str, Any]], canonical_values: list[Any]) -> list[dict[str, Any]]:
+    accepted = {str(item) for item in canonical_values}
+    return [
+        claim
+        for claim in claims
+        if not claim["canonical"] and claim["certainty"] in accepted and "field_certainty" in claim
+    ]
+
+
+def _no_claim_reason(field_excluded: list[dict[str, Any]]) -> str:
+    reason = "The explicitly scoped evidence set contains no claim with an accepted canonical certainty."
+    if field_excluded:
+        named = ", ".join(f"{claim['claim_ref']} ({claim['field_certainty']})" for claim in field_excluded)
+        reason += f" Field-level certainty markers excluded {named}."
+    return reason
+
+
+def _is_open_on_record(item: Mapping[str, Any], subject_ref: str) -> bool:
+    """Return whether a skipped entry is a field still open on the subject's own record."""
+    # Context records in the evidence set (a vessel cited for a class query)
+    # are not where the subject's field belongs, so they are never offered.
+    if "removed_by" in item or Path(str(item["source_ref"])).stem != subject_ref:
+        return False
+    return "open_field" in item or "missing claim_path" in str(item["reason"])
+
+
+def _no_claim_recovery(skipped: list[dict[str, Any]], subject_ref: str) -> str:
+    removed = sorted({f"{item['source_ref']} ({item['removed_by']})" for item in skipped if "removed_by" in item})
+    existing = sorted({str(item["source_ref"]) for item in skipped if _is_open_on_record(item, subject_ref)})
+    if removed and not existing:
+        return (
+            f"The field was removed from {', '.join(removed)}. Do not restore it there; query the record that "
+            "ruling moved it to, or route a new ruling through field completion."
+        )
+    if existing:
+        return (
+            f"The field is open on existing CanonRec record(s) {', '.join(existing)}: complete it from cited sources "
+            f"through {FIELD_COMPLETION_CAPABILITY} (tools/aurora_ace_field.py); do not invent a retrieved answer."
+        )
+    return (
+        "Route the unresolved field into the appropriate ACE completion/generation capability; "
+        "do not invent a retrieved answer."
+    )
+
+
+def _conflict_reason(count: int, field_path: str, conflict_paths: list[str]) -> str:
+    across = f" across equivalent claim paths {', '.join(conflict_paths)}" if len(conflict_paths) > 1 else ""
+    return (
+        f"The scoped CanonRec evidence contains {count} mutually exclusive committed values "
+        f"for scalar field {field_path}{across}; ACE has no authorized rule that selects a winner."
+    )
 
 
 def _unique_claim_values(claims: list[dict[str, Any]]) -> list[Any]:
@@ -424,6 +687,7 @@ def resolve_canon_query(
             "canonical_claim_count": len(canonical_claims),
             "skipped_sources": skipped,
         }
+        field_excluded = _field_marker_exclusions(claims, query["subject"]["context"]["canonical_certainty_values"])
         write_json(transaction_root / "evidence/canon_claims.json", evidence)
 
         field_path = str(query["subject"]["context"]["field_path"])
@@ -446,8 +710,8 @@ def resolve_canon_query(
                     "blocker_id": f"ace.blocker.canon.no-authoritative-claim.{semantic_sha256(query['query_id'])[:12]}",
                     "kind": "semantic_coverage_incomplete",
                     "capability_ref": RETRIEVAL_CAPABILITY,
-                    "reason": "The explicitly scoped evidence set contains no claim with an accepted canonical certainty.",
-                    "recovery_action": "Route the unresolved field into the appropriate ACE completion/generation capability; do not invent a retrieved answer.",
+                    "reason": _no_claim_reason(field_excluded),
+                    "recovery_action": _no_claim_recovery(skipped, str(query["subject"]["subject_ref"])),
                 }
             )
             summary = "ACE found no authoritative committed claim for the requested field in the scoped evidence set."
@@ -477,16 +741,16 @@ def resolve_canon_query(
                 overall_status = "complete"
                 selection_basis.append("fail_closed_on_mutually_exclusive_committed_claims")
                 conflict_id = f"ace.conflict.canon.{semantic_sha256({'query': query['query_id'], 'claims': canonical_claims})[:16]}"
+                conflict_paths = sorted({str(claim["claim_path"]) for claim in canonical_claims})
                 conflicts.append(
                     {
                         "conflict_id": conflict_id,
                         "kind": "mutually_exclusive_committed_claims",
+                        "scope": "cross_field" if len(conflict_paths) > 1 else "single_field",
+                        "claim_paths": conflict_paths,
                         "claim_refs": [str(claim["claim_ref"]) for claim in canonical_claims],
-                        "source_refs": [str(claim["source_ref"]) for claim in canonical_claims],
-                        "reason": (
-                            f"The scoped CanonRec evidence contains {len(unique_values)} mutually exclusive committed values "
-                            f"for scalar field {field_path}; ACE has no authorized rule that selects a winner."
-                        ),
+                        "source_refs": list(dict.fromkeys(str(claim["source_ref"]) for claim in canonical_claims)),
+                        "reason": _conflict_reason(len(unique_values), field_path, conflict_paths),
                         "minimal_decision": (
                             "Reconcile or revise the conflicting committed claims, or provide an explicit authorized deterministic "
                             "selection/derivation rule."
@@ -498,7 +762,7 @@ def resolve_canon_query(
                     "so no value was selected."
                 )
 
-        source_refs = [str(claim["source_ref"]) for claim in canonical_claims]
+        source_refs = list(dict.fromkeys(str(claim["source_ref"]) for claim in canonical_claims))
         answer = {
             "summary": summary,
             "fields": [

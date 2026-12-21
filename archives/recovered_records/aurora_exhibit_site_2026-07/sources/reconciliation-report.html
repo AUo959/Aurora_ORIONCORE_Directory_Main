@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23070b14%27/%3E%3Cpath d=%27M6 26 L16 6 L26 26%27 fill=%27none%27 stroke=%27%234fd8eb%27 stroke-width=%273%27/%3E%3Ccircle cx=%2716%27 cy=%2721%27 r=%273%27 fill=%27%23ffb54d%27/%3E%3C/svg%3E">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canon Reconciliation Report — 2026-06-10 — Aurora Exhibit Source</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background:#070b14; color:#cdd6e6; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; line-height:1.6; }
+body::after { content:""; position:fixed; inset:0; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0 1px, transparent 1px 3px); }
+.wrap { max-width: 900px; margin: 0 auto; padding: 32px 20px 80px; }
+.hud { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:11px; letter-spacing:2px; color:#4fd8eb; border-bottom:1px solid #1e3a52; padding-bottom:10px; margin-bottom:28px; }
+.hud .r { color:#5b6b85; }
+h1 { font-size:20px; color:#eef3fb; font-weight:600; letter-spacing:1px; margin-bottom:6px; text-shadow:0 0 12px rgba(79,216,235,0.35); }
+.meta { font-size:12px; color:#8fa0b8; margin-bottom:4px; word-break:break-all; }
+.meta b { color:#ffb54d; font-weight:600; }
+.stripe { height:6px; background:repeating-linear-gradient(45deg,#ffb54d 0 10px,transparent 10px 20px); opacity:.5; margin:18px 0; }
+pre { white-space:pre-wrap; word-break:break-word; font-size:12.5px; background:#0d1524; border:1px solid #1e3a52; padding:22px; color:#cdd6e6; clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px)); }
+a { color:#4fd8eb; text-decoration:none; }
+a:hover { text-shadow:0 0 8px rgba(79,216,235,0.6); }
+.back { display:inline-block; margin-bottom:22px; font-size:12px; letter-spacing:2px; border:1px solid #1e3a52; padding:8px 16px; }
+.note { font-size:11.5px; color:#5b6b85; margin-top:14px; }
+</style></head><body><div class="wrap">
+<div class="hud"><span>AURORA // ORIONCORE — SOURCE DOCUMENT</span><span class="r">EXHIBIT 01 // EVIDENCE ARCHIVE</span></div>
+<a class="back" href="../index.html">&larr; RETURN TO DEMONSTRATION COMPLEX</a>
+<h1>Canon Reconciliation Report — 2026-06-10</h1>
+<div class="meta">PATH &nbsp;<b>GUMAS_SIM_2.5/CanonRec/reports/RECONCILIATION_REPORT__2026-06-10.md</b></div>
+<div class="meta">GIT BLOB SHA-1 &nbsp;<b>288c929f58152cdd699f470f93aecfc92a28919c</b></div>
+<div class="meta">RETRIEVED &nbsp;<b>2026-07-08</b> — published verbatim, in full, unedited</div>
+<div class="stripe"></div>
+<pre># Canon Reconciliation Report
+**Date:** 2026-06-10
+**Input:** reports/recovered_canon/ (March-lineage salvage: staff registry v2.4.1, canonical_validation.yaml, THREADCORE v3.5.1 capsule, T70/T71 anchor manifests, continuity anchor state) reconciled against reports/analysis/L1_ENTITY_LEDGER__2026-03-08.json
+**Layer:** L1 (characters, station registry) + L3 (contracts, capsules, anchor rules)
+**Entities processed:** 41 characters + 1 station registry + 6 L3 artifacts
+
+## Validation Summary
+- 41/41 ledger humans carry required L1 character fields (name, role, division, status, summary, provenance); 9 enriched with registry command fields (clearance, reports_to, responsibilities).
+- 12 registry command seats: 10 matched to ledger entities; 2 are rotating seat definitions (institutional, not characters — retained inside the station registry artifact, not promoted as characters).
+- L3 artifacts promoted as source artifacts (validation contract, THREADCORE capsule, anchor manifests, continuity anchors); schema validation for L3 protocol types deferred to threadcore-governor.
+
+## Conflicts Found
+4 role-title conflicts (see DRIFT_LOG.md) — all previously recorded in the ledger&#x27;s legacy-drift traces. Resolution: defer to ledger; registry titles kept as legacy aliases.
+
+## Drift Artifacts
+None beyond the documented role aliases. No identity collisions, no ghost entities, no timeline contradictions. Aurora is intentionally NOT a character entity: canon defines Aurora as `aurora_core` (CORE_SYSTEM, L1 technical node) in the station registry.
+
+## Promotion Assessment
+All 41 characters: `CANON_PROMOTE` (ledger certainty was already CANON for 35, STAGING for 6 vessel-crew/cadet entries — their ledger certainty is preserved in frontmatter `registry_authority`/`status`; promotion here makes them resolvable Primary Canon files). Station registry + L3 artifacts: promoted as provenance-bearing source artifacts.
+
+## Action Items
+1. Owner: spot-check 2–3 character files for tone/fidelity.
+2. Owner: confirm the 6 STAGING-era entities (Lt. Nakamura, Lt. Hassan, Chief Thomson, Samantha Gray, Ren Takahashi, Cadet Mira Chen) belong in Primary Canon or should remain reference-tier.
+3. Run threadcore-governor over canon/L3/THREADCORE payload (next session).
+
+## Resolution Addendum — 2026-06-11
+
+Action item 2 resolved: the owner confirmed all 6 STAGING-era entities
+(Lt. Nakamura, Lt. Hassan, Chief Thomson, Samantha Gray, Ren Takahashi,
+Cadet Mira Chen) for Primary Canon. Frontmatter updated with
+`owner_confirmed: 2026-06-11`. All 41 L1 character entities are CANON.
+Action item 3 resolved separately: THREADCORE capsule passed the governor
+clean (see THREADCORE_GOVERNANCE_RECEIPT__2026-06-10.md).
+</pre>
+<p class="note">This document is reproduced byte-for-byte from the project working tree. You can independently
+verify the fingerprint: Git computes SHA-1 over the string "blob &lt;bytelength&gt;\0" followed by the file bytes.</p>
+</div></body></html>

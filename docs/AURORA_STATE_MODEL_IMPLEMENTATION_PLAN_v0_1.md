@@ -98,7 +98,9 @@ Exit:
 - 12 schema-valid episodes
 - replay requirement satisfied
 - no canonical ledger mutation
-- dataset manifest passes G0, G1, and G2
+- dataset manifest passes G0 and G1; G2 is recorded `not_run`, because a
+  single-family slice cannot pass the no-split-leakage check (contract v0.2,
+  review finding f1). G2 stays required before model training.
 - G1.5 is evaluated as the stop/go decision for expansion and training; ASM-001
   may finish with that gate failed
 

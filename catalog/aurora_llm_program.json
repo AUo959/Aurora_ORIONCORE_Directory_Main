@@ -39,9 +39,25 @@
       {"entity_id": "ORION.ENTITY.0046", "name": "RIVERTHREAD_808", "tracks": ["T2", "T3"]},
       {"entity_id": "ORION.ENTITY.0030", "name": "Olivia Nguyen", "tracks": ["T2", "T3"]}
     ],
-    "authority_effect": "None. Owner gates are unchanged, and the label does not bind the CloudBank L1-EMB-RELAY-002 embodiment provider."
+    "authority_effect": "None. Owner gates are unchanged. OPPY's documented role (L2 relay agent with the L1 touchpoint OPPY_VECTOR_LOADER_L1) is settled (RULING-2026-12-13-OPPY-ROLE-SETTLED) and the label does not change it."
   },
   "governing_rule": "Models reason; Aurora governs.",
+  "target_architecture": {
+    "status": "target_not_started",
+    "source": "RULING-2026-12-13-AURORA-LLM-LAYERS",
+    "goal": "The Aurora-specific LLM learns from all three layers (L1 Orion Station, L2 GUMAS and simulation environments, L3 symbolic and ethics mesh) while keeping them separate.",
+    "requirements": [
+      "Layer separation: every training record, target and output carries exactly one layer; no record mixes layers.",
+      "Per-layer learners or heads with their own datasets, gates and owner goes; T2 (ASM) is the L2 learner.",
+      "Cross-layer signals follow the canonical mediation paths (for example QGIA to L2 only through L1) and are recorded as such, never generator shortcuts.",
+      "Layer scope is checked before any dataset seal (G2) and any run go."
+    ],
+    "layers": {
+      "L1": "no learner yet; teacher UNKNOWN",
+      "L2": "T2 Aurora State Model (GUMAS teacher)",
+      "L3": "no learner yet; teacher UNKNOWN"
+    }
+  },
   "tracks": [
     {
       "id": "T1",
@@ -60,20 +76,35 @@
     {
       "id": "T2",
       "name": "Aurora State Model (native learned model)",
+      "layer_scope": "L2",
+      "layer_scope_note": "L2 only (RULING-2026-12-13-AURORA-LLM-LAYERS). World teacher: GUMAS (L2). No L1 teacher is needed.",
       "summary": "Governed episode factory, then a small specialized model of simulated world and belief state.",
       "primary_repo": "Aurora_ORIONCORE_Directory_Main",
       "surfaces": [
-        "catalog/contracts/aurora_state_model_contract_v0_1.json",
-        "catalog/schemas/aurora_state_episode_v1.schema.json",
-        "catalog/schemas/aurora_epistemic_trace_v1.schema.json",
-        "catalog/schemas/aurora_dataset_manifest_v1.schema.json",
-        "catalog/schemas/aurora_teacher_sufficiency_report_v1.schema.json",
+        "catalog/contracts/aurora_state_model_contract_v0_2.json",
+        "catalog/schemas/aurora_state_episode_v2.schema.json",
+        "catalog/schemas/aurora_epistemic_trace_v2.schema.json",
+        "catalog/schemas/aurora_dataset_manifest_v2.schema.json",
+        "catalog/schemas/aurora_teacher_sufficiency_report_v2.schema.json",
         "docs/AURORA_STATE_MODEL_WHITE_PAPER_v0_1.md",
         "docs/AURORA_STATE_MODEL_SYSTEM_SPEC_v0_1.md",
         "docs/AURORA_STATE_MODEL_IMPLEMENTATION_PLAN_v0_1.md",
-        "tests/test_aurora_state_model_contract.py"
+        "tests/test_aurora_state_model_contract.py",
+        "reports/analysis/peer_reviews/pr-20261130-asm-root-contract-review.md",
+        "reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md",
+        "reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md",
+        "reports/analysis/aurora_llm/ASM_001_GENERATION_RECEIPT__2026-12-12.md",
+        "tools/asm_episode_validator.py",
+        "reports/analysis/aurora_llm/ASM_002A_GENERATION_RECEIPT__2026-12-12.md",
+        "reports/analysis/aurora_llm/ASM_002A_DISCLOSURE_REVIEW__2026-12-12.md",
+        "tools/asm_eval_harness.py",
+        "catalog/asm_run1_config.json",
+        "tools/asm_run1_features.py",
+        "tools/asm_run1_train.py",
+        "reports/analysis/aurora_llm/ASM_RUN1_GO_REQUEST__2026-12-12.md",
+        "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
       ],
-      "task_ids": ["aurora-llm-asm-root-contract-review", "aurora-llm-asm-adapter-discovery"]
+      "task_ids": ["aurora-llm-asm-root-contract-review", "aurora-llm-asm-adapter-discovery", "aurora-llm-asm-contract-v0-2", "aurora-llm-asm-canonrec-validator-requirements", "aurora-llm-asm-002-gumas-adapter", "aurora-llm-asm-003-qsfe-export", "aurora-llm-asm-002-real-qsfe-traces", "aurora-llm-cloudbank-pin-asm-export", "aurora-llm-asm-g15-tier-saturation", "aurora-llm-asm-001-generator", "aurora-llm-asm-002a-scenario-families", "aurora-llm-asm-g2-dataset-seal", "aurora-llm-asm-007-eval-harness", "aurora-llm-asm-run1-package", "aurora-llm-asm-run1-go", "aurora-llm-asm-run4-followup", "aurora-llm-asm-g4-rollout-harness", "aurora-llm-asm-002e-fresh-families", "aurora-llm-asm-run4-generalization", "aurora-llm-asm-nightly-battery"]
     },
     {
       "id": "T3",
@@ -104,9 +135,133 @@
       "task_ids": ["ace-next-scope"]
     }
   ],
+  "owner_clarifications": [
+    {
+      "id": "OC-2026-12-12",
+      "date": "2026-12-12",
+      "owner": "Travis (AUo959)",
+      "source": "Claude project thread 'Get the Aurora LLM ready to train', owner message 2026-12-12",
+      "statement": "training is only not authorized before we have the prerequisite capability. I am eager to start training",
+      "effect": "The training rule is a prerequisite gate, not a standing prohibition. Each run still needs an explicit owner go (owner_gates)."
+    },
+    {
+      "id": "RULING-2026-12-13-AURORA-LLM-LAYERS",
+      "date": "2026-12-13",
+      "owner": "Travis (AUo959)",
+      "source": "Claude project thread 'Get the Aurora LLM ready to train', owner message 2026-12-13T02:55:17Z",
+      "statement": "As far as L1 is concerned, the learner is only for L2. As far as Aurora is concerned, the Aurora specific LLM must develop the ability to learn from all three layers and keep them all separate at the same time",
+      "related_statement": "GUMAS is L2 (owner message 2026-12-13T02:47:09Z)",
+      "effect": "T2 (ASM) is an L2-only learner and needs no L1 teacher. The Aurora-specific LLM's target architecture learns from L1, L2 and L3 with layer separation as a requirement (target_architecture). Simulator-built QSFE beliefs leave the L2 learner from run 4 on."
+    },
+    {
+      "id": "RULING-2026-12-13-OPPY-ROLE-SETTLED",
+      "date": "2026-12-13",
+      "owner": "Travis (AUo959)",
+      "source": "Claude project thread 'Get the Aurora LLM ready to train', owner message 2026-12-13T02:55:17Z",
+      "statement": "the role of Oppy should not be in question at this point; there is extensive documentation",
+      "effect": "OPPY's role is settled by existing documentation and is not an open question: L2 relay agent ORION.ENTITY.0045 (CanonRec canon/L1/station/operational_library_v2_2/ORION__ENTITY_REGISTRY__v1.0.md), reached from L1 through the OPPY_VECTOR_LOADER_L1 bridge node (CanonRec canon/L1/station/ORION_STATION_CANONICAL_STAFF_REGISTRY.json), both cited at CanonRec 8e850e0."
+    }
+  ],
+  "training_readiness": {
+    "receipt": "reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md",
+    "recorded_on": "2026-12-12",
+    "first_run": "Small structured sequence baseline, one-step evaluation, minimum targets only (implementation plan Phase 4).",
+    "gates": [
+      {
+        "id": "TR-01",
+        "name": "Contract conformance",
+        "contract_link": "G0",
+        "state": "met"
+      },
+      {
+        "id": "TR-02",
+        "name": "World teacher adapter",
+        "contract_link": "ASM-002",
+        "state": "met"
+      },
+      {
+        "id": "TR-03",
+        "name": "Epistemic teacher export and bridge",
+        "contract_link": "ASM-003",
+        "state": "met"
+      },
+      {
+        "id": "TR-04",
+        "name": "Semantic episode validator (finding f4)",
+        "contract_link": "ASM-005",
+        "state": "met",
+        "task_id": "aurora-llm-asm-canonrec-validator-requirements"
+      },
+      {
+        "id": "TR-05",
+        "name": "ASM-001 generation (12 episodes, manifest, replay receipts, validation report)",
+        "contract_link": "ASM-001",
+        "state": "met",
+        "task_id": "aurora-llm-asm-001-generator"
+      },
+      {
+        "id": "TR-06",
+        "name": "Generator reproducibility over the full grid",
+        "contract_link": "G1",
+        "state": "met",
+        "task_id": "aurora-llm-asm-001-generator"
+      },
+      {
+        "id": "TR-07",
+        "name": "G1.5 passed on the dataset proposed for training (predeclared thresholds)",
+        "contract_link": "G1.5",
+        "state": "met",
+        "task_id": "aurora-llm-asm-g2-dataset-seal",
+        "evidence": "reports/analysis/aurora_llm/ASM_002A_GENERATION_RECEIPT__2026-12-12.md"
+      },
+      {
+        "id": "TR-08",
+        "name": "At least two effective scenario families",
+        "contract_link": "ASM-002A",
+        "state": "met",
+        "task_id": "aurora-llm-asm-002a-scenario-families"
+      },
+      {
+        "id": "TR-09",
+        "name": "Dataset integrity and sealed frozen manifest",
+        "contract_link": "G2",
+        "state": "met",
+        "task_id": "aurora-llm-asm-g2-dataset-seal",
+        "evidence": "reports/analysis/aurora_llm/asm_002a/dataset_manifest.json (status frozen; RULING-2026-12-12-ASM-002A-LICENSE)"
+      },
+      {
+        "id": "TR-10",
+        "name": "Dataset home and model workspace",
+        "contract_link": "D1/D4",
+        "state": "met",
+        "decision": "Owner chose local on the Mac, 2026-12-12: ~/dev/aurora-asm-data/ (outside Git); manifests and hashes committed."
+      },
+      {
+        "id": "TR-11",
+        "name": "Evaluation harness with predeclared baselines and G3 thresholds",
+        "contract_link": "ASM-007",
+        "state": "met",
+        "task_id": "aurora-llm-asm-007-eval-harness"
+      },
+      {
+        "id": "TR-12",
+        "name": "Run-1 package (serializer, config, provenance template, compute host and cost)",
+        "contract_link": "ASM-008",
+        "state": "met",
+        "task_id": "aurora-llm-asm-run1-package",
+        "evidence": "reports/analysis/aurora_llm/ASM_RUN1_GO_REQUEST__2026-12-12.md"
+      },
+      {
+        "id": "TR-13",
+        "name": "Explicit owner go for run 1",
+        "contract_link": "owner_gate",
+        "state": "owner"
+      }
+    ]
+  },
   "owner_gates": [
     "Merging or committing to main in any repo.",
-    "Authorizing any model training run (contract first_slice.model_training_authorized stays false until then).",
+    "Authorizing each model training run, once the charter section 3.1 prerequisites are met (contract first_slice.model_training_authorized stays false until an owner-approved training issue exists).",
     "Public release of any dataset or checkpoint (implementation plan D5).",
     "Licensing of training sources and derivative artifacts.",
     "Paid provider spend beyond the existing weekly catalog check."

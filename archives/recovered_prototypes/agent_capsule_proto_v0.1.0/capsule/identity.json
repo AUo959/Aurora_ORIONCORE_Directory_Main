@@ -1,0 +1,24 @@
+{
+  "capsule_id": "CAPSULE_PROTO_001_2c4b6c86dfd6",
+  "display_name": "Proto Agent 001",
+  "version": "0.1.0",
+  "schema_version": "0.1.0",
+  "description": "Seven-file portable agent capsule prototype with neurology-inspired runtime gating.",
+  "anchors": [
+    "EOS_SEED_ORION"
+  ],
+  "ethics_protocol": "Picard_Delta_3",
+  "compatibility": {
+    "llm_hosts": [
+      "OpenAI Chat Completions-style",
+      "Anthropic Messages-style",
+      "Local LLM wrappers"
+    ],
+    "requires_tools": false,
+    "network_access": "disallowed_by_default"
+  },
+  "trust": {
+    "seed_derivation": "sha256(staged_inputs_manifest)",
+    "seed": "EOS_SEED_ORION:2c4b6c86dfd66ce12e4a8fc4bd83e1361d07ec989a2268385eefe5a7c22dc88a"
+  }
+}

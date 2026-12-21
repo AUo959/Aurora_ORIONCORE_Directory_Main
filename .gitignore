@@ -17,9 +17,15 @@
 !/.devcontainer/**
 !/.github/
 !/.github/**
+# Constellation node identity. The hub's constellation-health-audit.yml reads
+# .aurora/constellation.json from every node; the root allowlist pattern (/*)
+# was silently excluding this repo's manifest. Added 2026-08-19 connectivity pass.
+!/.aurora/
+!/.aurora/**
 !/.codacy/
 !/.codacy/**
 !/.codacy.yaml
+!/.imgbotconfig
 !/.pre-commit-config.yaml
 !/Makefile
 !/AGENTS.md
@@ -77,6 +83,15 @@
 !/GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/formulas.py
 !/GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/models.py
 !/GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/scenarios.py
+!/GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_world_adapter.py
+!/GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_qsfe_bridge.py
+!/GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_001_generator.py
+!/GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_scenario_families.py
+!/GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_family_split.py
+!/GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_002d_grid.py
+!/GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_002e_grid.py
+!/GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_counterfactual_teacher.py
+!/GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_event_odds.py
 !/GUMAS_SIM_2.5/FORGE__GUMAS_v3.0__2026-02-19/
 /GUMAS_SIM_2.5/FORGE__GUMAS_v3.0__2026-02-19/*
 !/GUMAS_SIM_2.5/FORGE__GUMAS_v3.0__2026-02-19/FORGE_MANIFEST.md

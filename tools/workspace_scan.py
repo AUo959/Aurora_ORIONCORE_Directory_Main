@@ -185,6 +185,61 @@ def write_workspace_map(
     write_text(path, "\n".join(lines) + "\n")
 
 
+GENERATED_REGISTRY_KEYS = {
+    "name", "path", "branch", "head_sha", "remote_status",
+    "validation_command", "move_policy",
+}
+
+
+# Registry regeneration must not destroy owner-authored state. Three kinds of
+# state survive a scan:
+#   1. remote_only entries (spokes, registered-but-uncloned repos), which are
+#      not discoverable locally; carried over whole, security notes included.
+#   2. Entries for paths this scan cannot walk as a nested git repo: the root
+#      itself (path "."), sibling directories (~sibling~/...), and anything not
+#      yet initialised as a repo.
+#   3. Owner-authored keys on entries that are regenerated, notably the
+#      `constellation` block that ties registry membership to node identity.
+#      Before this, any hand-added field on a local repo entry was erased by
+#      the next scan (2026-08-19 connectivity pass).
+
+
+def _existing_registry_entries(root: Path) -> list[dict[str, object]]:
+    """Return the current registry's entries, or [] when it is absent or unreadable."""
+    path = root / "catalog" / "repo_registry.yaml"
+    if not path.exists():
+        return []
+    try:
+        registry = load_yaml_like(path) or {}
+    except Exception:
+        return []
+    return [entry for entry in registry.get("repos", []) if isinstance(entry, dict)]
+
+
+def _survives_whole(entry: dict[str, object], discovered_paths: set[str]) -> bool:
+    """Return True for remote-only entries and entries this scan cannot regenerate."""
+    if entry.get("remote_status") == "remote_only":
+        return True
+    return entry.get("path") not in discovered_paths
+
+
+def preserved_registry_state(
+    root: Path, nested_repo_roots: list[str]
+) -> tuple[list[dict[str, object]], dict[str, dict[str, object]]]:
+    """Return registry entries and per-entry keys that must survive a rescan."""
+    preserved_entries: list[dict[str, object]] = []
+    preserved_annotations: dict[str, dict[str, object]] = {}
+    discovered_paths = set(nested_repo_roots)
+    for entry in _existing_registry_entries(root):
+        if _survives_whole(entry, discovered_paths):
+            preserved_entries.append(entry)
+            continue
+        extra = {k: v for k, v in entry.items() if k not in GENERATED_REGISTRY_KEYS}
+        if extra:
+            preserved_annotations[str(entry.get("name"))] = extra
+    return preserved_entries, preserved_annotations
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build the Aurora workspace inventory.")
     parser.add_argument("--root", default=None)
@@ -239,26 +294,18 @@ def main() -> int:
         "entries": entries,
     }
 
-    # Remote-only registry entries (spokes, registered-but-uncloned repos)
-    # cannot be discovered locally, so regeneration must carry them over —
-    # including any owner notes (e.g. security flags) they hold.
-    preserved_remote_entries: list[dict[str, object]] = []
-    existing_registry_path = root / "catalog" / "repo_registry.yaml"
-    if existing_registry_path.exists():
-        try:
-            existing_registry = load_yaml_like(existing_registry_path) or {}
-            preserved_remote_entries = [
-                entry for entry in existing_registry.get("repos", [])
-                if isinstance(entry, dict) and entry.get("remote_status") == "remote_only"
-            ]
-        except Exception:
-            preserved_remote_entries = []
+    preserved_entries, preserved_annotations = preserved_registry_state(root, nested_repo_roots)
+
+    def _regenerated(repo_rel: str) -> dict[str, object]:
+        entry = repo_registry_entry(root, repo_rel)
+        entry.update(preserved_annotations.get(entry["name"], {}))
+        return entry
 
     repo_registry = {
         "generated_at": now_iso_utc(),
         "root": serialized_root(root),
-        "repos": [repo_registry_entry(root, repo_rel) for repo_rel in nested_repo_roots]
-        + preserved_remote_entries,
+        "repos": [_regenerated(repo_rel) for repo_rel in nested_repo_roots]
+        + preserved_entries,
     }
 
     archive_inventory, archive_stats = build_archive_inventory(

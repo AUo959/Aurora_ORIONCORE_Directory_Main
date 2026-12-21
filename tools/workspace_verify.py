@@ -247,10 +247,12 @@ def verify_repo_registry(root: Path) -> list[Finding]:
         return findings
 
     actual_repos = set(discover_nested_repos(root))
+    # "." is the root's self-registration (the control plane is a constellation
+    # node too); the root is not a nested repo, so it is never "discovered".
     configured_paths = {
         str(repo["path"])
         for repo in repo_entries
-        if isinstance(repo.get("path"), str)
+        if isinstance(repo.get("path"), str) and repo["path"] != "."
     }
     invalid_entries = [
         repo
@@ -288,7 +290,7 @@ def verify_repo_registry(root: Path) -> list[Finding]:
     env = clean_env()
     for repo in repo_entries:
         repo_rel = repo.get("path")
-        if not isinstance(repo_rel, str) or repo_rel in missing_from_context:
+        if not isinstance(repo_rel, str) or repo_rel == "." or repo_rel in missing_from_context:
             continue
 
         repo_path = root / repo_rel
@@ -1023,6 +1025,38 @@ def verify_canon_resolvability(root: Path) -> list[Finding]:
     return findings
 
 
+def verify_canon_superseded_names(root: Path) -> list[Finding]:
+    """Report L2 identity assertions for review; never gate or edit canon."""
+    canon = root / "GUMAS_SIM_2.5" / "CanonRec" / "canon" / "L2"
+    if not canon.is_dir():
+        # The repository-coverage check owns missing checkouts.
+        return []
+
+    from canon_superseded_names import find_violations, load_rulings
+
+    rulings = load_rulings(canon)
+    if not rulings:
+        return [warning(
+            "canon_superseded_names",
+            "Rename scan not evaluated: no supported rename rulings were found in CanonRec L2.",
+            "Verify the CanonRec checkout and review the supported ruling format.",
+        )]
+
+    violations = find_violations(canon, rulings)
+    if not violations:
+        return []
+
+    sample = "; ".join(
+        f"{row['file']} ({row['field']}; ruling: {row['authority']})"
+        for row in violations[:3]
+    )
+    return [warning(
+        "canon_superseded_names",
+        f"{len(violations)} L2 identity-field assertion(s) use superseded names: {sample}.",
+        "Review each cited ruling and record through the existing canon reconciliation process.",
+    )]
+
+
 def verify_skill_sync(root: Path) -> list[Finding]:
     """Warn when installed skill targets drift from the canonical skills/ source.
 
@@ -1298,6 +1332,7 @@ def run_checks(
     findings.extend(verify_root_git_repo(root))
     findings.extend(verify_git_locks(root))
     findings.extend(verify_canon_resolvability(root))
+    findings.extend(verify_canon_superseded_names(root))
     findings.extend(verify_skill_sync(root))
     findings.extend(verify_canon_propagation(root))
     findings.extend(verify_manifest(root))

@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DuelSim Miyamoto Musashi (Ganryūjima) vs Sasaki Kojirō</title>
+<style>
+:root {
+  --bg:      #0d1117;
+  --card:    #161b22;
+  --card2:   #1c2128;
+  --border:  #30363d;
+  --gold:    #d4a017;
+  --gold2:   #f0c040;
+  --a:       #58a6ff;
+  --a2:      #a5c8ff;
+  --b:       #f85149;
+  --b2:      #ffa09e;
+  --hit:     #f85149;
+  --parry:   #3fb950;
+  --miss:    #484f58;
+  --scratch: #ffa657;
+  --wound:   #ff7b72;
+  --incap:   #f85149;
+  --lethal:  #9f1239;
+  --txt:     #e6edf3;
+  --txt2:    #8b949e;
+  --txt3:    #484f58;
+  --green:   #3fb950;
+  --orange:  #ffa657;
+  --radius:  8px;
+  --shadow:  0 2px 8px rgba(0,0,0,.4);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--txt);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── NAV ── */
+nav {
+  width: 220px;
+  min-height: 100vh;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  padding: 24px 0;
+  position: fixed;
+  top: 0; left: 0;
+  overflow-y: auto;
+  z-index: 100;
+}
+.nav-brand {
+  padding: 0 20px 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.nav-brand h1 { font-size: 16px; color: var(--gold); letter-spacing: .5px; }
+.nav-brand p  { font-size: 11px; color: var(--txt3); margin-top: 2px; }
+nav a {
+  display: block;
+  padding: 8px 20px;
+  color: var(--txt2);
+  text-decoration: none;
+  font-size: 13px;
+  border-left: 3px solid transparent;
+  transition: all .15s;
+}
+nav a:hover { color: var(--txt); background: var(--card2); }
+nav a.active { color: var(--gold); border-left-color: var(--gold); background: var(--card2); }
+.nav-section { padding: 16px 20px 4px; font-size: 10px; text-transform: uppercase;
+               letter-spacing: 1px; color: var(--txt3); }
+
+/* ── MAIN ── */
+main { margin-left: 220px; padding: 32px; max-width: 1200px; width: 100%; }
+section { margin-bottom: 48px; scroll-margin-top: 24px; }
+h2 { font-size: 20px; color: var(--txt); margin-bottom: 4px; font-weight: 600; }
+h3 { font-size: 15px; color: var(--txt2); font-weight: 500; margin-bottom: 16px; }
+.section-meta { font-size: 12px; color: var(--txt3); margin-bottom: 20px; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.card-grid { display: grid; gap: 16px; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) {
+  .card-grid.cols-4, .card-grid.cols-3, .card-grid.cols-2 { grid-template-columns: 1fr; }
+  main { padding: 16px; margin-left: 0; }
+  nav { position: relative; width: 100%; min-height: auto; }
+}
+
+/* ── STAT CARDS ── */
+.stat { text-align: center; padding: 16px; }
+.stat .val { font-size: 36px; font-weight: 700; line-height: 1; }
+.stat .lbl { font-size: 11px; color: var(--txt3); text-transform: uppercase;
+             letter-spacing: .8px; margin-top: 6px; }
+.stat .sub { font-size: 12px; color: var(--txt2); margin-top: 4px; }
+.val.a { color: var(--a); }
+.val.b { color: var(--b); }
+.val.gold { color: var(--gold); }
+.val.green { color: var(--green); }
+
+/* ── VS HEADER ── */
+.vs-header {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  box-shadow: var(--shadow);
+}
+.vs-fencer { flex: 1; }
+.vs-fencer.right { text-align: right; }
+.vs-name { font-size: 22px; font-weight: 700; }
+.vs-name.a { color: var(--a); }
+.vs-name.b { color: var(--b); }
+.vs-meta { font-size: 12px; color: var(--txt3); margin-top: 4px; }
+.vs-badge { font-size: 11px; color: var(--txt2); background: var(--card2);
+            border: 1px solid var(--border); border-radius: 4px;
+            padding: 2px 8px; display: inline-block; margin-top: 6px; }
+.vs-center { text-align: center; min-width: 60px; }
+.vs-vs { font-size: 14px; color: var(--txt3); font-weight: 600; letter-spacing: 2px; }
+.vs-runs { font-size: 11px; color: var(--txt3); margin-top: 4px; }
+
+/* ── WIN BAR ── */
+.win-bar-wrap { margin-top: 20px; }
+.win-bar {
+  height: 8px;
+  background: var(--card2);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+}
+.win-bar .seg-a { background: var(--a); transition: width .5s ease; }
+.win-bar .seg-b { background: var(--b); transition: width .5s ease; }
+.win-bar .seg-other { background: var(--txt3); }
+.win-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--txt2);
+  margin-top: 4px;
+}
+
+/* ── CHART CONTAINERS ── */
+.chart-wrap { position: relative; height: 260px; }
+.chart-wrap.tall { height: 320px; }
+.chart-wrap.short { height: 180px; }
+
+/* ── EXCHANGE TIMELINE ── */
+.timeline-scroll {
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+.timeline-track {
+  display: flex;
+  gap: 4px;
+  min-width: max-content;
+  padding: 4px 0;
+}
+.exchange-cell {
+  width: 88px;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 6px;
+  font-size: 11px;
+  transition: border-color .15s;
+  cursor: default;
+  position: relative;
+}
+.exchange-cell:hover { border-color: var(--gold); }
+.ex-num {
+  font-size: 10px;
+  color: var(--txt3);
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 6px;
+}
+.ex-initiative {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.ex-initiative.a { background: var(--a); }
+.ex-initiative.b { background: var(--b); }
+.ex-event {
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  padding: 3px 4px;
+  border-radius: 3px;
+  margin: 4px 0;
+}
+.ex-event.miss   { background: rgba(72,79,88,.3); color: var(--txt3); }
+.ex-event.parry  { background: rgba(63,185,80,.15); color: var(--parry); }
+.ex-event.hit    { background: rgba(248,81,73,.15); color: var(--wound); }
+.ex-event.wound  { background: rgba(248,81,73,.25); color: var(--wound); }
+.ex-event.incap  { background: rgba(248,81,73,.4); color: var(--incap); }
+.ex-event.lethal { background: rgba(159,18,57,.5); color: #fecdd3; }
+.ex-event.double { background: rgba(255,166,87,.25); color: var(--orange); }
+.ex-wound-tag {
+  font-size: 9px;
+  color: var(--txt2);
+  text-align: center;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+.ex-riposte {
+  font-size: 9px;
+  color: var(--parry);
+  text-align: center;
+  margin-top: 2px;
+}
+.ex-stamina-row {
+  display: flex;
+  gap: 2px;
+  margin-top: 6px;
+}
+.ex-stamina-bar {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--border);
+  overflow: hidden;
+}
+.ex-stamina-fill { height: 100%; border-radius: 2px; transition: width .3s; }
+.ex-stamina-fill.a { background: var(--a); }
+.ex-stamina-fill.b { background: var(--b); }
+.ex-desc {
+  font-size: 9px;
+  color: var(--txt3);
+  margin-top: 4px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── TIMELINE LEGEND ── */
+.tl-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 11px;
+}
+.tl-legend-item { display: flex; align-items: center; gap: 4px; color: var(--txt2); }
+.tl-dot {
+  width: 10px; height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+/* ── OUTCOME RESULT BANNER ── */
+.result-banner {
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.result-banner.a-wins { background: rgba(88,166,255,.12); border: 1px solid rgba(88,166,255,.3); color: var(--a2); }
+.result-banner.b-wins { background: rgba(248,81,73,.12); border: 1px solid rgba(248,81,73,.3); color: var(--b2); }
+.result-banner.draw   { background: rgba(212,160,23,.12); border: 1px solid rgba(212,160,23,.3); color: var(--gold2); }
+
+/* ── TABLE ── */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  background: var(--card2);
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: var(--txt3);
+  border-bottom: 1px solid var(--border);
+}
+td { padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--txt2); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--card2); }
+td.a-col { color: var(--a); font-weight: 600; }
+td.b-col { color: var(--b); font-weight: 600; }
+
+/* ── ZONE LABELS ── */
+.zone-pill {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.zone-head      { background: rgba(248,81,73,.2); color: #fca5a5; }
+.zone-torso     { background: rgba(255,166,87,.2); color: #fcd34d; }
+.zone-sword_arm { background: rgba(88,166,255,.2); color: #93c5fd; }
+.zone-off_arm   { background: rgba(63,185,80,.2); color: #86efac; }
+.zone-leg       { background: rgba(139,148,158,.2); color: #cbd5e1; }
+
+/* ── SEVERITY BADGES ── */
+.sev { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 10px; font-weight: 600; }
+.sev-scratch       { background: rgba(255,166,87,.2); color: var(--orange); }
+.sev-wound         { background: rgba(248,81,73,.2); color: var(--wound); }
+.sev-incapacitating{ background: rgba(248,81,73,.4); color: var(--incap); }
+.sev-lethal        { background: rgba(159,18,57,.5); color: #fecdd3; }
+
+/* ── DROP ZONE ── */
+#drop-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(13,17,23,.85);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+}
+#drop-overlay.visible { display: flex; }
+#drop-overlay p { color: var(--gold); font-size: 22px; font-weight: 600; }
+#drop-overlay small { color: var(--txt2); font-size: 13px; }
+.load-btn-wrap { margin-top: 16px; }
+.load-btn {
+  display: inline-block;
+  padding: 8px 20px;
+  background: var(--gold);
+  color: #0d1117;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  border: none;
+  transition: background .15s;
+}
+.load-btn:hover { background: var(--gold2); }
+#file-input { display: none; }
+
+/* ── TOOLTIP ── */
+.tip {
+  display: none;
+  position: absolute;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 11px;
+  color: var(--txt2);
+  z-index: 200;
+  pointer-events: none;
+  max-width: 220px;
+  box-shadow: var(--shadow);
+}
+.exchange-cell:hover .tip { display: block; bottom: 105%; left: 50%; transform: translateX(-50%); }
+
+/* ── FOOTER ── */
+footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--txt3);
+}
+</style>
+</head>
+<body>
+
+<div id="drop-overlay">
+  <p>🗡 Drop a DuelSim JSON export</p>
+  <small>Replaces the current report with the dropped file's data</small>
+  <div class="load-btn-wrap">
+    <button class="load-btn" onclick="document.getElementById('file-input').click()">
+      Browse file
+    </button>
+    <input type="file" id="file-input" accept=".json">
+  </div>
+</div>
+
+<nav id="sidebar">
+  <div class="nav-brand">
+    <h1>⚔ DuelSim</h1>
+    <p id="nav-engine">engine v2.0.0</p>
+  </div>
+  <div class="nav-section">Report</div>
+  <a href="#overview"  class="nav-link active">Overview</a>
+  <a href="#outcomes"  class="nav-link">Outcomes</a>
+  <a href="#exchanges" class="nav-link">Exchange Length</a>
+  <a href="#wounds"    class="nav-link">Wound Analysis</a>
+  <a href="#stamina"   class="nav-link">Stamina</a>
+  <a href="#timeline"  class="nav-link">Duel Timeline</a>
+  <a href="#raw"       class="nav-link">Summary Table</a>
+  <div class="nav-section">Actions</div>
+  <a href="#" onclick="triggerDrop(event)" class="nav-link">↑ Load JSON</a>
+</nav>
+
+<main>
+
+<!-- ── OVERVIEW ── -->
+<section id="overview">
+  <div class="vs-header" id="vs-header">
+    <div class="vs-fencer">
+      <div class="vs-name a" id="name-a">Miyamoto Musashi (Ganryūjima)</div>
+      <div class="vs-meta" id="meta-a"></div>
+      <span class="vs-badge" id="badge-a-weapon">katana</span>
+      <span class="vs-badge" id="badge-a-style">kenjutsu</span>
+    </div>
+    <div class="vs-center">
+      <div class="vs-vs">VS</div>
+      <div class="vs-runs" id="runs-label">150 runs</div>
+    </div>
+    <div class="vs-fencer right">
+      <div class="vs-name b" id="name-b">Sasaki Kojirō</div>
+      <div class="vs-meta" id="meta-b"></div>
+      <span class="vs-badge" id="badge-b-weapon">katana</span>
+      <span class="vs-badge" id="badge-b-style">kenjutsu</span>
+    </div>
+  </div>
+
+  <div class="win-bar-wrap card" style="padding:20px 24px; margin-bottom:16px;">
+    <div class="win-bar" id="win-bar">
+      <div class="seg-a" id="seg-a" style="width:62.0%"></div>
+      <div class="seg-other" id="seg-other" style="width:14.0%"></div>
+      <div class="seg-b" id="seg-b" style="width:24.0%"></div>
+    </div>
+    <div class="win-bar-labels">
+      <span style="color:var(--a)" id="bar-lbl-a">62.0% <span id="bar-name-a">Miyamoto Musashi (Ganryūjima)</span></span>
+      <span id="bar-lbl-other" style="color:var(--txt3)">14.0% other</span>
+      <span style="color:var(--b)" id="bar-lbl-b"><span id="bar-name-b">Sasaki Kojirō</span> 24.0%</span>
+    </div>
+  </div>
+
+  <div class="card-grid cols-4">
+    <div class="card stat">
+      <div class="val a" id="stat-a-wins">62.0%</div>
+      <div class="lbl" id="stat-a-lbl">Miyamoto Musashi (Ganryūjima)</div>
+      <div class="sub" id="stat-a-sub">wins within 5: 32.0%</div>
+    </div>
+    <div class="card stat">
+      <div class="val b" id="stat-b-wins">24.0%</div>
+      <div class="lbl" id="stat-b-lbl">Sasaki Kojirō</div>
+      <div class="sub" id="stat-b-sub">wins within 5: 15.3%</div>
+    </div>
+    <div class="card stat">
+      <div class="val gold" id="stat-mean-ex">7.1</div>
+      <div class="lbl">Mean exchanges</div>
+      <div class="sub" id="stat-ex-range">range 1–15</div>
+    </div>
+    <div class="card stat">
+      <div class="val green" id="stat-clean">150</div>
+      <div class="lbl">Simulations</div>
+      <div class="sub" id="stat-seed">seed 42</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── OUTCOMES ── -->
+<section id="outcomes">
+  <h2>Outcome Distribution</h2>
+  <h3>Win rates across all simulated duels</h3>
+  <div class="card-grid cols-2">
+    <div class="card">
+      <div class="chart-wrap"><canvas id="chart-outcomes"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="chart-wrap"><canvas id="chart-outcomes-bar"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXCHANGE LENGTH ── -->
+<section id="exchanges">
+  <h2>Exchange Length Distribution</h2>
+  <h3>How many exchanges before the duel resolves</h3>
+  <div class="card">
+    <div class="chart-wrap tall"><canvas id="chart-exchanges"></canvas></div>
+  </div>
+</section>
+
+<!-- ── WOUNDS ── -->
+<section id="wounds">
+  <h2>Wound Analysis</h2>
+  <h3>Hit zones and wound severity breakdown</h3>
+  <div class="card-grid cols-2">
+    <div class="card">
+      <p style="font-size:12px;color:var(--txt3);margin-bottom:12px;">Hit zone distribution (%
+      wounds per zone)</p>
+      <div class="chart-wrap"><canvas id="chart-zones"></canvas></div>
+    </div>
+    <div class="card">
+      <p style="font-size:12px;color:var(--txt3);margin-bottom:12px;">Worst wound severity per
+      run (% of runs)</p>
+      <div class="chart-wrap"><canvas id="chart-severity"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STAMINA ── -->
+<section id="stamina">
+  <h2>Stamina Analysis</h2>
+  <h3>Final stamina distribution at duel end</h3>
+  <div class="card-grid cols-2">
+    <div class="card">
+      <div class="chart-wrap"><canvas id="chart-stamina-summary"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="chart-wrap"><canvas id="chart-stamina-scatter"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TIMELINE ── -->
+<section id="timeline">
+  <h2>Duel Timeline</h2>
+  <h3 id="tl-subtitle">Exchange-by-exchange replay — sample run</h3>
+  <div class="result-banner" id="tl-result-banner"></div>
+  <div class="tl-legend">
+    <span class="tl-legend-item"><span class="tl-dot" style="background:var(--miss)"></span>Miss / Feint</span>
+    <span class="tl-legend-item"><span class="tl-dot" style="background:var(--parry)"></span>Parried</span>
+    <span class="tl-legend-item"><span class="tl-dot" style="background:var(--scratch)"></span>Scratch</span>
+    <span class="tl-legend-item"><span class="tl-dot" style="background:var(--wound)"></span>Wound</span>
+    <span class="tl-legend-item"><span class="tl-dot" style="background:var(--incap)"></span>Incap</span>
+    <span class="tl-legend-item"><span class="tl-dot" style="background:var(--lethal)"></span>Lethal</span>
+    <span class="tl-legend-item"><span class="tl-dot" style="background:var(--orange)"></span>Double</span>
+  </div>
+  <div class="card" style="padding:16px;">
+    <div class="timeline-scroll">
+      <div class="timeline-track" id="timeline-track"></div>
+    </div>
+  </div>
+  <div style="font-size:11px;color:var(--txt3);margin-top:8px;">
+    ↑ mini-bars = stamina remaining (blue = <span id="tl-name-a">A</span>,
+    red = <span id="tl-name-b">B</span>) &nbsp;|&nbsp;
+    dot = initiative holder
+  </div>
+</section>
+
+<!-- ── RAW SUMMARY ── -->
+<section id="raw">
+  <h2>Summary Table</h2>
+  <h3>All key metrics at a glance</h3>
+  <div class="card" style="overflow:auto;">
+    <table id="summary-table">
+      <thead><tr>
+        <th>Metric</th>
+        <th id="th-a">Miyamoto Musashi (Ganryūjima)</th>
+        <th id="th-b">Sasaki Kojirō</th>
+      </tr></thead>
+      <tbody id="summary-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p>DuelSim Visualization Layer v1.0.0 &nbsp;·&nbsp; engine v2.0.0
+  &nbsp;·&nbsp; generated 2026-02-25T18:32:53.270362+00:00</p>
+  <p style="margin-top:4px;">Drag and drop a DuelSim JSON export anywhere on the page to reload.
+  <a href="#" onclick="triggerDrop(event)" style="color:var(--gold)">Browse file</a></p>
+</footer>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"
+        crossorigin="anonymous"></script>
+<script>
+// ── Injected data ─────────────────────────────────────────────────────────────
+const REPORT_DATA = {"meta": {"viz_version": "1.0.0", "engine_version": "2.0.0", "generated_at": "2026-02-25T18:32:53.270362+00:00", "n_runs": 150, "seed_base": 42}, "fencers": {"a": "Miyamoto Musashi (Ganryūjima)", "b": "Sasaki Kojirō"}, "outcomes": {"a_wins": 62.0, "b_wins": 24.0, "double_hit": 0.0, "mutual": 0.0, "exhaustion": 14.0, "a_within_5": 32.0, "b_within_5": 15.3}, "exchanges": {"mean": 7.1, "median": 6.0, "stdev": 4.8, "min": 1, "max": 15, "p10": 2.0, "p90": 15.0, "histogram": {"labels": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "15"], "counts": [14, 19, 12, 15, 11, 9, 8, 8, 9, 7, 2, 4, 9, 23], "bin_size": 1, "min": 1, "max": 15}}, "wounds": {"a": {"mean": 0.51, "p_lethal": 8.0, "p_incap": 24.0, "zones": [10.0, 13.33, 12.67, 7.33, 7.33], "severity": {"scratch": 4.7, "wound": 14.7, "incapacitating": 16.0, "lethal": 8.0}}, "b": {"mean": 0.99, "p_lethal": 15.3, "p_incap": 62.0, "zones": [19.33, 26.67, 27.33, 16.0, 9.33], "severity": {"scratch": 2.7, "wound": 11.3, "incapacitating": 46.7, "lethal": 15.3}}}, "stamina": {"a_mean_final": 0.613, "b_mean_final": 0.56, "mean_winner": 0.635, "a_vals": [0.715, 0.598, 0.668, 0.569, 0.628, 0.376, 0.763, 0.807, 0.527, 0.428, 0.585, 0.45, 0.753, 0.286, 0.672, 0.587, 0.538, 0.803, 0.372, 0.715, 0.632, 0.439, 0.567, 0.801, 0.277, 0.811, 0.643, 0.672, 0.34, 0.681, 0.516, 0.807, 0.439, 0.295, 0.73, 0.763, 0.614, 0.677, 0.807, 0.763, 0.41, 0.73, 0.807, 0.672, 0.715, 0.465, 0.801, 0.477, 0.677, 0.634, 0.67, 0.376, 0.592, 0.389, 0.524, 0.72, 0.699, 0.807, 0.724, 0.661, 0.401, 0.807, 0.672, 0.347, 0.59, 0.801, 0.801, 0.516, 0.758, 0.801, 0.526, 0.338, 0.569, 0.763, 0.484, 0.56, 0.72, 0.362, 0.46, 0.628, 0.325, 0.666, 0.546, 0.738, 0.278, 0.632, 0.677, 0.614, 0.536, 0.657, 0.796, 0.58, 0.478, 0.807, 0.689, 0.791, 0.807, 0.763, 0.758, 0.807, 0.677, 0.388, 0.551, 0.621, 0.724, 0.444, 0.619, 0.614, 0.807, 0.401, 0.73, 0.599, 0.634, 0.502, 0.294, 0.763, 0.363, 0.724, 0.763, 0.588, 0.59, 0.807, 0.762, 0.403, 0.72, 0.286, 0.538, 0.763, 0.807, 0.453, 0.672, 0.249, 0.72, 0.338, 0.556, 0.352, 0.709, 0.801, 0.338, 0.763, 0.542, 0.763, 0.796, 0.763, 0.623, 0.807, 0.807, 0.7, 0.796, 0.475], "b_vals": [0.64, 0.489, 0.586, 0.51, 0.585, 0.412, 0.665, 0.686, 0.516, 0.51, 0.565, 0.485, 0.67, 0.394, 0.592, 0.563, 0.525, 0.68, 0.354, 0.626, 0.572, 0.477, 0.453, 0.681, 0.389, 0.672, 0.566, 0.606, 0.381, 0.583, 0.482, 0.7, 0.477, 0.331, 0.635, 0.665, 0.571, 0.596, 0.686, 0.665, 0.451, 0.621, 0.686, 0.606, 0.64, 0.466, 0.695, 0.493, 0.61, 0.618, 0.562, 0.412, 0.484, 0.305, 0.388, 0.631, 0.555, 0.686, 0.592, 0.611, 0.43, 0.7, 0.606, 0.373, 0.555, 0.681, 0.695, 0.51, 0.661, 0.681, 0.459, 0.396, 0.538, 0.665, 0.471, 0.531, 0.645, 0.412, 0.382, 0.566, 0.397, 0.588, 0.503, 0.631, 0.402, 0.544, 0.624, 0.546, 0.498, 0.58, 0.677, 0.547, 0.505, 0.686, 0.592, 0.673, 0.686, 0.679, 0.647, 0.686, 0.596, 0.386, 0.507, 0.56, 0.603, 0.453, 0.589, 0.546, 0.686, 0.461, 0.621, 0.545, 0.604, 0.482, 0.292, 0.651, 0.402, 0.578, 0.665, 0.512, 0.569, 0.686, 0.633, 0.459, 0.631, 0.38, 0.553, 0.679, 0.686, 0.471, 0.62, 0.311, 0.645, 0.424, 0.525, 0.436, 0.622, 0.681, 0.368, 0.651, 0.559, 0.679, 0.677, 0.665, 0.609, 0.686, 0.686, 0.601, 0.677, 0.463]}, "timeline": {"exchanges": [{"n": 1, "initiative": "Miyamoto Musashi (Ganryūjima)", "attacker": "Miyamoto Musashi (Ganryūjima)", "defender": "Sasaki Kojirō", "hit": false, "parried": true, "landed": false, "riposte": true, "riposte_hit": false, "double": false, "wound": null, "riposte_wound": null, "stamina_atk": 0.8033, "stamina_def": 0.6967, "desc": "Miyamoto Musashi (Ganryūjima) initiates sen-no-sen — misses; Sasaki Kojirō completes zanshin follow-through — misses"}, {"n": 2, "initiative": "Miyamoto Musashi (Ganryūjima)", "attacker": "Miyamoto Musashi (Ganryūjima)", "defender": "Sasaki Kojirō", "hit": false, "parried": true, "landed": false, "riposte": true, "riposte_hit": false, "double": false, "wound": null, "riposte_wound": null, "stamina_atk": 0.7601, "stamina_def": 0.6762, "desc": "Miyamoto Musashi (Ganryūjima) initiates sen-no-sen — misses; Sasaki Kojirō completes zanshin follow-through — misses"}, {"n": 3, "initiative": "Miyamoto Musashi (Ganryūjima)", "attacker": "Miyamoto Musashi (Ganryūjima)", "defender": "Sasaki Kojirō", "hit": false, "parried": true, "landed": false, "riposte": false, "riposte_hit": false, "double": false, "wound": null, "riposte_wound": null, "stamina_atk": 0.7546666666666666, "stamina_def": 0.6718933333333333, "desc": "Miyamoto Musashi (Ganryūjima) initiates sen-no-sen — misses"}, {"n": 4, "initiative": "Miyamoto Musashi (Ganryūjima)", "attacker": "Miyamoto Musashi (Ganryūjima)", "defender": "Sasaki Kojirō", "hit": true, "parried": false, "landed": true, "riposte": false, "riposte_hit": false, "double": false, "wound": {"zone": "sword_arm", "severity": "incapacitating", "fencer": "Sasaki Kojirō"}, "riposte_wound": null, "stamina_atk": 0.7114, "stamina_def": 0.6374, "desc": "Miyamoto Musashi (Ganryūjima) initiates sen-no-sen and connects"}], "fencer_a": "Miyamoto Musashi (Ganryūjima)", "fencer_b": "Sasaki Kojirō", "weapon_a": "katana", "weapon_b": "katana", "style_a": "kenjutsu", "style_b": "kenjutsu", "era": "edo_period", "outcome": "a_wins", "winner": "Miyamoto Musashi (Ganryūjima)", "total": 4, "wounds_a": [], "wounds_b": [["sword_arm", "incapacitating"]], "termination": "Sasaki Kojirō incapacitated (incapacitating)"}, "timeline_run_index": 0};
+
+// ── State ─────────────────────────────────────────────────────────────────────
+let charts = {};
+
+// ── Colour helpers ────────────────────────────────────────────────────────────
+const C = {
+  a:      '#58a6ff', a2: '#a5c8ff',
+  b:      '#f85149', b2: '#ffa09e',
+  gold:   '#d4a017', gold2: '#f0c040',
+  green:  '#3fb950',
+  orange: '#ffa657',
+  border: '#30363d',
+  txt2:   '#8b949e',
+  txt3:   '#484f58',
+  card2:  '#1c2128',
+  miss:   '#484f58',
+  parry:  '#3fb950',
+  scratch:'#ffa657',
+  wound:  '#ff7b72',
+  incap:  '#f85149',
+  lethal: '#9f1239',
+};
+function rgba(hex, alpha) {
+  const r = parseInt(hex.slice(1,3),16);
+  const g = parseInt(hex.slice(3,5),16);
+  const b = parseInt(hex.slice(5,7),16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+// ── Chart defaults ────────────────────────────────────────────────────────────
+Chart.defaults.color = C.txt2;
+Chart.defaults.borderColor = C.border;
+Chart.defaults.plugins.legend.labels.boxWidth = 12;
+Chart.defaults.plugins.legend.labels.padding = 16;
+Chart.defaults.plugins.tooltip.backgroundColor = '#161b22';
+Chart.defaults.plugins.tooltip.borderColor = C.border;
+Chart.defaults.plugins.tooltip.borderWidth = 1;
+Chart.defaults.plugins.tooltip.titleColor = '#e6edf3';
+Chart.defaults.plugins.tooltip.bodyColor = C.txt2;
+Chart.defaults.plugins.tooltip.padding = 10;
+
+function destroyChart(id) {
+  if (charts[id]) { charts[id].destroy(); delete charts[id]; }
+}
+
+// ── Render all charts from DATA object ───────────────────────────────────────
+function renderAll(data) {
+  const D = data;
+  const fa = D.fencers.a, fb = D.fencers.b;
+  const oc = D.outcomes, ex = D.exchanges, wu = D.wounds, st = D.stamina;
+
+  // ─ Outcomes donut ──────────────────────────────────────────────────────────
+  destroyChart('outcomes');
+  charts.outcomes = new Chart(document.getElementById('chart-outcomes'), {
+    type: 'doughnut',
+    data: {
+      labels: [`${fa} wins`, `${fb} wins`, 'Double hit', 'Mutual Sat.', 'Exhaustion'],
+      datasets: [{
+        data: [oc.a_wins, oc.b_wins, oc.double_hit, oc.mutual, oc.exhaustion],
+        backgroundColor: [rgba(C.a,.8), rgba(C.b,.8), rgba(C.orange,.8),
+                          rgba(C.gold,.8), rgba(C.txt3,.8)],
+        borderColor: '#0d1117',
+        borderWidth: 2,
+      }],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      cutout: '60%',
+      plugins: {
+        legend: { position: 'right' },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed}%` } },
+      },
+    },
+  });
+
+  // ─ Outcomes bar (quick-resolve) ────────────────────────────────────────────
+  destroyChart('outcomes-bar');
+  charts['outcomes-bar'] = new Chart(document.getElementById('chart-outcomes-bar'), {
+    type: 'bar',
+    data: {
+      labels: [fa, fb],
+      datasets: [
+        {
+          label: 'Total wins %',
+          data: [oc.a_wins, oc.b_wins],
+          backgroundColor: [rgba(C.a,.7), rgba(C.b,.7)],
+          borderColor: [C.a, C.b],
+          borderWidth: 1,
+        },
+        {
+          label: 'Within 5 exchanges %',
+          data: [oc.a_within_5, oc.b_within_5],
+          backgroundColor: [rgba(C.a,.3), rgba(C.b,.3)],
+          borderColor: [C.a, C.b],
+          borderWidth: 1,
+          borderDash: [4,2],
+        },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } },
+      scales: {
+        y: {
+          grid: { color: rgba(C.border,1) },
+          ticks: { callback: v => v + '%' },
+          max: 100, min: 0,
+        },
+        x: { grid: { display: false } },
+      },
+    },
+  });
+
+  // ─ Exchange histogram ──────────────────────────────────────────────────────
+  destroyChart('exchanges');
+  const hist = ex.histogram;
+  charts.exchanges = new Chart(document.getElementById('chart-exchanges'), {
+    type: 'bar',
+    data: {
+      labels: hist.labels,
+      datasets: [{
+        label: 'Runs',
+        data: hist.counts,
+        backgroundColor: rgba(C.gold, .65),
+        borderColor: C.gold,
+        borderWidth: 1,
+      }],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        annotation: {
+          annotations: {
+            mean: {
+              type: 'line',
+              scaleID: 'x',
+              value: ex.mean,
+              borderColor: C.a,
+              borderWidth: 2,
+              label: { display: true, content: `Mean ${ex.mean}`, position: 'end',
+                       color: C.a, backgroundColor: rgba(C.a,.15) },
+            },
+          },
+        },
+        tooltip: {
+          callbacks: {
+            title: ctx => `${ctx[0].label} exchanges`,
+            label: ctx => ` ${ctx.parsed.y} runs`,
+          },
+        },
+      },
+      scales: {
+        y: { grid: { color: rgba(C.border,1) }, title: { display: true, text: 'Run count' } },
+        x: { grid: { display: false }, title: { display: true, text: 'Exchanges' } },
+      },
+    },
+  });
+
+  // ─ Zone radar ─────────────────────────────────────────────────────────────
+  destroyChart('zones');
+  const zoneLabels = ['Head', 'Torso', 'Sword Arm', 'Off Arm', 'Leg'];
+  charts.zones = new Chart(document.getElementById('chart-zones'), {
+    type: 'radar',
+    data: {
+      labels: zoneLabels,
+      datasets: [
+        {
+          label: fa,
+          data: wu.a.zones,
+          backgroundColor: rgba(C.a,.15),
+          borderColor: C.a,
+          borderWidth: 2,
+          pointBackgroundColor: C.a,
+          pointRadius: 3,
+        },
+        {
+          label: fb,
+          data: wu.b.zones,
+          backgroundColor: rgba(C.b,.15),
+          borderColor: C.b,
+          borderWidth: 2,
+          pointBackgroundColor: C.b,
+          pointRadius: 3,
+        },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } },
+      scales: {
+        r: {
+          grid: { color: rgba(C.border,1) },
+          pointLabels: { color: C.txt2, font: { size: 11 } },
+          ticks: { display: false },
+          angleLines: { color: rgba(C.border,.5) },
+        },
+      },
+    },
+  });
+
+  // ─ Severity bars ──────────────────────────────────────────────────────────
+  destroyChart('severity');
+  const svLabels = ['Scratch', 'Wound', 'Incapacitating', 'Lethal'];
+  const svColors = [C.scratch, C.wound, C.incap, C.lethal];
+  const svA = svLabels.map(l => wu.a.severity[l.toLowerCase()] || 0);
+  const svB = svLabels.map(l => wu.b.severity[l.toLowerCase()] || 0);
+  charts.severity = new Chart(document.getElementById('chart-severity'), {
+    type: 'bar',
+    data: {
+      labels: svLabels,
+      datasets: [
+        {
+          label: fa,
+          data: svA,
+          backgroundColor: svColors.map(c => rgba(c,.6)),
+          borderColor: svColors,
+          borderWidth: 1,
+        },
+        {
+          label: fb,
+          data: svB,
+          backgroundColor: svColors.map(c => rgba(c,.3)),
+          borderColor: svColors,
+          borderWidth: 1,
+          borderDash: [4,2],
+        },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } },
+      scales: {
+        y: {
+          grid: { color: rgba(C.border,1) },
+          ticks: { callback: v => v + '%' },
+        },
+        x: { grid: { display: false } },
+      },
+    },
+  });
+
+  // ─ Stamina summary ────────────────────────────────────────────────────────
+  destroyChart('stamina-summary');
+  charts['stamina-summary'] = new Chart(
+    document.getElementById('chart-stamina-summary'), {
+    type: 'bar',
+    data: {
+      labels: [fa, fb],
+      datasets: [
+        {
+          label: 'Mean final stamina',
+          data: [st.a_mean_final, st.b_mean_final],
+          backgroundColor: [rgba(C.a,.7), rgba(C.b,.7)],
+          borderColor: [C.a, C.b],
+          borderWidth: 1,
+        },
+        {
+          label: 'Winner mean stamina',
+          data: [st.mean_winner, st.mean_winner],
+          backgroundColor: [rgba(C.green,.25), rgba(C.green,.25)],
+          borderColor: [C.green, C.green],
+          borderWidth: 1,
+          borderDash: [4,2],
+        },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } },
+      scales: {
+        y: {
+          grid: { color: rgba(C.border,1) },
+          min: 0, max: 1,
+          ticks: { callback: v => (v*100).toFixed(0) + '%' },
+          title: { display: true, text: 'Stamina remaining' },
+        },
+        x: { grid: { display: false } },
+      },
+    },
+  });
+
+  // ─ Stamina scatter (final stamina distribution) ───────────────────────────
+  destroyChart('stamina-scatter');
+  const aVals = (st.a_vals || []).map((v,i) => ({ x: i, y: v }));
+  const bVals = (st.b_vals || []).map((v,i) => ({ x: i, y: v }));
+  charts['stamina-scatter'] = new Chart(
+    document.getElementById('chart-stamina-scatter'), {
+    type: 'scatter',
+    data: {
+      datasets: [
+        { label: `${fa} final stamina`, data: aVals,
+          backgroundColor: rgba(C.a,.3), pointRadius: 2 },
+        { label: `${fb} final stamina`, data: bVals,
+          backgroundColor: rgba(C.b,.3), pointRadius: 2 },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } },
+      scales: {
+        y: {
+          grid: { color: rgba(C.border,1) },
+          min: 0, max: 1,
+          ticks: { callback: v => (v*100).toFixed(0) + '%' },
+          title: { display: true, text: 'Final stamina' },
+        },
+        x: { title: { display: true, text: 'Run index (sampled)' },
+             grid: { display: false } },
+      },
+    },
+  });
+
+  // ─ Timeline ───────────────────────────────────────────────────────────────
+  renderTimeline(data.timeline, data.fencers.a, data.fencers.b);
+
+  // ─ Summary table ──────────────────────────────────────────────────────────
+  renderSummaryTable(data);
+}
+
+// ── Exchange Timeline ─────────────────────────────────────────────────────────
+function renderTimeline(tl, nameA, nameB) {
+  const track = document.getElementById('timeline-track');
+  track.innerHTML = '';
+
+  if (!tl || !tl.exchanges || !tl.exchanges.length) {
+    track.innerHTML = '<p style="color:var(--txt3);padding:20px;">No timeline data available.</p>';
+    return;
+  }
+
+  document.getElementById('tl-name-a').textContent = nameA;
+  document.getElementById('tl-name-b').textContent = nameB;
+  document.getElementById('tl-subtitle').textContent =
+    `Exchange-by-exchange replay — ${tl.fencer_a} vs ${tl.fencer_b}` +
+    ` (${tl.era || ''}, ${tl.total} exchanges)`;
+
+  // Outcome banner
+  const banner = document.getElementById('tl-result-banner');
+  let oc = tl.outcome || '';
+  let winner = tl.winner || '';
+  if (oc === 'a_wins') {
+    banner.className = 'result-banner a-wins';
+    banner.textContent = `⚔ ${winner} wins — ${tl.termination}`;
+  } else if (oc === 'b_wins') {
+    banner.className = 'result-banner b-wins';
+    banner.textContent = `⚔ ${winner} wins — ${tl.termination}`;
+  } else {
+    banner.className = 'result-banner draw';
+    banner.textContent = `— ${oc.replace('_',' ')} — ${tl.termination}`;
+  }
+
+  // Track cumulative wounds for display
+  const woundsA = [], woundsB = [];
+  let cumA = [], cumB = [];
+
+  tl.exchanges.forEach(ex => {
+    // Determine event class
+    let evClass = 'miss', evText = 'Miss';
+    if (ex.landed) {
+      const sev = (ex.wound && ex.wound.severity) || 'scratch';
+      evClass = sev;
+      evText = sev.charAt(0).toUpperCase() + sev.slice(1);
+      if (ex.double) { evClass = 'double'; evText = 'Double!'; }
+    } else if (ex.parried) {
+      evClass = 'parry'; evText = 'Parried';
+    } else if (ex.hit) {
+      evClass = 'parry'; evText = 'Blocked';
+    }
+
+    // Accumulate wounds
+    if (ex.wound) {
+      const target = ex.wound.fencer;
+      if (target === tl.fencer_a) cumA.push(ex.wound);
+      else cumB.push(ex.wound);
+    }
+    if (ex.riposte_wound) {
+      const target = ex.riposte_wound.fencer;
+      if (target === tl.fencer_a) cumA.push(ex.riposte_wound);
+      else cumB.push(ex.riposte_wound);
+    }
+
+    // Stamina — attacker stamina = who attacked
+    const isAAttacker = ex.attacker === tl.fencer_a;
+    const stA = isAAttacker ? ex.stamina_atk : ex.stamina_def;
+    const stB = isAAttacker ? ex.stamina_def : ex.stamina_atk;
+
+    const initClass = ex.initiative === tl.fencer_a ? 'a' : 'b';
+
+    // Wound tag
+    let woundTag = '';
+    if (ex.wound) {
+      const z = ex.wound.zone.replace('_',' ');
+      woundTag = `<div class="ex-wound-tag">${z}</div>`;
+    }
+
+    // Riposte tag
+    let ripTag = '';
+    if (ex.riposte && ex.riposte_hit) {
+      ripTag = `<div class="ex-riposte">↩ riposte lands</div>`;
+    } else if (ex.riposte) {
+      ripTag = `<div class="ex-riposte" style="color:var(--txt3)">↩ riposte</div>`;
+    }
+
+    // Full tooltip content
+    const tipText = ex.desc || '';
+
+    const cell = document.createElement('div');
+    cell.className = 'exchange-cell';
+    cell.innerHTML = `
+      <div class="ex-num">#${ex.n}</div>
+      <div style="text-align:center;margin-bottom:3px;">
+        <span class="ex-initiative ${initClass}"></span>
+        <span style="font-size:9px;color:var(--txt3)">
+          ${ex.attacker === tl.fencer_a ? nameA : nameB}
+        </span>
+      </div>
+      <div class="ex-event ${evClass}">${evText}</div>
+      ${woundTag}
+      ${ripTag}
+      <div class="ex-stamina-row">
+        <div class="ex-stamina-bar">
+          <div class="ex-stamina-fill a" style="width:${Math.round(stA*100)}%"></div>
+        </div>
+        <div class="ex-stamina-bar">
+          <div class="ex-stamina-fill b" style="width:${Math.round(stB*100)}%"></div>
+        </div>
+      </div>
+      <div class="ex-desc">${tipText}</div>
+      <div class="tip">${tipText || 'No description'}</div>
+    `;
+    track.appendChild(cell);
+  });
+}
+
+// ── Summary table ─────────────────────────────────────────────────────────────
+function renderSummaryTable(data) {
+  const D = data;
+  const fa = D.fencers.a, fb = D.fencers.b;
+  const tbody = document.getElementById('summary-tbody');
+  document.getElementById('th-a').textContent = fa;
+  document.getElementById('th-b').textContent = fb;
+
+  const rows = [
+    ['Win rate',          `${D.outcomes.a_wins}%`,    `${D.outcomes.b_wins}%`],
+    ['Wins within 5 exchanges', `${D.outcomes.a_within_5}%`, `${D.outcomes.b_within_5}%`],
+    ['Double hit rate',   `${D.outcomes.double_hit}%`, '—'],
+    ['Exhaustion rate',   `${D.outcomes.exhaustion}%`, '—'],
+    ['Mean exchanges',    D.exchanges.mean,             '(shared)'],
+    ['Exchange P10–P90',  `${D.exchanges.p10}–${D.exchanges.p90}`, '(shared)'],
+    ['Mean wounds taken', D.wounds.a.mean,              D.wounds.b.mean],
+    ['Lethal wound rate', `${D.wounds.a.p_lethal}%`,   `${D.wounds.b.p_lethal}%`],
+    ['Incap rate',        `${D.wounds.a.p_incap}%`,    `${D.wounds.b.p_incap}%`],
+    ['Mean final stamina',`${(D.stamina.a_mean_final*100).toFixed(1)}%`,
+                          `${(D.stamina.b_mean_final*100).toFixed(1)}%`],
+    ['Winner stamina',    `${(D.stamina.mean_winner*100).toFixed(1)}%`, '(shared)'],
+  ];
+
+  tbody.innerHTML = rows.map(([label, a, b]) => `
+    <tr>
+      <td>${label}</td>
+      <td class="a-col">${a}</td>
+      <td class="b-col">${b === '(shared)' ? '<span style="color:var(--txt3)">(shared)</span>' : b}</td>
+    </tr>`).join('');
+}
+
+// ── Active nav tracking ───────────────────────────────────────────────────────
+function setupScrollSpy() {
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-link');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const a = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+        if (a) a.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => obs.observe(s));
+}
+
+// ── Drag-and-drop JSON loading ────────────────────────────────────────────────
+function triggerDrop(e) {
+  e.preventDefault();
+  document.getElementById('file-input').click();
+}
+document.getElementById('file-input').addEventListener('change', function(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const raw = JSON.parse(ev.target.result);
+      const data = extractDataFromRaw(raw);
+      loadData(data);
+    } catch(err) {
+      alert('Failed to parse JSON: ' + err.message);
+    }
+  };
+  reader.readAsText(f);
+});
+
+document.addEventListener('dragover', e => {
+  e.preventDefault();
+  document.getElementById('drop-overlay').classList.add('visible');
+});
+document.addEventListener('dragleave', e => {
+  if (e.relatedTarget === null || !document.body.contains(e.relatedTarget)) {
+    document.getElementById('drop-overlay').classList.remove('visible');
+  }
+});
+document.addEventListener('drop', e => {
+  e.preventDefault();
+  document.getElementById('drop-overlay').classList.remove('visible');
+  const f = e.dataTransfer.files[0];
+  if (!f || !f.name.endsWith('.json')) {
+    alert('Please drop a .json file.');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const raw = JSON.parse(ev.target.result);
+      const data = extractDataFromRaw(raw);
+      loadData(data);
+    } catch(err) {
+      alert('Failed to parse JSON: ' + err.message);
+    }
+  };
+  reader.readAsText(f);
+});
+
+function extractDataFromRaw(raw) {
+  // Raw is a full MonteCarloResult JSON export — we need to compute viz fields
+  const runs = raw.runs || [];
+  const n = raw.n_runs || runs.length || 1;
+
+  // Compute severity rates from runs
+  function sevRates(key) {
+    const svs = { scratch: 0, wound: 0, incapacitating: 0, lethal: 0 };
+    const order = ['scratch', 'wound', 'incapacitating', 'lethal'];
+    runs.forEach(r => {
+      let worst = null;
+      (r[key] || []).forEach(([, sev]) => {
+        if (!worst || order.indexOf(sev) > order.indexOf(worst)) worst = sev;
+      });
+      if (worst) svs[worst] = (svs[worst] || 0) + 1;
+    });
+    return Object.fromEntries(Object.entries(svs).map(([k,v]) => [k, +(v/n*100).toFixed(1)]));
+  }
+
+  const exchangeCounts = runs.map(r => r.total_exchanges).filter(Boolean);
+  function hist(vals) {
+    if (!vals.length) return { labels: [], counts: [] };
+    const lo = 1, hi = Math.max(...vals);
+    const nb = Math.min(30, hi - lo + 1);
+    const bs = Math.max(1, Math.ceil((hi - lo + 1) / nb));
+    const bins = {};
+    vals.forEach(v => {
+      const b = Math.floor((v - lo) / bs) * bs + lo;
+      bins[b] = (bins[b] || 0) + 1;
+    });
+    const sorted = Object.entries(bins).sort((a,b) => +a[0] - +b[0]);
+    return {
+      labels: sorted.map(([b]) => bs > 1 ? `${b}–${+b+bs-1}` : b),
+      counts: sorted.map(([,c]) => c),
+    };
+  }
+
+  const zones = ['head','torso','sword_arm','off_arm','leg'];
+  const zr_a = raw.zone_wound_rates_a || {};
+  const zr_b = raw.zone_wound_rates_b || {};
+
+  const stA = runs.map(r => r.final_stamina_a).filter(v => v !== undefined).slice(0,200);
+  const stB = runs.map(r => r.final_stamina_b).filter(v => v !== undefined).slice(0,200);
+
+  const winnerSt = [];
+  runs.forEach(r => {
+    if (r.outcome === 'a_wins') winnerSt.push(r.final_stamina_a);
+    else if (r.outcome === 'b_wins') winnerSt.push(r.final_stamina_b);
+  });
+  const meanWinnerSt = winnerSt.length ? winnerSt.reduce((a,b)=>a+b,0)/winnerSt.length : 0;
+
+  const tl = runs[0] || {};
+  function extractTl(run) {
+    if (!run) return { exchanges: [], fencer_a: '', fencer_b: '', outcome: '' };
+    const exs = (run.exchanges || []).map(ex => {
+      const aw = ex.attack_wound || null;
+      const rw = ex.riposte_wound || null;
+      const w = w => w ? { zone: w.zone, severity: w.severity, fencer: w.fencer_name } : null;
+      const isAAtk = ex.attacker === run.fencer_a;
+      return {
+        n: ex.exchange_number,
+        initiative: ex.initiative_holder,
+        attacker: ex.attacker,
+        defender: ex.defender,
+        hit: ex.attack_hit,
+        parried: ex.defense_parried,
+        landed: ex.attack_landed,
+        riposte: ex.riposte_launched,
+        riposte_hit: ex.riposte_hit,
+        double: ex.double_hit_this_exchange,
+        wound: w(aw),
+        riposte_wound: w(rw),
+        stamina_atk: ex.attacker_stamina_after,
+        stamina_def: ex.defender_stamina_after,
+        desc: ex.description,
+      };
+    });
+    return {
+      exchanges: exs,
+      fencer_a: run.fencer_a, fencer_b: run.fencer_b,
+      weapon_a: run.weapon_a, weapon_b: run.weapon_b,
+      style_a: run.style_a, style_b: run.style_b,
+      era: run.era,
+      outcome: run.outcome,
+      winner: run.winner,
+      total: run.total_exchanges,
+      wounds_a: run.wounds_a || [],
+      wounds_b: run.wounds_b || [],
+      termination: run.termination_reason || '',
+    };
+  }
+
+  const g = (k, def=0) => raw[k] !== undefined ? raw[k] : def;
+  return {
+    meta: {
+      viz_version: '1.0.0',
+      engine_version: raw.engine_version || 'unknown',
+      generated_at: new Date().toISOString(),
+      n_runs: n,
+      seed_base: raw.seed_base || 0,
+    },
+    fencers: { a: raw.fencer_a || 'A', b: raw.fencer_b || 'B' },
+    outcomes: {
+      a_wins: +(g('p_a_wins')*100).toFixed(1),
+      b_wins: +(g('p_b_wins')*100).toFixed(1),
+      double_hit: +(g('p_double_hit')*100).toFixed(1),
+      mutual: +(g('p_mutual_satisfaction')*100).toFixed(1),
+      exhaustion: +(g('p_exhaustion')*100).toFixed(1),
+      a_within_5: +(g('p_a_wins_within_5')*100).toFixed(1),
+      b_within_5: +(g('p_b_wins_within_5')*100).toFixed(1),
+    },
+    exchanges: {
+      mean: +g('mean_exchanges').toFixed(1),
+      median: g('median_exchanges'),
+      stdev: +g('stdev_exchanges').toFixed(1),
+      min: g('min_exchanges'), max: g('max_exchanges'),
+      p10: g('exchange_length_p10'), p90: g('exchange_length_p90'),
+      histogram: hist(exchangeCounts),
+    },
+    wounds: {
+      a: {
+        mean: +g('mean_wounds_a').toFixed(2),
+        p_lethal: +(g('p_lethal_a')*100).toFixed(1),
+        p_incap: +(g('p_incap_a')*100).toFixed(1),
+        zones: zones.map(z => +((zr_a[z]||0)*100).toFixed(2)),
+        severity: sevRates('wounds_a'),
+      },
+      b: {
+        mean: +g('mean_wounds_b').toFixed(2),
+        p_lethal: +(g('p_lethal_b')*100).toFixed(1),
+        p_incap: +(g('p_incap_b')*100).toFixed(1),
+        zones: zones.map(z => +((zr_b[z]||0)*100).toFixed(2)),
+        severity: sevRates('wounds_b'),
+      },
+    },
+    stamina: {
+      a_mean_final: +g('mean_final_stamina_a').toFixed(3),
+      b_mean_final: +g('mean_final_stamina_b').toFixed(3),
+      mean_winner: +meanWinnerSt.toFixed(3),
+      a_vals: stA.map(v => +v.toFixed(3)),
+      b_vals: stB.map(v => +v.toFixed(3)),
+    },
+    timeline: extractTl(tl),
+    timeline_run_index: 0,
+  };
+}
+
+function loadData(data) {
+  const fa = data.fencers.a, fb = data.fencers.b;
+  // Update header elements
+  document.getElementById('name-a').textContent = fa;
+  document.getElementById('name-b').textContent = fb;
+  document.getElementById('runs-label').textContent = `${data.meta.n_runs.toLocaleString()} runs`;
+  document.getElementById('stat-a-wins').textContent = data.outcomes.a_wins + '%';
+  document.getElementById('stat-a-lbl').textContent = fa;
+  document.getElementById('stat-a-sub').textContent = `wins within 5: ${data.outcomes.a_within_5}%`;
+  document.getElementById('stat-b-wins').textContent = data.outcomes.b_wins + '%';
+  document.getElementById('stat-b-lbl').textContent = fb;
+  document.getElementById('stat-b-sub').textContent = `wins within 5: ${data.outcomes.b_within_5}%`;
+  document.getElementById('stat-mean-ex').textContent = data.exchanges.mean;
+  document.getElementById('stat-ex-range').textContent =
+    `range ${data.exchanges.min}–${data.exchanges.max}`;
+  document.getElementById('stat-clean').textContent = data.meta.n_runs.toLocaleString();
+  document.getElementById('stat-seed').textContent = `seed ${data.meta.seed_base}`;
+  document.getElementById('nav-engine').textContent = `engine v${data.meta.engine_version}`;
+  document.getElementById('bar-name-a').textContent = fa;
+  document.getElementById('bar-name-b').textContent = fb;
+  // Win bar
+  const other = 100 - data.outcomes.a_wins - data.outcomes.b_wins;
+  document.getElementById('seg-a').style.width = data.outcomes.a_wins + '%';
+  document.getElementById('seg-other').style.width = Math.max(0,other) + '%';
+  document.getElementById('seg-b').style.width = data.outcomes.b_wins + '%';
+  document.getElementById('bar-lbl-a').innerHTML =
+    `<span style="color:var(--a)">${data.outcomes.a_wins}% ${fa}</span>`;
+  document.getElementById('bar-lbl-other').textContent = Math.max(0,other).toFixed(1) + '% other';
+  document.getElementById('bar-lbl-b').innerHTML =
+    `<span style="color:var(--b)">${fb} ${data.outcomes.b_wins}%</span>`;
+
+  renderAll(data);
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  setupScrollSpy();
+  loadData(REPORT_DATA);
+});
+</script>
+</body>
+</html>

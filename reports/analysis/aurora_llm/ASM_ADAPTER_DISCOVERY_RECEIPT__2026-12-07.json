@@ -1,0 +1,212 @@
+{
+  "receipt_id": "aurora_llm.t2.asm_adapter_discovery.2026-12-07",
+  "task_id": "aurora-llm-asm-adapter-discovery",
+  "track": "T2",
+  "gate": null,
+  "result": "discovery_complete",
+  "recorded_at": "2026-12-07",
+  "platform": "claude-code",
+  "mode": "read_only",
+  "steward_of_record": {
+    "l1_holder": "ORION.ENTITY.0013",
+    "subsystem": "ORION.ENTITY.0045"
+  },
+  "revisions": {
+    "Aurora_ORIONCORE_Directory_Main": "7a6448105e305c582a8828490f4055dbe1707c8b",
+    "aurora-cloudbank-symbolic": "cc65c919a181077c5e71d8f645d0b4b29dbc808f"
+  },
+  "world_teacher": {
+    "selected": "GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/engine.py:GUMASAdvancedEngine",
+    "adapter_home": "GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/",
+    "not_in_scope": [
+      "aurora-cloudbank-symbolic:simulation/runtime/gumas_v2_restored",
+      "aurora-cloudbank-symbolic:simulation/runtime/gumas_unified",
+      "aurora-cloudbank-symbolic:simulation/runtime/gumas_battle_*"
+    ]
+  },
+  "measurements": {
+    "gumas": {
+      "turns": 20,
+      "seeds": [
+        42,
+        42,
+        7
+      ],
+      "replay_byte_stable_after_timestamp_strip": true,
+      "seed_changes_trajectory": true,
+      "seed_changes_initial_world": false,
+      "base_leaves": 857,
+      "v3_leaves": 666,
+      "changed_base_leaves_per_turn_median": 230.5,
+      "diff_ops_20_turns": {
+        "increment": 4518,
+        "add": 60,
+        "set": 17
+      },
+      "nondeterminism_sources": [
+        "wall_clock_timestamps"
+      ]
+    },
+    "qsfe": {
+      "agents": 551,
+      "edges": 7307,
+      "cell_size": 233,
+      "rounds": 5,
+      "fresh_engine_replay_equal": true,
+      "same_engine_second_call_equal": false,
+      "forecast_id": "uuid4_per_run",
+      "numpy_float_in_output": true
+    }
+  },
+  "field_coverage": {
+    "episode_v1_required_fields_without_source": [],
+    "epistemic_trace_v1_required_fields_without_source": []
+  },
+  "gaps": [
+    {
+      "id": "G-W1",
+      "repo": "root",
+      "summary": "one fixed world; seed does not vary initial state; no family parameters",
+      "route": "unsupported_surface_record; ASM-002A"
+    },
+    {
+      "id": "G-W2",
+      "repo": "root",
+      "summary": "init_scenario(state=...) reseeds from state.seed, ignores constructor seed",
+      "route": "aurora-llm-asm-002-gumas-adapter"
+    },
+    {
+      "id": "G-W3",
+      "repo": "root",
+      "summary": "no RNG-state accessor; wall-clock timestamps in serialized forms",
+      "route": "aurora-llm-asm-002-gumas-adapter"
+    },
+    {
+      "id": "G-Q1",
+      "repo": "aurora-cloudbank-symbolic",
+      "summary": "one seed drives population, network and noise; noise RNG persists across calls",
+      "route": "aurora-llm-asm-003-qsfe-export"
+    },
+    {
+      "id": "G-Q2",
+      "repo": "aurora-cloudbank-symbolic",
+      "summary": "per-round belief history computed but not exported",
+      "route": "aurora-llm-asm-003-qsfe-export"
+    },
+    {
+      "id": "G-Q3",
+      "repo": "aurora-cloudbank-symbolic",
+      "summary": "no network hash",
+      "route": "aurora-llm-asm-003-qsfe-export"
+    },
+    {
+      "id": "G-Q4",
+      "repo": "generator",
+      "summary": "no rule turning GUMAS visible state into evidence fragments",
+      "route": "aurora-llm-asm-003-qsfe-export"
+    },
+    {
+      "id": "G-Q5",
+      "repo": "aurora-cloudbank-symbolic",
+      "summary": "no component version string",
+      "route": "aurora-llm-asm-003-qsfe-export"
+    },
+    {
+      "id": "G-Q6",
+      "repo": "aurora-cloudbank-symbolic",
+      "summary": "echo chambers only as strings; numpy.float64 in output",
+      "route": "aurora-llm-asm-003-qsfe-export"
+    }
+  ],
+  "decisions": {
+    "D1": {
+      "disposition": "adopt",
+      "plan_recommendation": "contracts in root; generated data outside Git; manifests and small fixtures committed",
+      "detail": "ASM-001 outputs to a git-ignored generator directory; committed manifest carries SHA-256 hashes; no object store until classification and deletion rules exist"
+    },
+    "D2": {
+      "disposition": "adopt",
+      "plan_recommendation": "smallest state slice supporting one complete scenario",
+      "slice": {
+        "factions": [
+          "military_strength",
+          "economic_strength",
+          "technology_level",
+          "population_stability",
+          "reputation",
+          "trust_scores"
+        ],
+        "conflicts": [
+          "phase",
+          "stalemate_index",
+          "deescalation_probability",
+          "casualty_index",
+          "turns_active"
+        ],
+        "treaties": [
+          "phase",
+          "is_active",
+          "enforcement_level"
+        ]
+      },
+      "excluded": [
+        "leaders/*",
+        "v3_extension/*"
+      ],
+      "observer_model": "privileged_observer: learner reads full world_state_before; belief targets derive only from masked visible_state; G2 must check no hidden path appears in any evidence fragment",
+      "addresses_review_finding": "f9"
+    },
+    "D3": {
+      "disposition": "modify",
+      "plan_recommendation": "preserve full latent traces in internal shards when permitted; always publish aggregate summaries",
+      "detail": "aggregate_only for ASM-001 until contract v0.2 adds trace classification (f6)",
+      "belief_delta_summary_rule": "per group g (division:archetype): <g>.belief_mean_delta and <g>.belief_variance_delta = last minus first snapshot; all.belief_mean_delta and all.belief_variance_delta use, per snapshot, w_g = member_count_g/total, overall_mean = sum w_g*mean_g, pooled overall_variance = sum w_g*(var_g + (mean_g - overall_mean)^2), then last minus first; rounded to 4 dp, keys sorted",
+      "addresses_review_finding": "f5"
+    }
+  },
+  "queue_changes": {
+    "completed": [
+      "aurora-llm-asm-adapter-discovery"
+    ],
+    "added": [
+      "aurora-llm-asm-002-gumas-adapter",
+      "aurora-llm-asm-003-qsfe-export"
+    ]
+  },
+  "gates_moved": [],
+  "not_changed": [
+    "engine code",
+    "CloudBank code",
+    "ASM contract and schemas",
+    "repository adoption_status values",
+    "first_slice.model_training_authorized"
+  ],
+  "markdown": "reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md",
+  "identifiers": {
+    "episode_key": "<scenario_id>.w<world_seed>.e<epistemic_seed>.<mask_id>.t<turn_index:02d>",
+    "episode_id": "asm.episode.<episode_key>",
+    "trace_id": "asm.trace.<episode_key>",
+    "trace_episode_id": "parent episode_id",
+    "event_id": "asm.event.<episode_key>.<n>"
+  },
+  "constant_fields": {
+    "authority": "simulation",
+    "classification": "internal_simulation",
+    "promotion": {
+      "eligible": false,
+      "reason": "simulation authority; ineligible by default (ASM authority_model)"
+    },
+    "created_at": "UTC write time, excluded from replay comparison hash"
+  },
+  "rng": {
+    "gumas": "single random.Random(state.seed) shared by base and v3 phases (engine_advanced.py 181-282); seed+1000 stream only in unused engine_v3_patch.GUMASEngineV3",
+    "fingerprint": "sha256 of canonical JSON of GUMAS engine._rng.getstate() and QSFE _rng.bit_generator.state"
+  },
+  "review_fixes": [
+    "codex r4825668188 pooled variance",
+    "copilot r4825743275 missing required fields",
+    "copilot r4825743378 shared GUMAS RNG",
+    "copilot r4825743457 trace/episode id derivation",
+    "copilot r4825743518 pooled variance"
+  ]
+}
