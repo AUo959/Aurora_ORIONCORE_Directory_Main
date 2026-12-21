@@ -284,23 +284,6 @@
       "approval_required": false
     },
     {
-      "id": "naming-gate-owner-records",
-      "status": "waiting",
-      "assigned_to": "owner",
-      "priority": "medium",
-      "kind": "decision",
-      "repo": "root",
-      "description": "Your L2 naming-admission gate (a242f3e, effective 2026-07-22) flags 10 char records from your parallel buildout as lacking naming_receipt/naming_exemption: char_aveline_soryn, char_calder_vey, char_corin_hale, char_eira_valkyrie, char_iven_raal, char_maelin_saye, char_mara_venn, char_selene_ark, char_sera_thalen, char_tessa_korr. All predate the gate (grandfathered; CI only checks PR-diff files so they won't block unless re-touched). NOT modified by me \u2014 your records: add naming_receipt (if minted via NameService) or naming_exemption (owner_locked/recovered_source) as appropriate. All 26 of my salvage/capsule character records now carry recovered_source exemptions and pass the gate.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-08-27T20:06:05Z",
-      "next_action": "[migrated] Your L2 naming-admission gate (a242f3e, effective 2026-07-22) flags 10 char records from your parallel buildout as lacking naming_receipt/naming_exemption: char_aveline_soryn, char_calder_vey, char_corin_hale, char_eira_valkyrie, char_iven_raal, char_maelin_saye, char_mara_venn, char_selene_ark, char_sera_thalen, char_tessa_korr.",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false,
-      "waiting_on": "owner",
-      "trigger": "Owner reviews the queue and rules on this item."
-    },
-    {
       "id": "warrant-lens-root-relocation",
       "status": "ready",
       "assigned_to": "either",
@@ -329,23 +312,6 @@
       "next_action": "[migrated] Establish seat-of-government / duty-station locations in canon.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
       "approval_required": false
-    },
-    {
-      "id": "omega9-sentinel-roster-framing",
-      "status": "waiting",
-      "assigned_to": "owner",
-      "priority": "low",
-      "kind": "decision",
-      "repo": "root",
-      "description": "FRAMING QUESTION (owner): is the Sentinel unit roster part of the SETTING, or per-run simulation state? Omega9_Emergence_Log records Sentinel Omega-9 and Event.Kaelor_Chainfire.v1 (first documented emergent adaptive route logic; Extraction Point Theta-4 -> Sector Epsilon-G). None of Omega-9, Kaelor Chainfire, Epsilon-G, Theta-4 exist in canon. It was NOT promoted because it is simulation instance output (SimTime stamp, sentinel_id, L1 review team), which Canon Protocol \u00a75 treats as tertiary. If Sentinel units are setting entities rather than run state, this routes through the reconciler as an evidentiary question. Distinct from Omega-Veil (rogue AI warlord, already canon).",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-08-27T20:06:05Z",
-      "next_action": "[migrated] FRAMING QUESTION (owner): is the Sentinel unit roster part of the SETTING, or per-run simulation state? Omega9_Emergence_Log records Sentinel Omega-9 and Event.Kaelor_Chainfire.v1 (first documented emergent adaptive route logic;",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false,
-      "waiting_on": "owner",
-      "trigger": "Owner reviews the queue and rules on this item."
     },
     {
       "id": "sovereign-nexus-crisis-event",
@@ -1845,9 +1811,25 @@
       "completed_at": "2026-12-21T04:11:14Z",
       "platform": "claude-code",
       "detail": "Wired at the point of decision: CanonRec #39 adds aurora-canon-reconciler/scripts/superseded_names.py; validate_entity.py blocks an identity that uses a superseded name (SUPERSEDED_NAME_ASSERTED) and validate_repository.py checks every record. Both parsers now read the 'earlier title ... retitled' form (Director of the Galactic Marshals -> Chief Marshal). Records that document the old name as history (tenure former, or a RESOLVED conflict block) are exempt, which clears char_sarina_vael per the 2026-11-30 sequence ruling. Current canon: 3 rulings, 0 violations in both checkers."
+    },
+    {
+      "id": "naming-gate-owner-records",
+      "status": "completed",
+      "completed_at": "2026-12-21T04:18:30Z",
+      "platform": "claude-code",
+      "detail": "Settled by the gate's own policy, not an owner decision. canon/L2/registries/L2_NAMING_ADMISSION_POLICY__v1.0__2026-07-22.md: 'Existing canonical records are grandfathered. Editing an existing record does not retroactively manufacture a receipt.' All ten records (char_aveline_soryn, calder_vey, corin_hale, eira_valkyrie, iven_raal, maelin_saye, mara_venn, selene_ark, sera_thalen, tessa_korr) were committed 2026-07-21/22 before the gate merged (a242f3e, 2026-07-22 20:29 -0400), and the l2-name-admission-gate workflow checks only newly added files (--diff-filter=A). No receipt or exemption is required; a rename of any of them would go through the gate.",
+      "trigger": "Owner reviews the queue and rules on this item."
+    },
+    {
+      "id": "omega9-sentinel-roster-framing",
+      "status": "completed",
+      "completed_at": "2026-12-21T04:18:30Z",
+      "platform": "claude-code",
+      "detail": "Settled by docs/AURORA_GOVERNANCE__REFERENCE__STATE_CLASSIFICATION_MODEL__v2.0__2026-07-27.md, which postdates the Canon Protocol 'tertiary' reading this item was framed against. Simulation is not a canon-status category (3.1): a simulated event can be Current Canon as a record only when it is stable, deterministic and committed with section 8 provenance (run ID, seed or replay key, baseline commit, tool version, roles). Whether the Sentinel roster is setting or run state does not decide it. The Omega9_Emergence_Log (2025-04 GUI prototype export, SimTime stamp, no run ID, seed or baseline commit) does not meet section 8, so it is reference_data (7): preserved in the archive, not promoted. Omega-9, Event.Kaelor_Chainfire.v1, Theta-4 and Epsilon-G stay out of canon unless a deterministic, provenance-complete replay produces them.",
+      "trigger": "Owner reviews the queue and rules on this item."
     }
   ],
-  "last_updated": "2026-12-21T04:11:14Z",
+  "last_updated": "2026-12-21T04:18:30Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
