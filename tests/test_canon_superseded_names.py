@@ -50,10 +50,22 @@ def rulings():
 # --- the index ------------------------------------------------------------
 
 def test_known_rulings_are_indexed(rulings):
-    """Both rulings in canon must be found."""
+    """The rename rulings and the retitled Marshals office must be found."""
     pairs = {(r["superseded"], r["canonical"]) for r in rulings}
     assert ("Galactic Security Bureau", "Union Intelligence Bureau") in pairs
     assert ("Zylox Verrin", "Zylox Rhaegos") in pairs
+    assert ("Director of the Galactic Marshals", "Chief Marshal") in pairs
+
+
+def test_retitle_form_is_parsed():
+    """The Durn/Saros ruling uses 'earlier title ... retitled', not an arrow."""
+    from canon_superseded_names import RETITLE
+    text = (
+        'led the Marshals under the earlier title **"Director of the Galactic Marshals"** (alias\n'
+        '"The Iron Sentinel"). The office was subsequently retitled **Chief Marshal** and passed on.'
+    )
+    found = [(m.group(1), m.group(2)) for m in RETITLE.finditer(" ".join(text.split()))]
+    assert found == [("Director of the Galactic Marshals", "Chief Marshal")]
 
 
 def test_declarations_spanning_a_line_break_yield_clean_names(rulings):
@@ -88,11 +100,36 @@ def test_declarations_spanning_a_line_break_yield_clean_names(rulings):
 
 # --- the check ------------------------------------------------------------
 
-def test_identity_field_use_is_a_violation():
+def test_identity_field_use_is_a_violation(tmp_path):
     """The case that motivated this: a role asserting a superseded agency."""
     from canon_superseded_names import find_violations
-    hits = {(v["entity_id"], v["field"]) for v in find_violations()}
-    assert ("char_sarina_vael", "role") in hits
+    (tmp_path / "rulings.md").write_text(
+        'early agency name "Galactic Security Bureau" -> canonical **Union Intelligence Bureau**',
+        encoding="utf-8",
+    )
+    (tmp_path / "rec.json").write_text(json.dumps({
+        "entity_kind": "character", "entity_id": "char_x",
+        "role": "Analyst, Galactic Security Bureau",
+    }), encoding="utf-8")
+    hits = {(v["entity_id"], v["field"]) for v in find_violations(canon=tmp_path)}
+    assert hits == {("char_x", "role")}
+
+
+def test_documented_former_tenure_is_not_a_violation():
+    """char_sarina_vael's GSB role is canon as her former tenure (ruling 2026-11-30).
+
+    Her record marks the office former and the conflict RESOLVED, so the role is
+    history rather than a live claim, and it is reported as a documented mention.
+    """
+    from canon_superseded_names import find_annotations, find_violations
+    assert "char_sarina_vael" not in {v["entity_id"] for v in find_violations()}
+    assert "char_sarina_vael" in {a["entity_id"] for a in find_annotations()}
+
+
+def test_current_canon_has_no_violations():
+    """Every L2 record is canonical or documents the superseded name as history."""
+    from canon_superseded_names import find_violations
+    assert find_violations() == []
 
 
 def test_aliases_preserving_a_superseded_name_are_not_violations():
@@ -106,16 +143,22 @@ def test_aliases_preserving_a_superseded_name_are_not_violations():
     assert "char_zylox_rhaegos" in {a["entity_id"] for a in find_annotations()}
 
 
-def test_documented_conflict_blocks_are_not_violations():
+def test_documented_conflict_blocks_are_not_violations(tmp_path):
     """A record may discuss a superseded name at length without asserting it.
 
-    char_sarina_vael carries an agency_name_conflict block that names both forms.
-    Only its `role` should count — otherwise recording the conflict would itself
-    become a second finding.
+    A conflict block that names both forms must not itself become a finding;
+    only an identity field can.
     """
     from canon_superseded_names import find_violations
-    fields = {v["field"] for v in find_violations() if v["entity_id"] == "char_sarina_vael"}
-    assert fields == {"role"}
+    (tmp_path / "rulings.md").write_text(
+        'early agency name "Galactic Security Bureau" -> canonical **Union Intelligence Bureau**',
+        encoding="utf-8",
+    )
+    (tmp_path / "rec.json").write_text(json.dumps({
+        "entity_kind": "character", "entity_id": "char_y", "role": "Liaison",
+        "agency_name_conflict": {"question": "Galactic Security Bureau or UIB?", "status": "OPEN"},
+    }), encoding="utf-8")
+    assert find_violations(canon=tmp_path) == []
 
 
 def test_violations_carry_their_authority():
