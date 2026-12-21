@@ -1,11 +1,11 @@
 # Portable coordination observation — implementation receipt
 
-Scope: additive root tool, tests and this receipt. Base c126cd5d30518cc340b3adab1c7e7cbc5b4eba2d. Follow-on to draft #191; no source dependency on its branch (consumes its v1 JSON contract). This is a proposal, not a change to claim semantics or an authorization system.
+Scope: additive root tool, tests and this receipt. Base c126cd5d30518cc340b3adab1c7e7cbc5b4eba2d. Originally a follow-on to draft #191, which closed on 2026-12-21; the same schema-1 inventory now comes from `tools/worktree_sweep.py --inventory` (#362). This is a proposal, not a change to claim semantics or an authorization system.
 
-## Local workflow (after #191 is available)
+## Local workflow
 
 ```
-python3 tools/worktree_continuity_audit.py > /tmp/worktree-audit.json
+python3 tools/worktree_sweep.py --inventory > /tmp/worktree-audit.json
 python3 tools/session_claim.py list --json > /tmp/claims.json
 python3 tools/coordination_observation_receipt.py build --audit /tmp/worktree-audit.json --claims /tmp/claims.json --observer station-a > /tmp/coordination-receipt.json
 python3 tools/coordination_observation_receipt.py inspect /tmp/coordination-receipt.json

@@ -57,19 +57,30 @@ def digest(payload):
     return hashlib.sha256(encoded).hexdigest()
 
 
-def tree_summary(tree):
-    status, dirty = tree["status"], tree["dirty"]
+def is_count(value):
+    """A non-negative int that is not a bool."""
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+def check_tree_state(status, dirty):
+    """An observed tree asserts clean or dirty; an unknown tree asserts neither."""
     if status not in {"observed", "unknown"}:
         raise ValueError("invalid tree status")
     if status == "unknown" and dirty is not None:
         raise ValueError("unknown tree cannot assert dirty or clean")
-    if status == "observed" and type(dirty) is not bool:
+    if status == "observed" and not isinstance(dirty, bool):
         raise ValueError("observed tree requires boolean dirty state")
+
+
+def tree_summary(tree):
+    """Reduce one worktree observation to state, temporary flag and unique count."""
+    status, dirty = tree["status"], tree["dirty"]
+    check_tree_state(status, dirty)
     unique = tree["unique_commits"]
-    if unique is not None and (type(unique) is not int or unique < 0):
+    if unique is not None and not is_count(unique):
         raise ValueError("invalid unique commit count")
     temporary = tree["temporary"]
-    if type(temporary) is not bool:
+    if not isinstance(temporary, bool):
         raise ValueError("invalid temporary flag")
     return {
         "state": "unknown" if dirty is None else ("dirty" if dirty else "clean"),
@@ -78,7 +89,46 @@ def tree_summary(tree):
     }
 
 
+REPO_STATE_ERRORS = {
+    "observed": "contradictory observed repository",
+    "unknown": "unknown repository cannot assert worktrees",
+    "partial": "partial repository lacks unknown worktree",
+}
+
+
+def repo_state_holds(state, trees):
+    """Observed: all trees known. Unknown: no trees. Partial: some trees unknown."""
+    unknown = any(t["state"] == "unknown" for t in trees)
+    holds = {"observed": bool(trees) and not unknown, "unknown": not trees,
+             "partial": bool(trees) and unknown}
+    return holds[state]
+
+
+def check_repo_state(state, trees):
+    """The repository status must agree with its worktree observations."""
+    if state not in REPO_STATE_ERRORS:
+        raise ValueError("invalid repository observation")
+    if not repo_state_holds(state, trees):
+        raise ValueError(REPO_STATE_ERRORS[state])
+
+
+def repo_counts(state, trees):
+    """Aggregate worktree observations; no paths, branches or heads survive."""
+    dirty = [t for t in trees if t["state"] == "dirty"]
+    return {
+        "observation": state,
+        "worktree_count": len(trees),
+        "clean": sum(t["state"] == "clean" for t in trees),
+        "dirty": len(dirty),
+        "unknown": sum(t["state"] == "unknown" for t in trees),
+        "temporary_dirty": sum(t["temporary"] for t in dirty),
+        "dirty_zero_unique": sum(t["unique_commits"] == 0 for t in dirty),
+        "dirty_comparison_unknown": sum(t["unique_commits"] is None for t in dirty),
+    }
+
+
 def project_worktrees(audit):
+    """Project a schema-1 worktree inventory into per-repository counts."""
     if audit["schema_version"] != 1 or audit["evidence_scope"] not in SCOPES:
         raise ValueError("unsupported worktree audit contract")
     result = {}
@@ -90,22 +140,8 @@ def project_worktrees(audit):
         if state not in {"observed", "partial", "unknown"}:
             raise ValueError("invalid repository observation")
         trees = [tree_summary(tree) for tree in array(repo["worktrees"])]
-        if state == "observed" and (not trees or any(t["state"] == "unknown" for t in trees)):
-            raise ValueError("contradictory observed repository")
-        if state == "unknown" and trees:
-            raise ValueError("unknown repository cannot assert worktrees")
-        if state == "partial" and (not trees or not any(t["state"] == "unknown" for t in trees)):
-            raise ValueError("partial repository lacks unknown worktree")
-        result[key] = {
-            "observation": state,
-            "worktree_count": len(trees),
-            "clean": sum(t["state"] == "clean" for t in trees),
-            "dirty": sum(t["state"] == "dirty" for t in trees),
-            "unknown": sum(t["state"] == "unknown" for t in trees),
-            "temporary_dirty": sum(t["temporary"] and t["state"] == "dirty" for t in trees),
-            "dirty_zero_unique": sum(t["state"] == "dirty" and t["unique_commits"] == 0 for t in trees),
-            "dirty_comparison_unknown": sum(t["state"] == "dirty" and t["unique_commits"] is None for t in trees),
-        }
+        check_repo_state(state, trees)
+        result[key] = repo_counts(state, trees)
     if "root" not in result:
         raise ValueError("root observation missing")
     return result
@@ -124,7 +160,27 @@ def claim_bucket(claim, listed):
     return status if status in {"stale", "released"} else "unknown"
 
 
+def claim_platform(claim):
+    """The reporting platform, or other when absent or unrecognized."""
+    platform = claim.get("platform")
+    return platform if isinstance(platform, str) and platform in PLATFORMS else "other"
+
+
+def claim_posture(claim):
+    """Collapse a reported mutation posture to unknown, non-mutating or mutating."""
+    posture = claim.get("mutation_posture")
+    if not isinstance(posture, str) or not posture:
+        return "unknown"
+    return "non_mutating" if posture in READ_ONLY else "reported_mutating"
+
+
+def mapped(claim, names):
+    """True for a valid claim on an observed repository."""
+    return isinstance(claim, dict) and claim.get("valid") is True and claim.get("repo") in names
+
+
 def project_claims(snapshot, names):
+    """Group a schema-2 claim snapshot by repo, platform, posture and status only."""
     if snapshot is None:
         return {"coverage": "not_supplied", "listed_at": None, "repositories": [],
                 "unmapped_or_invalid": None}
@@ -134,20 +190,11 @@ def project_claims(snapshot, names):
     groups = Counter()
     unmapped = 0
     for claim in array(snapshot["claims"]):
-        if (not isinstance(claim, dict) or claim.get("valid") is not True
-                or claim.get("repo") not in names):
+        if not mapped(claim, names):
             unmapped += 1
             continue
-        bucket = claim_bucket(claim, listed)
-        platform = claim.get("platform")
-        if not isinstance(platform, str) or platform not in PLATFORMS:
-            platform = "other"
-        posture = claim.get("mutation_posture")
-        if not isinstance(posture, str) or not posture:
-            posture = "unknown"
-        else:
-            posture = "non_mutating" if posture in READ_ONLY else "reported_mutating"
-        groups[(claim["repo"], platform, posture, bucket)] += 1
+        groups[(claim["repo"], claim_platform(claim), claim_posture(claim),
+                claim_bucket(claim, listed))] += 1
     return {
         "coverage": "supplied_local_snapshot_not_global",
         "listed_at": stamp(listed),
@@ -184,51 +231,87 @@ def exact_keys(value, keys):
         raise ValueError("unexpected receipt fields")
 
 
-def validate_projection(payload):
-    exact_keys(payload, "schema_version kind observer_alias created_at worktree_observed_at freshness_window_minutes authority scope repositories claims")
-    name(payload["observer_alias"])
-    if payload["freshness_window_minutes"] != MINUTES:
-        raise ValueError("unsupported freshness window")
+COUNT_FIELDS = ("worktree_count", "clean", "dirty", "unknown",
+                "temporary_dirty", "dirty_zero_unique", "dirty_comparison_unknown")
+CLAIM_POSTURES = {"unknown", "non_mutating", "reported_mutating"}
+CLAIM_STATUSES = {"invalid", "expiry_unknown", "expired_at_listing",
+                  "reported_active", "stale", "released", "unknown"}
+
+
+def counts_add_up(total, clean, dirty, unknown, temp, zero, unknown_base):
+    """Worktree states sum to the total; dirty sub-counts never exceed dirty."""
+    return total == clean + dirty + unknown and temp <= dirty and zero + unknown_base <= dirty
+
+
+def check_repo_counts(repo):
+    """Counts must be non-negative and add up, and agree with the observation."""
+    counts = [repo[k] for k in COUNT_FIELDS]
+    if not all(is_count(n) for n in counts):
+        raise ValueError("invalid repository counts")
+    if not counts_add_up(*counts):
+        raise ValueError("inconsistent repository counts")
+    total, unknown = counts[0], counts[3]
+    valid_state = {"observed": total > 0 and unknown == 0,
+                   "partial": total > 0 and unknown > 0, "unknown": total == 0}
+    if not valid_state.get(repo["observation"], False):
+        raise ValueError("inconsistent repository state")
+
+
+def validate_repositories(rows):
+    """Validate each repository row and return the set of repository names."""
     seen = set()
-    for repo in array(payload["repositories"]):
-        exact_keys(repo, "repo observation worktree_count clean dirty unknown temporary_dirty dirty_zero_unique dirty_comparison_unknown")
+    for repo in array(rows):
+        exact_keys(repo, "repo observation " + " ".join(COUNT_FIELDS))
         key = name(repo["repo"])
         if key in seen:
             raise ValueError("duplicate repository")
         seen.add(key)
-        counts = [repo[k] for k in ("worktree_count", "clean", "dirty", "unknown",
-                                   "temporary_dirty", "dirty_zero_unique", "dirty_comparison_unknown")]
-        if any(type(n) is not int or n < 0 for n in counts):
-            raise ValueError("invalid repository counts")
-        total, clean, dirty, unknown, temp, zero, unknown_base = counts
-        if total != clean + dirty + unknown or temp > dirty or zero + unknown_base > dirty:
-            raise ValueError("inconsistent repository counts")
-        valid_state = { "observed": total > 0 and unknown == 0,
-                        "partial": total > 0 and unknown > 0, "unknown": total == 0 }
-        if not valid_state.get(repo["observation"], False):
-            raise ValueError("inconsistent repository state")
+        check_repo_counts(repo)
     if "root" not in seen:
         raise ValueError("root observation missing")
-    claims = payload["claims"]
+    return seen
+
+
+def valid_claim_group(group, seen):
+    """A claim group names an observed repo, known labels and a positive count."""
+    return (group["repo"] in seen and group["platform"] in PLATFORMS
+            and group["posture"] in CLAIM_POSTURES
+            and group["reported_status"] in CLAIM_STATUSES
+            and is_count(group["count"]) and group["count"] >= 1)
+
+
+def empty_claims(claims):
+    """A not-supplied claim section carries no timestamp, groups or count."""
+    return (claims["listed_at"] is None and claims["repositories"] == []
+            and claims["unmapped_or_invalid"] is None)
+
+
+def validate_claims(claims, seen):
+    """Validate the claim section, whether supplied or not."""
     exact_keys(claims, "coverage listed_at repositories unmapped_or_invalid")
     if claims["coverage"] == "not_supplied":
-        if claims["listed_at"] is not None or claims["repositories"] != [] or claims["unmapped_or_invalid"] is not None:
+        if not empty_claims(claims):
             raise ValueError("contradictory missing claims")
         return
     if claims["coverage"] != "supplied_local_snapshot_not_global":
         raise ValueError("unsupported claim coverage")
     utc(claims["listed_at"])
-    unmapped = claims["unmapped_or_invalid"]
-    if type(unmapped) is not int or unmapped < 0:
+    if not is_count(claims["unmapped_or_invalid"]):
         raise ValueError("invalid unmapped count")
     for group in array(claims["repositories"]):
         exact_keys(group, "repo platform posture reported_status count")
-        if (group["repo"] not in seen or group["platform"] not in PLATFORMS
-                or group["posture"] not in {"unknown", "non_mutating", "reported_mutating"}
-                or group["reported_status"] not in {"invalid", "expiry_unknown", "expired_at_listing",
-                                                    "reported_active", "stale", "released", "unknown"}
-                or type(group["count"]) is not int or group["count"] < 1):
+        if not valid_claim_group(group, seen):
             raise ValueError("invalid claim group")
+
+
+def validate_projection(payload):
+    """Reject any receipt payload that is not exactly a valid projection."""
+    exact_keys(payload, "schema_version kind observer_alias created_at worktree_observed_at freshness_window_minutes authority scope repositories claims")
+    name(payload["observer_alias"])
+    if payload["freshness_window_minutes"] != MINUTES:
+        raise ValueError("unsupported freshness window")
+    seen = validate_repositories(payload["repositories"])
+    validate_claims(payload["claims"], seen)
 
 
 def inspect(receipt, now):
