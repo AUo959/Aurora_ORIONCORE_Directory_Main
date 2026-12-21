@@ -43,6 +43,17 @@ def _git(repo: Path, *args: str):
     return git(list(args), cwd=repo, check=False)
 
 
+def _entry_repo(root: Path, entry: dict[str, Any]) -> tuple[str, Path] | None:
+    """Return (name, path) for a registry entry whose clone is present locally."""
+    rel = str(entry.get("path") or "")
+    if not rel or rel.startswith("~"):
+        return None
+    path = (root / rel).resolve()
+    if not (path / ".git").exists():
+        return None
+    return str(entry.get("name") or rel), path
+
+
 def registered_repos(root: Path = ROOT, registry: Path = REGISTRY) -> list[tuple[str, Path]]:
     """Return (name, path) for the root and every registry repo present on disk."""
     repos: list[tuple[str, Path]] = [("root", root)]
@@ -51,13 +62,8 @@ def registered_repos(root: Path = ROOT, registry: Path = REGISTRY) -> list[tuple
     import yaml
 
     data = yaml.safe_load(registry.read_text(encoding="utf-8")) or {}
-    for entry in data.get("repos", []) or []:
-        rel = str(entry.get("path") or "")
-        if not rel or rel.startswith("~"):
-            continue
-        path = (root / rel).resolve()
-        if (path / ".git").exists():
-            repos.append((str(entry.get("name") or rel), path))
+    found = (_entry_repo(root, entry) for entry in data.get("repos") or [])
+    repos.extend(repo for repo in found if repo)
     return repos
 
 
@@ -85,6 +91,7 @@ def parse_worktree_list(porcelain: str) -> list[dict[str, Any]]:
 
 
 def _base_ref(repo: Path) -> str | None:
+    """Return the first base branch ref that exists in ``repo``."""
     for ref in BASE_REFS:
         if _git(repo, "rev-parse", "--verify", "--quiet", ref).returncode == 0:
             return ref
@@ -92,6 +99,7 @@ def _base_ref(repo: Path) -> str | None:
 
 
 def _dirty_issue(path: Path) -> str | None:
+    """Describe uncommitted or untracked changes in the worktree, if any."""
     status = _git(path, "status", "--porcelain")
     if status.returncode != 0:
         return "status failed"
@@ -100,6 +108,7 @@ def _dirty_issue(path: Path) -> str | None:
 
 
 def _zero_commit_issue(path: Path, branch: str | None, base: str | None) -> str | None:
+    """Describe a branch that has no commits beyond the base branch, if so."""
     if not branch or not base:
         return None
     ahead = _git(path, "rev-list", "--count", f"{base}..HEAD")
@@ -109,10 +118,24 @@ def _zero_commit_issue(path: Path, branch: str | None, base: str | None) -> str 
 
 
 def _volatile_issue(path: Path) -> str | None:
+    """Describe a worktree that lives under a temporary directory, if so."""
     candidates = (str(path), str(path.resolve()))
     if any(c.startswith(VOLATILE_PREFIXES) for c in candidates):
         return "lives under a temporary directory"
     return None
+
+
+def _worktree_finding(name: str, wt: dict[str, Any], base: str | None) -> dict[str, Any] | None:
+    """Return a finding for one linked worktree, or None when nothing is fragile."""
+    if wt.get("bare") or wt.get("prunable"):
+        return None
+    path = Path(wt["path"])
+    branch = wt.get("branch")
+    checks = (_dirty_issue(path), _zero_commit_issue(path, branch, base), _volatile_issue(path))
+    issues = [issue for issue in checks if issue]
+    if not issues:
+        return None
+    return {"repo": name, "path": str(path), "branch": branch or "(detached)", "issues": issues}
 
 
 def sweep_repo(name: str, repo: Path) -> list[dict[str, Any]]:
@@ -121,20 +144,20 @@ def sweep_repo(name: str, repo: Path) -> list[dict[str, Any]]:
     if listed.returncode != 0:
         return [{"repo": name, "path": str(repo), "branch": "", "issues": ["worktree list failed"]}]
     base = _base_ref(repo)
-    findings = []
     # The first entry is the main worktree; only linked worktrees are swept.
-    for wt in parse_worktree_list(listed.stdout)[1:]:
-        if wt.get("bare") or wt.get("prunable"):
-            continue
-        path = Path(wt["path"])
-        branch = wt.get("branch")
-        checks = (_dirty_issue(path), _zero_commit_issue(path, branch, base), _volatile_issue(path))
-        issues = [issue for issue in checks if issue]
-        if issues:
-            findings.append(
-                {"repo": name, "path": str(path), "branch": branch or "(detached)", "issues": issues}
-            )
-    return findings
+    linked = parse_worktree_list(listed.stdout)[1:]
+    findings = (_worktree_finding(name, wt, base) for wt in linked)
+    return [finding for finding in findings if finding]
+
+
+def _print_report(findings: list[dict[str, Any]], repo_count: int) -> None:
+    """Print findings as plain text."""
+    if not findings:
+        print(f"Worktree sweep: clean ({repo_count} repositories checked)")
+        return
+    print(f"Worktree sweep: {len(findings)} worktree(s) need attention")
+    for f in findings:
+        print(f"- [{f['repo']}] {f['path']} ({f['branch']}): " + "; ".join(f["issues"]))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -151,12 +174,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.json:
         print(json.dumps({"repos_checked": len(repos), "findings": findings}, indent=2))
-    elif not findings:
-        print(f"Worktree sweep: clean ({len(repos)} repositories checked)")
     else:
-        print(f"Worktree sweep: {len(findings)} worktree(s) need attention")
-        for f in findings:
-            print(f"- [{f['repo']}] {f['path']} ({f['branch']}): " + "; ".join(f["issues"]))
+        _print_report(findings, len(repos))
     return 1 if (args.strict and findings) else 0
 
 

@@ -14,10 +14,12 @@ TEMP_FLAG = "lives under a temporary directory"
 
 
 def _git(repo, *args):
+    """Run git in ``repo`` with a throwaway identity."""
     git(["-c", "user.name=t", "-c", "user.email=t@example.invalid", *args], cwd=repo)
 
 
 def _repo(base: Path, name: str) -> Path:
+    """Create a one-commit repository named ``name`` under ``base``."""
     repo = base / name
     repo.mkdir()
     _git(repo, "init", "-q", "-b", "main")
@@ -28,20 +30,26 @@ def _repo(base: Path, name: str) -> Path:
 
 
 class WorktreeSweepTests(unittest.TestCase):
+    """Behaviour of the worktree sweep against real throwaway repositories."""
+
     def setUp(self):
+        """Create a temporary directory for each test."""
         self._tmp = tempfile.TemporaryDirectory()
         self.base = Path(self._tmp.name)
 
     def tearDown(self):
+        """Remove the temporary directory."""
         self._tmp.cleanup()
 
     def _with_worktree(self):
+        """Create a repository with one linked worktree on a new branch."""
         repo = _repo(self.base, "repo")
         wt = self.base / "wt"
         _git(repo, "worktree", "add", "-q", "-b", "feature", str(wt))
         return repo, wt
 
     def test_parse_worktree_list_reads_paths_and_branches(self):
+        """Porcelain output becomes one dict per worktree."""
         text = "worktree /r\nHEAD abc\nbranch refs/heads/main\n\nworktree /w\nHEAD def\ndetached\n"
         parsed = worktree_sweep.parse_worktree_list(text)
         self.assertEqual(parsed[0], {"path": "/r", "head": "abc", "branch": "main"})
@@ -49,6 +57,7 @@ class WorktreeSweepTests(unittest.TestCase):
         self.assertTrue(parsed[1]["detached"])
 
     def test_reports_zero_commit_branch_and_dirty_worktree(self):
+        """A dirty worktree on a branch with no new commits is reported."""
         repo, wt = self._with_worktree()
         findings = worktree_sweep.sweep_repo("repo", repo)
         self.assertEqual(len(findings), 1)
@@ -59,6 +68,7 @@ class WorktreeSweepTests(unittest.TestCase):
         self.assertIn("dirty: 1 changed or untracked path(s)", issues)
 
     def test_committed_clean_worktree_is_not_reported(self):
+        """A clean worktree with its own commit is not reported."""
         repo, wt = self._with_worktree()
         (wt / "b.txt").write_text("b\n")
         _git(wt, "add", "b.txt")
@@ -68,6 +78,7 @@ class WorktreeSweepTests(unittest.TestCase):
             self.assertEqual(finding["issues"], [TEMP_FLAG])
 
     def test_main_tree_alone_reports_nothing(self):
+        """A repository with no linked worktrees reports nothing."""
         repo = _repo(self.base, "solo")
         self.assertEqual(worktree_sweep.sweep_repo("solo", repo), [])
 
