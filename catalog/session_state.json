@@ -158,13 +158,13 @@
       "repo": "root",
       "description": "Verify the redacted AWS IAM access-key ID has been deactivated in AWS console; historical catalog/session_state.json references require owner-approved remediation or baseline acceptance.",
       "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
+      "updated_at": "2026-12-21T04:05:54Z",
       "review_at": "2026-08-27T20:06:05Z",
-      "next_action": "[migrated] Verify the redacted AWS IAM access-key ID has been deactivated in AWS console;",
+      "next_action": "Owner deactivates or deletes the old AWS access key (ending K4ZA) per the Claude Duet task; then accept the historical redacted references as baseline and complete this item.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
       "approval_required": false,
       "waiting_on": "owner",
-      "trigger": "Owner reviews the queue and rules on this item."
+      "trigger": "Tracked in the Claude Duet task 'Retire the old AWS key and SonarCloud token' (2026-12-21). Close this item when that task records the step done. Steps for the AWS key ending K4ZA are on that task."
     },
     {
       "id": "roadmap-1.1",
@@ -642,21 +642,23 @@
     },
     {
       "id": "gh-cloudbank-1477",
-      "status": "ready",
+      "status": "waiting",
       "priority": "high",
       "assigned_to": "either",
       "kind": "work",
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "[GitHub aurora-cloudbank-symbolic#1477] ci: SONAR_TOKEN is unauthorized \u2014 every SonarCloud API query returns 401. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1477 on 2026-11-27 (issue closed with pointer). Full body, 2 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1477.md. Open linked PRs: aurora-cloudbank-symbolic#1506.",
       "created_at": "2026-11-27T17:15:18Z",
-      "updated_at": "2026-11-27T17:15:18Z",
+      "updated_at": "2026-12-21T04:05:54Z",
       "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/cloudbank-1477.md (original issue body and comment history) and resume from its last recorded state.",
+      "next_action": "Owner revokes the older SonarCloud tokens per the Claude Duet task; the current working token stays. Complete this item when that is recorded.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1477.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
         "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1477"
-      ]
+      ],
+      "waiting_on": "owner",
+      "trigger": "Tracked in the Claude Duet task 'Retire the old AWS key and SonarCloud token' (2026-12-21). Close this item when that task records the step done. Owner decision 2026-12-21: keep the current working SonarCloud token and revoke only the older ones."
     },
     {
       "id": "gh-cloudbank-1504",
@@ -1853,7 +1855,7 @@
       ]
     }
   ],
-  "last_updated": "2026-12-21T03:53:59Z",
+  "last_updated": "2026-12-21T04:05:54Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
