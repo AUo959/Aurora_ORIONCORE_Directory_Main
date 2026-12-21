@@ -82,6 +82,33 @@ class WorktreeSweepTests(unittest.TestCase):
         repo = _repo(self.base, "solo")
         self.assertEqual(worktree_sweep.sweep_repo("solo", repo), [])
 
+    def test_prunable_worktree_is_reported(self):
+        """A worktree whose directory was deleted is reported, not skipped."""
+        repo, wt = self._with_worktree()
+        _git(repo, "commit", "-q", "--allow-empty", "-m", "keep")
+        import shutil
+
+        shutil.rmtree(wt)
+        findings = worktree_sweep.sweep_repo("repo", repo)
+        self.assertEqual(len(findings), 1)
+        self.assertIn("prunable", findings[0]["issues"][0])
+
+    def test_missing_registered_checkout_is_unchecked(self):
+        """A registry path with no clone is listed as unchecked; placeholders are not."""
+        root = _repo(self.base, "root")
+        registry = self.base / "registry.yaml"
+        registry.write_text(
+            "repos:\n"
+            "- name: root\n  path: .\n"
+            "- name: gone\n  path: nested/gone\n"
+            "- name: elsewhere\n  path: ~not-cloned-here~\n",
+            encoding="utf-8",
+        )
+        self.assertEqual(
+            worktree_sweep.unchecked_repos(root, registry),
+            [{"repo": "gone", "reason": "checkout not present locally"}],
+        )
+        self.assertEqual(worktree_sweep.registered_repos(root, registry), [("root", root)])
 
 if __name__ == "__main__":
     unittest.main()

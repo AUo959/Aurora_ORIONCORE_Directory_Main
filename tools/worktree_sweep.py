@@ -9,7 +9,9 @@
 #
 # - dirty worktrees (uncommitted or untracked changes);
 # - worktrees whose branch has no commits beyond the repository's base branch;
-# - worktrees that live under a temporary directory.
+# - worktrees that live under a temporary directory;
+# - prunable worktrees, whose directory git still records but is gone.
+# Registered repos whose clone is absent are listed as unchecked, not as findings.
 #
 # It never changes anything. ``--strict`` exits 1 when anything is reported.
 # Queue item: worktree-uncommitted-sweep.
@@ -53,6 +55,35 @@ def _entry_repo(root: Path, entry: dict[str, Any]) -> tuple[str, Path] | None:
     if not (path / ".git").exists():
         return None
     return str(entry.get("name") or rel), path
+
+
+def _registry_entries(registry: Path) -> list[dict[str, Any]]:
+    """Return the registry's repo entries, or none when it is absent."""
+    if not registry.is_file():
+        return []
+    import yaml
+
+    data = yaml.safe_load(registry.read_text(encoding="utf-8")) or {}
+    return list(data.get("repos") or [])
+
+
+def _missing_checkout(root: Path, entry: dict[str, Any]) -> dict[str, str] | None:
+    """Describe a registry entry with a real path but no local clone, if so."""
+    rel = str(entry.get("path") or "")
+    if not rel or rel == "." or rel.startswith("~"):
+        return None
+    if ((root / rel).resolve() / ".git").exists():
+        return None
+    return {"repo": str(entry.get("name") or rel), "reason": "checkout not present locally"}
+
+
+def unchecked_repos(root: Path = ROOT, registry: Path = REGISTRY) -> list[dict[str, str]]:
+    """Return registry repos with a real path whose clone is not present locally."""
+    # Reported as unchecked, not as findings: the sweep cannot see their
+    # worktrees, so a clean report says nothing about them. Placeholder
+    # ("~...~") paths are repos deliberately not cloned here and are left out.
+    found = (_missing_checkout(root, entry) for entry in _registry_entries(registry))
+    return [item for item in found if item]
 
 
 def registered_repos(root: Path = ROOT, registry: Path = REGISTRY) -> list[tuple[str, Path]]:
@@ -128,10 +159,15 @@ def _volatile_issue(path: Path) -> str | None:
 
 def _worktree_finding(name: str, wt: dict[str, Any], base: str | None) -> dict[str, Any] | None:
     """Return a finding for one linked worktree, or None when nothing is fragile."""
-    if wt.get("bare") or wt.get("prunable"):
+    if wt.get("bare"):
         return None
     path = Path(wt["path"])
     branch = wt.get("branch")
+    if wt.get("prunable"):
+        # git still records this worktree, but its directory is gone. Anything
+        # uncommitted there is already lost; the branch may still hold commits.
+        issue = "worktree directory missing (prunable); uncommitted work there is gone"
+        return {"repo": name, "path": str(path), "branch": branch or "(detached)", "issues": [issue]}
     checks = (_dirty_issue(path), _zero_commit_issue(path, branch, base), _volatile_issue(path))
     issues = [issue for issue in checks if issue]
     if not issues:
@@ -151,14 +187,18 @@ def sweep_repo(name: str, repo: Path) -> list[dict[str, Any]]:
     return [finding for finding in findings if finding]
 
 
-def _print_report(findings: list[dict[str, Any]], repo_count: int) -> None:
-    """Print findings as plain text."""
+def _print_report(findings: list[dict[str, Any]], repo_count: int,
+                  unchecked: list[dict[str, str]] | None = None) -> None:
+    """Print findings, then any registered repos the sweep could not see."""
     if not findings:
         print(f"Worktree sweep: clean ({repo_count} repositories checked)")
-        return
-    print(f"Worktree sweep: {len(findings)} worktree(s) need attention")
-    for f in findings:
-        print(f"- [{f['repo']}] {f['path']} ({f['branch']}): " + "; ".join(f["issues"]))
+    else:
+        print(f"Worktree sweep: {len(findings)} worktree(s) need attention")
+        for f in findings:
+            print(f"- [{f['repo']}] {f['path']} ({f['branch']}): " + "; ".join(f["issues"]))
+    if unchecked:
+        names = ", ".join(u["repo"] for u in unchecked)
+        print(f"Not checked ({len(unchecked)} registered, checkout not present locally): {names}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -169,14 +209,16 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     repos = registered_repos()
+    unchecked = unchecked_repos()
     findings: list[dict[str, Any]] = []
     for name, path in repos:
         findings.extend(sweep_repo(name, path))
 
     if args.json:
-        print(json.dumps({"repos_checked": len(repos), "findings": findings}, indent=2))
+        print(json.dumps({"repos_checked": len(repos), "repos_unchecked": unchecked,
+                          "findings": findings}, indent=2))
     else:
-        _print_report(findings, len(repos))
+        _print_report(findings, len(repos), unchecked)
     return 1 if (args.strict and findings) else 0
 
 
