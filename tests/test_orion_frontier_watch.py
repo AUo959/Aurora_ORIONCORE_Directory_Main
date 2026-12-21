@@ -19,7 +19,9 @@ EARLY = "2026-12-08T12:10:00Z"
 def run_cli(argv):
     output = io.StringIO()
     with redirect_stdout(output):
-        assert main(argv) == 0
+        status = main(argv)
+    if status != 0:
+        raise AssertionError(f"orion_frontier_watch exited {status}")
     return output.getvalue()
 
 
