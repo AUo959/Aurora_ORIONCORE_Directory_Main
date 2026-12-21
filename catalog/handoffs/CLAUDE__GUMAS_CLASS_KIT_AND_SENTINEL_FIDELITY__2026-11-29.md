@@ -37,7 +37,7 @@ accepted ownership or started work.
 The owner said, in this conversation:
 
 > "boarding action has to be tactical and strategic"
-
+>
 > "in an all out fight, they are capable assets to keep in your back pocket"
 
 > "a 48 sentinel deployment is because the command ship was the flag ship of
@@ -98,8 +98,7 @@ The report branch is published; it is not merged into main at handoff preparatio
 - `reports/analysis/simulation_campaign_20261129/run_campaign.py`
 - `reports/analysis/simulation_campaign_20261129/analyze_campaign.py`
 
-Public branch report:
-https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/blob/codex/simulation-campaign-20261129/reports/analysis/simulation_campaign_20261129/README.md
+Campaign report: [`reports/analysis/simulation_campaign_20261129/README.md`](../../reports/analysis/simulation_campaign_20261129/README.md)
 
 Frozen execution sources:
 

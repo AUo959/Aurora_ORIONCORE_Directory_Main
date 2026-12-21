@@ -15,3 +15,8 @@ exclude_paths:
   - 'archives/recovered_records/**'
   - 'archives/recovered_prototypes/**'
   - 'archives/historical_simulation_outputs/**'
+  # Frozen GUMAS campaign evidence (ORIONCORE #149). Every file, including the
+  # run/analyze scripts, is pinned by sha256 in the directory's manifest.json,
+  # so a lint fix would break the evidence; the directories are not analyzed.
+  - 'reports/analysis/simulation_campaign_20261129/**'
+  - 'reports/analysis/simulation_rebaseline_20261129/**'
