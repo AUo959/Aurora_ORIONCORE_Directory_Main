@@ -1,0 +1,35 @@
+{
+  "record_type": "asm_unsupported_surface_record",
+  "queue_item": "aurora-llm-asm-002-gumas-adapter",
+  "adapter_version": "asm-002-gumas-world-adapter/0.1.0",
+  "adapter_path": "GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_world_adapter.py",
+  "contract": "catalog/contracts/aurora_state_model_contract_v0_2.json",
+  "episode_schema": "catalog/schemas/aurora_state_episode_v2.schema.json",
+  "discovery_receipt": "reports/analysis/aurora_llm/ASM_ADAPTER_DISCOVERY_RECEIPT__2026-12-07.md",
+  "engine_behaviour_changed": false,
+  "gaps": [
+    {
+      "gap_id": "G-W1",
+      "surface": "scenario-family parameters",
+      "status": "unsupported",
+      "detail": "The advanced engine exposes no scenario-family knobs and the seed does not change the initial world; only the stochastic trajectory differs by seed. Episodes record scenario_id and seed only.",
+      "adapter_handling": "No family parameters are emitted. Seed diversity is the only world variation in ASM-001."
+    },
+    {
+      "gap_id": "G-W2",
+      "surface": "init_scenario(state=...) reseed",
+      "status": "guarded",
+      "detail": "init_scenario reseeds the RNG from state.seed, so a requested seed can silently differ from the realized one.",
+      "adapter_handling": "realized_world_seed() compares requested and realized seeds and the episode seed_validation block records matched or mismatch; mismatch fails the conformance test."
+    },
+    {
+      "gap_id": "G-W3",
+      "surface": "RNG state accessor",
+      "status": "read_only_workaround",
+      "detail": "The engine's single random.Random is private (_rng) with no public read accessor.",
+      "adapter_handling": "gumas_rng_state() reads repr(engine._rng.getstate()) without mutating it; rng_fingerprint() hashes it with the QSFE RNG state. A public accessor is a future engine change, not made here."
+    }
+  ],
+  "excluded_paths": ["/leaders", "/v3_extension"],
+  "excluded_reason": "Decision D2 minimal slice: leaders and the v3 extension are out of the ASM-001 world slice."
+}

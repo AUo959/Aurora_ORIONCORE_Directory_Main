@@ -89,7 +89,8 @@ def load_registered_repos() -> list[dict]:
             current["path"] = m.group(1).strip()
     if current.get("name") and current.get("path"):
         repos.append(current)
-    return repos
+    # "." is the root's self-registration; callers add the root themselves.
+    return [repo for repo in repos if repo["path"] != "."]
 
 
 def repo_divergence(repos: list[dict]) -> dict:
