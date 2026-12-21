@@ -39,19 +39,28 @@ def task_refs(task):
     return sorted({key for value in [*refs, task.get("evidence")] if (key := ref_key(value))})
 
 
+def evidence_row(row):
+    """Validate one observed reference; return its key and normalized record."""
+    key = ref_key(row["url"])
+    state = row["state"]
+    if key is None or state not in STATES:
+        raise ValueError("invalid or duplicate evidence reference")
+    kind = "issue_" if "/issues/" in key else "pr_"
+    if state != "unavailable" and not state.startswith(kind):
+        raise ValueError("evidence type mismatch")
+    return key, {"state": state, "observed_at": timestamp(row["observed_at"])}
+
+
 def evidence_index(snapshot):
+    """Index a schema-1 evidence snapshot by normalized reference."""
     if snapshot["schema_version"] != 1:
         raise ValueError("unsupported evidence snapshot")
     result = {}
     for row in snapshot["observations"]:
-        key = ref_key(row["url"])
-        state = row["state"]
-        if key is None or key in result or state not in STATES:
+        key, record = evidence_row(row)
+        if key in result:
             raise ValueError("invalid or duplicate evidence reference")
-        kind = "issue_" if "/issues/" in key else "pr_"
-        if state != "unavailable" and not state.startswith(kind):
-            raise ValueError("evidence type mismatch")
-        result[key] = {"state": state, "observed_at": timestamp(row["observed_at"])}
+        result[key] = record
     return result
 
 
@@ -69,24 +78,40 @@ def assess_refs(refs, evidence, now):
     return rows
 
 
-def recommendation(task, evidence, excluded, active):
-    if task["id"] in excluded or active:
-        return "protected_in_flight"
-    if (task.get("status") != "ready" or task.get("assigned_to") == "owner"
-            or task.get("approval_required") is True or task.get("kind") == "decision"):
-        return "preserve_existing_gate_or_state"
+def gated(task):
+    """True when the queue row is held by status, owner, approval or decision."""
+    return (task.get("status") != "ready" or task.get("assigned_to") == "owner"
+            or task.get("approval_required") is True or task.get("kind") == "decision")
+
+
+def needs_refresh(evidence):
+    """True when any reference is missing, stale, future or unavailable."""
+    return any(row["freshness"] != "fresh" or row["state"] == "unavailable" for row in evidence)
+
+
+def evidence_recommendation(evidence):
+    """Recommend a review from the explicit references alone."""
     fresh = {row["state"] for row in evidence if row["freshness"] == "fresh"}
     if fresh & {"pr_open", "pr_draft"}:
         return "inspect_existing_pr_before_work"
     if not evidence:
         return "no_explicit_github_reference"
-    if any(row["freshness"] != "fresh" or row["state"] == "unavailable" for row in evidence):
+    if needs_refresh(evidence):
         return "refresh_missing_or_stale_evidence"
     if "pr_merged" in fresh:
         return "review_landed_scope_against_acceptance"
     if fresh & {"issue_closed", "pr_closed_unmerged"}:
         return "review_closed_reference_not_completion"
     return "open_reference_requires_scope_review"
+
+
+def recommendation(task, evidence, excluded, active):
+    """Protect in-flight and gated work before reading any evidence."""
+    if task["id"] in excluded or active:
+        return "protected_in_flight"
+    if gated(task):
+        return "preserve_existing_gate_or_state"
+    return evidence_recommendation(evidence)
 
 
 def reconcile(state, snapshot, now, excluded=()):
