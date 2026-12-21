@@ -1,0 +1,855 @@
+{
+  "joint": {
+    "leave": {
+      "staff": {
+        "post_gap": 0,
+        "panel": true,
+        "analysis_capacity": false
+      },
+      "formation": {
+        "needed": 6,
+        "free": 6,
+        "holds": [],
+        "eligible": true,
+        "charging": 0,
+        "intervention_review": false,
+        "recall_requested": false
+      },
+      "exterior_review_possible": true
+    },
+    "fleet": {
+      "staff": {
+        "post_gap": 0,
+        "panel": false,
+        "analysis_capacity": false
+      },
+      "formation": {
+        "needed": 6,
+        "free": 6,
+        "holds": [],
+        "eligible": true,
+        "charging": 0,
+        "intervention_review": false,
+        "recall_requested": false
+      },
+      "exterior_review_possible": true
+    },
+    "absence": {
+      "staff": {
+        "post_gap": 1,
+        "panel": false,
+        "analysis_capacity": false
+      },
+      "formation": {
+        "needed": 6,
+        "free": 6,
+        "holds": [],
+        "eligible": true,
+        "charging": 0,
+        "intervention_review": false,
+        "recall_requested": false
+      },
+      "exterior_review_possible": false
+    },
+    "separate": {
+      "staff": {
+        "post_gap": 0,
+        "panel": true,
+        "analysis_capacity": true
+      },
+      "formation": {
+        "needed": 6,
+        "free": 6,
+        "holds": [],
+        "eligible": true,
+        "charging": 0,
+        "intervention_review": false,
+        "recall_requested": false
+      },
+      "exterior_review_possible": true
+    },
+    "emergency": {
+      "staff": {
+        "post_gap": 0,
+        "panel": false,
+        "analysis_capacity": false
+      },
+      "formation": {
+        "needed": 12,
+        "free": 6,
+        "holds": [
+          "ready units"
+        ],
+        "eligible": false,
+        "charging": 0,
+        "intervention_review": false,
+        "recall_requested": false
+      },
+      "exterior_review_possible": false
+    }
+  },
+  "identity": [
+    "ORD-1",
+    "identity_projected",
+    "unresolved"
+  ],
+  "gamma": {
+    "unverified": {
+      "needed": 6,
+      "free": 0,
+      "holds": [
+        "route",
+        "authorization",
+        "Janus clearance",
+        "ready units"
+      ],
+      "eligible": false,
+      "charging": 0,
+      "intervention_review": false,
+      "recall_requested": false
+    },
+    "routine": {
+      "needed": 6,
+      "free": 6,
+      "holds": [],
+      "eligible": true,
+      "charging": 6,
+      "intervention_review": false,
+      "recall_requested": false
+    },
+    "breach": {
+      "needed": 12,
+      "free": 0,
+      "holds": [
+        "ready units"
+      ],
+      "eligible": false,
+      "charging": 6,
+      "intervention_review": false,
+      "recall_requested": true
+    },
+    "recalled": {
+      "needed": 12,
+      "free": 12,
+      "holds": [],
+      "eligible": true,
+      "charging": 0,
+      "intervention_review": true,
+      "recall_requested": false
+    },
+    "inspection": {
+      "needed": 12,
+      "free": 11,
+      "holds": [
+        "ready units"
+      ],
+      "eligible": false,
+      "charging": 0,
+      "intervention_review": false,
+      "recall_requested": false
+    },
+    "crew_near": {
+      "needed": 6,
+      "free": 6,
+      "holds": [
+        "Janus clearance"
+      ],
+      "eligible": false,
+      "charging": 0,
+      "intervention_review": false,
+      "recall_requested": false
+    }
+  },
+  "base_hours": 20.0,
+  "trials": {
+    "open": {
+      "punctual": 15,
+      "both": 100,
+      "last": 369,
+      "example": {
+        "trips": [
+          [
+            0,
+            95,
+            99,
+            0,
+            1
+          ],
+          [
+            1,
+            100,
+            104,
+            0,
+            1
+          ],
+          [
+            0,
+            102,
+            106,
+            1,
+            0
+          ],
+          [
+            0,
+            106,
+            110,
+            0,
+            1
+          ],
+          [
+            0,
+            131,
+            135,
+            1,
+            3
+          ],
+          [
+            0,
+            338,
+            342,
+            0,
+            3
+          ],
+          [
+            0,
+            363,
+            367,
+            1,
+            3
+          ]
+        ],
+        "transfer": {
+          "D": 128,
+          "A": 360
+        },
+        "home": {
+          "DR": 137,
+          "AR": 369
+        }
+      }
+    },
+    "open_stress": {
+      "punctual": 0,
+      "both": 13,
+      "last": 369,
+      "example": {
+        "trips": [
+          [
+            0,
+            95,
+            99,
+            0,
+            1
+          ],
+          [
+            1,
+            102,
+            106,
+            0,
+            1
+          ],
+          [
+            0,
+            110,
+            114,
+            1,
+            0
+          ],
+          [
+            0,
+            114,
+            118,
+            0,
+            1
+          ],
+          [
+            0,
+            338,
+            342,
+            1,
+            0
+          ],
+          [
+            0,
+            342,
+            346,
+            0,
+            3
+          ]
+        ],
+        "transfer": {},
+        "home": {}
+      }
+    },
+    "night": {
+      "punctual": 2,
+      "both": 100,
+      "last": 369,
+      "example": {
+        "trips": [
+          [
+            1,
+            95,
+            99,
+            0,
+            1
+          ],
+          [
+            1,
+            100,
+            104,
+            1,
+            0
+          ],
+          [
+            1,
+            104,
+            108,
+            0,
+            2
+          ],
+          [
+            1,
+            129,
+            133,
+            1,
+            3
+          ],
+          [
+            0,
+            338,
+            342,
+            0,
+            3
+          ],
+          [
+            0,
+            363,
+            367,
+            1,
+            3
+          ]
+        ],
+        "transfer": {
+          "D": 126,
+          "A": 360
+        },
+        "home": {
+          "DR": 135,
+          "AR": 369
+        }
+      }
+    },
+    "night_stress": {
+      "punctual": 0,
+      "both": 16,
+      "last": 369,
+      "example": {
+        "trips": [
+          [
+            1,
+            95,
+            99,
+            0,
+            1
+          ],
+          [
+            1,
+            102,
+            106,
+            1,
+            0
+          ],
+          [
+            1,
+            106,
+            110,
+            0,
+            1
+          ],
+          [
+            1,
+            110,
+            114,
+            1,
+            0
+          ],
+          [
+            1,
+            114,
+            118,
+            0,
+            1
+          ],
+          [
+            0,
+            338,
+            342,
+            0,
+            3
+          ]
+        ],
+        "transfer": {},
+        "home": {}
+      }
+    },
+    "between": {
+      "punctual": 15,
+      "both": 100,
+      "last": 369,
+      "example": {
+        "trips": [
+          [
+            0,
+            95,
+            99,
+            0,
+            1
+          ],
+          [
+            1,
+            100,
+            104,
+            0,
+            1
+          ],
+          [
+            0,
+            102,
+            106,
+            1,
+            0
+          ],
+          [
+            0,
+            106,
+            110,
+            0,
+            1
+          ],
+          [
+            0,
+            131,
+            135,
+            1,
+            3
+          ],
+          [
+            0,
+            338,
+            342,
+            0,
+            3
+          ],
+          [
+            0,
+            363,
+            367,
+            1,
+            3
+          ]
+        ],
+        "transfer": {
+          "D": 128,
+          "A": 360
+        },
+        "home": {
+          "DR": 137,
+          "AR": 369
+        }
+      }
+    },
+    "between_stress": {
+      "punctual": 0,
+      "both": 13,
+      "last": 369,
+      "example": {
+        "trips": [
+          [
+            0,
+            95,
+            99,
+            0,
+            1
+          ],
+          [
+            1,
+            102,
+            106,
+            0,
+            1
+          ],
+          [
+            0,
+            110,
+            114,
+            1,
+            0
+          ],
+          [
+            0,
+            114,
+            118,
+            0,
+            1
+          ],
+          [
+            0,
+            338,
+            342,
+            1,
+            0
+          ],
+          [
+            0,
+            342,
+            346,
+            0,
+            3
+          ]
+        ],
+        "transfer": {},
+        "home": {}
+      }
+    },
+    "morning": {
+      "punctual": 15,
+      "both": 100,
+      "last": 373,
+      "example": {
+        "trips": [
+          [
+            0,
+            95,
+            99,
+            0,
+            1
+          ],
+          [
+            1,
+            100,
+            104,
+            0,
+            1
+          ],
+          [
+            0,
+            102,
+            106,
+            1,
+            0
+          ],
+          [
+            0,
+            106,
+            110,
+            0,
+            1
+          ],
+          [
+            0,
+            131,
+            135,
+            1,
+            3
+          ],
+          [
+            1,
+            338,
+            342,
+            1,
+            0
+          ],
+          [
+            1,
+            342,
+            346,
+            0,
+            3
+          ],
+          [
+            1,
+            367,
+            371,
+            1,
+            3
+          ]
+        ],
+        "transfer": {
+          "D": 128,
+          "A": 364
+        },
+        "home": {
+          "DR": 137,
+          "AR": 373
+        }
+      }
+    },
+    "morning_stress": {
+      "punctual": 0,
+      "both": 13,
+      "last": 373,
+      "example": {
+        "trips": [
+          [
+            0,
+            95,
+            99,
+            0,
+            1
+          ],
+          [
+            1,
+            102,
+            106,
+            0,
+            1
+          ],
+          [
+            0,
+            110,
+            114,
+            1,
+            0
+          ],
+          [
+            0,
+            114,
+            118,
+            0,
+            1
+          ],
+          [
+            1,
+            338,
+            342,
+            1,
+            0
+          ],
+          [
+            1,
+            342,
+            346,
+            0,
+            3
+          ]
+        ],
+        "transfer": {},
+        "home": {}
+      }
+    },
+    "group": {
+      "both": 50,
+      "example": {
+        "trips": [
+          [
+            1,
+            110,
+            114,
+            0,
+            3
+          ],
+          [
+            0,
+            338,
+            342,
+            0,
+            3
+          ]
+        ],
+        "transfer": {},
+        "home": {}
+      }
+    },
+    "late_alpha": {
+      "both": 2,
+      "example": {
+        "trips": [
+          [
+            0,
+            97,
+            101,
+            0,
+            1
+          ],
+          [
+            1,
+            99,
+            103,
+            0,
+            1
+          ],
+          [
+            0,
+            101,
+            105,
+            1,
+            0
+          ],
+          [
+            0,
+            105,
+            109,
+            0,
+            1
+          ],
+          [
+            0,
+            130,
+            134,
+            1,
+            3
+          ],
+          [
+            1,
+            358,
+            362,
+            1,
+            0
+          ],
+          [
+            0,
+            360,
+            364,
+            0,
+            3
+          ]
+        ],
+        "transfer": {
+          "D": 127
+        },
+        "home": {
+          "DR": 136
+        }
+      }
+    },
+    "positioned": {
+      "both": 100,
+      "example": {
+        "trips": [
+          [
+            0,
+            97,
+            101,
+            0,
+            1
+          ],
+          [
+            1,
+            99,
+            103,
+            0,
+            1
+          ],
+          [
+            0,
+            101,
+            105,
+            1,
+            0
+          ],
+          [
+            0,
+            105,
+            109,
+            0,
+            1
+          ],
+          [
+            0,
+            130,
+            134,
+            1,
+            3
+          ],
+          [
+            1,
+            300,
+            304,
+            1,
+            0
+          ],
+          [
+            1,
+            358,
+            362,
+            0,
+            3
+          ],
+          [
+            1,
+            383,
+            387,
+            1,
+            3
+          ]
+        ],
+        "transfer": {
+          "D": 127,
+          "A": 380
+        },
+        "home": {
+          "DR": 136,
+          "AR": 389
+        }
+      }
+    }
+  },
+  "staff": {
+    "2": [
+      {
+        "post_gap": 1,
+        "panel": false,
+        "analysis_capacity": false
+      },
+      {
+        "post_gap": 1,
+        "panel": false,
+        "analysis_capacity": false
+      },
+      {
+        "post_gap": 1,
+        "panel": false,
+        "analysis_capacity": false
+      }
+    ],
+    "3": [
+      {
+        "post_gap": 0,
+        "panel": false,
+        "analysis_capacity": false
+      },
+      {
+        "post_gap": 0,
+        "panel": false,
+        "analysis_capacity": false
+      },
+      {
+        "post_gap": 0,
+        "panel": true,
+        "analysis_capacity": false
+      }
+    ],
+    "4": [
+      {
+        "post_gap": 0,
+        "panel": false,
+        "analysis_capacity": true
+      },
+      {
+        "post_gap": 0,
+        "panel": true,
+        "analysis_capacity": false
+      },
+      {
+        "post_gap": 0,
+        "panel": true,
+        "analysis_capacity": true
+      }
+    ]
+  },
+  "last_call": [
+    380,
+    null
+  ]
+}
