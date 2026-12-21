@@ -498,21 +498,6 @@
       "approval_required": false
     },
     {
-      "id": "superseded-name-check-wiring",
-      "status": "ready",
-      "assigned_to": "either",
-      "priority": "medium",
-      "kind": "work",
-      "repo": "root",
-      "description": "tools/canon_superseded_names.py exists and passes but is not wired into any gate. Options: call it from the aurora-canon-reconciler conflict scan so promotions consult rename rulings at the point of decision (the original gap), and/or add it to workspace_verify as a warning-level check. Also currently parses only the 'early X name \"A\" -> canonical **B**' form; the Durn/Saros retitling ('under the earlier title ... subsequently retitled') is a second, unparsed shape worth adding.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-09-10T20:06:05Z",
-      "next_action": "[migrated] tools/canon_superseded_names.py exists and passes but is not wired into any gate.",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false
-    },
-    {
       "id": "gh-cloudbank-1233",
       "status": "ready",
       "priority": "medium",
@@ -1853,9 +1838,16 @@
         "publication_debt scan, 2026-09-08: 3 entries, +65 exempted",
         "reports/analysis/ORION__AUDIT__L3_SALVAGE_PASS__v1.2__2026-09-08.md"
       ]
+    },
+    {
+      "id": "superseded-name-check-wiring",
+      "status": "completed",
+      "completed_at": "2026-12-21T04:11:14Z",
+      "platform": "claude-code",
+      "detail": "Wired at the point of decision: CanonRec #39 adds aurora-canon-reconciler/scripts/superseded_names.py; validate_entity.py blocks an identity that uses a superseded name (SUPERSEDED_NAME_ASSERTED) and validate_repository.py checks every record. Both parsers now read the 'earlier title ... retitled' form (Director of the Galactic Marshals -> Chief Marshal). Records that document the old name as history (tenure former, or a RESOLVED conflict block) are exempt, which clears char_sarina_vael per the 2026-11-30 sequence ruling. Current canon: 3 rulings, 0 violations in both checkers."
     }
   ],
-  "last_updated": "2026-12-21T04:05:54Z",
+  "last_updated": "2026-12-21T04:11:14Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
