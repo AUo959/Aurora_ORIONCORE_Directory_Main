@@ -106,14 +106,12 @@ def load_rulings(canon: Path = CANON_L2) -> list[dict]:
     return rulings
 
 
+# A record may keep a superseded name in an identity field when it says the
+# name is history: char_sarina_vael's GSB directorship is canon as her tenure
+# under the agency's earlier name (owner ruling, 2026-11-30), recorded in an
+# office_tenure block marked ``former`` and a conflict block ``RESOLVED``.
 def documents_as_historical(data: dict, needle: str) -> bool:
-    """True when a non-identity field records the name as former or resolved.
-
-    A record may keep a superseded name in an identity field when it says the
-    name is history: char_sarina_vael's GSB directorship is canon as her tenure
-    under the agency's earlier name (owner ruling, 2026-11-30), recorded in an
-    office_tenure block marked ``former`` and a conflict block ``RESOLVED``.
-    """
+    """True when a non-identity field records the name as former or resolved."""
     for field, value in data.items():
         if field in IDENTITY_FIELDS or not isinstance(value, dict):
             continue
@@ -169,13 +167,11 @@ def find_violations(canon: Path = CANON_L2, rulings: list[dict] | None = None) -
     return out
 
 
+# Mentions are reported separately and never as violations: this is canon
+# recording its own drift, which is the behaviour we want. A name kept in an
+# identity field but documented as history counts here too.
 def find_annotations(canon: Path = CANON_L2, rulings: list[dict] | None = None) -> list[dict]:
-    """Records that MENTION a superseded name without asserting it.
-
-    Reported separately and never as a violation: this is canon recording its
-    own drift, which is the behaviour we want. A name kept in an identity field
-    but documented as history counts here too.
-    """
+    """Records that mention a superseded name without asserting it."""
     rulings = load_rulings(canon) if rulings is None else rulings
     out = []
     for _path, data in _records(canon):
