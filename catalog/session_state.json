@@ -217,11 +217,15 @@
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "CloudBank R1-R10 review (intake/Aurora_CloudBank_Review_R1_R10.md): all 7 P0 deployment-blockers verified fixed as of CloudBank HEAD 2026-07-08; residual P1/P3 hardening still open (spot-verified P3-2 provenance hash still 'pass', P3-4 _detect_unauthorized_access still 'return False'). Audit remaining P1/P2/P3/stub items line-by-line and fix in CloudBank nested repo.",
       "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-09-10T20:06:05Z",
-      "next_action": "[migrated] CloudBank R1-R10 review (intake/Aurora_CloudBank_Review_R1_R10.md): all 7 P0 deployment-blockers verified fixed as of CloudBank HEAD 2026-07-08;",
+      "updated_at": "2026-12-22T05:30:00Z",
+      "review_at": "2027-01-05T17:00:00Z",
+      "next_action": "Remaining from intake review R1-R10: Phase 2 persistence (MonitoringSystem alert/incident counts, AuMemManager persist/restore, SubroutineRegistry execution history); Phase 4 stubs S-1/S-2 (knowledge sync returns 0), S-5 forecast stubs, S-6 AuMem persist/restore; Phase 5 singleton locks (registry, agent, firewall, DLP tracker), per-request instantiation in api_enhanced.py, auto-register env gate, counter naming.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false
+      "approval_required": false,
+      "progress_note": "2026-12-22: Phase 3 (P3-1..P3-9) fixed with one test each, CloudBank #1870 (77f39b4).",
+      "evidence_refs": [
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1870"
+      ]
     },
     {
       "id": "qgia-runtime-onepager-route",
@@ -450,21 +454,24 @@
     },
     {
       "id": "gh-cloudbank-1233",
-      "status": "ready",
+      "status": "waiting",
       "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
+      "assigned_to": "owner",
+      "kind": "decision",
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "[GitHub aurora-cloudbank-symbolic#1233] Ethics documentation follow-ups (consolidated). Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1233 on 2026-11-27 (issue closed with pointer). Full body, 2 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1233.md.",
       "created_at": "2026-11-27T17:15:17Z",
-      "updated_at": "2026-11-27T17:15:17Z",
-      "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/cloudbank-1233.md (original issue body and comment history) and resume from its last recorded state.",
+      "updated_at": "2026-12-22T05:30:00Z",
+      "review_at": "2027-01-05T17:00:00Z",
+      "next_action": "Hash the candidate packages and internal files listed in the custody retrieval worklist (CloudBank #1873) on the machine that holds the workspace; then fill the matching custody fields in recovered_protocol_manifest.json. Gate-001B evidence and scan dispositions remain external.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1233.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
-        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1233"
-      ]
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1233",
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1873"
+      ],
+      "waiting_on": "owner",
+      "trigger": "Travis runs the package and internal-file hash checks in CloudBank docs/ethics/recovered_protocols/CUSTODY_RETRIEVAL_WORKLIST.md on the local Aurora workspace and shares the results."
     },
     {
       "id": "gh-cloudbank-1361",
@@ -475,33 +482,38 @@
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "[GitHub aurora-cloudbank-symbolic#1361] security: resolve SHADOWFAX identity and custody ambiguity across ORD runtime surfaces. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1361 on 2026-11-27 (issue closed with pointer). Full body, 1 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1361.md.",
       "created_at": "2026-11-27T17:15:17Z",
-      "updated_at": "2026-11-27T17:15:17Z",
-      "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/cloudbank-1361.md (original issue body and comment history) and resume from its last recorded state.",
+      "updated_at": "2026-12-22T05:30:00Z",
+      "review_at": "2027-01-05T17:00:00Z",
+      "next_action": "Revision 2 of Gate-001A (CloudBank #1872) resolved the ORD-3 finding through the lineage record and runtime name gate (#1869). Open: GATE-001A-R2-F001, attribute the OPAL2 SHERLOCK/WATSON tools' lineage (independent opal2.* namespace or held behind the custody gate), then a revision 3 retest. The SHADOWFAX internal file is still to be attributed and hashed via docs/ethics/recovered_protocols/CUSTODY_RETRIEVAL_WORKLIST.md.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1361.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
-        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1361"
-      ]
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1361",
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1869",
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1872"
+      ],
+      "progress_note": "2026-12-22: CloudBank #1869 (runtime identifier register + regression gate, ORD-3 lineage from the MCP Shuttle Bay spec; cleanup script keeps the custody bundle); #1872 Gate-001A revision 2 retest."
     },
     {
       "id": "gh-cloudbank-1380",
-      "status": "ready",
+      "status": "waiting",
       "priority": "medium",
       "assigned_to": "either",
       "kind": "work",
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "[GitHub aurora-cloudbank-symbolic#1380] security(continuity): define trust, consent, revocation, retention, and execution-default-off controls. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1380 on 2026-11-27 (issue closed with pointer). Full body, 2 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1380.md.",
       "created_at": "2026-11-27T17:15:17Z",
-      "updated_at": "2026-12-20T03:45:00Z",
-      "review_at": "2026-12-27T17:00:00Z",
+      "updated_at": "2026-12-22T05:30:00Z",
+      "review_at": "2027-01-19T17:00:00Z",
       "next_action": "Phases 1-4 done: libraries (CloudBank #1824); persisted consent/grant/confirmation records + /v1/continuity/policy decisions (#1840); restore apply gated on a stored allowed decision re-evaluated at apply time and bound to the staged checkpoint revision (#1842); policy records, revocations and decisions mirrored to the Insight Ledger through a durable outbox (#1843, Codex-reviewed). Cross-tenant use is denied by construction (tenant-scoped records, POL-D014/POL-D025, tested); a cross-tenant sharing feature would need independently verified authority in each tenant per policy. Remaining: gate relay and publication once those live routes exist.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1380.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
         "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1380"
       ],
-      "progress_note": "2026-12-19: phase 1 merged (CloudBank #1824, 43925c6)."
+      "progress_note": "2026-12-19: phase 1 merged (CloudBank #1824, 43925c6). 2026-12-22: checked main 786364d..77f39b4: /v1/continuity has object, alias and asset routes only; relay and publication remain plan-only, so the policy gate has nothing live to wrap yet.",
+      "waiting_on": "artifact",
+      "trigger": "A live continuity relay or publication route lands on CloudBank main (today relay_transfer.py only plans offline transfers and no publication route exists)."
     },
     {
       "id": "gh-cloudbank-1459",
@@ -1818,7 +1830,7 @@
       ]
     }
   ],
-  "last_updated": "2026-12-21T13:34:17Z",
+  "last_updated": "2026-12-22T03:38:56Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
