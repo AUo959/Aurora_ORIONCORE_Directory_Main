@@ -771,7 +771,7 @@
       "created_at": "2026-12-12T02:23:13Z",
       "updated_at": "2026-12-20T03:45:00Z",
       "review_at": "2026-12-26T00:00:00Z",
-      "next_action": "Plan Phase 3 (continuity substrate) DONE 2026-12-23 (#1369 epic + children closed). Plan Phase 4 DONE 2026-12-23: C5 QGIA #1231 + #1383 closed (QGIA exchange adapter CloudBank #1897 delivered by #1900, 81fae008); C6 #1234 closed (CloudBank #1898, 2dcbfc82); C7 #1066-#1068 closed; C8 OPAL2 #1304 Phase 2 remainder (authoring scaffold, conformance harness, Aurora policy adapter) merged CloudBank #1899 (c5156cb8), #1304 stays open for Phases 3-4. C3 #1610/#1625/#1634 already queued (gh-orioncore-90 owner spend gate, gh-cloudbank-1634-sdk-reproof codex). C4 queued as lost-intent-c4-l1-population. C10 DONE 2026-12-23: every branch-only ref superseded or provenance-only, none lost (reports/analysis/lost_intent_c10_branch_verdicts__2026-12-23.md). Next here: plan Phase 6 (C12 2025 backlog verdicts; ARC + PQN already restored via CloudBank #1789).",
+      "next_action": "Plan Phase 3 (continuity substrate) DONE 2026-12-23 (#1369 epic + children closed). Plan Phase 4 DONE 2026-12-23: C5 QGIA #1231 + #1383 closed (QGIA exchange adapter CloudBank #1897 delivered by #1900, 81fae008); C6 #1234 closed (CloudBank #1898, 2dcbfc82); C7 #1066-#1068 closed; C8 OPAL2 #1304 Phase 2 remainder (authoring scaffold, conformance harness, Aurora policy adapter) merged CloudBank #1899 (c5156cb8), #1304 stays open for Phases 3-4. C3 #1610/#1625/#1634 already queued (gh-orioncore-90 owner spend gate, gh-cloudbank-1634-sdk-reproof codex). C4 queued as lost-intent-c4-l1-population. C10 DONE 2026-12-23: all 24 branch refs superseded or provenance-only (reports/analysis/lost_intent_c10_branch_verdicts__2026-12-23.md). Phase 6 C12 DONE 2026-12-23: live #159 (multivector scalars) and #107 (ethicsCheck input) fixed in CloudBank #1901; rest delivered or superseded (reports/analysis/lost_intent_c12_verdicts__2026-12-23.md). Next: confirm #1901 merged, then remaining plan phases (C4 queued separately; #1304 Phases 3-4).",
       "definition_of_done": "Each Tier B item has a backlog archive record and a queue item or an evidence-backed rejection",
       "approval_required": false,
       "evidence_refs": [
@@ -2217,8 +2217,16 @@
     }
   ],
   "publication_debt": {
-    "checked_at": "2026-12-23T08:26:11Z",
-    "entries": [],
+    "checked_at": "2026-12-23T08:29:46Z",
+    "entries": [
+      {
+        "repo": "root",
+        "class": "unpublished_branch",
+        "branch": "claude/project-thread-07qjea",
+        "detail": "pushed, 1 commit(s) ahead, PR state UNVERIFIED (gh failed or is unavailable in the current execution context)",
+        "remediation": "Run `make gh-auth-check` with Codex escalated/unsandboxed execution before treating the token as broken; then verify or create the PR."
+      }
+    ],
     "rule": "Clear by publishing (push + PR) or deliberately retiring; the next session reads this FIRST."
   },
   "_summary_set_manually": true
