@@ -97,5 +97,32 @@ def test_evaluation_only_split_fails_on_a_non_test_family_or_a_reused_id() -> No
 def test_evaluation_only_grid_reports_diversity_as_not_evaluated() -> None:
     """Scenario diversity is a training-data requirement, so an evaluation-only grid reports not_evaluated."""
     section = generator._diversity([], grid.spec())
-    _expect(section["status"] == "not_evaluated", section)
+    _expect(section["status"] == "not_evaluated" and section["evaluation_only_reference"] == "asm-002d", section)
     _expect(generator._diversity([], grid_002e.spec())["status"] == "failed", "in-grid rule unchanged")
+
+
+def _report_schema_errors(report: dict) -> list:
+    """Return the schema errors of a teacher report against the v2 schema."""
+    import jsonschema
+
+    path = REPO_ROOT / "catalog/schemas/aurora_teacher_sufficiency_report_v2.schema.json"
+    validator = jsonschema.Draft202012Validator(json.loads(path.read_text(encoding="utf-8")))
+    return [error.message for error in validator.iter_errors(report)]
+
+
+def test_sealed_asm_002f_report_is_schema_valid() -> None:
+    """The sealed evaluation-only report passes the v2 schema with its reference recorded."""
+    path = REPO_ROOT / "reports/analysis/aurora_llm/asm_002f/teacher_sufficiency_report.json"
+    report = json.loads(path.read_text(encoding="utf-8"))
+    _expect(report["scenario_diversity"].get("evaluation_only_reference") == "asm-002d", report["scenario_diversity"])
+    _expect(not _report_schema_errors(report), _report_schema_errors(report))
+
+
+def test_schema_still_requires_diversity_for_a_passed_training_report() -> None:
+    """A passed report with diversity not_evaluated and no evaluation-only reference is schema-invalid."""
+    path = REPO_ROOT / "reports/analysis/aurora_llm/asm_002f/teacher_sufficiency_report.json"
+    report = json.loads(path.read_text(encoding="utf-8"))
+    del report["scenario_diversity"]["evaluation_only_reference"]
+    _expect(_report_schema_errors(report), "a passed report without diversity was accepted")
+    report["scenario_diversity"]["status"] = "passed"
+    _expect(_report_schema_errors(report), "a passed one-family report was accepted")

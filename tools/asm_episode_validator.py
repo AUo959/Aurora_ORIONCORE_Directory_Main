@@ -190,7 +190,7 @@ def _measurements_below(report: Dict[str, Any]) -> List[str]:
     if not observed or _below(max(observed), spread["minimum_meaningful_spread"]):
         low.append("trajectory_spread")
     # Evaluation-only grids report diversity as not_evaluated (it is a training-data requirement).
-    evaluated = diversity["status"] != "not_evaluated"
+    evaluated = not (diversity["status"] == "not_evaluated" and diversity.get("evaluation_only_reference"))
     if evaluated and _below(diversity["effective_family_count"], diversity["minimum_effective_family_count"]):
         low.append("effective_family_count")
     return low

@@ -292,13 +292,18 @@ def _diversity(results: Sequence[StreamResult], spec: GridSpec = ASM_001) -> Dic
     declared = sorted({e["scenario"]["scenario_family"] for r in results for e, _ in r.pairs})
     effective = effective_family_count(results)
     # Diversity is a training-data requirement; an evaluation-only grid never trains, so it is not evaluated.
-    status = "not_evaluated" if spec.evaluation_reference else _status(effective, MIN_EFFECTIVE_FAMILIES)
+    if spec.evaluation_reference:
+        return dict(_diversity_counts(declared, effective), status="not_evaluated",
+                    evaluation_only_reference=spec.evaluation_reference)
+    return dict(_diversity_counts(declared, effective), status=_status(effective, MIN_EFFECTIVE_FAMILIES))
+
+
+def _diversity_counts(declared: Sequence[str], effective: int) -> Dict[str, Any]:
     return {
         "declared_family_count": len(declared),
         "effective_family_count": effective,
         "dedup_method": DEDUP_METHOD,
         "minimum_effective_family_count": MIN_EFFECTIVE_FAMILIES,
-        "status": status,
     }
 
 

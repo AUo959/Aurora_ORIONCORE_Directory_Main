@@ -150,10 +150,10 @@ def test_sealed_evaluation_only_report_passes() -> None:
 
 
 def test_training_report_below_diversity_is_still_rejected() -> None:
-    """A passed G1.5 with one effective family and evaluated diversity is still ASM-V102."""
+    """A passed G1.5 with one family and no evaluation-only reference is still ASM-V102."""
     path = REPO_ROOT / "reports/analysis/aurora_llm/asm_002f/teacher_sufficiency_report.json"
     report = json.loads(path.read_text(encoding="utf-8"))
-    report["scenario_diversity"]["status"] = "failed"
+    del report["scenario_diversity"]["evaluation_only_reference"]
     found = validator.validate_teacher_report(report)
     _expect(_codes(found) == ["ASM-V102"] and "effective_family_count" in found[0].detail, found)
 
