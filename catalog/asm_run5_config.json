@@ -1,0 +1,79 @@
+{
+  "run_id": "asm-run5",
+  "purpose": "Fifth ASM run: run 4's model and data with exactly three predeclared changes (corrected intervention flag, event head on state/flag/turn only, bounds-aware increments on [0,1] fields), trained on asm-002d and judged by G3 (metric 0.2.0) and G4 (metric 0.3.0) on the fresh asm-002f family (SCN-0708). Design: reports/analysis/aurora_llm/asm_run5/ASM_RUN5_DESIGN__2026-12-21.md.",
+  "status": "prepared_not_authorized",
+  "layer_scope": "L2 (RULING-2026-12-13-AURORA-LLM-LAYERS); QSFE belief values are stripped from inputs and outputs",
+  "dataset": {
+    "dataset_id": "asm.dataset.asm-002d",
+    "version": "0.1.0",
+    "manifest_path": "reports/analysis/aurora_llm/asm_002d/dataset_manifest.json",
+    "manifest_sha256": "ca406eab94606a59710d02b5d937fa0f91d4f435a6419b6e6a396273d9b27181",
+    "data_home": "~/dev/aurora-asm-data/asm-002d/0.1.0/"
+  },
+  "event_odds": {
+    "receipt_path": "reports/analysis/aurora_llm/asm_002d/event_odds_receipt.json",
+    "sha256": "ab1565ec047fb256e1bdb452c7381acd3cb616ba13557a1ab0618c9596349a4d",
+    "replicates": 32,
+    "data_home": "~/dev/aurora-asm-data/asm-002d/0.1.0/event_odds.jsonl"
+  },
+  "model": {
+    "family": "run-4 model with the three run-5 changes (asm_run5_model.py)",
+    "trainer": "tools/asm_run5_train.py",
+    "model": "tools/asm_run2_model.py (state) + tools/asm_run4_events.py (events) + tools/asm_run5_model.py (changes)",
+    "serializer": "tools/asm_run1_features.py on belief-stripped episodes",
+    "inputs": "run-1 features without belief columns; intervention flag = type is not gumas.none; event head reads state, flag and turn only",
+    "observer": "privileged (decision D2); no epistemic trace input"
+  },
+  "targets": [
+    "state_delta (increment ops; set/add carried by persistence)",
+    "event_labels (odds at or above the validation-chosen threshold)",
+    "event_probabilities (ridge on replicate-rollout odds, clipped to [0.001, 0.999])"
+  ],
+  "alpha_grid": [
+    1.0,
+    10.0,
+    100.0,
+    1000.0,
+    10000.0,
+    100000.0
+  ],
+  "selection_split": "validation",
+  "selection_metric": "state_mae for the state alpha; event Brier for the event alpha; event_micro_f1 for the threshold",
+  "gate_split": "test",
+  "evaluation": "G3 metric 0.2.0 and G4 metric 0.3.0 on asm-002f test via tools/asm_run5_rollout.py and tools/asm_rollout_harness.py score, with the pinned asm-002d reference statistics (sha256 3cda06cd41e9d26db522d1f85fb3fb5181de766bdff74d10f03d1cf8c5e8506a); the asm-002d test family SCN-0010 is reported, not gating",
+  "compute": {
+    "host": "owner's Mac, CPU only",
+    "accelerator": "none",
+    "estimated_cost_usd": 0
+  },
+  "outputs": "checkpoint.npz, event_head.npz, gates.json, predictions.jsonl, evaluation_report.json, provenance.json under the data home (never in Git); provenance, the evaluation reports and the runner record are copied into reports/analysis/aurora_llm/asm_run5/ after the run",
+  "authorization": "Requires contract first_slice.model_training_authorized = true and an authorization record matching run_id, dataset_id and manifest_sha256 with the owner's ruling (charter section 3.1, TR-13).",
+  "event_head": {
+    "alpha_grid": [
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0
+    ],
+    "threshold_grid": [
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5
+    ]
+  },
+  "stop_rule": "G3 (metric 0.2.0) on asm-002d validation (SCN-0004) must pass; if it fails, run 5 stops and is reported, not re-tuned",
+  "evaluation_dataset": {
+    "dataset_id": "asm.dataset.asm-002f",
+    "version": "0.1.0",
+    "manifest_path": "reports/analysis/aurora_llm/asm_002f/dataset_manifest.json",
+    "manifest_sha256": "6bfe0efd69d42204144e4dda5489634e48e13a225d82326401f51d6ed2ef4878",
+    "data_home": "~/dev/aurora-asm-data/asm-002f/0.1.0/"
+  },
+  "g4_reference": {
+    "sha256": "3cda06cd41e9d26db522d1f85fb3fb5181de766bdff74d10f03d1cf8c5e8506a",
+    "fitted_on": "asm-002d train split (asm_rollout_harness.py fit-reference)"
+  }
+}

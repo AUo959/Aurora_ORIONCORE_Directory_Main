@@ -154,7 +154,12 @@
           "type": "integer",
           "minimum": 2
         },
-        "status": {"enum": ["passed", "failed", "not_evaluated"]}
+        "status": {"enum": ["passed", "failed", "not_evaluated"]},
+        "evaluation_only_reference": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Evaluation-only grid (no train split): the training grid its leakage is checked against. Diversity is then not_evaluated."
+        }
       },
       "required": [
         "declared_family_count",
@@ -223,10 +228,18 @@
             }
           },
           "scenario_diversity": {
-            "properties": {
-              "effective_family_count": {"type": "integer", "minimum": 2},
-              "status": {"const": "passed"}
-            }
+            "anyOf": [
+              {
+                "properties": {
+                  "effective_family_count": {"type": "integer", "minimum": 2},
+                  "status": {"const": "passed"}
+                }
+              },
+              {
+                "properties": {"status": {"const": "not_evaluated"}},
+                "required": ["evaluation_only_reference"]
+              }
+            ]
           }
         }
       }

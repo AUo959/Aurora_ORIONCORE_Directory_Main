@@ -834,27 +834,6 @@
       "approval_required": false
     },
     {
-      "id": "aurora-llm-asm-run5-rollout-design",
-      "status": "waiting",
-      "priority": "medium",
-      "assigned_to": "owner",
-      "kind": "decision",
-      "repo": "root",
-      "description": "Design run 5 for G4: bounds-aware state updates on saturating fields (technology_level clamps at 1.0), an event head robust to self-fed labels, and an intervention feature that distinguishes the no-op record. Basis: reports/analysis/aurora_llm/asm_run4/generalization_002e/ASM_RUN4_GENERALIZATION_RESULT__2026-12-19.md section 5.",
-      "created_at": "2026-12-19T23:27:04Z",
-      "updated_at": "2026-12-21T10:30:00Z",
-      "review_at": "2026-12-28T12:00:00Z",
-      "next_action": "Run-5 design and predeclaration written (reports/analysis/aurora_llm/asm_run5/ASM_RUN5_DESIGN__2026-12-21.md): bounds-aware state updates, an event head without previous-label inputs, and an intervention flag that is off for the no-op, each checked on asm-002d validation without training; fresh test family SCN-0708 chosen by the predeclared shortlist rule. Waiting on the owner's go card (license ruling plus run go).",
-      "definition_of_done": "Run-5 design receipt merged with a fresh held-out family named and a go card posted.",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/asm_run5/ASM_RUN5_DESIGN__2026-12-21.md",
-        "reports/analysis/aurora_llm/asm_run4/generalization_002e/ASM_RUN4_GENERALIZATION_RESULT__2026-12-19.md"
-      ],
-      "waiting_on": "owner",
-      "trigger": "Owner answers the run-5 go card (asm-002f license and run go)."
-    },
-    {
       "id": "cloudbank-anthropic-tool-forwarding",
       "status": "ready",
       "priority": "medium",
@@ -922,6 +901,24 @@
       "next_action": "Re-prove the spike against openai==3.66.0: update the version gate, test_locked_sdk_beta_transport and scripts/spikes/README.md; use openai.Timeout; update the branch from main and re-run CI. Review: https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1634#pullrequestreview-6441125235",
       "definition_of_done": "#1634 green on a branch current with main, review findings f1/f2 resolved, then merged on owner card or kept as documented draft with a stated next step.",
       "approval_required": false
+    },
+    {
+      "id": "aurora-llm-asm-run6-g4-design",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "claude-code",
+      "kind": "work",
+      "repo": "root",
+      "description": "Design run 6 for G4 (no training): event head vs the reference per-turn frequencies (validation-chosen blend), horizon-aware debiasing or shrinkage of state increments, and whether a baseline's own bound violations should count in G4 (predeclared metric change if adopted). Basis: reports/analysis/aurora_llm/asm_run5/ASM_RUN5_RESULT__2026-12-23.md section 5.",
+      "created_at": "2026-12-23T01:33:12Z",
+      "updated_at": "2026-12-23T01:33:12Z",
+      "review_at": "2026-12-28T12:00:00Z",
+      "next_action": "Diagnose run-5 rollouts (per-label event skill by step, per-leaf state bias) from the committed receipts and asm-002d validation rollouts; write the run-6 design and predeclaration with a fresh held-out family.",
+      "definition_of_done": "Run-6 design receipt merged with a fresh held-out family named and a go card posted.",
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run5/ASM_RUN5_RESULT__2026-12-23.md"
+      ]
     }
   ],
   "completed_tasks": [
@@ -1811,6 +1808,19 @@
         "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1878",
         "docs/specs/GUMAS__SPEC__PRESSURE_RECOVERY_DYNAMICS__v0.1__2026-12-22.md (CloudBank)"
       ]
+    },
+    {
+      "id": "aurora-llm-asm-run5-rollout-design",
+      "status": "completed",
+      "completed_at": "2026-12-23T01:33:12Z",
+      "platform": "claude-code",
+      "detail": "Run 5 ran once on the owner's Mac (RULING-2026-12-23-ASM-RUN5-GO): G3 passed on fresh SCN-0708 (state MAE 0.004445 vs 0.007376, Brier skill 0.130, F1 0.833); G4 failed 3 of 8 checks (event skill mean 1-10 -0.027; h20 state 0.1007 vs 0.0759). Bounds fix worked (0 invariant violations). Receipt reports/analysis/aurora_llm/asm_run5/ASM_RUN5_RESULT__2026-12-23.md; relocked; PR #379.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run5/ASM_RUN5_DESIGN__2026-12-21.md",
+        "reports/analysis/aurora_llm/asm_run4/generalization_002e/ASM_RUN4_GENERALIZATION_RESULT__2026-12-19.md"
+      ],
+      "trigger": "Owner answers the run-5 go card (asm-002f license and run go).",
+      "approval_evidence": "Owner card 'Confirm license and go' 2026-12-23T01:02:21Z, recorded in reports/analysis/aurora_llm/asm_run5/authorization.json"
     },
     {
       "id": "qgia-runtime-onepager-route",
