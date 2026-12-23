@@ -106,6 +106,8 @@ def one_step_predictions(frozen: Frozen, episodes: Sequence[Episode]) -> Dict[st
     block = model.blocks(rows, frozen.vocab)
     preds = model.predict_split(block, (inc, flags), by_id, harness.persistence_predictor(stripped), frozen.vocab)
     for index, episode_id in enumerate(block.ids):
+        present = harness.leaves(by_id[episode_id]["input"]["world_state_before"])
+        preds[episode_id]["state_delta"] = changes.bound_ops(preds[episode_id]["state_delta"], present)
         preds[episode_id].update(event_probabilities=_odds(frozen, probs[index]), belief_delta_summary={},
                                  probability_targets=[])
     return preds
@@ -118,7 +120,7 @@ def _step(frozen: Frozen, episode: Episode, prior: Optional[Episode]) -> Record:
     row = {"episode_id": episode["episode_id"], "x": feats.features(episode, prior, vocab), "y": [0.0] * width}
     inc, flags, probs = _predict_rows(frozen, [row], {episode["episode_id"]: episode})
     present = harness.leaves(episode["input"]["world_state_before"])
-    ops = model._vocab_ops(inc[0], present, vocab)  # noqa: SLF001
+    ops = changes.bound_ops(model._vocab_ops(inc[0], present, vocab), present)  # noqa: SLF001
     labels = [label for label, flag in zip(vocab.labels, flags[0]) if flag]
     return {"state_delta": ops, "event_labels": labels, "event_probabilities": _odds(frozen, probs[0])}
 

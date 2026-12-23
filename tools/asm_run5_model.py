@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 import dataclasses
+import math
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
@@ -105,6 +106,30 @@ def clamp_increments(inc: Any, ids: Sequence[str], episodes: Dict[str, Episode],
     block = out[:, columns]
     clamped = np.clip(before + block, LOWER, UPPER) - before
     out[:, columns] = np.where(np.isnan(before), block, clamped)
+    return out
+
+
+def landing_increment(before: float, value: float) -> float:
+    """Return an increment that lands before + value inside [0, 1] exactly in float arithmetic."""
+    target = before + value
+    if LOWER <= target <= UPPER:
+        return value
+    landed = LOWER - before if target < LOWER else UPPER - before
+    while before + landed > UPPER:
+        landed = math.nextafter(landed, -math.inf)
+    while before + landed < LOWER:
+        landed = math.nextafter(landed, math.inf)
+    return landed
+
+
+def bound_ops(ops: Sequence[Dict[str, Any]], present: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Return state-delta ops whose bounded increments land inside [0, 1] when applied to present."""
+    out = []
+    for op in ops:
+        before = present.get(op["path"])
+        if op["op"] == "increment" and is_bounded(op["path"]) and feats._is_number(before):  # noqa: SLF001
+            op = dict(op, value=landing_increment(float(before), float(op["value"])))
+        out.append(op)
     return out
 
 

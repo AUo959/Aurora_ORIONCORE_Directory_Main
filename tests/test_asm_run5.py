@@ -183,3 +183,25 @@ def test_config_names_the_run_and_both_datasets() -> None:
     manifest = REPO_ROOT / config["dataset"]["manifest_path"]
     _expect(harness.sha256_file(manifest) == config["dataset"]["manifest_sha256"], "asm-002d manifest hash is stale")
     _expect(config["evaluation_dataset"]["dataset_id"] == "asm.dataset.asm-002f", config["evaluation_dataset"])
+
+
+def test_repeated_lower_bound_crossings_stay_inside_the_bounds() -> None:
+    """A self-fed trust score at 0.3 with three -0.1 increments ends at exactly 0.0, never below (Codex P2)."""
+    path = "/factions/a/trust_scores/b"
+    state = {"factions": {"a": {"trust_scores": {"b": 0.3}, "technology_level": 0.95}}}
+    for _ in range(3):
+        present = harness.leaves(state)
+        ops = changes.bound_ops([{"op": "increment", "path": path, "value": -0.1},
+                                 {"op": "increment", "path": "/factions/a/technology_level", "value": 0.03}], present)
+        state = runner.validator.apply_delta(state, ops)
+    value = state["factions"]["a"]["trust_scores"]["b"]
+    _expect(0.0 <= value <= 1.0 and value < 1e-12, value)
+    _expect(0.0 <= state["factions"]["a"]["technology_level"] <= 1.0, state)
+
+
+def test_landing_increment_is_exact_at_both_bounds() -> None:
+    """Landed increments reach the bound exactly in float arithmetic and leave in-range moves unchanged."""
+    for before in (0.1, 0.3, 0.7, 0.123457, 1e-7):
+        _expect(before + changes.landing_increment(before, -1.0) == 0.0, before)
+        _expect(0.0 <= before + changes.landing_increment(before, 2.0) <= 1.0, before)
+    _expect(changes.landing_increment(0.5, 0.1) == 0.1, "in-range increment changed")
