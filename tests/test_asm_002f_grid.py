@@ -19,6 +19,7 @@ import asm_001_generator as generator  # noqa: E402
 import asm_002d_grid as grid_002d  # noqa: E402
 import asm_002e_grid as grid_002e  # noqa: E402
 import asm_002f_grid as grid  # noqa: E402
+import asm_evaluation_split as evaluation  # noqa: E402
 import asm_scenario_families as families  # noqa: E402
 import asm_world_adapter as adapter  # noqa: E402
 
@@ -52,3 +53,49 @@ def test_scn_0708_does_not_compile_to_the_canonical_world() -> None:
     family = families.compile_families(families.ASM_002F_EVALUATION)[0]
     canonical = families.build_default_scenario(scenario_id="probe", seed=10000)
     _expect(adapter.world_slice(family.build_state(10000)) != adapter.world_slice(canonical), "identity transform")
+
+
+def _reference() -> dict:
+    """Return the asm-002d reference record used by the evaluation-only split (two seeds, for speed)."""
+    seeds, mask = grid_002d.WORLD_SEEDS[:2], grid_002d.MASKS[0]
+    signatures = evaluation.grid_signatures(grid_002d.spec().families, seeds, mask)
+    return {"name": "asm-002d", "grid_hash": "sha256:test", "signatures": signatures}
+
+
+def test_asm_002f_split_passes_the_evaluation_only_leakage_check() -> None:
+    """SCN-0708 is all test, a new id, and shares no start world with any asm-002d family."""
+    spec = grid.spec()
+    split = generator.evaluation_split_assignment(spec)
+    _expect(split["leakage_check"] == "passed", split)
+    _expect(split["rule"] == evaluation.RULE and split["reference_grid"] == "asm-002d", split)
+    _expect(split["reference_grid_hash"] == generator.grid_hash(grid_002d.spec()), "reference hash")
+    unreferenced = generator.replace(spec, evaluation_reference=None)
+    _expect(generator.grid_hash(spec) != generator.grid_hash(unreferenced), "the reference enters the grid hash")
+
+
+def test_evaluation_only_split_fails_on_a_reused_start_world() -> None:
+    """A family that starts from the canonical training world (the SCN-0001 case) fails the check."""
+    reference = _reference()
+    evaluated = {"l2.probe.identity": reference["signatures"][adapter.SCENARIO_FAMILY]}
+    split = evaluation.evaluation_split([("l2.probe.identity", "test")], evaluated, reference)
+    _expect(split["leakage_check"] == "failed", split)
+    _expect(split["start_world_overlaps"] == {"l2.probe.identity": [adapter.SCENARIO_FAMILY]}, split)
+
+
+def test_evaluation_only_split_fails_on_a_non_test_family_or_a_reused_id() -> None:
+    """A train or validation role, or a family id already in the reference grid, fails the check."""
+    reference = _reference()
+    family = families.compile_families(families.ASM_002F_EVALUATION)[0]
+    ours = evaluation.start_signatures(family, grid_002d.WORLD_SEEDS[:2], grid_002d.MASKS[0])
+    split = evaluation.evaluation_split([(family.family_id, "validation")], {family.family_id: ours}, reference)
+    _expect(split["leakage_check"] == "failed" and split["non_test_families"] == [family.family_id], split)
+    reused = "l2.scn-0010.oath-vs-outcome"
+    split = evaluation.evaluation_split([(reused, "test")], {reused: ours}, reference)
+    _expect(split["leakage_check"] == "failed" and split["family_ids_in_reference"] == [reused], split)
+
+
+def test_evaluation_only_grid_reports_diversity_as_not_evaluated() -> None:
+    """Scenario diversity is a training-data requirement, so an evaluation-only grid reports not_evaluated."""
+    section = generator._diversity([], grid.spec())
+    _expect(section["status"] == "not_evaluated", section)
+    _expect(generator._diversity([], grid_002e.spec())["status"] == "failed", "in-grid rule unchanged")

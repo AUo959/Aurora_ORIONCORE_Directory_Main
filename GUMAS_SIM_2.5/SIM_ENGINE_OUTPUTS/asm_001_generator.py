@@ -66,6 +66,8 @@ class GridSpec:
     world_seeds: Tuple[int, ...] = WORLD_SEEDS
     epistemic_seeds: Tuple[int, ...] = EPISTEMIC_SEEDS
     masks: Tuple[Any, ...] = bridge.ASM_001_MASKS
+    # Evaluation-only grids name the training grid they are checked against (asm_evaluation_split).
+    evaluation_reference: Optional[str] = None
 
     @property
     def dataset_id(self) -> str:
@@ -129,6 +131,8 @@ def grid_hash(spec: GridSpec = ASM_001) -> str:
     if spec.families != (None,):
         body["families"] = [None if f is None else f.record() for f in spec.families]
         body["split_by_family"] = [list(item) for item in spec.split_by_family]
+    if spec.evaluation_reference:
+        body["evaluation_reference"] = spec.evaluation_reference
     return adapter.sha256_ref(body)
 
 
@@ -284,15 +288,17 @@ def _status(value: Optional[float], threshold: float) -> str:
     return "failed" if value is None or value < threshold else "passed"
 
 
-def _diversity(results: Sequence[StreamResult]) -> Dict[str, Any]:
+def _diversity(results: Sequence[StreamResult], spec: GridSpec = ASM_001) -> Dict[str, Any]:
     declared = sorted({e["scenario"]["scenario_family"] for r in results for e, _ in r.pairs})
     effective = effective_family_count(results)
+    # Diversity is a training-data requirement; an evaluation-only grid never trains, so it is not evaluated.
+    status = "not_evaluated" if spec.evaluation_reference else _status(effective, MIN_EFFECTIVE_FAMILIES)
     return {
         "declared_family_count": len(declared),
         "effective_family_count": effective,
         "dedup_method": DEDUP_METHOD,
         "minimum_effective_family_count": MIN_EFFECTIVE_FAMILIES,
-        "status": _status(effective, MIN_EFFECTIVE_FAMILIES),
+        "status": status,
     }
 
 
@@ -330,6 +336,9 @@ def _report_limitations(
         notes.append("ASM-001 has one scenario family by design; diversity routes to the ASM-002A compiler.")
     else:
         notes.append("Non-canonical families are ASM-002A generator choices (knob positions), not canon.")
+    if spec.evaluation_reference:
+        notes.append(f"Evaluation only: scenario diversity is not evaluated; leakage is checked against "
+                     f"{spec.evaluation_reference}.")
     if results:
         notes.append(probability_target_decision(_probability_section(results)))
     return notes
@@ -341,9 +350,9 @@ def teacher_report(results: Sequence[StreamResult], created_at: str, spec: GridS
     sections = {
         "event_information": _event_section(worlds),
         "trajectory_spread": _spread_section(worlds),
-        "scenario_diversity": _diversity(results),
+        "scenario_diversity": _diversity(results, spec),
     }
-    passed = all(section["status"] == "passed" for section in sections.values())
+    passed = all(section["status"] in ("passed", "not_evaluated") for section in sections.values())
     return {
         "schema_version": 2,
         "record_type": "aurora_teacher_sufficiency_report",
@@ -450,7 +459,24 @@ def records_valid(summary: Dict[str, Any]) -> bool:
 
 def split_assignment(results: Sequence[StreamResult], spec: GridSpec) -> Dict[str, Any]:
     """Return the family-grouped split and its leakage check for the grid (system spec section 13)."""
+    if spec.evaluation_reference:
+        return evaluation_split_assignment(spec)
     return family_split.split_assignment(results, spec.split_by_family)
+
+
+def evaluation_split_assignment(spec: GridSpec) -> Dict[str, Any]:
+    """Return the split of an evaluation-only grid, checked against its reference training grid."""
+    import asm_evaluation_split as evaluation  # local import: only evaluation-only grids need it
+
+    reference = GRIDS[spec.evaluation_reference]()
+    mask = spec.masks[0]
+    record = {
+        "name": reference.name,
+        "grid_hash": grid_hash(reference),
+        "signatures": evaluation.grid_signatures(reference.families, reference.world_seeds, mask),
+    }
+    evaluated = evaluation.grid_signatures(spec.families, spec.world_seeds, mask)
+    return evaluation.evaluation_split(spec.split_by_family, evaluated, record)
 
 
 @dataclass(frozen=True)

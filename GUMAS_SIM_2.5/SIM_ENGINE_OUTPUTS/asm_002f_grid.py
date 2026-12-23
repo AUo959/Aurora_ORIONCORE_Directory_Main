@@ -4,7 +4,9 @@
 # ASM_RUN5_DESIGN__2026-12-21.md sections 2 and 3. Same world seeds, epistemic seed and mask as asm-002d and asm-002e,
 # so the only change is the family. The one family is a test family: the dataset has no train split, and baselines
 # read the frozen asm-002d reference statistics (asm_rollout_harness.py). Family positions are generator choices,
-# not canon. License: RULING-2026-12-23-ASM-002F-LICENSE (internal evaluation only).
+# not canon. With one family the in-grid leakage check cannot run, so leakage is checked against the
+# asm-002d training grid instead (asm_evaluation_split.py). License: RULING-2026-12-23-ASM-002F-LICENSE
+# (internal evaluation only).
 
 from __future__ import annotations
 
@@ -24,4 +26,5 @@ def spec() -> generator.GridSpec:
         world_seeds=grid_002d.WORLD_SEEDS,
         epistemic_seeds=grid_002d.EPISTEMIC_SEEDS,
         masks=grid_002d.MASKS,
+        evaluation_reference="asm-002d",
     )
