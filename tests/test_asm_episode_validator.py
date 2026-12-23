@@ -141,6 +141,23 @@ def test_g15_pass_below_thresholds_is_rejected() -> None:
     _expect(_codes(found) == ["ASM-V102"] and "conditional_entropy" in found[0].detail, found)
 
 
+def test_sealed_evaluation_only_report_passes() -> None:
+    """The sealed asm-002f report (diversity not_evaluated, one family) passes semantic validation."""
+    path = REPO_ROOT / "reports/analysis/aurora_llm/asm_002f/teacher_sufficiency_report.json"
+    report = json.loads(path.read_text(encoding="utf-8"))
+    _expect(report["scenario_diversity"]["status"] == "not_evaluated", report["scenario_diversity"])
+    _expect(validator.validate_teacher_report(report) == [], "evaluation-only report rejected")
+
+
+def test_training_report_below_diversity_is_still_rejected() -> None:
+    """A passed G1.5 with one effective family and evaluated diversity is still ASM-V102."""
+    path = REPO_ROOT / "reports/analysis/aurora_llm/asm_002f/teacher_sufficiency_report.json"
+    report = json.loads(path.read_text(encoding="utf-8"))
+    report["scenario_diversity"]["status"] = "failed"
+    found = validator.validate_teacher_report(report)
+    _expect(_codes(found) == ["ASM-V102"] and "effective_family_count" in found[0].detail, found)
+
+
 def test_every_code_is_documented() -> None:
     source = (REPO_ROOT / "tools/asm_episode_validator.py").read_text(encoding="utf-8")
     for code in validator.CODES:
