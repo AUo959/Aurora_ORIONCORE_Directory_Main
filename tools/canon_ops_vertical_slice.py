@@ -1,23 +1,21 @@
-"""
-Run the pinned QGIA-to-CanonRec vertical slice offline (ORIONCORE #50).
+"""Run the pinned QGIA-to-CanonRec vertical slice offline (ORIONCORE #50)."""
 
-The slice drives the existing Canon Operations bridge end to end on one
-synthetic, clearly labelled fixture:
-
-QGIA forecast package -> L1 mediation and approval of two scenario branches
--> CanonRec STAGING claims -> approved GUMAS seeds -> deterministic runs with
-replay -> run registration and Station Chronicle atoms -> outcome and
-calibration -> promotion-review request (recorded, never performed) -> read
-models for CloudBank and AuroraOS.
-
-Everything runs in a scratch directory. The fixture CanonRec data repository
-is created there, so no canonical file in any checkout is read for writing or
-changed. The engine source is the root repository at its current HEAD.
-
-By default request validation checks content and artifact digests. Pass a
-local CanonRec clone with ``--contract-canonrec`` to validate every request
-with the published v1 contract validator instead.
-"""
+# The slice drives the existing Canon Operations bridge end to end on one
+# synthetic, clearly labelled fixture:
+#
+# QGIA forecast package -> L1 mediation and approval of two scenario branches
+# -> CanonRec STAGING claims -> approved GUMAS seeds -> deterministic runs with
+# replay -> run registration and Station Chronicle atoms -> outcome and
+# calibration -> promotion-review request (recorded, never performed) -> read
+# models for CloudBank and AuroraOS.
+#
+# Everything runs in a scratch directory. The fixture CanonRec data repository
+# is created there, so no canonical file in any checkout is read for writing or
+# changed. The engine source is the root repository at its current HEAD.
+#
+# By default request validation checks content and artifact digests. Pass a
+# local CanonRec clone with ``--contract-canonrec`` to validate every request
+# with the published v1 contract validator instead.
 
 from __future__ import annotations
 
