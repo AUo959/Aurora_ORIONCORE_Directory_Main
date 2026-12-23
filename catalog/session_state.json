@@ -771,7 +771,7 @@
       "created_at": "2026-12-12T02:23:13Z",
       "updated_at": "2026-12-20T03:45:00Z",
       "review_at": "2026-12-26T00:00:00Z",
-      "next_action": "#1373 phases 2-6 merged (DIAGNOW, TAGTRACE, LOCKMEM + stored receipts, EXPORTTHREAD, T1 via CloudBank #1880). Next: packaging from an export request, checkpoint capture from a LOCKMEM request, gated commands bound to #1380 decisions (needs mutating-handler design), then live relay transports (#1379).",
+      "next_action": "#1373 phases 2-6 merged (DIAGNOW, TAGTRACE, LOCKMEM + stored receipts, EXPORTTHREAD, T1 via CloudBank #1880, export packaging via CloudBank #1881: verified copy of the checkpoint, store is the record of truth, rebuild re-checks the COPY decision). Next: checkpoint capture from a LOCKMEM request, gated commands bound to #1380 decisions (needs mutating-handler design), then live relay transports (#1379).",
       "definition_of_done": "Each Tier B item has a backlog archive record and a queue item or an evidence-backed rejection",
       "approval_required": false,
       "evidence_refs": [
@@ -2155,7 +2155,7 @@
     }
   ],
   "publication_debt": {
-    "checked_at": "2026-12-23T01:44:44Z",
+    "checked_at": "2026-12-23T02:23:16Z",
     "entries": [],
     "rule": "Clear by publishing (push + PR) or deliberately retiring; the next session reads this FIRST."
   },
