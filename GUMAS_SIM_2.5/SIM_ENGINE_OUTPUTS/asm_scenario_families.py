@@ -339,6 +339,23 @@ FAMILY_TABLE: Dict[str, Dict[str, Any]] = {
             "Norm enforcement": 0.75,
         },
     },
+    # ASM-002F evaluation-only family (run 5; RULING-2026-12-23-ASM-002F-LICENSE). Chosen by the predeclared rule in
+    # asm_run5/ASM_RUN5_DESIGN__2026-12-21.md section 2: SCN-0708 is in the action-cinema expansion block
+    # (setting-neutral abstraction; only the family id reaches records). Additive, so earlier config hashes are
+    # unchanged. Same reading of the knob text as above: hidden 0.15, fluid 0.8, strong 0.75 (institution and norm),
+    # "time/containment margin" as strained 0.6 (as SCN-0903's "trust; time; credible evidence"), and "shifting" as
+    # the midpoint 0.5 of a moving balance (as "rare->common").
+    "l2.scn-0708.one-vs-many-selves": {
+        "card": "SCN-0708",
+        "positions": {
+            "Scarcity": 0.6,
+            "Institution strength": 0.75,
+            "Power distribution": 0.5,
+            "Transparency": 0.15,
+            "Mobility": 0.8,
+            "Norm enforcement": 0.75,
+        },
+    },
 }
 
 ASM_002A_FAMILIES = (
@@ -361,6 +378,7 @@ ASM_002E_EVALUATION = (
     "l2.scn-0007.heist-of-meaning",
     "l2.scn-0008.untrusted-messenger",
 )
+ASM_002F_EVALUATION = ("l2.scn-0708.one-vs-many-selves",)
 ASM_002E_EXCLUDED = {"SCN-0001": "all knobs full-range spans: compiles to the identity, equal to gumas_canonical_v1"}
 
 
