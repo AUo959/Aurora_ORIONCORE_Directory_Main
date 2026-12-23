@@ -1,0 +1,289 @@
+{
+  "alpha_sweep": [
+    {
+      "alpha": 1.0,
+      "belief_mae": 0.0,
+      "episodes": 1000,
+      "event_brier": 0.131912,
+      "event_micro_f1": 0.828535,
+      "invalid_transition_rate": 0.0,
+      "probability_mae": null,
+      "state_categorical_accuracy": 0.913311,
+      "state_mae": 0.004748
+    },
+    {
+      "alpha": 10.0,
+      "belief_mae": 0.0,
+      "episodes": 1000,
+      "event_brier": 0.131912,
+      "event_micro_f1": 0.828535,
+      "invalid_transition_rate": 0.0,
+      "probability_mae": null,
+      "state_categorical_accuracy": 0.913311,
+      "state_mae": 0.004738
+    },
+    {
+      "alpha": 100.0,
+      "belief_mae": 0.0,
+      "episodes": 1000,
+      "event_brier": 0.131912,
+      "event_micro_f1": 0.828535,
+      "invalid_transition_rate": 0.0,
+      "probability_mae": null,
+      "state_categorical_accuracy": 0.913311,
+      "state_mae": 0.004698
+    },
+    {
+      "alpha": 1000.0,
+      "belief_mae": 0.0,
+      "episodes": 1000,
+      "event_brier": 0.131912,
+      "event_micro_f1": 0.828535,
+      "invalid_transition_rate": 0.0,
+      "probability_mae": null,
+      "state_categorical_accuracy": 0.913311,
+      "state_mae": 0.004597
+    },
+    {
+      "alpha": 10000.0,
+      "belief_mae": 0.0,
+      "episodes": 1000,
+      "event_brier": 0.131912,
+      "event_micro_f1": 0.828535,
+      "invalid_transition_rate": 0.0,
+      "probability_mae": null,
+      "state_categorical_accuracy": 0.913311,
+      "state_mae": 0.004661
+    },
+    {
+      "alpha": 100000.0,
+      "belief_mae": 0.0,
+      "episodes": 1000,
+      "event_brier": 0.131912,
+      "event_micro_f1": 0.828535,
+      "invalid_transition_rate": 0.0,
+      "probability_mae": null,
+      "state_categorical_accuracy": 0.913311,
+      "state_mae": 0.005164
+    }
+  ],
+  "authority": "simulation",
+  "authorization": {
+    "authorized_at": "2026-12-23T01:02:21Z",
+    "authorized_by": "Travis (GitHub AUo959), project owner",
+    "dataset_id": "asm.dataset.asm-002d",
+    "dataset_version": "0.1.0",
+    "manifest_sha256": "ca406eab94606a59710d02b5d937fa0f91d4f435a6419b6e6a396273d9b27181",
+    "relock": "contract first_slice.model_training_authorized returns to false after this run; later runs need a new owner go.",
+    "ruling_id": "RULING-2026-12-23-ASM-RUN5-GO",
+    "run_id": "asm-run5",
+    "schema": "asm-run-authorization/0.1.0",
+    "scope": "One training run of the run-5 model (catalog/asm_run5_config.json) on asm-002d, plus its G3 and G4 scoring on asm-002f, on the owner's Mac, CPU only, estimated cost $0. L2 only (RULING-2026-12-13-AURORA-LLM-LAYERS). Does not authorize further runs, other datasets, other hosts, spend, deployment or any public release of data or weights.",
+    "source": "Owner chose 'Confirm license and go' on the decision card 'Approve the asm-002f license and a go for ASM run 5 on the Mac?' (project thread 'Aurora LLM steward weekly check-in'). Design: reports/analysis/aurora_llm/asm_run5/ASM_RUN5_DESIGN__2026-12-21.md; license: RULING-2026-12-23-ASM-002F-LICENSE (reports/analysis/aurora_llm/ASM_002F_DISCLOSURE_REVIEW__2026-12-23.md).",
+    "status": "authorized"
+  },
+  "belief_inputs": "stripped",
+  "checkpoint_sha256": "015c56064acb01d0a05f17e977735ab7ec161b973d3464afff6d0d927a541ee3",
+  "config_sha256": "ca68da16365687b804f3ea9114edc1ab1988b9e52f901e2bb1add6470e80d49f",
+  "dataset_id": "asm.dataset.asm-002d",
+  "evaluation_report_sha256": "ead3aa13599e918f1b79780038de678f67b20cc0c92c96cacc22129e1b1b4898",
+  "event_head_sha256": "47881d09e2187c997584714663c51154f150445a71aac3f643035267d075515c",
+  "event_head_version": "asm-run4-event-head/0.1.0",
+  "event_sweeps": {
+    "alpha_sweep": [
+      {
+        "alpha": 0.1,
+        "brier": 0.085206
+      },
+      {
+        "alpha": 1.0,
+        "brier": 0.085204
+      },
+      {
+        "alpha": 10.0,
+        "brier": 0.085217
+      },
+      {
+        "alpha": 100.0,
+        "brier": 0.085384
+      },
+      {
+        "alpha": 1000.0,
+        "brier": 0.085735
+      }
+    ],
+    "threshold_sweep": [
+      {
+        "micro_f1": 0.819321,
+        "threshold": 0.3
+      },
+      {
+        "micro_f1": 0.825887,
+        "threshold": 0.35
+      },
+      {
+        "micro_f1": 0.828535,
+        "threshold": 0.4
+      },
+      {
+        "micro_f1": 0.828515,
+        "threshold": 0.45
+      },
+      {
+        "micro_f1": 0.822534,
+        "threshold": 0.5
+      }
+    ]
+  },
+  "gates": {
+    "events": {
+      "alpha": 1.0,
+      "head_version": "asm-run4-event-head/0.1.0",
+      "input_columns": "state + intervention flag + turn fraction",
+      "input_width": 478,
+      "labels": [
+        "gumas.cultural_movement",
+        "gumas.economic_boom",
+        "gumas.economic_shock",
+        "gumas.espionage_exposure",
+        "gumas.infrastructure_investment",
+        "gumas.mediation_offer",
+        "gumas.military_escalation",
+        "gumas.technology_breakthrough",
+        "gumas.trade_agreement",
+        "gumas.v3.CIVIL_WAR_ONSET",
+        "gumas.v3.DIPLOMATIC_AGREEMENT",
+        "gumas.v3.DIPLOMATIC_CRISIS",
+        "gumas.v3.INTELLIGENCE_COMPROMISE",
+        "gumas.v3.MASS_CONSCRIPTION",
+        "gumas.v3.POPULATION_MIGRATION",
+        "gumas.v3.REBELLION_ONSET",
+        "gumas.v3.REFUGEE_CRISIS",
+        "gumas.v3.SURVEILLANCE_EXPANSION",
+        "gumas.v3.TECH_DIFFUSION",
+        "gumas.v3.TECH_NODE_UNLOCKED",
+        "gumas.v3.ULTIMATUM_ISSUED",
+        "gumas.v3.ULTIMATUM_RESOLVED"
+      ],
+      "threshold": 0.4
+    },
+    "state": {
+      "/conflicts/*/casualty_index": "persistence",
+      "/conflicts/*/deescalation_probability": "residual",
+      "/conflicts/*/stalemate_index": "persistence",
+      "/conflicts/*/turns_active": "residual",
+      "/factions/*/ai_warlord": "zero",
+      "/factions/*/crimson_pact": "zero",
+      "/factions/*/economic_strength": "zero",
+      "/factions/*/elari_ascendancy": "zero",
+      "/factions/*/galactic_union": "zero",
+      "/factions/*/kaelar_orders": "zero",
+      "/factions/*/military_strength": "residual",
+      "/factions/*/outer_colonies": "zero",
+      "/factions/*/pmc_syndicate": "zero",
+      "/factions/*/population_stability": "residual",
+      "/factions/*/prime_construct": "zero",
+      "/factions/*/reputation": "persistence",
+      "/factions/*/separatist_confed": "zero",
+      "/factions/*/technology_level": "residual",
+      "/factions/*/tharaxian_nomads": "zero",
+      "/factions/*/velar_imperium": "zero",
+      "/factions/*/vorran_clans": "zero",
+      "/factions/*/zyphari_compact": "zero"
+    }
+  },
+  "host": {
+    "machine": "arm64",
+    "python": "3.12.13",
+    "system": "Darwin"
+  },
+  "layer_scope": "L2",
+  "manifest_sha256": "ca406eab94606a59710d02b5d937fa0f91d4f435a6419b6e6a396273d9b27181",
+  "model_version": "asm-run2-gated-residual/0.1.0",
+  "promotion": {
+    "eligible": false,
+    "reason": "Learner output carries simulation authority and is never canon (ASM-INV-011)."
+  },
+  "quality_gate": {
+    "best_baseline": {
+      "event_brier": 0.10217,
+      "event_brier_from": "empirical_frequency",
+      "event_micro_f1": 0.795171,
+      "event_micro_f1_from": "empirical_frequency",
+      "state_mae": 0.007709,
+      "state_mae_from": "persistence"
+    },
+    "candidate_event_brier_skill": 0.114916,
+    "checks": {
+      "beats_best_baseline_event_brier_skill": true,
+      "beats_best_baseline_state_mae": true,
+      "event_micro_f1_not_below_best_baseline": true,
+      "invalid_transition_rate_within_max": true
+    },
+    "id": "G3",
+    "split": "test",
+    "status": "passed"
+  },
+  "record_type": "asm_training_run_provenance",
+  "restrictions": {
+    "checkpoint_location": "owner data home only (TR-10)",
+    "inherits_from_manifest": true,
+    "public_release_eligible": false
+  },
+  "run5_changes": {
+    "bounded_increment_columns": 213,
+    "event_head_columns": 478,
+    "intervention_column": 859,
+    "intervention_flag_on": 550,
+    "intervention_flag_turns": 11000,
+    "model_changes_version": "asm-run5-changes/0.1.0"
+  },
+  "run_id": "asm-run5",
+  "schema_version": 1,
+  "seen_family_test_g3": {
+    "best_baseline": {
+      "event_brier": 0.10217,
+      "event_brier_from": "empirical_frequency",
+      "event_micro_f1": 0.795171,
+      "event_micro_f1_from": "empirical_frequency",
+      "state_mae": 0.007709,
+      "state_mae_from": "persistence"
+    },
+    "candidate_event_brier_skill": 0.114916,
+    "checks": {
+      "beats_best_baseline_event_brier_skill": true,
+      "beats_best_baseline_state_mae": true,
+      "event_micro_f1_not_below_best_baseline": true,
+      "invalid_transition_rate_within_max": true
+    },
+    "id": "G3",
+    "role": "reported_not_gating (SCN-0010 scored by run 4)",
+    "split": "test",
+    "status": "passed"
+  },
+  "selected_alpha": 1000.0,
+  "serialization_sha256": "406d0f1b59369d7730f615b4391df628d43fa1ebc8db81b2405014b91107d065",
+  "serializer_version": "asm-run1-serializer/0.1.0",
+  "trainer_version": "asm-run5-trainer/0.1.0",
+  "validation_g3": {
+    "best_baseline": {
+      "event_brier": 0.096329,
+      "event_brier_from": "empirical_frequency",
+      "event_micro_f1": 0.807515,
+      "event_micro_f1_from": "empirical_frequency",
+      "state_mae": 0.007559,
+      "state_mae_from": "persistence"
+    },
+    "candidate_event_brier_skill": 0.11549,
+    "checks": {
+      "beats_best_baseline_event_brier_skill": true,
+      "beats_best_baseline_state_mae": true,
+      "event_micro_f1_not_below_best_baseline": true,
+      "invalid_transition_rate_within_max": true
+    },
+    "id": "G3",
+    "split": "validation",
+    "status": "passed"
+  },
+  "wall_clock_seconds": 44.196
+}
