@@ -771,7 +771,7 @@
       "created_at": "2026-12-12T02:23:13Z",
       "updated_at": "2026-12-20T03:45:00Z",
       "review_at": "2026-12-26T00:00:00Z",
-      "next_action": "#1373 phases 2-6 merged (DIAGNOW, TAGTRACE, LOCKMEM + stored receipts, EXPORTTHREAD, T1 via CloudBank #1880, export packaging via CloudBank #1881: verified copy of the checkpoint, store is the record of truth, rebuild re-checks the COPY decision). Next: checkpoint capture from a LOCKMEM request, gated commands bound to #1380 decisions (needs mutating-handler design), then live relay transports (#1379).",
+      "next_action": "#1373 phases 2-7 merged (DIAGNOW, TAGTRACE, LOCKMEM + stored receipts, EXPORTTHREAD, T1 via CloudBank #1880, export packaging via #1881, checkpoint capture from a LOCKMEM request via #1886: captured only if the object's assets still match the request). Next: gated commands bound to #1380 decisions (needs mutating-handler design), then live relay transports (#1379).",
       "definition_of_done": "Each Tier B item has a backlog archive record and a queue item or an evidence-backed rejection",
       "approval_required": false,
       "evidence_refs": [
@@ -919,6 +919,21 @@
       "evidence_refs": [
         "reports/analysis/aurora_llm/asm_run5/ASM_RUN5_RESULT__2026-12-23.md"
       ]
+    },
+    {
+      "id": "codex-review-cloudbank-1886",
+      "status": "ready",
+      "priority": "low",
+      "assigned_to": "codex",
+      "kind": "work",
+      "repo": "root",
+      "description": "Post-merge Codex review of CloudBank #1886 (#1373 phase 7 checkpoint capture). Codex hit its usage limit on the PR; class is significant (recommended review, no debt). Review src/collab/continuity/checkpoint_capture.py and the capture routes in commands_api.py; file findings as a follow-up PR.",
+      "created_at": "2026-12-23T02:43:41Z",
+      "updated_at": "2026-12-23T02:43:41Z",
+      "review_at": "2026-12-23T02:43:41Z",
+      "next_action": "Post-merge Codex review of CloudBank #1886 (#1373 phase 7 checkpoint capture). Codex hit its usage limit on the PR; class is significant (recommended review, no debt). Review src/collab/continuity/checkpoint_capture.py and the capture routes in commands_api.py; file findings as a follow-up PR.",
+      "definition_of_done": "The described work is completed and validated.",
+      "approval_required": false
     }
   ],
   "completed_tasks": [
@@ -1855,7 +1870,7 @@
       ]
     }
   ],
-  "last_updated": "2026-12-23T01:39:31Z",
+  "last_updated": "2026-12-23T02:43:41Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
@@ -2155,7 +2170,7 @@
     }
   ],
   "publication_debt": {
-    "checked_at": "2026-12-23T02:23:16Z",
+    "checked_at": "2026-12-23T02:43:42Z",
     "entries": [],
     "rule": "Clear by publishing (push + PR) or deliberately retiring; the next session reads this FIRST."
   },
