@@ -65,3 +65,11 @@ Counterfactual sign agreement (reported, not gating): 0.138 over 39,668 leaves (
   (b) shrink state increments toward the drift baseline as the horizon grows, or debias them on validation rollouts;
   (c) check whether the drift baseline's step-20 bound violation should count against the baseline in G4 (metric question,
   needs a predeclared change if adopted).
+
+## 6. Post-run amendment: teacher report field (Codex P2, no data change)
+
+The v2 teacher-report schema now admits `scenario_diversity.status = not_evaluated` on a passed G1.5 report only when
+the report names `evaluation_only_reference`, so training reports still need diversity passed with at least two
+effective families. The asm-002f report was regenerated at `e2d0d5e` to add that field. The regenerated report differs
+from the sealed one only by `"evaluation_only_reference": "asm-002d"`. `splits.json` is byte-identical. The sealed manifest
+(`6bfe0efd…`) and every score above are unchanged.
