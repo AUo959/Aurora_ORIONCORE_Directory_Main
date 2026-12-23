@@ -1,4 +1,5 @@
-"""ORIONCORE #50: the QGIA-to-CanonRec vertical slice, end to end and negative paths.
+"""
+ORIONCORE #50: the QGIA-to-CanonRec vertical slice, end to end and negative paths.
 
 The happy path runs once per module. Each negative test checks that a bad
 request stops at its intended boundary with a specific finding, and that the

@@ -1,4 +1,5 @@
-"""Run the pinned QGIA-to-CanonRec vertical slice offline (ORIONCORE #50).
+"""
+Run the pinned QGIA-to-CanonRec vertical slice offline (ORIONCORE #50).
 
 The slice drives the existing Canon Operations bridge end to end on one
 synthetic, clearly labelled fixture:
@@ -165,15 +166,20 @@ class Slice:
     def read_artifact(self, reference: dict) -> bytes:
         return self.blobs[reference["path"]]
 
-    def artifact(self, path: str, payload: object, *, layer: str, origin: dict = EVIDENCE_ORIGIN) -> dict:
+    def artifact(self, path: str, payload: object, *, layer: str, origin: dict | None = None) -> dict:
         data = payload if isinstance(payload, bytes) else journal.canonical_json(payload).encode()
         self.blobs[path] = data
-        return {**origin, "layer": layer, "path": path, "sha256": hashlib.sha256(data).hexdigest()}
+        return {**(origin or EVIDENCE_ORIGIN), "layer": layer, "path": path, "sha256": hashlib.sha256(data).hexdigest()}
 
     def request(self, request_id: str, *, layer: str, operation: str, targets: list[dict],
-                sources: list[dict], approval: dict | None = None, run: dict | None = None,
-                extra_approval: dict | None = None) -> dict:
-        """Build one bridge request with its six (or seven) bound gate receipts."""
+                sources: list[dict], **options) -> dict:
+        """
+        Build one bridge request with its six (or seven) bound gate receipts.
+
+        ``options`` may hold ``approval``, ``run`` and ``extra_approval``.
+        """
+        approval, run = options.get("approval"), options.get("run")
+        extra_approval = options.get("extra_approval")
         actor, system = (FORECASTER, "QGIA") if layer == "L1" else (MEDIATOR, "L1Mediation")
         request = {
             "version": "1.0", "request_id": request_id, "layer": layer, "operation": operation,
@@ -431,7 +437,7 @@ def auroraos_view(slice_: Slice) -> list[dict]:
 
 
 def read_models_agree(cloudbank: dict, aurora: list[dict]) -> bool:
-    """CloudBank and AuroraOS must show the same layer, source and receipt for each entry."""
+    """Check that CloudBank and AuroraOS show the same layer, source and receipt for each entry."""
     left = {
         (r["layer"], r["source"]["sha256"], r["receipt_sha256"])
         for r in cloudbank["records"] if r["kind"] != "chronicle"
