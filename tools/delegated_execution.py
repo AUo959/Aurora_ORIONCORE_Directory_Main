@@ -162,12 +162,9 @@ def _judge(delta: dict, context: dict) -> dict:
 
 
 def decide(envelope: dict, contract: dict, current_revisions: dict[str, str]) -> dict:
-    """
-    Decide each candidate delta. Return the validation block and the commit plan.
-
-    ``current_revisions`` is what each surface reports now, so a delta built on
-    an older snapshot is rejected as stale.
-    """
+    """Decide each candidate delta. Return the validation block and the commit plan."""
+    # ``current_revisions`` is what each surface reports now, so a delta built
+    # on an older snapshot is rejected as stale.
     validate_envelope(envelope, contract)
     context = {
         "contract": contract, "requested": envelope["authority_requested"], "seen": set(),
