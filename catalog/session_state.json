@@ -745,13 +745,15 @@
       "repo": "root",
       "description": "[GitHub Aurora_ORIONCORE_Directory_Main#90] [Work Order] GPT-6 adoption across Aurora runtime and agent surfaces. Migrated from GitHub issue https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/90 on 2026-11-27 (issue closed with pointer). Full body, 2 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/orioncore-90.md. Open linked PRs: Aurora_ORIONCORE_Directory_Main#101.",
       "created_at": "2026-11-27T17:15:19Z",
-      "updated_at": "2026-11-27T17:15:19Z",
+      "updated_at": "2026-12-21T13:30:00Z",
       "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/orioncore-90.md (original issue body and comment history) and resume from its last recorded state.",
+      "next_action": "Harness built (CloudBank PR #1859; receipt reports/analysis/aurora_llm/T1_EVAL_HARNESS_RECEIPT__2026-12-21.md): 8-task set, offline plan/score, billed run gated on allow_spend + max_usd + known output prices. Remaining: merge #1859; owner spend go for the live run (worst case about $0.17 Sol, $0.83 Astra; Claude output prices UNKNOWN); then a dated results receipt before any routing default change.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/orioncore-90.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
-        "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/90"
+        "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/90",
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1859",
+        "reports/analysis/aurora_llm/T1_EVAL_HARNESS_RECEIPT__2026-12-21.md"
       ]
     },
     {
@@ -902,19 +904,22 @@
       "trigger": "Owner answers the run-5 go card (asm-002f license and run go)."
     },
     {
-      "id": "gh-cloudbank-1634-sdk-reproof",
+      "id": "cloudbank-anthropic-tool-forwarding",
       "status": "ready",
       "priority": "medium",
-      "assigned_to": "codex",
+      "assigned_to": "claude-code",
       "kind": "work",
-      "repo": "aurora-cloudbank-symbolic",
-      "description": "[GitHub aurora-cloudbank-symbolic#1634] Codex Responses read-only spike (#1625), reopened 2026-12-12 by lost-intent recovery. Claude revival review 2026-12-21: changes-requested; spike pins openai 3.6.0 but main locks 3.66.0 (#1812), and httpx.Timeout breaks on openai 3.x/httpx2 (main fix: CloudBank #1861).",
-      "created_at": "2026-12-21T13:34:17Z",
-      "updated_at": "2026-12-21T13:34:17Z",
-      "review_at": "2026-12-28T00:00:00Z",
-      "next_action": "Re-prove the spike against openai==3.66.0: update the version gate, test_locked_sdk_beta_transport and scripts/spikes/README.md; use openai.Timeout; update the branch from main and re-run CI. Review: https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1634#pullrequestreview-6441125235",
-      "definition_of_done": "#1634 green on a branch current with main, review findings f1/f2 resolved, then merged on owner card or kept as documented draft with a stated next step.",
-      "approval_required": false
+      "repo": "aurora-cloudbank-symbolic-main",
+      "description": "CloudBank UnifiedAIInterface._execute_anthropic does not forward request.functions, so Claude models can never make tool calls through the unified interface (found by the T1 eval harness, CloudBank PR #1859).",
+      "created_at": "2026-12-21T12:52:50Z",
+      "updated_at": "2026-12-21T12:52:50Z",
+      "review_at": "2026-12-28T12:00:00Z",
+      "next_action": "Forward request.functions as Anthropic tools (input_schema from parameters) and map tool_use blocks into AIResponse.function_calls in the OpenAI-compatible shape; add tests with a mocked client.",
+      "definition_of_done": "Fix merged in CloudBank with tests; T1 tool-call task can pass for Claude models.",
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/T1_EVAL_HARNESS_RECEIPT__2026-12-21.md"
+      ]
     },
     {
       "status": "ready",
@@ -951,6 +956,21 @@
       "evidence_refs": [
         "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1876"
       ]
+    },
+    {
+      "id": "gh-cloudbank-1634-sdk-reproof",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "codex",
+      "kind": "work",
+      "repo": "aurora-cloudbank-symbolic",
+      "description": "[GitHub aurora-cloudbank-symbolic#1634] Codex Responses read-only spike (#1625), reopened 2026-12-12 by lost-intent recovery. Claude revival review 2026-12-21: changes-requested; spike pins openai 3.6.0 but main locks 3.66.0 (#1812), and httpx.Timeout breaks on openai 3.x/httpx2 (main fix: CloudBank #1861).",
+      "created_at": "2026-12-21T13:34:17Z",
+      "updated_at": "2026-12-21T13:34:17Z",
+      "review_at": "2026-12-28T00:00:00Z",
+      "next_action": "Re-prove the spike against openai==3.66.0: update the version gate, test_locked_sdk_beta_transport and scripts/spikes/README.md; use openai.Timeout; update the branch from main and re-run CI. Review: https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1634#pullrequestreview-6441125235",
+      "definition_of_done": "#1634 green on a branch current with main, review findings f1/f2 resolved, then merged on owner card or kept as documented draft with a stated next step.",
+      "approval_required": false
     }
   ],
   "completed_tasks": [
