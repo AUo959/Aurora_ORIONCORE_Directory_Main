@@ -58,7 +58,7 @@ The program advances by gates, never by intent. Each gate is evidence in Git.
 | G1.5 | Teacher sufficiency (entropy, trajectory spread, scenario-family count) | Adapter expansion or training proposal | Failed for ASM-001 2026-12-12 on scenario diversity only (1 family), as expected. **Passed** for ASM-002A 2026-12-12 (4 effective families; `ASM_002A_GENERATION_RECEIPT__2026-12-12.md`) |
 | G2 | Dataset integrity (no split leakage, hashes, disclosure review) | Model training (with owner authorization) | **Passed** for ASM-002A 2026-12-12: leakage check passed, hashes recorded, owner confirmed the disclosure review (`ASM_002A_DISCLOSURE_REVIEW__2026-12-12.md`); manifest frozen |
 | G3 | Baseline utility (beats no-change and majority-class) | Multi-step training | **Passed** by run 4 on 2026-12-13 (dataset asm-002d, test family SCN-0010, metric `asm-eval-metrics/0.2.0`): state MAE 37% better than persistence, event Brier skill 0.119, micro-F1 0.821 vs 0.795 (`asm_run4/ASM_RUN4_RESULT__2026-12-13.md`). One-step, one family; generalization to unseen families not yet shown. Runs 1 to 3 failed |
-| G4 | Rollout utility | Serving work | Metric and bars predeclared 2026-12-14 (`asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md` section 3); harness not built; no candidate scored |
+| G4 | Rollout utility | Serving work | Metric and bars predeclared 2026-12-14 (`asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md` section 3); harness `tools/asm_rollout_harness.py` (#327). Not yet passed: frozen run 4 on asm-002e failed (#332), and run 5 on asm-002f failed 3 of 8 checks (`asm_run5/ASM_RUN5_RESULT__2026-12-23.md`) |
 | G5 | Simulation-only serving readiness | Controlled runtime activation | Not started |
 
 ## 3.1 Path to the first training run
