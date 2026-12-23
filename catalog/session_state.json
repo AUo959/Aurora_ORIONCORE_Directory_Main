@@ -934,6 +934,21 @@
       "next_action": "Orion operator simulation: let station events change operator behavior (a fault aboard orders a part; operator proposals travel through station communications and the station can refuse). Builds on CloudBank #1893.",
       "definition_of_done": "The described work is completed and validated.",
       "approval_required": false
+    },
+    {
+      "id": "continuity-single-operator-confirmation",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "claude-code",
+      "kind": "work",
+      "repo": "root",
+      "description": "CloudBank continuity policy: confirmations must come from a different admin (policy_api.py create_confirmation), stricter than ORIONCORE policy #46 ('responsible authority'). With one human owner, relay/sensitive copy/export/restore can't complete without a second admin identity. Add an opt-in single-operator mode (off by default) letting the owner confirm their own action with receipts stamped self_confirmed; tests for both modes.",
+      "created_at": "2026-12-23T06:53:51Z",
+      "updated_at": "2026-12-23T06:53:51Z",
+      "review_at": "2026-12-23T06:53:51Z",
+      "next_action": "CloudBank continuity policy: confirmations must come from a different admin (policy_api.py create_confirmation), stricter than ORIONCORE policy #46 ('responsible authority'). With one human owner, relay/sensitive copy/export/restore can't complete without a second admin identity. Add an opt-in single-operator mode (off by default) letting the owner confirm their own action with receipts stamped self_confirmed; tests for both modes.",
+      "definition_of_done": "The described work is completed and validated.",
+      "approval_required": false
     }
   ],
   "completed_tasks": [
@@ -1887,7 +1902,7 @@
       ]
     }
   ],
-  "last_updated": "2026-12-23T06:26:01Z",
+  "last_updated": "2026-12-23T06:53:51Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
