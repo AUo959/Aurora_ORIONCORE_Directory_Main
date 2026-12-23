@@ -171,11 +171,8 @@ class Slice:
 
     def request(self, request_id: str, *, layer: str, operation: str, targets: list[dict],
                 sources: list[dict], **options) -> dict:
-        """
-        Build one bridge request with its six (or seven) bound gate receipts.
-
-        ``options`` may hold ``approval``, ``run`` and ``extra_approval``.
-        """
+        """Build one bridge request with its six (or seven) bound gate receipts."""
+        # ``options`` may hold ``approval``, ``run`` and ``extra_approval``.
         approval, run = options.get("approval"), options.get("run")
         extra_approval = options.get("extra_approval")
         actor, system = (FORECASTER, "QGIA") if layer == "L1" else (MEDIATOR, "L1Mediation")
