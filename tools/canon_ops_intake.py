@@ -38,8 +38,24 @@ Validator = Callable[[dict, Reader], None]
 TargetLookup = Callable[[dict], Optional[dict]]
 
 
+REQUIRED_GATES = (
+    "evidence", "layer_integrity", "schema_validation", "identity_collision",
+    "authorization_approval", "final_reconciliation",
+)
+
+
 class IntakeError(ValueError):
     """The bridge cannot accept the request or establish its authority."""
+
+
+def _require_shape(request: dict) -> None:
+    """Refuse a request that lacks a required gate or whose targets leave its layer."""
+    for gate in REQUIRED_GATES:
+        if gate not in request["gate_receipts"]:
+            raise IntakeError(f"/gate_receipts/{gate}: required receipt is missing")
+    for index, target in enumerate(request["targets"]):
+        if target["layer"] != request["layer"]:
+            raise IntakeError(f"/targets/{index}/layer: target crosses from {request['layer']} to {target['layer']}")
 
 
 def _require_commit(repo: CanonRec, revision: str) -> None:
@@ -235,6 +251,7 @@ def submit(
     if policy["version"] != "1.0":
         raise IntakeError("Unsupported bridge authorization policy version")
     validate(request, read_artifact)
+    _require_shape(request)
     _authorize_submitter(request, principal, policy)
     gates = _trusted_gates(request, policy, read_artifact)
     approval = _approval(request, policy, gates)
