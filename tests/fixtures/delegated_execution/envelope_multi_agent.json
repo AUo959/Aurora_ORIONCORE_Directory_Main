@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "task": {
+    "task_id": "fixture-task-1",
+    "root_task_id": "fixture-root",
+    "description": "SYNTHETIC FIXTURE: a Multi-agent review that proposes one staging claim and one runtime transition"
+  },
+  "input_state": [
+    {"surface": "canon_ops.staging.L2", "revision": "staging-rev-7"},
+    {"surface": "cloudbank.runtime.session_state", "revision": "session-rev-3"}
+  ],
+  "execution": {
+    "mode": "multi_agent",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "max_concurrent_subagents": 3,
+    "features": ["parallel_tool_calls"]
+  },
+  "agents": [
+    {"agent_id": "root", "parent_id": null, "role": "coordinator"},
+    {"agent_id": "sub-a", "parent_id": "root", "role": "subagent"},
+    {"agent_id": "sub-b", "parent_id": "root", "role": "subagent"}
+  ],
+  "tool_calls": [
+    {"call_id": "call-1", "agent_id": "sub-a", "tool": "canon_query", "owner": "aurora",
+     "output_sha256": "1111111111111111111111111111111111111111111111111111111111111111"},
+    {"call_id": "call-2", "agent_id": "sub-b", "tool": "session_state_read", "owner": "aurora",
+     "output_sha256": "2222222222222222222222222222222222222222222222222222222222222222"}
+  ],
+  "findings": [
+    {"finding_id": "f-1", "agent_id": "sub-a", "summary": "The fixture entity has no staged location.", "evidence": ["call-1"]}
+  ],
+  "candidate_deltas": [
+    {"delta_id": "d-staging", "agent_id": "sub-a", "authority_class": "staging_request",
+     "surface": "canon_ops.staging.L2", "base_revision": "staging-rev-7", "operation": "create_staging_claim",
+     "payload_sha256": "3333333333333333333333333333333333333333333333333333333333333333", "tool_call_ids": ["call-1"]},
+    {"delta_id": "d-runtime", "agent_id": "sub-b", "authority_class": "runtime_transition",
+     "surface": "cloudbank.runtime.session_state", "base_revision": "session-rev-3", "operation": "advance_turn",
+     "payload_sha256": "4444444444444444444444444444444444444444444444444444444444444444", "tool_call_ids": ["call-2"]}
+  ],
+  "authority_requested": "runtime_transition",
+  "telemetry": {"input_tokens": 1200, "cached_input_tokens": 800, "output_tokens": 300, "latency_ms": 4100}
+}
