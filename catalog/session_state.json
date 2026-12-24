@@ -964,6 +964,21 @@
       "next_action": "Read #1449/#1452/#1455 acceptance criteria, map each to evidence on CloudBank main (L1 crew registry, entity reconciliation, station state), build only what has none. Crew facts come from canon via the L1 resolver (Aurora owns L1); unknown counts stay UNKNOWN.",
       "definition_of_done": "Each criterion of #1449, #1452, #1455 mapped to a named test on main or delivered by a merged PR; issues closed completed with evidence comments.",
       "approval_required": false
+    },
+    {
+      "id": "orion-builder-founding-purpose",
+      "status": "ready",
+      "priority": "high",
+      "assigned_to": "claude-code",
+      "kind": "work",
+      "repo": "root",
+      "description": "Find evidence for whether Orion's builder was founded for Orion alone, for Project Reflex, or for the nine-node chain, and which record clock (2147 dossier or 2023 to 2025 fleet and readout) holds. This decides most of what the lineage simulation says about its name.",
+      "created_at": "2026-12-24T05:55:09Z",
+      "updated_at": "2026-12-24T05:55:09Z",
+      "review_at": "2026-12-24T05:55:09Z",
+      "next_action": "Search the archives for who built the other eight nodes and for any other record that uses the Earth Synclock, then rerun CloudBank simulation/l1_builder_lineage.py with what is found.",
+      "definition_of_done": "Evidence recorded with sources, or its absence recorded, and the lineage study rerun if an input changed.",
+      "approval_required": false
     }
   ],
   "completed_tasks": [
@@ -1915,9 +1930,16 @@
       "evidence_refs": [
         "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1882"
       ]
+    },
+    {
+      "id": "orion-builder-simulation",
+      "status": "completed",
+      "completed_at": "2026-12-24T05:55:09Z",
+      "platform": "claude-code",
+      "detail": "CloudBank #1906 merged (e6f357ae). 16 to 78 years and about 3,200 to 3,800 launches. The founding simulation settles on no name, so the name stays UNKNOWN. Project Reflex (2038) fits the v2.6 dossier's own clock (2147) and conflicts with the 2023 to 2025 fleet and readout dates; the conflict is open. Canon record: CanonRec #41 (STAGING), awaiting the owner's merge answer."
     }
   ],
-  "last_updated": "2026-12-23T13:01:25Z",
+  "last_updated": "2026-12-24T06:00:40Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
