@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orion | Optical bay 10H</title>
+<style>
+*{box-sizing:border-box}body{background:#081421;color:#dbe9f5;font:15px/1.5 system-ui;margin:0 auto;padding:3vw;max-width:1450px}header,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}h1{font-size:clamp(24px,3vw,40px);margin:6px 0 20px}small{color:#75dfd1;letter-spacing:.13em}main{display:grid;grid-template-columns:1fr 320px;gap:20px}article,aside{background:#102235;border:1px solid #294055;border-radius:14px;padding:18px;min-width:0}canvas{width:100%;height:clamp(360px,53vh,660px);touch-action:none;cursor:grab;background:radial-gradient(#1d3951,#102235 74%)}button,select{background:#1b364c;color:#e2f5ff;border:1px solid #41617a;border-radius:7px;padding:9px;font:inherit;cursor:pointer}button:hover,button.active{background:#7cdfd2;color:#082036}input{width:100%;accent-color:#79ded0}label{display:block;margin:15px 0 5px}b{font-size:28px;display:block}p,footer{color:#afc7da}footer{margin-top:18px}#note{min-height:68px}hr{border:0;border-top:1px solid #345067;margin:18px 0}@media(max-width:820px){main{grid-template-columns:1fr}}
+</style>
+<header><small>ORION / L1 &nbsp; · &nbsp; OBSERVATORY</small><small>10H &nbsp; / &nbsp; PROPOSED</small></header>
+<h1>Behind the optical shell</h1>
+<main><article><nav><div><button id="rear">Rear</button> <button id="side">Section</button> <button id="front">Chamber</button></div><button id="explode">Explode cassette</button></nav>
+<canvas aria-label="Rotatable service bay with nine optical modules" id="scene"></canvas>
+<nav><span style="color:#77e1d1">■ Optical faces</span><span style="color:#ffc16e">■ Exchange unit</span><span style="color:#7bc0ff">■ Coolant</span><span style="color:#d8a5ff">■ Power / data</span></nav>
+<p>Drag to orbit. The wire outline at the rear marks the pressure boundary. Curvature is shown at actual scale.</p></article>
+<aside><small>REPLACEMENT STUDY</small><label for="stage">Exchange step</label><select id="stage"><option>1 · In service</option><option>2 · Isolate and capture</option><option selected>3 · Pull 460 mm</option><option>4 · Park to the right</option><option>5 · Seat replacement</option><option>6 · Verify alignment</option></select>
+<p id="note"></p><label for="stroke">Withdrawal path</label><input type="range" min="0" max="100" id="stroke" value="50">
+<hr><small>GEOMETRY SCREEN</small>
+<label for="temp">Temperature rise <span id="t"></span></label><input type="range" id="temp" min="0" max="80" value="20">
+<label for="yaw">In-plane rotation <span id="y"></span></label><input type="range" id="yaw" min="0" max="30" value="5">
+<label for="bore">Opening</label><select id="bore"><option>980</option><option>984</option></select> mm<b id="gap"></b><div id="status"></div><p>Minimum side clearance through the selected opening, including 1 mm centering error. Preview remains movable during a hold.</p></aside></main>
+<footer>Illustrative mechanism • 1 m pitch • Local tangent coordinates • Exploded view separates optical face, steering layer, electronics and cold plate for inspection. No live commands.</footer>
+<script>
+const $=id=>document.getElementById(id),cv=$('scene'),ctx=cv.getContext('2d')
+let az=-.62,el=.34,ex=false,drag
+function draw(){
+ const w=cv.clientWidth,h=cv.clientHeight;cv.width=w*2;cv.height=h*2;ctx.scale(2,2)
+ let p=+$('stroke').value/100,x=1.1*Math.max(0,2*p-1),z=.46*Math.min(1,2*p),scale=Math.min(w,h)/4.55
+ let faces=[],c=Math.cos(az),s=Math.sin(az),a=Math.cos(el),b=Math.sin(el)
+ function project([i,j,k]){k-=.74;let u=i*c+k*s,v=k*c-i*s;return [w/2+scale*u,h/2-scale*(j*a-v*b),j*b+v*a]}
+ function face(points,color,edge='#0a1b2c'){let q=points.map(project);faces.push([q.reduce((t,r)=>t+r[2],0)/q.length,q,color,edge])}
+ function box(i,j,k,l,m,n,col){
+ let q=Array.from({length:8},(_,u)=>[i+(u&1?1:-1)*l/2,j+(u&2?1:-1)*m/2,k+(u&4?1:-1)*n/2])
+ for(let f of [c<0?[0,1,3,2]:[4,5,7,6],s>0?[0,2,6,4]:[1,3,7,5],b<0?[0,4,5,1]:[2,3,7,6]])face(f.map(t=>q[t]),col)}
+ for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
+ let mid=!i&&!j,dx=mid?x:0,dz=mid?z:0
+ if(mid){let start=0;[.02,.04,.08,.04].forEach((d,k)=>{box(x,0,z+start+d/2+(ex?k*.26:0),.976,.976,d,['#ffcb78','#e49858','#af6741','#ffba5f'][k]);start+=d})}
+ else box(i,j,.09,.976,.976,.18,'#34546c')
+ if(c<0)for(let u=0;u<4;u++)for(let v=0;v<4;v++){
+ let X=i-.488+u*.244,Y=j-.488+v*.244
+ face([[0,0],[1,0],[1,1],[0,1]].map(([l,m])=>{let I=X+l*.244,J=Y+m*.244;return[I+dx,J,dz+Math.sqrt(3600-I*I-J*J)-60-.002]}),mid?'#ffd48d':'#62cabc','#326e80')}
+ }
+ for(let i of [-1.5,-.5,.5,1.5]){
+ box(i,0,.12,.02,3,.24,'#8199ad');box(0,i,.12,3,.02,.24,'#8199ad')
+ box(i,0,.267,.017,3,.046,'#62baff');box(0,i,.267,3,.017,.046,'#cb96ed')}
+ for(let j of [-.55,.55])box(.55,j,.69,2.25,.035,.04,'#8aacc0')
+ for(let j of [-1.5,1.5])box(0,j,2,3.4,.02,.02,'#81a4bb')
+ for(let i of [-1.7,1.7])box(i,0,2,.02,3,.02,'#81a4bb')
+ for(let [_,q,col,edge] of faces.sort((l,r)=>l[0]-r[0])){
+ ctx.beginPath();q.forEach(([i,j])=>ctx.lineTo(i,j));ctx.closePath();ctx.fillStyle=col;ctx.fill();ctx.strokeStyle=edge;ctx.lineWidth=.65;ctx.stroke()}
+ let T=+$('temp').value,Y=+$('yaw').value/100,r=Y*Math.PI/180,g=(+$('bore').value-976*(1+23e-6*T)*(Math.cos(r)+Math.sin(r)))/2-1
+ $('gap').textContent=g.toFixed(3)+' mm';$('gap').style.color=g>0?'#79ded0':'#ff997b';$('status').textContent=g>0?'Positive geometric margin':'Hold · interference'
+ $('t').textContent=T+' K';$('y').textContent=Y.toFixed(2)+'°'
+ $('note').textContent=['Baseline optical survey. Record required viewing paths.','Mask this sector. Verify isolation and mechanical capture.','Draw straight back before transverse travel.','Move 1.10 m to the receiving cradle.','Reverse the path. Confirm datum seating and reconnect.','Hold the view until calibration passes.'][ $('stage').selectedIndex]}
+for(let [id,r,v] of [['rear',-.62,.34],['side',-1.48,.08],['front',Math.PI,0]])$(id).onclick=()=>{az=r;el=v;draw()}
+$('explode').onclick=()=>{ex=!ex;$('explode').classList.toggle('active',ex);draw()}
+$('stage').onchange=()=>{$('stroke').value=[0,0,50,100,0,0][$('stage').selectedIndex];draw()}
+$('stroke').oninput=()=>{$('stage').selectedIndex=+$('stroke').value>50?3:2;draw()}
+$('bore').onchange=$('temp').oninput=$('yaw').oninput=draw
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)}
+cv.onpointermove=e=>{if(drag){az+=(e.clientX-drag[0])*.01;el=Math.max(-1.45,Math.min(1.45,el+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];draw()}}
+cv.onpointerup=cv.onpointercancel=()=>drag=null;window.onresize=draw;draw()
+</script></html>
