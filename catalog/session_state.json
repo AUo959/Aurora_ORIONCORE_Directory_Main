@@ -966,21 +966,6 @@
       "approval_required": false
     },
     {
-      "id": "orion-builder-founding-purpose",
-      "status": "ready",
-      "priority": "high",
-      "assigned_to": "claude-code",
-      "kind": "work",
-      "repo": "root",
-      "description": "Find evidence for whether Orion's builder was founded for Orion alone, for Project Reflex, or for the nine-node chain, and which record clock (2147 dossier or 2023 to 2025 fleet and readout) holds. This decides most of what the lineage simulation says about its name.",
-      "created_at": "2026-12-24T05:55:09Z",
-      "updated_at": "2026-12-24T05:55:09Z",
-      "review_at": "2026-12-24T05:55:09Z",
-      "next_action": "Search the archives for who built the other eight nodes and for any other record that uses the Earth Synclock, then rerun CloudBank simulation/l1_builder_lineage.py with what is found.",
-      "definition_of_done": "Evidence recorded with sources, or its absence recorded, and the lineage study rerun if an input changed.",
-      "approval_required": false
-    },
-    {
       "id": "codex-review-cloudbank-1908",
       "status": "ready",
       "priority": "low",
@@ -994,6 +979,24 @@
       "next_action": "Comment @codex review on a fresh PR or review 908c01c1 directly; file fixes as new CloudBank PRs.",
       "definition_of_done": "Codex review of the #1908 diff recorded; any real findings fixed or answered.",
       "approval_required": false
+    },
+    {
+      "id": "orion-record-calendar",
+      "status": "ready",
+      "priority": "high",
+      "assigned_to": "claude-code",
+      "kind": "work",
+      "repo": "root",
+      "description": "Orion's dated records disagree: the recovered founding story (first platforms 2081) and the v2.6 dossier (2147) place the station in the future, while fleet records and the technical readout are dated 2023 to 2025. This holds ORION.STATION.PARENT_INSTITUTION at STAGING.",
+      "created_at": "2026-12-24T06:39:16Z",
+      "updated_at": "2026-12-24T06:39:16Z",
+      "review_at": "2026-12-28T14:00:00Z",
+      "next_action": "List every dated L1 record, test whether the 2023 to 2025 dates are the dates the documents were written or in-world dates, and adjudicate through the simulation without changing any date first.",
+      "definition_of_done": "Each dated L1 record is assigned a calendar with evidence, or its absence recorded, and the parent institution record leaves STAGING.",
+      "approval_required": false,
+      "evidence_refs": [
+        "CanonRec:canon/L1/station/PARENT_INSTITUTION.md"
+      ]
     }
   ],
   "completed_tasks": [
@@ -1952,6 +1955,13 @@
       "completed_at": "2026-12-24T05:55:09Z",
       "platform": "claude-code",
       "detail": "CloudBank #1906 merged (e6f357ae). 16 to 78 years and about 3,200 to 3,800 launches. The founding simulation settles on no name, so the name stays UNKNOWN. Project Reflex (2038) fits the v2.6 dossier's own clock (2147) and conflicts with the 2023 to 2025 fleet and readout dates; the conflict is open. Canon record: CanonRec #41 (STAGING), awaiting the owner's merge answer."
+    },
+    {
+      "id": "orion-builder-founding-purpose",
+      "status": "completed",
+      "completed_at": "2026-12-24T06:39:16Z",
+      "platform": "claude-code",
+      "detail": "Builder recovered as the Global Cooperative Scientific Initiative (GCSI), a body with wider work than Orion, from a June 2025 chat export. Tested in CloudBank #1907; recorded at STAGING in CanonRec #41 (9e37f48). No builder found for the other eight nodes. Record calendar conflict moved to orion-record-calendar."
     }
   ],
   "last_updated": "2026-12-24T06:54:17Z",
@@ -2254,16 +2264,8 @@
     }
   ],
   "publication_debt": {
-    "checked_at": "2026-12-23T08:29:46Z",
-    "entries": [
-      {
-        "repo": "root",
-        "class": "unpublished_branch",
-        "branch": "claude/project-thread-07qjea",
-        "detail": "pushed, 1 commit(s) ahead, PR state UNVERIFIED (gh failed or is unavailable in the current execution context)",
-        "remediation": "Run `make gh-auth-check` with Codex escalated/unsandboxed execution before treating the token as broken; then verify or create the PR."
-      }
-    ],
+    "checked_at": "2026-12-24T06:39:17Z",
+    "entries": [],
     "rule": "Clear by publishing (push + PR) or deliberately retiring; the next session reads this FIRST."
   },
   "_summary_set_manually": true
