@@ -1,0 +1,41 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Orion · Four optical faces</title>
+<style>
+body{margin:4vh auto;max-width:840px;background:#081824;color:#ecf5f4;font:16px/1.5 system-ui;padding:0 16px}
+main{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}canvas{width:100%;image-rendering:pixelated}small,output{color:#6de4cf}h1{line-height:1.1}
+label{display:block;margin:12px 0}input{width:100%;accent-color:#6de4cf}b{color:#ffab83}button{background:#214254;border:0;padding:10px;color:white;border-radius:5px;margin:3px} @media(max-width:620px){main{display:block}}
+</style>
+<small>ORION / OBSERVATORY · 10M / DESIGN STUDY</small>
+<h1>Where four faces meet</h1>
+<p>Inspect the central 40 × 40 mm. Each pixel samples a point at 0.1 mm spacing. Coral marks gaps in the combined optical coverage.</p>
+<main><div><canvas width="401" height="401" id="map" aria-label="Four blue relay zones with a mint centre and coral gaps"></canvas>
+<p>Blue shows the nearest available relay or face. Mint shows the independent centre. The view looks from inside the observatory.</p></div>
+<div>
+<b id="count" aria-live="polite"></b>
+<label>Cooling from alignment <output id="dt"></output><input id="temp" type="range" min="0" max="60" value="60"></label>
+<label>Upper-right reseat error per axis <output id="dx"></output><input id="err" type="range" min="0" max="2" step=".025" value="0"></label>
+<label>Centre radius <output id="dr"></output><input id="rad" type="range" min="0" max="9" step=".1" value="6"></label>
+<button id="base">Aligned</button><button id="cold">Cold joint</button><button id="wide">Wider centre</button>
+<p>Set error to zero for an undisturbed fixed face. Cooling pulls each edge away from the joint under the assumed carrier expansion rate. A larger centre changes geometric coverage only.</p>
+</div></main>
+<script>
+const el=id=>document.getElementById(id),ctx=el('map').getContext('2d'),img=ctx.createImageData(401,401);
+function draw(){
+ const t=+el('temp').value,e=+el('err').value,r=+el('rad').value,g=12+488*23e-6*t;
+ el('dt').value=t+' K';el('dx').value=e+' mm';el('dr').value=r+' mm';
+ let holes=0;
+ for(let i=0;i<401;i++)for(let j=0;j<401;j++){
+ const x=(i-200)/10,y=(200-j)/10;
+ let best=Infinity,color=[255,110,73];
+ for(let k=0;k<4;k++){
+ const a=g+(k===0?e:0),u=Math.max(0,a-(k===0||k===3?x:-x)),v=Math.max(0,a-(k<2?y:-y)),d=Math.hypot(u,v);
+ if(d<=14&&d<best){best=d;color=[28+10*k,74+12*k,115+10*k]}
+ }
+ if(r>0&&Math.hypot(x,y)<=r)color=[99,232,206];else if(best===Infinity)holes++;
+ img.data.set([...color,255],4*(401*j+i))
+ }
+ ctx.putImageData(img,0,0);el('count').textContent=holes+' uncovered points of 160,801';
+}
+for(const [id,t,r] of [['base',0,6],['cold',60,6],['wide',60,7]])el(id).onclick=()=>{el('temp').value=t;el('err').value=0;el('rad').value=r;draw()};
+document.oninput=draw;draw()
+</script>
