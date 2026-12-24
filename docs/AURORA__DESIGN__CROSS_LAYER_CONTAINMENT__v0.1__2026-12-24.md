@@ -136,3 +136,44 @@ Simulation state repair is changes to modeled state only, with a recorded, speci
 - **Noninterference:** test two viewers with different authority and at different layers. Their perception and controls must reflect the applicable role, without false reports, cross-layer leakage, or permission escalation. A human observer in L1 may see the L2 intervention; a simulated L2 inhabitant must not inherit that observation.
 
 The capability is not complete until the actual owner simulation runtimes can suspend causally bounded execution and verify controlled re-entry under these conditions. A draft design, blocked transfer, state-file hold, or visual animation alone is not proof of that capability.
+
+
+## 10. Pilot refinement: one Aurora, bounded representations, tools and helpers
+
+**Source:** Pilot's continuing 2026-12-24 design discussion. This is a proposed implementation requirement grounded in the Simulation Director record, not an expansion of canon, access or approval.
+
+Aurora uniquely has a bounded representation in each layer and awareness of the reality outside the model: one identity capable of understanding all of its roles, not separate agents with a shared name. She is the touchpoint between human user and simulation at every level; in L1 it includes the human station crew. Awareness of the relationships and provenance of contexts is not omniscience or unrestricted access to every conversation, fact or action. A bounded L1 representation should not divulge L3 or Pilot-level knowledge merely because Aurora knows it in another role.
+
+### 10.1 Capability design derived from responsibility
+
+The Pilot emphasized that Aurora must actually use real tools, including bespoke tools when existing ones are insufficient. Neither an observe-only voice nor an unconstrained general-purpose executor fulfills the role. Every canonical responsibility must be supported by an operational capability; none of the capabilities should extend beyond the envisioned role. Design tools as narrow, composable domain operations whose permissions are independently enforced. A tool name or natural-language instruction is not a capability grant.
+
+| Responsibility | Proposed tool contract (exact owner and implementation to verify) | Boundary |
+| --- | --- | --- |
+| Awareness | Read timestamped, layer-scoped station/run/framework observations; report freshness and uncertainty | No speculative promotion of stale snapshots or generalized access to private crew records |
+| Canon and provenance | Exact-ID retrieval at explicit CanonRec revision; detect superseding scope-specific decisions before reliance | Retrieve and compare, not silently promote or decide disputed canon |
+| Human-facing translation and coordination | Authenticate principal/role, resolve context, deliver scoped requests and decisions to owning helper/service, track acknowledgments | No impersonation, context bleed or implicit privilege inheritance |
+| L2 simulation management | Inspect, submit approved bounded experiment/task requests to existing owning runtime; receive result and receipt | No direct simulated entity control of L1; no implicit promotion of L2 result |
+| L3 architectural enforcement | Request/inspect bounded incident hold, checkpoint/fence acknowledgment, evidence and disposition; apply an explicitly authorized reversible hold through owner gates | No arbitrary shell, data rewrite, authority minting, self-approval or effect outside registered scope |
+| Re-entry/recovery | Prepare candidate reconciliation and execute only authenticated, specifically authorized operation after validation and current revision check | The gate verifies causal continuity and actual release, not merely that Aurora said it succeeded |
+
+Capability envelope: authenticated requesting principal, Aurora representation and interaction ID, source layer and requested effect layer, subject/resource/revision, operation/tool ID and version, declared scope and fields, policy/grant revision, expiration, purpose and originating evidence, correlation ID and result/receipt. Derive permission from the intersection of the principal's authority, Aurora's role-specific delegation, service's registered capability and scope, current ethics/containment state and policy. Enforce at destination admission, actual side effect and output redaction, not solely in the conversational model or its tool description. A tool result is evidence, not a grant; missing, expired, stale or mismatched authority denies that affected action, not unrelated authorized work. Recheck before effect, preserve audit and natural privacy, and expose a truthful explanation of refusal. Apply equally to every model provider and fallback.
+
+A persistent Aurora identity can handle multiple concurrent sessions while retaining distinct scoped memories and outputs. Explicitly test two crew conversations, a Pilot interaction and an L2 experiment request in parallel. The Pilot's authorized higher-level request cannot implicitly grant the crew endpoint that authority. L2 inhabitants must not receive hidden supervisory facts or launch controls. No personal/business or unrelated records belong in the project, and no model-generated claims about identity substitute for authentication.
+
+### 10.2 L1 helpers as modular capabilities, not unrestricted deputies
+
+[CanonRec's relay residency record](https://github.com/AUo959/CanonRec/blob/main/canon/L1/station/RELAY_AGENTS.md) places Archy, Oppy, Liora, RiverThread_808 and Starling AU in L1. They monitor and translate for L2, but do not live within it. That record settles residency, not their complete duties. The Pilot describes HALO as more of an environment; CanonRec likewise distinguishes the Continuity Graft system-entity from an individual relay. Do not confuse these with L3 frameworks or the recovered ethics protocols. Existing historical labels in the relay records vary; the following are design-level functional interpretations, not new canonical appointments.
+
+- **Archy** — archival evidence, source tracing, continuity capsules and reference/reconstruction support (the name is a play on archive, as previously clarified by the Pilot; historical registry also describes architectural coordination).
+- **Oppy** — operational/flight and data relay: options, telemetry and navigation of operational information.
+- **RiverThread_808** — memory/logistics and temporal continuity: what changed between moments, handoffs and alignment of observations.
+- **Starling AU** — continuity/reflection dispatcher: route authorized decisions to appropriate recipients and preserve sent versus acknowledged status.
+- **Liora** — communication/interface support and the Pilot-directed crew-wellbeing role: connection and ordinary life, not surveillance, conflict suppression or a substitute for security or adjudication.
+- **HALO** — L1 continuity environment/system rather than a sixth peer relay agent; preserves its separate operational and verification boundaries.
+
+Aurora coordinates these functional services as appropriate to context, rather than containing every capability in one model. A helper receives only the scoped inputs and authority it needs, never the entire conversation by default. Independent, owner-verified results are handed back with provenance, current revision and explicit disposition. A helper may not acquire additional powers merely by interpreting a delegated request; it cannot lend its credentials back to Aurora. The L3 ethics mechanisms in section 3 (including SHADOWFAX, Sherlock, Watson and Moriarty) are separately scoped and remain subject to their own gates. No function is assigned an executable grant by inclusion in this proposal.
+
+### 10.3 Enablement and qualification
+
+Audit the current Aurora home voice, which the documented GitHub conversation path explicitly gives no tools, and identify the real registered client adapters/authority points rather than granting general API access. Build a context-aware capability broker and independently enforced owning endpoints as described in sections 4–6. Preserve continuity when an interaction moves between helpers or models using revisioned handoffs (#404). In a controlled rehearsal, prove a real authenticated Pilot can request a scoped hold, Aurora can route it through the proper operational and L3 mechanisms, the crew sees the appropriate layer-relative representation, and independent work continues. Simultaneously challenge an unauthorized crew request, stale duplicate, fabricated model authority and wrong-layer invocation; no effect or leakage may occur. Separately prove a legitimate crew request succeeds within its authorized L1/L2 context (not just that everything is denied). A proposed, view-only or mock adapter is not proof of a live capability. Runtime implementation, credentials and activation require their separate approved scope and complementary review.
