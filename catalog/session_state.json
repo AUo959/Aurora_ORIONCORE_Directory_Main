@@ -921,21 +921,6 @@
       ]
     },
     {
-      "id": "orion-operator-station-feedback",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "claude-code",
-      "kind": "work",
-      "repo": "root",
-      "description": "Orion operator simulation: let station events change operator behavior (a fault aboard orders a part; operator proposals travel through station communications and the station can refuse). Builds on CloudBank #1893.",
-      "created_at": "2026-12-23T06:23:29Z",
-      "updated_at": "2026-12-23T06:23:29Z",
-      "review_at": "2026-12-23T06:23:29Z",
-      "next_action": "Orion operator simulation: let station events change operator behavior (a fault aboard orders a part; operator proposals travel through station communications and the station can refuse). Builds on CloudBank #1893.",
-      "definition_of_done": "The described work is completed and validated.",
-      "approval_required": false
-    },
-    {
       "id": "continuity-single-operator-confirmation",
       "status": "ready",
       "priority": "medium",
@@ -1964,9 +1949,16 @@
       "evidence_refs": [
         "CanonRec:canon/L1/station/PARENT_INSTITUTION.md"
       ]
+    },
+    {
+      "id": "orion-operator-station-feedback",
+      "status": "completed",
+      "completed_at": "2026-12-24T07:39:44Z",
+      "platform": "claude-code",
+      "detail": "CloudBank #1912. The station orders its own parts by message and can refuse growth. With 180 days of parts aboard and its own orders, no fault waits even when a ship is lost; a fixed Earth schedule leaves faults waiting up to 101 days."
     }
   ],
-  "last_updated": "2026-12-24T07:18:09Z",
+  "last_updated": "2026-12-24T07:39:44Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
