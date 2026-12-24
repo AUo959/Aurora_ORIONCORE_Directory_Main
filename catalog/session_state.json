@@ -769,9 +769,9 @@
       "repo": "aurora-cloudbank-symbolic",
       "description": "Revive or reject-with-evidence the Tier B lost capabilities in the 2026-12-12 inventory (B1 #1369 children, B3 ARC chain, B4 Probabilistic Query Nexus, B5 GPT-6 adoption, B6 OPAL2 roadmap, B7 unwired modules, B8 OrganizationalIntelligence, B9 #1622).",
       "created_at": "2026-12-12T02:23:13Z",
-      "updated_at": "2026-12-24T06:15:00Z",
+      "updated_at": "2026-12-24T07:10:00Z",
       "review_at": "2026-12-26T00:00:00Z",
-      "next_action": "C8 OPAL2 #1304 Phase 3 DONE 2026-12-24: CloudBank #1903 (1116b062; signatures, revocation, lock/SBOM, five-gate fail-closed activation) + #1904 (d27b3bb0; namespaced worker with minimal read-only root, staging tmpfs quota, seccomp, rlimits; neutral/aurora clean-room conformance with deterministic rerun). GitHub runners refuse userns, so isolation tests skip in CI and activation is refused there. Remaining: #1304 Phase 4 (workshop at scale), C4 (lost-intent-c4-l1-population), C3 (owner spend gate / codex). Earlier phases: see 2026-12-23 entries.",
+      "next_action": "C8 OPAL2 #1304 DONE 2026-12-24 (issue closed, all phases checked): Phase 4 = CloudBank #1908 (908c01c1): modules/opal2/workshop.py CLI (scaffold/build/test/run/export/publish/enqueue/work/status/core-wheel), artifact_registry.py (content-addressed, pluggable Storage, OPR codes), worker_queue.py (SQLite leases, publisher re-check, run_isolated; OPQ codes), core_package.py (deterministic stdlib-only opal2-core wheel from tool_contract.py). Owner choices left open by design: hosted registry store; separate repo for opal2-core. Post-merge Codex review queued (codex-review-cloudbank-1908). Phase 3: #1903/#1904. Remaining Tier B: C4 (lost-intent-c4-l1-population), C3 (owner spend gate / codex).",
       "definition_of_done": "Each Tier B item has a backlog archive record and a queue item or an evidence-backed rejection",
       "approval_required": false,
       "evidence_refs": [
@@ -978,6 +978,21 @@
       "review_at": "2026-12-24T05:55:09Z",
       "next_action": "Search the archives for who built the other eight nodes and for any other record that uses the Earth Synclock, then rerun CloudBank simulation/l1_builder_lineage.py with what is found.",
       "definition_of_done": "Evidence recorded with sources, or its absence recorded, and the lineage study rerun if an input changed.",
+      "approval_required": false
+    },
+    {
+      "id": "codex-review-cloudbank-1908",
+      "status": "ready",
+      "priority": "low",
+      "assigned_to": "codex",
+      "kind": "work",
+      "repo": "aurora-cloudbank-symbolic",
+      "description": "Post-merge Codex review of CloudBank #1908 (OPAL2 #1304 Phase 4: workshop CLI, artifact registry, SQLite worker queue, opal2-core wheel). Merged 2026-12-24 without Codex because Codex hit its review usage limit (peer-review protocol section 4: significant, recommended).",
+      "created_at": "2026-12-24T06:54:17Z",
+      "updated_at": "2026-12-24T06:54:17Z",
+      "review_at": "2026-12-31T00:00:00Z",
+      "next_action": "Comment @codex review on a fresh PR or review 908c01c1 directly; file fixes as new CloudBank PRs.",
+      "definition_of_done": "Codex review of the #1908 diff recorded; any real findings fixed or answered.",
       "approval_required": false
     }
   ],
@@ -1939,7 +1954,7 @@
       "detail": "CloudBank #1906 merged (e6f357ae). 16 to 78 years and about 3,200 to 3,800 launches. The founding simulation settles on no name, so the name stays UNKNOWN. Project Reflex (2038) fits the v2.6 dossier's own clock (2147) and conflicts with the 2023 to 2025 fleet and readout dates; the conflict is open. Canon record: CanonRec #41 (STAGING), awaiting the owner's merge answer."
     }
   ],
-  "last_updated": "2026-12-24T05:55:09Z",
+  "last_updated": "2026-12-24T06:54:17Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
