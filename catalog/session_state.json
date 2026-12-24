@@ -981,18 +981,18 @@
       "approval_required": false
     },
     {
-      "id": "orion-record-calendar",
+      "id": "orion-prototype-builder",
       "status": "ready",
       "priority": "high",
       "assigned_to": "claude-code",
       "kind": "work",
       "repo": "root",
-      "description": "Orion's dated records disagree: the recovered founding story (first platforms 2081) and the v2.6 dossier (2147) place the station in the future, while fleet records and the technical readout are dated 2023 to 2025. This holds ORION.STATION.PARENT_INSTITUTION at STAGING.",
-      "created_at": "2026-12-24T06:39:16Z",
-      "updated_at": "2026-12-24T06:39:16Z",
+      "description": "Who built the Orion prototype that stands in the 2020s is UNKNOWN in CanonRec PARENT_INSTITUTION.md. The Pilot describes the builder as an organization with technology it has kept secret.",
+      "created_at": "2026-12-24T07:04:49Z",
+      "updated_at": "2026-12-24T07:04:49Z",
       "review_at": "2026-12-28T14:00:00Z",
-      "next_action": "List every dated L1 record, test whether the 2023 to 2025 dates are the dates the documents were written or in-world dates, and adjudicate through the simulation without changing any date first.",
-      "definition_of_done": "Each dated L1 record is assigned a calendar with evidence, or its absence recorded, and the parent institution record leaves STAGING.",
+      "next_action": "Search canon, archives and old chats for the 2020s station's suppliers, sponsors and command chain, then simulate what kind of body could build and hide it. Do not pick a name.",
+      "definition_of_done": "The prototype's builder is recorded with sources, or recorded as UNKNOWN with the search and simulation receipts.",
       "approval_required": false,
       "evidence_refs": [
         "CanonRec:canon/L1/station/PARENT_INSTITUTION.md"
@@ -1962,9 +1962,19 @@
       "completed_at": "2026-12-24T06:39:16Z",
       "platform": "claude-code",
       "detail": "Builder recovered as the Global Cooperative Scientific Initiative (GCSI), a body with wider work than Orion, from a June 2025 chat export. Tested in CloudBank #1907; recorded at STAGING in CanonRec #41 (9e37f48). No builder found for the other eight nodes. Record calendar conflict moved to orion-record-calendar."
+    },
+    {
+      "id": "orion-record-calendar",
+      "status": "completed",
+      "completed_at": "2026-12-24T07:04:40Z",
+      "platform": "claude-code",
+      "detail": "Resolved by the Pilot's reading, 2026-12-24: records dated 2023 on describe a secret prototype; the station is built from 2081. No date changed. CanonRec #42 (dbd1318) moved the parent institution record to CANON_PROMOTE. Tested in CloudBank #1909.",
+      "evidence_refs": [
+        "CanonRec:canon/L1/station/PARENT_INSTITUTION.md"
+      ]
     }
   ],
-  "last_updated": "2026-12-24T06:54:17Z",
+  "last_updated": "2026-12-24T07:04:49Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
