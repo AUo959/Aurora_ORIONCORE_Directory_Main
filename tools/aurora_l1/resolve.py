@@ -151,3 +151,22 @@ def resolve_l1(query: str, canonrec: Path) -> dict[str, Any]:
         "authority": AUTHORITY_NOTE,
         "next_step": NEXT_STEPS[status],
     }
+
+
+def shareable_liora() -> dict:
+    """Closed projection of the Pilot's shareable brief. No general index or query echo."""
+    return {
+        "subject": "Liora",
+        "scope": "Orion Station L1",
+        "citation": "Orion L1 · Liora · Pilot design brief § Established design",
+        "facts": [
+            "Liora is part of life aboard Orion Station. She helps the crew sustain joy, "
+            "fun and connection over long stretches in deep space.",
+            "She can choose playful, recognizable avatars on permitted displays, organize "
+            "movie nights, suggest coffee or privately offer to listen.",
+            "Participation is voluntary. Silence and refusal carry no penalty. Personal "
+            "conversations stay private.",
+            "She does not assess crew, mediate disagreements, handle security or safety, "
+            "or report personal exchanges to Command. She is outside the GUMAS population.",
+        ],
+    }
