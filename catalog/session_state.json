@@ -712,9 +712,9 @@
       "repo": "root",
       "description": "[GitHub Aurora_ORIONCORE_Directory_Main#90] [Work Order] GPT-6 adoption across Aurora runtime and agent surfaces. Migrated from GitHub issue https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/90 on 2026-11-27 (issue closed with pointer). Full body, 2 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/orioncore-90.md. Open linked PRs: Aurora_ORIONCORE_Directory_Main#101.",
       "created_at": "2026-11-27T17:15:19Z",
-      "updated_at": "2026-12-23T02:00:00Z",
+      "updated_at": "2026-12-23T13:10:00Z",
       "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "The delegated-execution contract (#95) is merged. The remaining step is the eval gate (CloudBank #1610 and AuroraOS #12): representative tasks across Sol, Luna and the current baseline, with Astra on a subset. It needs paid OpenAI calls and a key that no CI workflow has today, so it waits on the owner's yes and a budget. Luna is not yet in CloudBank's model catalog.",
+      "next_action": "The offline T1 eval harness is built (CloudBank #1859; receipt reports/analysis/aurora_llm/T1_EVAL_HARNESS_RECEIPT__2026-12-21.md), and the #95 delegated-execution contract is merged (#381). What is left is the paid live run: the owner's go with a dollar cap, plus an OpenAI key where the run executes (no CI workflow has one). The offline plan puts the worst case for the 8 tasks at about $0.17 for GPT-6.1 Sol and $0.83 for GPT-6 Astra. GPT-6 Luna is not in CloudBank's model catalog, so it cannot be scored until it is added with a dated price. Claude output prices are unrecorded, so leave Claude out of the first run or record them first.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/orioncore-90.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
@@ -723,7 +723,7 @@
         "reports/analysis/aurora_llm/T1_EVAL_HARNESS_RECEIPT__2026-12-21.md"
       ],
       "waiting_on": "owner",
-      "trigger": "The owner says yes to paid eval calls, with a budget, in the Claude Duet task 'Review the queue for work to pick up' or a later one."
+      "trigger": "The owner says yes to the paid eval run, with a cap, and adds an OpenAI key where the run executes."
     },
     {
       "id": "repair-legacy-simulation-authority-surfaces",
