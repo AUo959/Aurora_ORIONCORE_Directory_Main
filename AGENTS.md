@@ -1,5 +1,9 @@
 # Aurora / ORIONCORE Agent Reference
 
+## Orion research and crew cognition
+
+Before changing crew behavior, scientific workflows, simulation continuity or evaluation, read [How Orion Station can learn](docs/research/ORION__WHITE_PAPER__INDIVIDUAL_COGNITION_AND_INSTITUTIONAL_DISCOVERY__v1.0__2026-12-25.md) and the [research operations and development protocol](docs/research/ORION__PROTOCOL__RESEARCH_OPERATIONS_AND_DEVELOPMENT__v1.0__2026-12-25.md). Use protocol §§7–8 to check existing work, map changes to work IDs and record evidence. These documents guide development. They confer no operational authority or canon status.
+
 This file is the fast operational reference for agents working in the root
 workspace repo.
 
