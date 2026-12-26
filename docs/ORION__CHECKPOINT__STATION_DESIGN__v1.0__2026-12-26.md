@@ -49,7 +49,7 @@ CanonRec and CloudBank. The pins are in
 [`catalog/orion_design_pins.json`](../catalog/orion_design_pins.json).
 
 ```bash
-pip install -r requirements-orion-design.txt
+pip install -r tests/requirements-orion-design.txt
 export CANONREC=<CanonRec at its pin> CLOUDBANK=<CloudBank at its pin>
 export LIORA_PORT=<tools/crew_life.py at its pin>
 python tools/orion_design_tests.py

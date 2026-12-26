@@ -83,7 +83,7 @@
     {
       "id": "f3",
       "disposition": "resolved",
-      "description": "requirements-orion-design.txt declares numpy and scipy."
+      "description": "tests/requirements-orion-design.txt declares numpy and scipy."
     },
     {
       "id": "f4",
@@ -114,6 +114,11 @@
       "id": "f12",
       "disposition": "resolved",
       "description": "Four 10-series tests (10J to 10M) compared floats exactly and failed on GitHub's processors in the last digits. They now allow one part in a billion on floats. Counts, flags, text and structure must still match exactly."
+    },
+    {
+      "id": "f13",
+      "disposition": "resolved",
+      "description": "CodeQL raised 17 alerts on one display line in the 3D and Meridian viewers, where a menu label was written as HTML. The labels are fixed text in the same file, so it was not exploitable. The label is now written as plain text."
     }
   ],
   "follow_up_queue_items": [

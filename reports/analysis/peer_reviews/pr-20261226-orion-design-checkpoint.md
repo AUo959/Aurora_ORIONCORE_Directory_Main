@@ -30,13 +30,14 @@ Checkpoint review of the whole Orion design stack, P0 to 10P. P0 to 9X carry the
 | --- | --- | --- |
 | f1 | resolved | Unmerged CanonRec #31 is now an explicit pinned input. The tests run against its commit, and the checkpoint page says the 112 cabins are not canon. |
 | f2 | resolved | The runner requires CloudBank at 2b0a7a2d, so the weekly station refresh no longer breaks the P0 to P7 tests. |
-| f3 | resolved | requirements-orion-design.txt declares numpy and scipy. |
+| f3 | resolved | tests/requirements-orion-design.txt declares numpy and scipy. |
 | f4 | resolved | The Liora fixture is fetched from #198 at 7293c27d and refused if its digest differs. |
 | f5 | resolved | Cause found: the 9A result depends on Python set order. It reproduces with PYTHONHASHSEED=0, which the runner now sets. It fails with most other seeds. |
 | f6 | resolved | The landing PR runs full CI plus a new job for all 126 design tests, and Codacy passes on it. The individual drafts had shown style and complexity findings on the study scripts. Those scripts are unchanged. |
 | f7 | resolved | RULING-RESIDENTIAL-EXPANSION is recorded in CanonRec. It sets no cabin count, so CanonRec #31 stays a separate decision. |
 | f11 | changed | Landed as one checkpoint instead of four phase PRs. The chain is linear and only adds files, so splitting it would add review steps without isolating any risk. |
 | f12 | resolved | Four 10-series tests (10J to 10M) compared floats exactly and failed on GitHub's processors in the last digits. They now allow one part in a billion on floats. Counts, flags, text and structure must still match exactly. |
+| f13 | resolved | CodeQL raised 17 alerts on one display line in the 3D and Meridian viewers, where a menu label was written as HTML. The labels are fixed text in the same file, so it was not exploitable. The label is now written as plain text. |
 
 ## Not run
 

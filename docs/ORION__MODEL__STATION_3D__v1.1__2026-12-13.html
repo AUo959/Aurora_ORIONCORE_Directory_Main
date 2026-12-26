@@ -337,7 +337,7 @@ function build(){
 }
 function select(name){
  selected=name;$('parts').value=name;$('readout').hidden=!name;
- if(name){let obj=info[name];$('readout').innerHTML='<strong>'+name+'</strong> <small style="color:'+colors[obj.kind]+'">'+status[obj.kind]+'</small><p>'+obj.note+'</p>'}
+ if(name){let obj=info[name];$('readout').innerHTML='<strong></strong> <small style="color:'+colors[obj.kind]+'">'+status[obj.kind]+'</small><p>'+obj.note+'</p>';$('readout').firstChild.textContent=name}
 }
 function draw(){
  const [cx,cy,cz,span,az,el]=cam;

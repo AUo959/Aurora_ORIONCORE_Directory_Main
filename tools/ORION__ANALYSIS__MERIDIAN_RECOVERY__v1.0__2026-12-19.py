@@ -144,7 +144,8 @@ function draw(){
  h+=box(112,59,160,180,'#336ea5');
  if(m==='Side collar')h+=box(272,117,96,65,'#d0984b');
  if(m==='Axial cradle')h+=box(159,4,322,55,'#a57842');
- el('diagram').innerHTML=h+'<text x="192" y="154">Passenger</text><text x="448" y="154">'+(full?'Empty saddle':'Rescue cabin')+'</text><text x="320" y="295">Top view · '+(full?'paired transfer rails':m)+' · schematic</text>';
+ el('diagram').innerHTML=h+'<text x="192" y="154">Passenger</text><text x="448" y="154">'+(full?'Empty saddle':'Rescue cabin')+'</text><text x="320" y="295"></text>';
+ el('diagram').lastElementChild.textContent='Top view · '+(full?'paired transfer rails':m)+' · schematic';
  el('where').textContent=fmt(g.radius)+' m radius';
  el('gap').textContent=(g.sweep_margin<=0?'Hold for ring isolation. ':'Outside the ring screen. ')+(full?fmt(d.pitch)+' m lateral stroke.':m==='Side collar'?fmt(d.side)+' m between shells.':fmt(g.axial_edge)+' m from spoke midplane to outer trial edge.');
  el('time').innerHTML='<strong>'+a.finish+' s to rim</strong><br>'+a.margin+' s against 30 minutes<br>'+a.resource_margin+' s against elevated 9F budget';
