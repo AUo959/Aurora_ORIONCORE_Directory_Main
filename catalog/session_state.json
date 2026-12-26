@@ -933,22 +933,29 @@
       "approval_required": false
     },
     {
-      "id": "aurora-llm-asm-run7-clock-residual-design",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "claude-code",
-      "kind": "work",
+      "id": "aurora-llm-asm-run7-owner-go",
+      "status": "waiting",
+      "priority": "high",
+      "assigned_to": "owner",
+      "kind": "decision",
       "repo": "root",
-      "description": "Design run 7 (no training): a model trained on the residual from the turn clock for state increments and event odds, aimed at the turn-6 state check run 6 missed. Metric 0.4.0 bars stay frozen.",
-      "created_at": "2026-12-26T13:44:07Z",
-      "updated_at": "2026-12-26T13:44:07Z",
-      "review_at": "2027-01-02T12:00:00Z",
-      "next_action": "Specify the residual targets, damping selection on SCN-0004 and the predeclared evaluation; pick a fresh family by the run-6 rule (SCN-0301 is seen) on unused world seeds; prepare the go request.",
-      "definition_of_done": "Run-7 design receipt merged with a fresh family named and the training go request posted.",
-      "approval_required": false,
+      "description": "Owner decision on ASM run 7: adopt G4 metric 0.5.0 (0.4.0 checks unchanged plus stricter ones), license SCN-0108 for internal evaluation, and approve one training run of the event odds plus one evaluation.",
+      "created_at": "2026-12-26T19:35:29Z",
+      "updated_at": "2026-12-26T19:35:29Z",
+      "review_at": "2026-12-30T12:00:00Z",
+      "next_action": "Owner answers the run 7 decision card. On a yes: build trainer, scorer extension and asm-002h grid, get review, then one run on the Mac.",
+      "definition_of_done": "Owner's choice recorded; if approved, run 7 is scored once and its receipt merged.",
+      "approval_required": true,
+      "waiting_on": "owner",
+      "trigger": "Owner picks an option on the run 7 decision card.",
       "evidence_refs": [
-        "reports/analysis/aurora_llm/asm_run6/ASM_RUN6_RESULT__2026-12-26.md",
-        "reports/analysis/aurora_llm/asm_run6/ASM_RUN6_DESIGN__2026-12-26.md"
+        "reports/analysis/aurora_llm/asm_run7/ASM_RUN7_DESIGN__2026-12-26.md"
+      ],
+      "gate_scope": "authority_selection",
+      "decision_options": [
+        "Approve run 7: adopt metric 0.5.0, license asm-002h, one training run and one evaluation (recommended)",
+        "Build a dataset with varied interventions and start worlds first",
+        "Hold run 7"
       ]
     }
   ],
@@ -1977,9 +1984,20 @@
       ],
       "trigger": "Owner picks an option on the run-6 decision card.",
       "approval_evidence": "Travis chose 'Adopt test, license data, run it' on the run-6 decision card, 2026-12-26 13:32:59 UTC; recorded in reports/analysis/aurora_llm/ASM_002G_DISCLOSURE_REVIEW__2026-12-26.md section 4"
+    },
+    {
+      "id": "aurora-llm-asm-run7-clock-residual-design",
+      "status": "completed",
+      "completed_at": "2026-12-26T19:35:29Z",
+      "platform": "claude-code",
+      "detail": "Run 7 design receipt reports/analysis/aurora_llm/asm_run7/ASM_RUN7_DESIGN__2026-12-26.md: state from an untrained phase table, only event odds trained, stricter metric 0.5.0 proposed, fresh family SCN-0108 named. Nothing trained. Go request tracked as aurora-llm-asm-run7-owner-go.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run6/ASM_RUN6_RESULT__2026-12-26.md",
+        "reports/analysis/aurora_llm/asm_run6/ASM_RUN6_DESIGN__2026-12-26.md"
+      ]
     }
   ],
-  "last_updated": "2026-12-26T13:44:07Z",
+  "last_updated": "2026-12-26T19:35:29Z",
   "last_platform": "claude-code",
   "last_session_summary": "ASM run 6 evaluated once on fresh asm-002g without training: G3 passed, G4 (metric 0.4.0) failed 1 of 15 checks. Next: run-7 clock-residual design.",
   "tool_versions": {
