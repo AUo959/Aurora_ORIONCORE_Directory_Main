@@ -1,0 +1,46 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Orion 10P · The observatory floor</title>
+<style>
+body{background:#081b28;color:#e6f1f6;font:16px/1.45 system-ui;max-width:850px;margin:4vh auto;padding:0 16px}
+small,output{color:#76e3cd}h1,h2{line-height:1.1}svg{width:100%;background:#102d3d;border-radius:14px}text{font:20px system-ui;fill:#edf4fa}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px}article{background:#102d3d;padding:16px;border-radius:12px}label{display:block;margin:12px 0}input{width:100%;accent-color:#76e3cd}b{color:#ffca87}button{font:inherit;background:#265367;color:white;border:none;padding:8px;margin:3px}
+@media(max-width:620px){section{display:block}article{margin-bottom:14px}}
+</style>
+<small>ORION / L1 · 10P / PROPOSED FLOOR PATCH</small>
+<h1>Two views through one floor</h1>
+<svg viewBox="0 0 740 350" role="img" aria-label="Concept section of a fixed supported walking surface above removable near and bridge optics">
+<path d="M364 189L364 20" stroke="#75e4ce" stroke-width="5"/>
+<path d="M394 190L365 134L245 14" stroke="#ffc87c" stroke-width="5" fill="none"/>
+<text x="45" y="30">To command deck</text><text x="398" y="30">To walking zone</text>
+<rect x="22" y="100" width="696" height="12" fill="#9fbac9"/>
+<rect x="22" y="112" width="696" height="54" fill="#557f9b" fill-opacity=".66"/>
+<text x="45" y="147">Fixed laminate</text>
+<path d="M52 166V320M688 166V320" stroke="#658499" stroke-width="34"/>
+<rect x="94" y="188" width="552" height="44" fill="#20685f"/><text x="115" y="217">Near array + distributed bridge aperture</text>
+<rect x="94" y="236" width="552" height="37" fill="#31516a"/><text x="115" y="261">Drivers · isolated cooling · captive tray</text>
+<text x="130" y="314">↓ Drop to service track below fixed supports</text>
+</svg>
+<p>Concept only, dimensions exaggerated. Mint and gold identify outgoing directions. Supports and the optical combiner still need clearance tests.</p>
+<section><article><small>01 / WALKING SURFACE</small>
+<label>Equivalent thickness <output id="th"></output><input id="h" type="range" min="10" max="40" value="20"></label>
+<b id="mass"></b><p id="offset"></p>
+<p>44 m disk, index 1.52, density 2,500 kg/m³. Excludes ribs, bonds and equipment. No load rating is implied.</p></article>
+<article><small>02 / STATION POWER</small>
+<label>Near updates <output id="pct"></output><input id="f" type="range" min="0" max="100" step=".0001" value="1.6575"></label>
+<button id="ret">Visibility proxy</button><button id="all">Full refresh</button>
+<label>Test energy <output id="cost"></output><input id="j" type="range" min="0" max="2" step=".01" value=".5"></label>
+<label>Extra floor electronics <output id="aux"></output><input id="w" type="range" min="0" max="25" value="0"></label>
+<b id="mw"></b><p id="diff"></p></article></section>
+<p>10 pJ per optical write. The bridge channel stays fully refreshed. Test accounting uses 6,945 checks per 70,952 samples. Visibility is a hypothetical proxy for RGB changes. Power and cooling are separate decisions.</p>
+<script>
+const el=id=>document.getElementById(id),num=id=>+el(id).value;
+function draw(){
+ const area=Math.PI*484,h=num('h'),f=num('f'),j=num('j'),w=num('w');
+ el('th').value=h+' mm';el('mass').textContent=(area*2.5*h/1000).toFixed(1)+' tonnes';
+ el('offset').textContent=(.520327982*h).toFixed(2)+' mm transverse travel inside the plate for the bridge ray.';
+ el('pct').value=f+'%';el('cost').value=j+' pJ';el('aux').value=w+' W/m²';
+ const mw=17.97000984221403+area*(8*f+80*6945/70952*j+w)/1e6;
+ el('mw').textContent=mw.toFixed(5)+' MW';el('diff').textContent=(1000*Math.abs(18-mw)).toFixed(2)+' kW '+(mw>18?'over':'under')+' the allocation';
+}
+el('ret').onclick=()=>{el('f').value=1.6575;draw()};el('all').onclick=()=>{el('f').value=100;draw()};document.oninput=draw;draw()
+</script>

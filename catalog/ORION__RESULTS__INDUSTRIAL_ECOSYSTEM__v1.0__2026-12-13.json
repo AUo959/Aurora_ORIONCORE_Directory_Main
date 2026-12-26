@@ -1,0 +1,381 @@
+{
+  "basis": {
+    "calendar": {
+      "nominal": {
+        "first_receipt": 163,
+        "first_food_gap": null
+      },
+      "late": {
+        "first_receipt": 223,
+        "first_food_gap": 210
+      },
+      "missed": {
+        "first_receipt": 340,
+        "first_food_gap": 210
+      }
+    },
+    "routine": 9.757200000000005,
+    "fleet": 15.0,
+    "mass": 84000,
+    "lot": 45,
+    "pins": {
+      "CanonRec": "8e850e0f7a1ce10f1837a3fce97dbcdb14cfce36",
+      "aurora-cloudbank-symbolic": "2b0a7a2dfac44d4bcb33328d814efdaea6488e08",
+      "Aurora_ORIONCORE_Directory_Main": "a2dfa1e0d0cb63ab6be0e95ac1bc9b646c1ff4df"
+    }
+  },
+  "groups": {
+    "1-lot/none": [
+      192,
+      76,
+      67
+    ],
+    "1-lot/earth": [
+      192,
+      41,
+      32
+    ],
+    "1-lot/yard": [
+      192,
+      44,
+      30
+    ],
+    "1-lot/lunar": [
+      192,
+      68,
+      59
+    ],
+    "1-lot/cert": [
+      192,
+      70,
+      62
+    ],
+    "6-lot/none": [
+      192,
+      192,
+      192
+    ],
+    "6-lot/earth": [
+      192,
+      96,
+      96
+    ],
+    "6-lot/yard": [
+      192,
+      192,
+      192
+    ],
+    "6-lot/lunar": [
+      192,
+      192,
+      192
+    ],
+    "6-lot/cert": [
+      192,
+      192,
+      192
+    ]
+  },
+  "examples": {
+    "reference": {
+      "params": {},
+      "covered": true,
+      "restored": true,
+      "missing": {
+        "routine": 0.0,
+        "specialist": 0.0,
+        "general": 0.0
+      },
+      "totals": {
+        "reused": 1366.875,
+        "lunar": 658.125,
+        "ore": 3290.625,
+        "feed": 6073.5998,
+        "propellant": 607.36,
+        "process_MWh": 30875.6494,
+        "external_dry": 98.7188
+      },
+      "earth": 322.572
+    },
+    "earth_only": {
+      "params": {
+        "lines": 0,
+        "lots": 6
+      },
+      "covered": true,
+      "restored": true,
+      "missing": {
+        "routine": 0.0,
+        "specialist": 0.0,
+        "general": 0.0
+      },
+      "totals": {
+        "reused": 0,
+        "lunar": 0,
+        "ore": 0.0,
+        "feed": 0.0,
+        "propellant": 0.0,
+        "process_MWh": 0.0,
+        "external_dry": 0.0
+      },
+      "earth": 2347.572
+    },
+    "low": {
+      "params": {
+        "rate": 0.001,
+        "lines": 0
+      },
+      "covered": false,
+      "restored": true,
+      "missing": {
+        "routine": 0.0,
+        "specialist": 0.0,
+        "general": 217.572
+      },
+      "totals": {
+        "reused": 0,
+        "lunar": 0,
+        "ore": 0.0,
+        "feed": 0.0,
+        "propellant": 0.0,
+        "process_MWh": 0.0,
+        "external_dry": 0.0
+      },
+      "earth": 450.0
+    },
+    "one_line": {
+      "params": {
+        "lines": 1
+      },
+      "covered": false,
+      "restored": true,
+      "missing": {
+        "routine": 0.0,
+        "specialist": 0.0,
+        "general": 1177.572
+      },
+      "totals": {
+        "reused": 572.0139,
+        "lunar": 147.9861,
+        "ore": 739.9305,
+        "feed": 1365.7107,
+        "propellant": 136.5711,
+        "process_MWh": 6942.7038,
+        "external_dry": 22.1979
+      },
+      "earth": 450.0
+    },
+    "no_moon": {
+      "params": {
+        "lunar": false
+      },
+      "covered": false,
+      "restored": true,
+      "missing": {
+        "routine": 0.0,
+        "specialist": 0.0,
+        "general": 1659.5905
+      },
+      "totals": {
+        "reused": 237.9815,
+        "lunar": 0.0,
+        "ore": 0.0,
+        "feed": 0.0,
+        "propellant": 0.0,
+        "process_MWh": 0.0,
+        "external_dry": 0.0
+      },
+      "earth": 450.0
+    },
+    "interruption": {
+      "params": {
+        "shock": "earth",
+        "reserve": 1
+      },
+      "covered": true,
+      "restored": true,
+      "missing": {
+        "routine": 0.0,
+        "specialist": 0.0,
+        "general": 0.0
+      },
+      "totals": {
+        "reused": 1366.875,
+        "lunar": 658.125,
+        "ore": 3290.625,
+        "feed": 6073.5998,
+        "propellant": 607.36,
+        "process_MWh": 30875.6494,
+        "external_dry": 98.7188
+      },
+      "earth": 322.572
+    },
+    "loss": {
+      "params": {
+        "shock": "yard",
+        "reserve": 1
+      },
+      "covered": true,
+      "restored": false,
+      "missing": {
+        "routine": 0.0,
+        "specialist": 0.0,
+        "general": 0.0
+      },
+      "totals": {
+        "reused": 1215.0,
+        "lunar": 675.0,
+        "ore": 3375.0,
+        "feed": 6229.3332,
+        "propellant": 622.9333,
+        "process_MWh": 31667.3327,
+        "external_dry": 101.25
+      },
+      "earth": 399.0288
+    },
+    "other_cargo": {
+      "params": {
+        "other_t": 15
+      },
+      "covered": false,
+      "restored": true,
+      "missing": {
+        "routine": 0.0,
+        "specialist": 22.572,
+        "general": 0.0
+      },
+      "totals": {
+        "reused": 1366.875,
+        "lunar": 658.125,
+        "ore": 3290.625,
+        "feed": 6073.5998,
+        "propellant": 607.36,
+        "process_MWh": 30875.6494,
+        "external_dry": 98.7188
+      },
+      "earth": 450.0
+    },
+    "shared": {
+      "params": {
+        "shared_limit": 8
+      },
+      "covered": false,
+      "restored": true,
+      "missing": {
+        "routine": 0.0,
+        "specialist": 0.0,
+        "general": 1417.572
+      },
+      "totals": {
+        "reused": 410.0139,
+        "lunar": 69.9861,
+        "ore": 349.9305,
+        "feed": 645.8766,
+        "propellant": 64.5877,
+        "process_MWh": 3283.3676,
+        "external_dry": 10.4979
+      },
+      "earth": 450.0
+    },
+    "high_special": {
+      "params": {
+        "special": 0.25
+      },
+      "covered": false,
+      "restored": true,
+      "missing": {
+        "routine": 0.0,
+        "specialist": 210.072,
+        "general": 0.0
+      },
+      "totals": {
+        "reused": 1139.0625,
+        "lunar": 548.4375,
+        "ore": 2742.1875,
+        "feed": 5061.3332,
+        "propellant": 506.1333,
+        "process_MWh": 25729.7078,
+        "external_dry": 82.2656
+      },
+      "earth": 450.0
+    },
+    "mixed": {
+      "params": {
+        "yard": "mixed"
+      },
+      "covered": false,
+      "restored": true,
+      "missing": {
+        "routine": 0.0,
+        "specialist": 0.0,
+        "general": 457.572
+      },
+      "totals": {
+        "reused": 1058.0139,
+        "lunar": 381.9861,
+        "ore": 1909.9305,
+        "feed": 3525.2129,
+        "propellant": 352.5213,
+        "process_MWh": 17920.7125,
+        "external_dry": 57.2979
+      },
+      "earth": 450.0
+    }
+  },
+  "development": {
+    "12_rotate": {
+      "trials": 96,
+      "completed": {
+        "fabric": 27,
+        "capture": 9,
+        "thermal": 0
+      },
+      "all_three": 0
+    },
+    "12_serial": {
+      "trials": 96,
+      "completed": {
+        "fabric": 32,
+        "capture": 32,
+        "thermal": 24
+      },
+      "all_three": 0
+    },
+    "21_rotate": {
+      "trials": 96,
+      "completed": {
+        "fabric": 66,
+        "capture": 64,
+        "thermal": 64
+      },
+      "all_three": 6
+    },
+    "21_serial": {
+      "trials": 96,
+      "completed": {
+        "fabric": 66,
+        "capture": 66,
+        "thermal": 66
+      },
+      "all_three": 6
+    },
+    "26_rotate": {
+      "trials": 96,
+      "completed": {
+        "fabric": 72,
+        "capture": 72,
+        "thermal": 72
+      },
+      "all_three": 24
+    },
+    "26_serial": {
+      "trials": 96,
+      "completed": {
+        "fabric": 72,
+        "capture": 72,
+        "thermal": 72
+      },
+      "all_three": 24
+    }
+  }
+}
