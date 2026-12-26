@@ -1,0 +1,53 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Orion · Field resolution</title>
+<style>
+body{margin:4vh auto;background:#081925;color:#e3edf5;max-width:880px;padding:0 16px;font:16px/1.5 system-ui}
+small,output{color:#76e1d4}h1,h2{line-height:1.15}section{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+canvas{width:100%;background:#112c3f;border-radius:12px}label{display:block;margin:12px 0}input{width:100%;accent-color:#7bded4}
+select{background:#153344;color:white;padding:7px;border:0}strong{color:#ffc780}article{background:#102b3c;border-radius:12px;padding:14px}
+@media(max-width:620px){section{display:block}article{margin-bottom:12px}}
+</style>
+<small>ORION · L1 / 10N · PROPOSAL</small>
+<h1>As three observers move apart</h1>
+<p>Scrub the 12-second walk. Each observer requests a 2 m radius of detail. Mint tiles were already available, gold tiles are new, and coral tiles were needed before they arrived.</p>
+<section><canvas id="map" width="640" height="640" aria-label="Top view of requested quarter-metre scene tiles"></canvas>
+<div><label>Movement <select id="mode"><option>Separate</option><option>Together</option></select></label>
+<label>Look ahead <select id="guard"><option value=".11">11 cm</option><option value="0">None</option><option value=".25">25 cm</option></select></label>
+<label>Time <output id="sec"></output><input id="step" type="range" min="0" max="120" value="37"></label>
+<output id="stats"></output><p>One update every 100 ms. White dots are synthetic positions. The map shows scene requests only. Each tile can contribute to many different optical directions.</p></div></section>
+<h2>What the wall must deliver</h2>
+<section><article>3 mm cell · 5 µm RGB pitch
+<label>Distance <output id="dist"></output><input id="range" type="range" min="1.6" max="76" step=".1" value="25"></label>
+<label>Angular span <select id="span"><option>120</option><option>5</option><option>1</option></select> degrees</label>
+<strong id="pitch"></strong><p>Trial spacing across the pupil is 2 mm. Steering a narrower sector leaves other directions unserved.</p></article>
+<article>Full shell and disk · 90 Hz
+<label>Source updates <select id="fraction"><option>100</option><option>1</option><option>0.1</option><option>0.01</option></select> %</label>
+<label>Energy <select id="energy"><option>1</option><option>0.01</option></select> nJ per update</label>
+<strong id="power"></strong><p>18 MW trial allocation. Surface load remains 15 W/m². Scene reuse does not automatically reduce source updates.</p></article></section>
+<script>
+const el=id=>document.getElementById(id),num=id=>+el(id).value,ctx=el('map').getContext('2d');
+function field(k,g){
+ const u=Math.min(k,120-k)/10,r=.6+u;
+ const pts=el('mode').selectedIndex?[-1,0,1].map(z=>[u,z]):[[r,0],[-r/2,r*Math.sqrt(3)/2],[-r/2,-r*Math.sqrt(3)/2]];
+ const set=new Set();let n=0;
+ if(k>=0)for(const [x,y] of pts)for(let i=-40;i<40;i++)for(let j=-40;j<40;j++){
+ const d=(a,b)=>Math.max(0,Math.abs((a+.5)/4-b)-.125)**2;
+ if(d(i,x)+d(j,y)<=(2+g)**2){set.add((i+40)*80+j+40);n++}}
+ return {pts,set,n}
+}
+function draw(){
+ const k=num('step'),g=num('guard'),now=field(k,g),prev=field(k-1,g),need=field(k,0);
+ ctx.clearRect(0,0,640,640);let add=0,late=0;
+ for(const h of now.set){
+ const fresh=!prev.set.has(h),miss=k>0&&fresh&&need.set.has(h);add+=fresh;late+=miss;
+ ctx.fillStyle=miss?'#fa735c':fresh?'#eeb668':'#318e91';ctx.fillRect(Math.floor(h/80)*8,(79-h%80)*8,7,7)
+ }
+ for(const [x,y] of now.pts){ctx.fillStyle='white';ctx.beginPath();ctx.arc(320+32*x,320-32*y,6,0,7);ctx.fill()}
+ el('sec').value=k/10+' s';el('stats').value=now.set.size+' shared tiles vs '+now.n+' separate requests · '+add+' new · '+late+' late';
+ el('dist').value=num('range')+' m';
+ el('pitch').textContent=(num('range')*1000*Math.tan(num('span')*Math.PI/108000)).toFixed(2)+' mm between directions at the eye';
+ const mw=17.855392+168.3340742*num('fraction')/100*num('energy');
+ el('power').textContent=mw.toFixed(3)+' MW station total · '+(mw>18?'over allocation':'within allocation')
+}
+document.oninput=draw;draw()
+</script>
