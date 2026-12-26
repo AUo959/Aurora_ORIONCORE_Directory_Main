@@ -815,6 +815,7 @@ GRIDS = {
     "asm-002d": lambda: importlib.import_module("asm_002d_grid").spec(),
     "asm-002e": lambda: importlib.import_module("asm_002e_grid").spec(),
     "asm-002f": lambda: importlib.import_module("asm_002f_grid").spec(),
+    "asm-002g": lambda: importlib.import_module("asm_002g_grid").spec(),
 }
 
 
