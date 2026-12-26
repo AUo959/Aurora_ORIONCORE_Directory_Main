@@ -59,26 +59,37 @@ def holm(tests):
         test["shown"] = running < 0.05
 
 
+def side_losses(rows, side):
+    """Return one side's mean ships out of action, in total and by size tier."""
+    tiers = collections.Counter()
+    for row in rows:
+        tiers.update(row["losses"][side]["tiers"])
+    by_tier = {tier: count / len(rows) for tier, count in sorted(tiers.items())}
+    return {"mean_out": sum(tiers.values()) / len(rows), "mean_out_by_tier": by_tier}
+
+
+def mean_counts(rows):
+    """Return the mean activity counts per battle."""
+    counts = collections.Counter()
+    for row in rows:
+        counts.update(row["counts"])
+    return {name: count / len(rows) for name, count in sorted(counts.items()) if name != "peak_on_target"}
+
+
 def describe(rows):
     """Summarize one arm without testing."""
-    counts = collections.Counter()
-    tiers = {"loyalist": collections.Counter(), "rebel": collections.Counter()}
-    for row in rows:
-        counts.update({k: v for k, v in row["counts"].items() if k != "peak_on_target"})
-        for side, tally in tiers.items():
-            tally.update(row["losses"][side]["tiers"])
+    steps = [r["steps"] for r in rows]
+    victors = collections.Counter(str(r["terminal_outcome"]["victor_side_id"]) for r in rows)
     return {
         "battles": len(rows),
-        "loyalist_wins": sum(OUTCOMES["loyalist_win"](r) for r in rows),
-        "rebel_wins": sum(r["terminal_outcome"]["victor_side_id"] == "rebel" for r in rows),
+        "victors": victors,
         "termination_modes": collections.Counter(r["terminal_outcome"]["termination_mode"] for r in rows),
-        "steps_median": statistics.median(r["steps"] for r in rows),
-        "steps_mean": statistics.fmean(r["steps"] for r in rows),
-        "steps_range": [min(r["steps"] for r in rows), max(r["steps"] for r in rows)],
-        "mean_out": {s: statistics.fmean(r["losses"][s]["out"] for r in rows) for s in tiers},
-        "mean_out_by_tier": {s: {k: v / len(rows) for k, v in sorted(t.items())} for s, t in tiers.items()},
+        "steps_median": statistics.median(steps),
+        "steps_mean": statistics.fmean(steps),
+        "steps_range": [min(steps), max(steps)],
+        "losses": {side: side_losses(rows, side) for side in ("loyalist", "rebel")},
         "peak_on_target_median": statistics.median(r["counts"]["peak_on_target"] for r in rows),
-        "mean_counts": {k: v / len(rows) for k, v in sorted(counts.items())},
+        "mean_counts": mean_counts(rows),
     }
 
 
@@ -110,7 +121,8 @@ def main():
         row = json.loads(line)
         if row["seed_index"] > 0:
             arms[row["arm"]][row["seed_index"]] = row
-    tests = compare(arms, random.Random(20261226))
+    rng = random.Random(20261226)  # noqa: S311 # nosec B311 - repeatable resampling, not crypto
+    tests = compare(arms, rng)
     summary = {"arms": {a: describe(list(r.values())) for a, r in sorted(arms.items())}, "tests": tests}
     args.out.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
     for test in tests:

@@ -55,18 +55,23 @@ There is no early stopping and no added seeds. Any failed battle is reported.
 
 ## Speedups
 
-`accel.py` only shortens wall time. It compiles unmodified copies of the Phase-5 geometry and kernel
-modules, reuses pre-fire motion for identical inputs, and swaps in faster copy and JSON encoders.
-Before the campaign, four full battles were run both ways: `P4_massed`, `P5_fast` and `P6_logistics`
-on the frozen baseline seed, and `P4_split` on seed 1. Every field matched, including the ledger
-chain, final-state hash and activity counts. That check exposed the length of one campaign battle
-(`P4_split`, seed 1, 383 steps) before this plan was committed. No other campaign result had been seen.
+The campaign ran with a helper that only shortens wall time. It compiles unmodified copies of the
+Phase-5 geometry and kernel modules, reuses pre-fire motion for identical inputs, and swaps in faster
+copy and JSON encoders. Before the campaign, four full battles were run with and without it:
+`P4_massed`, `P5_fast` and `P6_logistics` on the frozen baseline seed, and `P4_split` on seed 1. Every
+field matched, including the ledger chain, final-state hash and activity counts. That check exposed
+the length of one campaign battle (`P4_split`, seed 1, 383 steps) before this plan was committed. No
+other campaign result had been seen.
+
+The helper (sha256 `ebcc7b6839d301ea5b7e05af0a180f7a8773cac6f87140a6548686ba303b9e17`) was in the first
+commit of the PR and was then left out, because the static checks reject its compile and `marshal`
+calls and reproduction does not need it. The runner and analyzer were also split into smaller functions
+while the campaign ran, with the declared outcomes and tests unchanged.
 
 ## Reproduce
 
 ```bash
 export GUMAS_CLOUDBANK_ROOT=/path/to/cloudbank GUMAS_CANONREC_ROOT=/path/to/canonrec PYTHONHASHSEED=0
-python run_multiseed.py --out battles.jsonl                 # unmodified engine, about 3 min per battle
-python run_multiseed.py --out battles.jsonl --accel build/  # needs cython, setuptools, orjson and gcc
+python run_multiseed.py --out battles.jsonl   # about 3 CPU-minutes per battle
 python analyze.py battles.jsonl --out summary.json
 ```

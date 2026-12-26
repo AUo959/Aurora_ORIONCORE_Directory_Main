@@ -10,8 +10,6 @@ import sys
 import time
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
 ROOT = Path(os.environ["GUMAS_CLOUDBANK_ROOT"])
 CANON = Path(os.environ["GUMAS_CANONREC_ROOT"])
 SCENARIOS = "simulation/scenarios/gumas/SCENARIO__P17_JUDICATOR_PRIME_{}.json"
@@ -56,27 +54,35 @@ def resolve(arm, index):
         asym.control_documents = original
 
 
-def tally(counts, result):
-    """Accumulate the Phase-6 and Phase-7 activity of one macrostep."""
-    receipt = result.get("phase6_receipt") or {}
-    shots = [a for a in receipt.get("weapon_attempts", []) if a.get("fired")]
+def tally_shots(counts, attempts):
+    """Accumulate fired shots, hits, effect and the peak concentration on one target."""
+    shots = [a for a in attempts if a.get("fired")]
     counts["fired"] += len(shots)
     counts["hit"] += sum(bool(a.get("hit")) for a in shots)
     counts["effect_milliunits"] += sum(int(a.get("delivered_effect_milliunits") or 0) for a in shots)
     targets = collections.Counter(a["target_ship_id"] for a in shots)
     counts["peak_on_target"] = max(counts["peak_on_target"], *targets.values(), 0)
-    boarding = receipt.get("boarding") or {}
+
+
+def tally_boarding(counts, boarding):
+    """Accumulate boarding launches and mission commits, refusals and endings."""
+    missions = boarding.get("missions", {})
     counts["legacy_launches"] += len(boarding.get("launches", []))
     counts["legacy_resolutions"] += len(boarding.get("resolutions", []))
-    missions = boarding.get("missions") or {}
     counts["missions_committed"] += len(missions.get("committed", []))
     counts["mission_refusals"] += len(missions.get("refusals", []))
-    counts["command_seized"] += len(receipt.get("boarding_effect_descriptors", []))
     for mission in missions.get("completed", []):
         counts["mission_end_" + "_".join(h["state"] for h in mission["history"])] += 1
+
+
+def tally(counts, result):
+    """Accumulate the Phase-6 and Phase-7 activity of one macrostep."""
+    receipt = result.get("phase6_receipt") or {}
+    tally_shots(counts, receipt.get("weapon_attempts", []))
+    tally_boarding(counts, receipt.get("boarding") or {})
+    counts["command_seized"] += len(receipt.get("boarding_effect_descriptors", []))
     counts["resupply_transfers"] += len(receipt.get("resupply_transfers", []))
-    phase7 = result.get("phase7_receipt") or {}
-    counts["armor_repairs"] += len(phase7.get("armor_repair", []))
+    counts["armor_repairs"] += len((result.get("phase7_receipt") or {}).get("armor_repair", []))
 
 
 def fleet_losses(state):
@@ -121,14 +127,18 @@ def battle(task):
     }
 
 
-def start_worker(work):
-    """Put CloudBank on the path and install the optional speedups."""
+def start_worker():
+    """Put CloudBank on the path."""
     os.chdir(ROOT)
     sys.path.insert(0, str(ROOT))
-    if work:
-        import accel
 
-        accel.install(work)
+
+def pending(out, seeds, arms):
+    """List the arm and seed pairs that the output file does not hold yet."""
+    lines = out.read_text().splitlines() if out.exists() else []
+    done = {(row["arm"], row["seed_index"]) for row in map(json.loads, lines)}
+    wanted = [(arm, index) for index in range(seeds[0], seeds[1] + 1) for arm in arms]
+    return [task for task in wanted if task not in done]
 
 
 def main():
@@ -138,23 +148,13 @@ def main():
     parser.add_argument("--seeds", type=int, nargs=2, default=(1, 48), help="first and last seed index")
     parser.add_argument("--arms", nargs="*", default=list(ARMS))
     parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--accel", type=Path, help="build directory for the byte-identical speedups")
     args = parser.parse_args()
     out = args.out.resolve()
-    work = args.accel.resolve() if args.accel else None
-    if work and not list(work.glob("fc_kernel*.so")):
-        import accel
-
-        accel.build(ROOT, work)
-    done = set()
-    if out.exists():
-        done = {(r["arm"], r["seed_index"]) for r in map(json.loads, out.read_text().splitlines())}
-    tasks = [(a, i) for i in range(args.seeds[0], args.seeds[1] + 1) for a in args.arms if (a, i) not in done]
-    with multiprocessing.Pool(args.workers, start_worker, (work,)) as pool, out.open("a") as stream:
+    tasks = pending(out, args.seeds, args.arms)
+    with multiprocessing.Pool(args.workers, start_worker) as pool, out.open("a") as stream:
         for row in pool.imap_unordered(battle, tasks):
             stream.write(json.dumps(row, sort_keys=True) + "\n")
             stream.flush()
-            print(row["arm"], row["seed_index"], row["steps"], row["wall_seconds"], flush=True)
 
 
 if __name__ == "__main__":
