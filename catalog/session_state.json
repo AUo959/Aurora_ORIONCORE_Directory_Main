@@ -916,30 +916,19 @@
       "approval_required": false
     },
     {
-      "id": "aurora-llm-asm-run7-owner-go",
-      "status": "waiting",
+      "id": "aurora-llm-asm-run7-confirmation",
+      "status": "ready",
       "priority": "high",
-      "assigned_to": "owner",
-      "kind": "decision",
+      "assigned_to": "claude-code",
+      "kind": "work",
       "repo": "root",
-      "description": "Owner decision on ASM run 7: adopt G4 metric 0.5.0 (0.4.0 checks unchanged plus stricter ones), license SCN-0108 for internal evaluation, and approve one training run of the event odds plus one evaluation.",
-      "created_at": "2026-12-26T19:35:29Z",
-      "updated_at": "2026-12-26T19:35:29Z",
-      "review_at": "2026-12-30T12:00:00Z",
-      "next_action": "Owner answers the run 7 decision card. On a yes: build trainer, scorer extension and asm-002h grid, get review, then one run on the Mac.",
-      "definition_of_done": "Owner's choice recorded; if approved, run 7 is scored once and its receipt merged.",
-      "approval_required": true,
-      "waiting_on": "owner",
-      "trigger": "Owner picks an option on the run 7 decision card.",
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/asm_run7/ASM_RUN7_DESIGN__2026-12-26.md"
-      ],
-      "gate_scope": "authority_selection",
-      "decision_options": [
-        "Approve run 7: adopt metric 0.5.0, license asm-002h, one training run and one evaluation (recommended)",
-        "Build a dataset with varied interventions and start worlds first",
-        "Hold run 7"
-      ]
+      "description": "Prepare an evaluation-only confirmation of frozen ASM run 7 on a second fresh scenario family, with G4 metric 0.5.0 bars unchanged and no training. Pick the family by the asm-002h rule (SCN-0107 is the next most distant card), use new world seeds above 20099, write the disclosure review, then ask the owner for the license and one evaluation. Receipt: reports/analysis/aurora_llm/asm_run7/ASM_RUN7_RESULT__2026-12-26.md section 7.",
+      "created_at": "2026-12-26T20:03:02Z",
+      "updated_at": "2026-12-26T20:03:02Z",
+      "review_at": "2026-12-26T20:03:02Z",
+      "next_action": "Prepare an evaluation-only confirmation of frozen ASM run 7 on a second fresh scenario family, with G4 metric 0.5.0 bars unchanged and no training. Pick the family by the asm-002h rule (SCN-0107 is the next most distant card), use new world seeds above 20099, write the disclosure review, then ask the owner for the license and one evaluation. Receipt: reports/analysis/aurora_llm/asm_run7/ASM_RUN7_RESULT__2026-12-26.md section 7.",
+      "definition_of_done": "The described work is completed and validated.",
+      "approval_required": false
     }
   ],
   "completed_tasks": [
@@ -1986,11 +1975,29 @@
       "platform": "claude-code",
       "detail": "Closed 2026-12-26 as not our credential. The flagged access-key ID (ending K4ZA) is the one GitHub used to pre-sign release-asset downloads on objects.githubusercontent.com. The same ID appears publicly in github.com/orgs/community/discussions/120750 (signed 2024-04-17) and electron-userland/electron-builder issue 8055 (signed 2024-02-16). Nothing to deactivate or rotate. The five historical fingerprints in .gitleaksignore stay as confirmed false positives. The ID was not found in readable text or 761 of 778 zips in the local dev folder.",
       "trigger": "Tracked in the Claude Duet task 'Retire the old AWS key and SonarCloud token' (2026-12-21). Close this item when that task records the step done. Steps for the AWS key ending K4ZA are on that task."
+    },
+    {
+      "id": "aurora-llm-asm-run7-owner-go",
+      "status": "completed",
+      "completed_at": "2026-12-26T20:03:02Z",
+      "platform": "claude-code",
+      "detail": "Run 7 trained once and scored once on asm-002h: G4 metric 0.5.0 passed 22 of 22, G3 passed. Receipt: reports/analysis/aurora_llm/asm_run7/ASM_RUN7_RESULT__2026-12-26.md (PR #432).",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run7/ASM_RUN7_DESIGN__2026-12-26.md"
+      ],
+      "gate_scope": "authority_selection",
+      "decision_options": [
+        "Approve run 7: adopt metric 0.5.0, license asm-002h, one training run and one evaluation (recommended)",
+        "Build a dataset with varied interventions and start worlds first",
+        "Hold run 7"
+      ],
+      "trigger": "Owner picks an option on the run 7 decision card.",
+      "approval_evidence": "Owner chose 'Approve run 7' on the decision card, 2026-12-26 19:44:52Z (RULING-2026-12-26-ASM-RUN7-GO), and waived the Codex check of the unlock on a second card, 19:59Z."
     }
   ],
-  "last_updated": "2026-12-26T20:00:36Z",
+  "last_updated": "2026-12-26T20:03:02Z",
   "last_platform": "claude-code",
-  "last_session_summary": "ASM run 6 evaluated once on fresh asm-002g without training: G3 passed, G4 (metric 0.4.0) failed 1 of 15 checks. Next: run-7 clock-residual design.",
+  "last_session_summary": "ASM run 7: one training run of event odds on the Mac, scored once on fresh asm-002h (SCN-0108). G4 metric 0.5.0 passed 22 of 22 and G3 passed; training relocked. A second fresh family must confirm before serving work.",
   "tool_versions": {
     "gitleaks": "8.30.1",
     "codacy-analysis-cli": "installed (bundled Agentlinter 0.3.3)",
@@ -2291,5 +2298,6 @@
     "checked_at": "2026-12-24T06:39:17Z",
     "entries": [],
     "rule": "Clear by publishing (push + PR) or deliberately retiring; the next session reads this FIRST."
-  }
+  },
+  "_summary_set_manually": true
 }
