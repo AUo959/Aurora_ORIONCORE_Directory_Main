@@ -30,7 +30,7 @@ Along the upper pole Φ rises from zero and must return to zero. Its slope chang
 |50|0.884|0.101|23.59|
 |60|0.829|0.081|36.45|
 
-Tube scan uses max(abs(sample(−i/100,3,b)[1])/9.80665) for integer i from 500 through 6000, station axial 30–85 m at ±3 m elevation. At station 60 m the upper tube pulls toward the entrance at 0.761 m/s² and the lower toward the gallery by the same amount for b = 60. Vertical acceleration is −5.605 m/s² in both. A midplane approach removes the axial load but still crosses changing weight. The upper polar peak lies 45.975 m from centre. The 60 m trial consumes the entire shell radius with no construction margin. Carry 50 m and 60 m forward as brackets. Neither establishes a required diameter.
+Tube scan uses `max(abs(sample(−i/100,3,b)[1])/9.80665)` for integer i from 500 through 6000, station axial 30–85 m at ±3 m elevation. At station 60 m the upper tube pulls toward the entrance at 0.761 m/s² and the lower toward the gallery by the same amount for b = 60. Vertical acceleration is −5.605 m/s² in both. A midplane approach removes the axial load but still crosses changing weight. The upper polar peak lies 45.975 m from centre. The 60 m trial consumes the entire shell radius with no construction margin. Carry 50 m and 60 m forward as brackets. Neither establishes a required diameter.
 
 ## Energy and reaction
 

@@ -1,6 +1,6 @@
 # How a human could get to Orion and come home
 
-**P4 engineering proposal • 12 December 2026 • No established end-to-end passenger service found**
+P4 engineering proposal • 12 December 2026 • **No established end-to-end passenger service found**
 
 The source record supports a local transfer and a plausible long-duration vessel. It leaves a gap at each end of the journey. A person arriving in Earth orbit has yet to get home. Do not book a seat in the simulation until a departure and a return chain both exist.
 
