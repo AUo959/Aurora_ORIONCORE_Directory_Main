@@ -1,0 +1,71 @@
+{
+  "run_id": "asm-run7",
+  "purpose": "Seventh ASM run: event odds only, as a per-horizon ridge residual from the turn clock, trained on asm-002d. State is the untrained phase table. Judged by G3 (metric 0.2.0) and G4 (metric 0.5.0) on the fresh asm-002h family (SCN-0108). Design: reports/analysis/aurora_llm/asm_run7/ASM_RUN7_DESIGN__2026-12-26.md.",
+  "status": "prepared_not_authorized",
+  "layer_scope": "L2 (RULING-2026-12-13-AURORA-LLM-LAYERS); QSFE belief values are never read",
+  "dataset": {
+    "dataset_id": "asm.dataset.asm-002d",
+    "version": "0.1.0",
+    "manifest_path": "reports/analysis/aurora_llm/asm_002d/dataset_manifest.json",
+    "manifest_sha256": "ca406eab94606a59710d02b5d937fa0f91d4f435a6419b6e6a396273d9b27181",
+    "data_home": "~/dev/aurora-asm-data/asm-002d/0.1.0/"
+  },
+  "event_odds": {
+    "receipt_path": "reports/analysis/aurora_llm/asm_002d/event_odds_receipt.json",
+    "sha256": "ab1565ec047fb256e1bdb452c7381acd3cb616ba13557a1ab0618c9596349a4d",
+    "replicates": 32,
+    "data_home": "~/dev/aurora-asm-data/asm-002d/0.1.0/event_odds.jsonl"
+  },
+  "clock_sha256": "986db210d518bd4ee68d989d2f9f2ccf1620aee1cbc4019f2197afeb6fd7ff8c",
+  "model": {
+    "family": "closed-form ridge per step 1 to 20 on odds minus clock rate",
+    "trainer": "tools/asm_run7_train.py",
+    "model": "tools/asm_run7_model.py (events) + tools/asm_run7_tables.py (state, untrained)",
+    "runner": "tools/asm_run7_rollout.py",
+    "scorer": "tools/asm_run7_gate.py",
+    "inputs": "origin state, conflict phases, previous turn's labels, turn fraction",
+    "observer": "privileged (decision D2); no epistemic trace input"
+  },
+  "feature_sets": {
+    "A": "numeric fields as deviations from the train mean of that turn (absent fields read 0), phase one-hots, previous-turn label residual, turn fraction",
+    "B": "A plus hinge terms at the train 10th and 25th percentiles (pooled over turns) of each faction's economic_strength and population_stability"
+  },
+  "alpha_grid": [
+    1.0,
+    10.0,
+    100.0,
+    1000.0,
+    10000.0
+  ],
+  "threshold_grid": [
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5
+  ],
+  "selection_split": "validation",
+  "selection_metric": "per step, feature set and alpha by squared error against the one-step odds of the target turn; label threshold by one-step event_micro_f1",
+  "stop_rule": {
+    "family": "l2.scn-0004.equalizer-emerges",
+    "branches_sha256": "0f86faf71a2589bb5ebbb8a8908d4b7b3e39fa6da9187356d227a3fcac53854a",
+    "run6_captured_share": 0.13618,
+    "margin": 0.05,
+    "also": "squared error over steps 1 to 5 from turns 6 and 11 below a train rate table by (turn, ai_sovereignty_crisis phase at the origin), against the one-step odds and against the branch odds",
+    "on_failure": "run 7 ends, asm-002h is not scored, the result is reported"
+  },
+  "evaluation_dataset": {
+    "dataset_id": "asm.dataset.asm-002h",
+    "version": "0.1.0",
+    "manifest_path": "reports/analysis/aurora_llm/asm_002h/dataset_manifest.json",
+    "manifest_sha256": null,
+    "data_home": "~/dev/aurora-asm-data/asm-002h/0.1.0/"
+  },
+  "compute": {
+    "host": "owner's Mac, CPU only",
+    "accelerator": "none",
+    "estimated_cost_usd": 0
+  },
+  "outputs": "event_encoder.json, event_heads.npz, provenance.json under the data home (never in Git); provenance and the gate reports are copied into reports/analysis/aurora_llm/asm_run7/ after the run",
+  "authorization": "Requires contract first_slice.model_training_authorized = true and an authorization record matching run_id, dataset_id and manifest_sha256 with the owner's ruling (charter section 3.1, TR-13)."
+}

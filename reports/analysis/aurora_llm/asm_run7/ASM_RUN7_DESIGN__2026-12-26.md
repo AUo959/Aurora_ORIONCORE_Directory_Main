@@ -1,7 +1,7 @@
 # ASM run 7 design and G4 metric 0.5.0 proposal (2026-12-26)
 
-Status: PROPOSED. Nothing here is adopted until the owner answers queue item `aurora-llm-asm-run7-owner-go`. Queue source: `aurora-llm-asm-run7-clock-residual-design`.
-Layer: L2 only. Authority: simulation. No model was trained for this document; `first_slice.model_training_authorized` stays false.
+Status: ADOPTED 2026-12-26 by the owner (queue item `aurora-llm-asm-run7-owner-go`). Section 3 is frozen under RULING-2026-12-26-ASM-G4-METRIC-0-5-0, and section 4 allows one training run and one evaluation under RULING-2026-12-26-ASM-RUN7-GO. Source: `ASM_002H_DISCLOSURE_REVIEW__2026-12-26.md` section 4. Queue source: `aurora-llm-asm-run7-clock-residual-design`.
+Layer: L2 only. Authority: simulation. No model was trained for this document.
 
 ## 1. Summary
 
@@ -103,6 +103,14 @@ Changing a bar after a run 7 score is seen needs a new predeclaration and anothe
 | Host and cost | Mac CPU, minutes, $0. Data, weights, rollouts and branches stay outside Git (TR-10) |
 
 **Stop rule.** Before the fresh family is scored, the selected model must beat run 6's captured share on SCN-0004 (0.136) by at least 0.05 and, over steps 1 to 5 from turns 6 and 11, have a lower squared error against the odds than a table of training event rates per turn and `ai_sovereignty_crisis` phase. If it does not, the run ends there, the fresh family stays unseen, and the result is reported.
+
+**Details fixed while building, before any training or score** (`catalog/asm_run7_config.json`):
+
+- "The odds" in the stop rule can mean one-step odds or branch odds. The model must beat the phase table on both.
+- That table reads the phase at the origin, and falls back to the clock where fewer than 10 training rows exist.
+- The label threshold needed for G3's F1 is picked on SCN-0004 from the run 5 grid (0.30 to 0.50).
+- A numeric field that is absent, or that training never saw at that turn, reads 0. The hinge percentiles pool all training turns.
+- Run 6's captured share on SCN-0004 is 0.13618, so the stop rule needs at least 0.18618.
 
 **One evaluation.** G3 and G4 are each scored once on asm-002h.
 
