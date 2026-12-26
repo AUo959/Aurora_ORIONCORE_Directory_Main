@@ -3,6 +3,8 @@ import runpy
 import unittest
 from pathlib import Path
 
+from orion_design_replay import difference
+
 J = runpy.run_path(str(Path(__file__).resolve().parents[1]/'tools/ORION__ANALYSIS__OPTICAL_JUNCTION__v1.0__2026-12-24.py'))
 
 
@@ -12,9 +14,10 @@ class Junction(unittest.TestCase):
         cls.d = J['study']()
 
     def test_saved(self):
-        self.assertEqual(self.d,json.loads(J['OUT'].read_text()))
+        self.assertEqual(difference(json.loads(json.dumps(self.d)),json.loads(J['OUT'].read_text())),'')
         page = J['VIEW'].read_text()
-        self.assertEqual(json.loads(page.split('/*DATA*/')[1].split('/*END*/')[0])['modes'],self.d['modes'])
+        shown = json.loads(page.split('/*DATA*/')[1].split('/*END*/')[0])['modes']
+        self.assertEqual(difference(json.loads(json.dumps(self.d['modes'])),shown),'')
 
     def test_corner(self):
         m = self.d['modes']

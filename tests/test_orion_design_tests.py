@@ -6,6 +6,7 @@ import hashlib
 
 import pytest
 
+from tests.orion_design_replay import difference
 from tools import orion_design_tests as runner
 
 
@@ -50,3 +51,14 @@ def test_failing_script_is_reported(tmp_path) -> None:
     name, code, output = runner.run_one(script, {})
     _expect((name, code) == ("bad.py", 3), "exit code lost")
     _expect("broken" in output, "output lost")
+
+
+def test_replay_allows_only_rounding() -> None:
+    """Last-digit float noise passes and any real change is named."""
+    stored = {"count": 3, "span": [0.1, 8.57470009611], "ok": True}
+    noise = {"count": 3, "span": [0.1 + 1e-16, 8.57470009611 * (1 + 1e-15)], "ok": True}
+    _expect(difference(noise, stored) == "", "rounding noise refused")
+    _expect("count" in difference(dict(stored, count=4), stored), "changed count accepted")
+    _expect("ok" in difference(dict(stored, ok=1), stored), "changed type accepted")
+    _expect("span.1" in difference(dict(stored, span=[0.1, 8.5748]), stored), "changed value accepted")
+    _expect("keys" in difference({}, stored), "missing keys accepted")

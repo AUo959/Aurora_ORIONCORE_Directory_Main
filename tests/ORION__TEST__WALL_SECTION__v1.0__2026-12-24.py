@@ -3,6 +3,8 @@ import runpy
 import unittest
 from pathlib import Path
 
+from orion_design_replay import difference
+
 L = runpy.run_path(str(Path(__file__).resolve().parents[1]/'tools/ORION__ANALYSIS__WALL_SECTION__v1.0__2026-12-24.py'))
 
 
@@ -12,7 +14,7 @@ class Section(unittest.TestCase):
         cls.d = L['study']()
 
     def test_replay(self):
-        self.assertEqual(self.d,json.loads(L['OUT'].read_text()))
+        self.assertEqual(difference(json.loads(json.dumps(self.d)),json.loads(L['OUT'].read_text())),'')
 
     def test_gap(self):
         self.assertEqual([v['beyond_14'] for v in self.d['air_gap']],[0,0,0,52920,52920])

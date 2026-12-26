@@ -97,8 +97,8 @@
     },
     {
       "id": "f6",
-      "disposition": "open",
-      "description": "The landing PR runs full CI plus a new job for all 126 design tests. Codacy still reports style and complexity findings on the study scripts. They are not fixed here because later studies import and cite the earlier files."
+      "disposition": "resolved",
+      "description": "The landing PR runs full CI plus a new job for all 126 design tests, and Codacy passes on it. The individual drafts had shown style and complexity findings on the study scripts. Those scripts are unchanged."
     },
     {
       "id": "f7",
@@ -109,6 +109,11 @@
       "id": "f11",
       "disposition": "changed",
       "description": "Landed as one checkpoint instead of four phase PRs. The chain is linear and only adds files, so splitting it would add review steps without isolating any risk."
+    },
+    {
+      "id": "f12",
+      "disposition": "resolved",
+      "description": "Four 10-series tests (10J to 10M) compared floats exactly and failed on GitHub's processors in the last digits. They now allow one part in a billion on floats. Counts, flags, text and structure must still match exactly."
     }
   ],
   "follow_up_queue_items": [

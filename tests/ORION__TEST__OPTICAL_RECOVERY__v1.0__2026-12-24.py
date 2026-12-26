@@ -3,6 +3,8 @@ import runpy
 import unittest
 from pathlib import Path
 
+from orion_design_replay import difference
+
 K = runpy.run_path(str(Path(__file__).resolve().parents[1]/'tools/ORION__ANALYSIS__OPTICAL_RECOVERY__v1.0__2026-12-24.py'))
 
 
@@ -12,7 +14,7 @@ class Recovery(unittest.TestCase):
         cls.data = K['study']()
 
     def test_replay(self):
-        self.assertEqual(self.data,json.loads(K['OUT'].read_text()))
+        self.assertEqual(difference(json.loads(json.dumps(self.data)),json.loads(K['OUT'].read_text())),'')
         self.assertEqual(self.data['paths'],52920)
 
     def test_adjacent(self):

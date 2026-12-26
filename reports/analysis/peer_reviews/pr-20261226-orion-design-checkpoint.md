@@ -33,9 +33,10 @@ Checkpoint review of the whole Orion design stack, P0 to 10P. P0 to 9X carry the
 | f3 | resolved | requirements-orion-design.txt declares numpy and scipy. |
 | f4 | resolved | The Liora fixture is fetched from #198 at 7293c27d and refused if its digest differs. |
 | f5 | resolved | Cause found: the 9A result depends on Python set order. It reproduces with PYTHONHASHSEED=0, which the runner now sets. It fails with most other seeds. |
-| f6 | open | The landing PR runs full CI plus a new job for all 126 design tests. Codacy still reports style and complexity findings on the study scripts. They are not fixed here because later studies import and cite the earlier files. |
+| f6 | resolved | The landing PR runs full CI plus a new job for all 126 design tests, and Codacy passes on it. The individual drafts had shown style and complexity findings on the study scripts. Those scripts are unchanged. |
 | f7 | resolved | RULING-RESIDENTIAL-EXPANSION is recorded in CanonRec. It sets no cabin count, so CanonRec #31 stays a separate decision. |
 | f11 | changed | Landed as one checkpoint instead of four phase PRs. The chain is linear and only adds files, so splitting it would add review steps without isolating any risk. |
+| f12 | resolved | Four 10-series tests (10J to 10M) compared floats exactly and failed on GitHub's processors in the last digits. They now allow one part in a billion on floats. Counts, flags, text and structure must still match exactly. |
 
 ## Not run
 

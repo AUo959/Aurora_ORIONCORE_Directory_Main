@@ -3,6 +3,8 @@ import runpy
 import unittest
 from pathlib import Path
 
+from orion_design_replay import difference
+
 M = runpy.run_path(str(Path(__file__).resolve().parents[1]/'tools/ORION__ANALYSIS__FACE_QUALIFICATION__v1.0__2026-12-24.py'))
 
 
@@ -12,7 +14,7 @@ class Qualification(unittest.TestCase):
         cls.d = M['study']()
 
     def test_replay(self):
-        self.assertEqual(self.d,json.loads(M['OUT'].read_text()))
+        self.assertEqual(difference(json.loads(json.dumps(self.d)),json.loads(M['OUT'].read_text())),'')
 
     def test_plate(self):
         self.assertEqual(M['walk'](0,1.5),0)
