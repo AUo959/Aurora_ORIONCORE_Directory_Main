@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Mapping
 
 import workspace_verify
+from _workspace_common import is_ancestor
 
 
 SESSION_STATE_PATH = "catalog/session_state.json"
@@ -80,6 +81,31 @@ def _base_freshness(root: Path, base_ref: str) -> tuple[int, str] | None:
         return None
 
 
+def _unpublished_anchor(root: Path, base_ref: str) -> list[workspace_verify.Finding]:
+    """Block an anchor that is missing from the PR base, before a squash merge strands it."""
+    known_sha = workspace_verify.recorded_main_sha(root)
+    if not known_sha or is_ancestor(root, known_sha, base_ref):
+        return []
+    details = (
+        f"catalog/session_state.json records main_sha {known_sha}, which is not in {base_ref}. "
+        "A squash merge would leave it pointing at a commit that main never contains."
+    )
+    return [workspace_verify.error("session_state_freshness", details, workspace_verify.SESSION_STATE_FIX)]
+
+
+def _rebased_finding(
+    finding: workspace_verify.Finding, base_ref: str, ahead: int, known_sha: str
+) -> workspace_verify.Finding:
+    """Restate a freshness finding against the PR base at the usual thresholds."""
+    details = (
+        f"catalog/session_state.json is {ahead} commit(s) behind the authoritative "
+        f"PR base {base_ref} (last recorded: {known_sha}); feature/synthetic merge "
+        "commits are excluded from handoff freshness."
+    )
+    blocking = ahead >= workspace_verify.SESSION_STATE_BLOCKING_COMMITS
+    return replace(finding, details=details, severity="error" if blocking else "warning", blocking=blocking)
+
+
 def adjust_pr_session_state_freshness(
     root: Path,
     findings: list[workspace_verify.Finding],
@@ -95,6 +121,7 @@ def adjust_pr_session_state_freshness(
     - only GitHub pull-request contexts are eligible;
     - the PR must leave catalog/session_state.json unchanged;
     - the canonical PR base must resolve locally and contain known_state.main_sha;
+    - an anchor missing from the PR base always blocks;
     - a genuinely stale base remains warning/blocking at the existing thresholds;
     - a PR that edits session state receives the original strict verifier result.
     """
@@ -103,6 +130,10 @@ def adjust_pr_session_state_freshness(
     if base_ref is None:
         return findings
 
+    unpublished = _unpublished_anchor(root, base_ref)
+    if unpublished:
+        return [f for f in findings if f.check != "session_state_freshness"] + unpublished
+
     changed = _session_state_changed_in_pr(root, base_ref)
     if changed is not False:
         return findings
@@ -110,27 +141,11 @@ def adjust_pr_session_state_freshness(
     freshness = _base_freshness(root, base_ref)
     if freshness is None:
         return findings
-    ahead, known_sha = freshness
-
-    adjusted: list[workspace_verify.Finding] = []
-    for finding in findings:
-        if finding.check != "session_state_freshness":
-            adjusted.append(finding)
-            continue
-
-        if ahead <= 1:
-            continue
-
-        details = (
-            f"catalog/session_state.json is {ahead} commit(s) behind the authoritative "
-            f"PR base {base_ref} (last recorded: {known_sha}); feature/synthetic merge "
-            "commits are excluded from handoff freshness."
-        )
-        if ahead >= workspace_verify.SESSION_STATE_BLOCKING_COMMITS:
-            adjusted.append(replace(finding, details=details, severity="error", blocking=True))
-        else:
-            adjusted.append(replace(finding, details=details, severity="warning", blocking=False))
-    return adjusted
+    others = [finding for finding in findings if finding.check != "session_state_freshness"]
+    stale = [finding for finding in findings if finding.check == "session_state_freshness"]
+    if freshness[0] <= 1:
+        return others
+    return others + [_rebased_finding(finding, base_ref, *freshness) for finding in stale]
 
 
 def main() -> int:

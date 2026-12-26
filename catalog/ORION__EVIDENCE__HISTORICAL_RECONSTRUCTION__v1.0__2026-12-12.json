@@ -1,0 +1,415 @@
+{
+  "pins": {
+    "CanonRec": "8e850e0f7a1ce10f1837a3fce97dbcdb14cfce36",
+    "aurora-cloudbank-symbolic": "2b0a7a2dfac44d4bcb33328d814efdaea6488e08",
+    "Aurora_ORIONCORE_Directory_Main": "a2dfa1e0d0cb63ab6be0e95ac1bc9b646c1ff4df"
+  },
+  "sources": {
+    "purpose": {
+      "repo": "CanonRec",
+      "path": "canon/L1/station/STATION_PURPOSE_DEFINITION.md",
+      "sha256": "d993965f82fef80b63be3c9233473e9f21004c043e2c1bc42e4cea23f141e6d4"
+    },
+    "life": {
+      "repo": "CanonRec",
+      "path": "canon/L1/station/reference_sources/orion_station_life_infrastructure.md",
+      "sha256": "ff1cbde9fb1e8b71545efbbfc03f6424ddfce2171fbbb6f0994d402ed8031858"
+    },
+    "tech": {
+      "repo": "CanonRec",
+      "path": "canon/L1/station/reference_sources/orion_station_full_technical_readout.md",
+      "sha256": "066232e5ecea676c27197f2eb17cddcdff82ea8db17afa3553a9c22961d19636"
+    },
+    "manifest": {
+      "repo": "CanonRec",
+      "path": "canon/L1/station/reference_sources/ORION_STATION_CREW_MANIFEST.md",
+      "sha256": "35d4acdb9eb9b5d81bc6a7342b967b65361299fb24b00ee696c41418ed6ec50d"
+    },
+    "industry": {
+      "repo": "CanonRec",
+      "path": "canon/L1/station/reference_sources/orion_station_technical_addendum_equipment_and_personnel.md",
+      "sha256": "61049544daab119063a1988e43bdb60ded06d17df7190d14c88faffed18af2a6"
+    },
+    "command": {
+      "repo": "CanonRec",
+      "path": "canon/L1/characters/ORION.ENTITY.0015__lt-hassan.md",
+      "sha256": "11217f270e57ba36f6fcd5cd60b876f727d781520faa654cb1b9eb9ce80b298c"
+    },
+    "watch": {
+      "repo": "CanonRec",
+      "path": "canon/L1/station/POWERED_WATCH_AND_GROUND_SEGMENT.md",
+      "sha256": "710eceefc5c09f17864ea845469d7d6725d19ed4cf560108dcb542e4a2d1bc4c"
+    },
+    "model": {
+      "repo": "aurora-cloudbank-symbolic",
+      "path": "config/l1_runtime_baseline.json",
+      "sha256": "645cad2c6d68fca45bc78960ddb5168e2a62ab10f8a7df9993ef219681f721b4"
+    },
+    "pioneer": {
+      "repo": "aurora-cloudbank-symbolic",
+      "path": "simulation/fleet/ORS-04_PIONEER.json",
+      "sha256": "f9df13fc6b5b9fa5b570e3f97d6fea1e7eaef4f3496f22ce093302f364ffe62a"
+    },
+    "cycle": {
+      "repo": "aurora-cloudbank-symbolic",
+      "path": "docs/archive/fleet/ORS-04_PIONEER_TECHNICAL.md",
+      "sha256": "913d73cacaa3c09070409ee12f9ed0ff69e37d70283989719a0cae24c2a56b38"
+    },
+    "state": {
+      "repo": "aurora-cloudbank-symbolic",
+      "path": ".aurora/SIMULATION_STATE.json",
+      "sha256": "7bcfec0c77f7b2ea8662d0e89ac42c504f092771bfb3ee5760030a5028d8b864"
+    },
+    "intake": {
+      "repo": "Aurora_ORIONCORE_Directory_Main",
+      "path": "catalog/watch_block_scenario.json",
+      "sha256": "78143d8e40078e8b99feccf6c01942214a4170409c1bc2d180c36e4251f2de28"
+    }
+  },
+  "records": [
+    {
+      "id": "site",
+      "source": "purpose",
+      "lines": [
+        19,
+        24
+      ],
+      "authority": "ruling",
+      "value": "Lagrange point",
+      "uncertainty": "Primary pair and point open",
+      "family": "site",
+      "depends_on": [],
+      "target": "site"
+    },
+    {
+      "id": "altitude",
+      "source": "purpose",
+      "lines": [
+        43,
+        48
+      ],
+      "authority": "historical",
+      "value": 38600,
+      "uncertainty": "km, reference frame disputed, superseded for siting",
+      "family": "altitude",
+      "depends_on": [],
+      "target": "site"
+    },
+    {
+      "id": "old_l4",
+      "source": "state",
+      "lines": [
+        1062,
+        1063
+      ],
+      "authority": "historical",
+      "value": "Earth-Moon L4",
+      "uncertainty": "Corrected legacy label",
+      "family": "old_l4",
+      "depends_on": [],
+      "target": "site"
+    },
+    {
+      "id": "delay",
+      "source": "watch",
+      "lines": [
+        95,
+        100
+      ],
+      "authority": "assumption",
+      "value": 5,
+      "uncertainty": "Approximate one-way seconds, sensitivity only",
+      "family": "delay",
+      "depends_on": [],
+      "target": "site"
+    },
+    {
+      "id": "delay_copy",
+      "source": "model",
+      "lines": [
+        99,
+        105
+      ],
+      "authority": "projection",
+      "value": 5,
+      "uncertainty": "Runtime repeats watch model",
+      "family": "delay",
+      "depends_on": [
+        "delay"
+      ],
+      "target": "site"
+    },
+    {
+      "id": "view",
+      "source": "life",
+      "lines": [
+        97,
+        103
+      ],
+      "authority": "reference",
+      "value": "Deck 4 panoramic lounge",
+      "uncertainty": "Window extent gives no angular size of Earth",
+      "family": "view",
+      "depends_on": [],
+      "target": "site"
+    },
+    {
+      "id": "sunrise",
+      "source": "life",
+      "lines": [
+        238,
+        238
+      ],
+      "authority": "reference",
+      "value": "Sunrise custom",
+      "uncertainty": "Ring orientation and timing unknown",
+      "family": "sunrise",
+      "depends_on": [],
+      "target": "site"
+    },
+    {
+      "id": "structure",
+      "source": "tech",
+      "lines": [
+        8,
+        15
+      ],
+      "authority": "reference",
+      "value": 84000,
+      "uncertainty": "Metric tons, no assembly history",
+      "family": "structure",
+      "depends_on": [],
+      "target": "industry"
+    },
+    {
+      "id": "production",
+      "source": "tech",
+      "lines": [
+        246,
+        251
+      ],
+      "authority": "reference",
+      "value": "Additive fabrication and recycling",
+      "uncertainty": "Feedstock source and yield unverified",
+      "family": "production",
+      "depends_on": [],
+      "target": "industry"
+    },
+    {
+      "id": "earth",
+      "source": "life",
+      "lines": [
+        179,
+        202
+      ],
+      "authority": "reference",
+      "value": {
+        "interval_days": 180,
+        "transit_days": [
+          45,
+          70
+        ],
+        "typical_t": 45
+      },
+      "uncertainty": "Typical schedule, unknown distribution and route",
+      "family": "earth",
+      "depends_on": [],
+      "target": "logistics"
+    },
+    {
+      "id": "reserve",
+      "source": "life",
+      "lines": [
+        204,
+        210
+      ],
+      "authority": "reference",
+      "value": 180,
+      "uncertainty": "Emergency days, consumable mix unspecified",
+      "family": "earth",
+      "depends_on": [],
+      "target": "logistics"
+    },
+    {
+      "id": "food",
+      "source": "tech",
+      "lines": [
+        31,
+        38
+      ],
+      "authority": "reference",
+      "value": 90,
+      "uncertainty": "Food days plus hydroponics, distinct from emergency coverage",
+      "family": "food",
+      "depends_on": [],
+      "target": "logistics"
+    },
+    {
+      "id": "alpha",
+      "source": "tech",
+      "lines": [
+        163,
+        167
+      ],
+      "authority": "reference",
+      "value": {
+        "capacity_t": 15000,
+        "delivery_t": 127
+      },
+      "uncertainty": "Capacity units need review, delivery is a snapshot",
+      "family": "alpha",
+      "depends_on": [],
+      "target": "logistics"
+    },
+    {
+      "id": "loading",
+      "source": "manifest",
+      "lines": [
+        566,
+        566
+      ],
+      "authority": "reference",
+      "value": 8200,
+      "uncertainty": "Metric tons aboard, destination unknown",
+      "family": "alpha",
+      "depends_on": [],
+      "target": "logistics"
+    },
+    {
+      "id": "hassan",
+      "source": "command",
+      "lines": [
+        5,
+        12
+      ],
+      "authority": "canon_record",
+      "value": "Lt. Hassan commands Logistics Alpha",
+      "uncertainty": "Biographical details provisional",
+      "family": "hassan",
+      "depends_on": [],
+      "target": "logistics"
+    },
+    {
+      "id": "crew",
+      "source": "life",
+      "lines": [
+        131,
+        135
+      ],
+      "authority": "reference",
+      "value": "Manifest amendment during handover",
+      "uncertainty": "Illustration, no timestamped transit measurement",
+      "family": "crew",
+      "depends_on": [],
+      "target": "logistics"
+    },
+    {
+      "id": "factory",
+      "source": "industry",
+      "lines": [
+        148,
+        150
+      ],
+      "authority": "reference",
+      "value": "OMC-7 at L5",
+      "uncertainty": "Primary pair unknown, facility distinct from station",
+      "family": "factory",
+      "depends_on": [],
+      "target": "industry"
+    },
+    {
+      "id": "support",
+      "source": "industry",
+      "lines": [
+        183,
+        187
+      ],
+      "authority": "reference",
+      "value": 72,
+      "uncertainty": "Hours promised for priority parts only, no measured flight",
+      "family": "factory",
+      "depends_on": [
+        "factory"
+      ],
+      "target": "industry"
+    },
+    {
+      "id": "shuttle",
+      "source": "tech",
+      "lines": [
+        133,
+        138
+      ],
+      "authority": "reference",
+      "value": {
+        "payload_t": 12,
+        "cycle_h": 18
+      },
+      "uncertainty": "Nominal maximum mass and cycle",
+      "family": "shuttle",
+      "depends_on": [],
+      "target": "logistics"
+    },
+    {
+      "id": "shuttle_copy",
+      "source": "pioneer",
+      "lines": [
+        44,
+        56
+      ],
+      "authority": "projection",
+      "value": 12000,
+      "uncertainty": "kg, shared design provenance",
+      "family": "shuttle",
+      "depends_on": [
+        "shuttle"
+      ],
+      "target": "logistics"
+    },
+    {
+      "id": "range",
+      "source": "cycle",
+      "lines": [
+        38,
+        38
+      ],
+      "authority": "historical",
+      "value": [
+        12,
+        24
+      ],
+      "uncertainty": "Flexible hours, no frequency data",
+      "family": "shuttle",
+      "depends_on": [],
+      "target": "logistics"
+    },
+    {
+      "id": "mission",
+      "source": "pioneer",
+      "lines": [
+        572,
+        577
+      ],
+      "authority": "historical",
+      "value": "Routine Supply Cycle 103",
+      "uncertainty": "Example mission, no current state",
+      "family": "shuttle",
+      "depends_on": [],
+      "target": "logistics"
+    },
+    {
+      "id": "bay",
+      "source": "intake",
+      "lines": [
+        62,
+        62
+      ],
+      "authority": "projection",
+      "value": "Bay 2 galley intake",
+      "uncertainty": "Scenario, no measured flow",
+      "family": "bay",
+      "depends_on": [],
+      "target": "logistics"
+    }
+  ]
+}

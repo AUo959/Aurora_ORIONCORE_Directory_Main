@@ -150,23 +150,6 @@
       "approval_required": false
     },
     {
-      "id": "0.1-aws-key",
-      "status": "waiting",
-      "assigned_to": "owner",
-      "priority": "high",
-      "kind": "decision",
-      "repo": "root",
-      "description": "Verify the redacted AWS IAM access-key ID has been deactivated in AWS console; historical catalog/session_state.json references require owner-approved remediation or baseline acceptance.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-12-21T04:05:54Z",
-      "review_at": "2026-08-27T20:06:05Z",
-      "next_action": "Owner deactivates or deletes the old AWS access key (ending K4ZA) per the Claude Duet task; then accept the historical redacted references as baseline and complete this item.",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false,
-      "waiting_on": "owner",
-      "trigger": "Tracked in the Claude Duet task 'Retire the old AWS key and SonarCloud token' (2026-12-21). Close this item when that task records the step done. Steps for the AWS key ending K4ZA are on that task."
-    },
-    {
       "id": "roadmap-1.1",
       "status": "ready",
       "priority": "medium",
@@ -712,9 +695,9 @@
       "repo": "root",
       "description": "[GitHub Aurora_ORIONCORE_Directory_Main#90] [Work Order] GPT-6 adoption across Aurora runtime and agent surfaces. Migrated from GitHub issue https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/90 on 2026-11-27 (issue closed with pointer). Full body, 2 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/orioncore-90.md. Open linked PRs: Aurora_ORIONCORE_Directory_Main#101.",
       "created_at": "2026-11-27T17:15:19Z",
-      "updated_at": "2026-12-23T02:00:00Z",
+      "updated_at": "2026-12-23T13:10:00Z",
       "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "The delegated-execution contract (#95) is merged. The remaining step is the eval gate (CloudBank #1610 and AuroraOS #12): representative tasks across Sol, Luna and the current baseline, with Astra on a subset. It needs paid OpenAI calls and a key that no CI workflow has today, so it waits on the owner's yes and a budget. Luna is not yet in CloudBank's model catalog.",
+      "next_action": "The offline T1 eval harness is built (CloudBank #1859; receipt reports/analysis/aurora_llm/T1_EVAL_HARNESS_RECEIPT__2026-12-21.md), and the #95 delegated-execution contract is merged (#381). What is left is the paid live run: the owner's go with a dollar cap, plus an OpenAI key where the run executes (no CI workflow has one). The offline plan puts the worst case for the 8 tasks at about $0.17 for GPT-6.1 Sol and $0.83 for GPT-6 Astra. GPT-6 Luna is not in CloudBank's model catalog, so it cannot be scored until it is added with a dated price. Claude output prices are unrecorded, so leave Claude out of the first run or record them first.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/orioncore-90.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
@@ -723,7 +706,7 @@
         "reports/analysis/aurora_llm/T1_EVAL_HARNESS_RECEIPT__2026-12-21.md"
       ],
       "waiting_on": "owner",
-      "trigger": "The owner says yes to paid eval calls, with a budget, in the Claude Duet task 'Review the queue for work to pick up' or a later one."
+      "trigger": "The owner says yes to the paid eval run, with a cap, and adds an OpenAI key where the run executes."
     },
     {
       "id": "repair-legacy-simulation-authority-surfaces",
@@ -744,21 +727,6 @@
       "evidence_refs": [
         "reports/analysis/simulation_state_freshness_investigation.md"
       ]
-    },
-    {
-      "id": "gumas-class-kit-fidelity-packets",
-      "status": "ready",
-      "priority": "high",
-      "assigned_to": "codex",
-      "kind": "work",
-      "repo": "root",
-      "description": "GUMAS class/kit fidelity packets P1-P6 (vessel-aware resolver, size tier, point defence, mounts, boarding missions, support/screen) per catalog/handoffs/CODEX__GUMAS_CLASS_KIT_AUDIT_REPLY__2026-11-30.md; Claude implements in CloudBank, Codex measures and reviews.",
-      "created_at": "2026-11-30T00:28:58Z",
-      "updated_at": "2026-12-21T08:30:00Z",
-      "review_at": "2026-12-21T08:30:00Z",
-      "next_action": "P1 merged (CloudBank #1753), P2 merged (#1823, opt-in size tiers), P3 merged (#1841, point defence and target profile, Phase-6 v1.4.0). P4 merged (#1852, 999ec23c, Phase-6 v1.5.0): opt-in weapon_mounts; one attempt per mount with its share of salvo and cost; kinds only from CANON text (Judicator Prime six plasma-lance mounts from its CANON kit), else UNKNOWN; count from CANON text else size-tier calibration; fire mode massed or split; guided mounts interceptable by point defence only at a scenario-stated rate (no guided weapon in pinned canon). Unmounted runs identical to v1.4.0 with the source hash held fixed. Single-seed paired runs cannot show an outcome shift; Codex multi-seed measurement wanted (Codex review on #1852 did not run: usage limit). P5 merged (#1854, 0b32fd45, Phase-6 v1.6.0): opt-in embarked Sentinel detachments (scenario assumption with basis, no default) and mission lifecycle PREPARE/SUPPRESS/INSERT/SECURE|ABORT/RECOVER with reserve floor, survival-window feasibility, CANON recovery lattice, fire restriction during INSERT with logged self-defence. Finding: at the default 8 km/s insertion speed no mission is feasible at ~3,100 km engagement range (63 refusals); an assumed 25 km/s variant runs the lifecycle. Not modelled: hull/weapons fire split, multi-step assault, non-seizure objectives, cell launch cap, counter-boarding. Codex review on #1852/#1854 did not complete. P6 merged (#1855, 943078f7, Phase-6 v1.7.0, Phase-7 v1.3.0): opt-in logistics calibration writes resupply, repair_drones and air_screen only where CANON text states them (RELIANT-01 resupply; PALISADE-01 repair drones and fighters; LOY-JUDICATOR-01 tactical interceptors). Resupply refills the neediest friendly in range, ammunition before energy, from the supplier's supply; repair restores armor (never hull, never damage state) on unhit friendlies; screen lowers hit chance 40/1000, no stacking. Runs without the calibration unchanged (100-step equivalence vs 0b32fd4). Run 0 evidence regenerated: all controls pass, 382 steps. Not modelled: fighter losses or launch/recovery, resupply of suppliers. All six packets implemented. Remaining: Codex multi-seed measurement of P3 to P6 outcome effects (Codex review on #1852/#1854/#1855 did not complete).",
-      "definition_of_done": "The described work is completed and validated.",
-      "approval_required": false
     },
     {
       "id": "lost-intent-tier-b-revival",
@@ -903,39 +871,6 @@
       "approval_required": false
     },
     {
-      "id": "aurora-llm-asm-run6-g4-design",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "claude-code",
-      "kind": "work",
-      "repo": "root",
-      "description": "Design run 6 for G4 (no training): event head vs the reference per-turn frequencies (validation-chosen blend), horizon-aware debiasing or shrinkage of state increments, and whether a baseline's own bound violations should count in G4 (predeclared metric change if adopted). Basis: reports/analysis/aurora_llm/asm_run5/ASM_RUN5_RESULT__2026-12-23.md section 5.",
-      "created_at": "2026-12-23T01:33:12Z",
-      "updated_at": "2026-12-23T01:33:12Z",
-      "review_at": "2026-12-28T12:00:00Z",
-      "next_action": "Diagnose run-5 rollouts (per-label event skill by step, per-leaf state bias) from the committed receipts and asm-002d validation rollouts; write the run-6 design and predeclaration with a fresh held-out family.",
-      "definition_of_done": "Run-6 design receipt merged with a fresh held-out family named and a go card posted.",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/asm_run5/ASM_RUN5_RESULT__2026-12-23.md"
-      ]
-    },
-    {
-      "id": "orion-operator-station-feedback",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "claude-code",
-      "kind": "work",
-      "repo": "root",
-      "description": "Orion operator simulation: let station events change operator behavior (a fault aboard orders a part; operator proposals travel through station communications and the station can refuse). Builds on CloudBank #1893.",
-      "created_at": "2026-12-23T06:23:29Z",
-      "updated_at": "2026-12-23T06:23:29Z",
-      "review_at": "2026-12-23T06:23:29Z",
-      "next_action": "Orion operator simulation: let station events change operator behavior (a fault aboard orders a part; operator proposals travel through station communications and the station can refuse). Builds on CloudBank #1893.",
-      "definition_of_done": "The described work is completed and validated.",
-      "approval_required": false
-    },
-    {
       "id": "continuity-single-operator-confirmation",
       "status": "ready",
       "priority": "medium",
@@ -948,21 +883,6 @@
       "review_at": "2026-12-23T06:53:51Z",
       "next_action": "CloudBank continuity policy: confirmations must come from a different admin (policy_api.py create_confirmation), stricter than ORIONCORE policy #46 ('responsible authority'). With one human owner, relay/sensitive copy/export/restore can't complete without a second admin identity. Add an opt-in single-operator mode (off by default) letting the owner confirm their own action with receipts stamped self_confirmed; tests for both modes.",
       "definition_of_done": "The described work is completed and validated.",
-      "approval_required": false
-    },
-    {
-      "id": "lost-intent-c4-l1-population",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "root",
-      "description": "Plan Phase 4 C4 (lost-intent inventory): CloudBank #1449 L1 runtime formalization (discovery-through-observation, crew complement, progressive persona resolution), #1452 L1 population model (crew complement vs identified personnel vs persona resolution), #1455 typed population semantics replacing ambiguous personnel counters. Reopened from stale-bot closure 2026-12-12; no queue item existed.",
-      "created_at": "2026-12-23T08:19:33Z",
-      "updated_at": "2026-12-23T08:19:33Z",
-      "review_at": "2026-12-30T00:00:00Z",
-      "next_action": "Read #1449/#1452/#1455 acceptance criteria, map each to evidence on CloudBank main (L1 crew registry, entity reconciliation, station state), build only what has none. Crew facts come from canon via the L1 resolver (Aurora owns L1); unknown counts stay UNKNOWN.",
-      "definition_of_done": "Each criterion of #1449, #1452, #1455 mapped to a named test on main or delivered by a merged PR; issues closed completed with evidence comments.",
       "approval_required": false
     },
     {
@@ -981,21 +901,29 @@
       "approval_required": false
     },
     {
-      "id": "orion-prototype-builder",
-      "status": "ready",
+      "id": "aurora-llm-asm-run7-confirmation-go",
+      "status": "waiting",
       "priority": "high",
-      "assigned_to": "claude-code",
-      "kind": "work",
+      "assigned_to": "owner",
+      "kind": "decision",
       "repo": "root",
-      "description": "Who built the Orion prototype that stands in the 2020s is UNKNOWN in CanonRec PARENT_INSTITUTION.md. The Pilot describes the builder as an organization with technology it has kept secret.",
-      "created_at": "2026-12-24T07:04:49Z",
-      "updated_at": "2026-12-24T07:04:49Z",
-      "review_at": "2026-12-28T14:00:00Z",
-      "next_action": "Search canon, archives and old chats for the 2020s station's suppliers, sponsors and command chain, then simulate what kind of body could build and hide it. Do not pick a name.",
-      "definition_of_done": "The prototype's builder is recorded with sources, or recorded as UNKNOWN with the search and simulation receipts.",
-      "approval_required": false,
+      "description": "Owner decision: license SCN-0107 for internal evaluation (asm-002i) and approve one no-training evaluation of frozen ASM run 7 under G4 metric 0.5.0.",
+      "created_at": "2026-12-26T20:10:41Z",
+      "updated_at": "2026-12-26T20:10:41Z",
+      "review_at": "2026-12-30T12:00:00Z",
+      "next_action": "Owner answers the decision card. On a yes: add the asm-002i grid, get it reviewed, generate and seal the data, score once, commit the receipt.",
+      "definition_of_done": "Owner's choice recorded; if approved, frozen run 7 is scored once on asm-002i and the receipt is merged.",
+      "approval_required": true,
+      "waiting_on": "owner",
+      "trigger": "Owner picks an option on the confirmation card.",
       "evidence_refs": [
-        "CanonRec:canon/L1/station/PARENT_INSTITUTION.md"
+        "reports/analysis/aurora_llm/asm_run7/ASM_RUN7_CONFIRMATION_DESIGN__2026-12-26.md"
+      ],
+      "gate_scope": "authority_selection",
+      "decision_options": [
+        "License SCN-0107 and run the one evaluation (recommended)",
+        "Build the richer dataset first",
+        "Hold"
       ]
     }
   ],
@@ -1972,11 +1900,114 @@
       "evidence_refs": [
         "CanonRec:canon/L1/station/PARENT_INSTITUTION.md"
       ]
+    },
+    {
+      "id": "orion-prototype-builder",
+      "status": "completed",
+      "completed_at": "2026-12-24T07:18:09Z",
+      "platform": "claude-code",
+      "detail": "CloudBank #1910. No searched record names the prototype's builder, so it stays UNKNOWN. An ordinary build needs 3,208 to 3,807 launches, 43% to 51% of all orbital launch attempts on public record, so the secret technology most likely covers lift or off-Earth mass, and few insiders could have known. Reopen only on new sourced evidence.",
+      "evidence_refs": [
+        "CanonRec:canon/L1/station/PARENT_INSTITUTION.md"
+      ]
+    },
+    {
+      "id": "orion-operator-station-feedback",
+      "status": "completed",
+      "completed_at": "2026-12-24T07:39:44Z",
+      "platform": "claude-code",
+      "detail": "CloudBank #1912. The station orders its own parts by message and can refuse growth. With 180 days of parts aboard and its own orders, no fault waits even when a ship is lost; a fixed Earth schedule leaves faults waiting up to 101 days."
+    },
+    {
+      "id": "aurora-llm-asm-run6-g4-design",
+      "status": "completed",
+      "completed_at": "2026-12-26T10:51:00Z",
+      "platform": "claude-code",
+      "detail": "Design receipt reports/analysis/aurora_llm/asm_run6/ASM_RUN6_DESIGN__2026-12-26.md: the metric 0.3.0 event bar is unreachable from a cold start, a per-turn lookup table beats run 5 there, G4 metric 0.4.0 is proposed, and a training-free re-anchored run 5 is proposed as run 6 with fresh family SCN-0301. No training. Follow-up: aurora-llm-asm-run6-owner-go.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run5/ASM_RUN5_RESULT__2026-12-23.md"
+      ]
+    },
+    {
+      "id": "lost-intent-c4-l1-population",
+      "status": "completed",
+      "completed_at": "2026-12-26T10:54:03Z",
+      "platform": "claude-code",
+      "detail": "CloudBank #1917 (2ac55646, Codex review clean): typed population counts derived from the staff registry and pinned canon index (42 named, 36 resolved, 6 partial), 81 rejected as complement (no source; complement stays UNKNOWN), unnamed crew identified without raising the complement, current_crew/total_personnel deprecated. #1452 and #1455 closed with criterion-to-test comments; umbrella #1449 closes with the Pilot addendum status fix. Open conflict: crew capacity 250 (CloudBank) vs 150 (CanonRec readout), recorded in config/l1_population_model.json."
+    },
+    {
+      "id": "aurora-llm-asm-run6-owner-go",
+      "status": "completed",
+      "completed_at": "2026-12-26T13:44:06Z",
+      "platform": "claude-code",
+      "detail": "Run 6 evaluated once on asm-002g without training: G3 passed, G4 metric 0.4.0 failed 1 of 15 checks (turn 6 state 0.972/0.967 vs 0.95). Receipt reports/analysis/aurora_llm/asm_run6/ASM_RUN6_RESULT__2026-12-26.md.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run6/ASM_RUN6_DESIGN__2026-12-26.md"
+      ],
+      "gate_scope": "authority_selection",
+      "decision_options": [
+        "Adopt metric 0.4.0, license asm-002g and run the training-free evaluation (recommended)",
+        "Adopt metric 0.4.0, but train a clock-residual model instead",
+        "Hold run 6"
+      ],
+      "trigger": "Owner picks an option on the run-6 decision card.",
+      "approval_evidence": "Travis chose 'Adopt test, license data, run it' on the run-6 decision card, 2026-12-26 13:32:59 UTC; recorded in reports/analysis/aurora_llm/ASM_002G_DISCLOSURE_REVIEW__2026-12-26.md section 4"
+    },
+    {
+      "id": "aurora-llm-asm-run7-clock-residual-design",
+      "status": "completed",
+      "completed_at": "2026-12-26T19:35:29Z",
+      "platform": "claude-code",
+      "detail": "Run 7 design receipt reports/analysis/aurora_llm/asm_run7/ASM_RUN7_DESIGN__2026-12-26.md: state from an untrained phase table, only event odds trained, stricter metric 0.5.0 proposed, fresh family SCN-0108 named. Nothing trained. Go request tracked as aurora-llm-asm-run7-owner-go.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run6/ASM_RUN6_RESULT__2026-12-26.md",
+        "reports/analysis/aurora_llm/asm_run6/ASM_RUN6_DESIGN__2026-12-26.md"
+      ]
+    },
+    {
+      "id": "gumas-class-kit-fidelity-packets",
+      "status": "completed",
+      "completed_at": "2026-12-26T20:07:39Z",
+      "platform": "claude-code",
+      "detail": "P1 to P6 merged and measured. Review items (a) to (e) fixed in CloudBank #1919 (merged as 74ca0d6f, Phase-6 v1.8.0), with a clean Codex review and regenerated Run 0 evidence. Fresh-seed result: reports/analysis/gumas_p5_fire_hold_20261226/README.md. Boarding no longer costs wins but gives no advantage."
+    },
+    {
+      "id": "0.1-aws-key",
+      "status": "completed",
+      "completed_at": "2026-12-26T19:52:43Z",
+      "platform": "claude-code",
+      "detail": "Closed 2026-12-26 as not our credential. The flagged access-key ID (ending K4ZA) is the one GitHub used to pre-sign release-asset downloads on objects.githubusercontent.com. The same ID appears publicly in github.com/orgs/community/discussions/120750 (signed 2024-04-17) and electron-userland/electron-builder issue 8055 (signed 2024-02-16). Nothing to deactivate or rotate. The five historical fingerprints in .gitleaksignore stay as confirmed false positives. The ID was not found in readable text or 761 of 778 zips in the local dev folder.",
+      "trigger": "Tracked in the Claude Duet task 'Retire the old AWS key and SonarCloud token' (2026-12-21). Close this item when that task records the step done. Steps for the AWS key ending K4ZA are on that task."
+    },
+    {
+      "id": "aurora-llm-asm-run7-owner-go",
+      "status": "completed",
+      "completed_at": "2026-12-26T20:03:02Z",
+      "platform": "claude-code",
+      "detail": "Run 7 trained once and scored once on asm-002h: G4 metric 0.5.0 passed 22 of 22, G3 passed. Receipt: reports/analysis/aurora_llm/asm_run7/ASM_RUN7_RESULT__2026-12-26.md (PR #432).",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run7/ASM_RUN7_DESIGN__2026-12-26.md"
+      ],
+      "gate_scope": "authority_selection",
+      "decision_options": [
+        "Approve run 7: adopt metric 0.5.0, license asm-002h, one training run and one evaluation (recommended)",
+        "Build a dataset with varied interventions and start worlds first",
+        "Hold run 7"
+      ],
+      "trigger": "Owner picks an option on the run 7 decision card.",
+      "approval_evidence": "Owner chose 'Approve run 7' on the decision card, 2026-12-26 19:44:52Z (RULING-2026-12-26-ASM-RUN7-GO), and waived the Codex check of the unlock on a second card, 19:59Z."
+    },
+    {
+      "id": "aurora-llm-asm-run7-confirmation",
+      "status": "completed",
+      "completed_at": "2026-12-26T20:10:41Z",
+      "platform": "claude-code",
+      "detail": "Prepared: family SCN-0107, bars unchanged, disclosure review written. The license and the one evaluation wait on aurora-llm-asm-run7-confirmation-go."
     }
   ],
-  "last_updated": "2026-12-24T07:04:49Z",
+  "last_updated": "2026-12-26T20:10:41Z",
   "last_platform": "claude-code",
-  "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
+  "last_session_summary": "ASM run 7: one training run of event odds on the Mac, scored once on fresh asm-002h (SCN-0108). G4 metric 0.5.0 passed 22 of 22 and G3 passed; training relocked. A second fresh family must confirm before serving work.",
   "tool_versions": {
     "gitleaks": "8.30.1",
     "codacy-analysis-cli": "installed (bundled Agentlinter 0.3.3)",
@@ -2000,64 +2031,64 @@
   },
   "recent_commits": [
     {
-      "sha": "6cbc1da6",
-      "date": "2026-12-08",
+      "sha": "e0d4112",
+      "date": "2026-12-26",
+      "platform": "claude-code",
+      "summary": "chore(queue): close the AWS key item as GitHub's own signing ID (#433)"
+    },
+    {
+      "sha": "6e0e349",
+      "date": "2026-12-26",
+      "platform": "claude-code",
+      "summary": "Design ASM run 7: train only event odds, propose metric 0.5.0 (#431)"
+    },
+    {
+      "sha": "236305c",
+      "date": "2026-12-26",
       "platform": "codex",
-      "summary": "Merge remote-tracking branch 'origin/main' into claude/project-thread-hbge8v"
+      "summary": "COG-001 | Individual judgment, delayed evidence and watch handoff (#420)"
     },
     {
-      "sha": "84d126c5",
-      "date": "2026-12-08",
-      "platform": "claude-code",
-      "summary": "fix(asm): unique episode keys, reject duplicate-turn interventions, fixed scenario family"
-    },
-    {
-      "sha": "2643bdee",
-      "date": "2026-12-08",
-      "platform": "claude-code",
-      "summary": "fix(asm): inject intervention values at the recorded 6 dp precision"
-    },
-    {
-      "sha": "6b1a268b",
-      "date": "2026-12-08",
-      "platform": "claude-code",
-      "summary": "archive: local-only sweep batch 2 (QGIA, ORD workbench, 2025 sim architecture, DuelSim lineage, capsule, GUMAS 2.5 reports) (#172)"
-    },
-    {
-      "sha": "cbe22770",
-      "date": "2026-12-08",
-      "platform": "claude-code",
-      "summary": "feat(asm): ASM-002 GUMAS world-state adapter against contract v0.2"
-    },
-    {
-      "sha": "0c576069",
-      "date": "2026-12-08",
-      "platform": "claude-code",
-      "summary": "docs(portfolio): refresh stale constellation and platform records (#171)"
-    },
-    {
-      "sha": "5c663fc4",
-      "date": "2026-12-08",
-      "platform": "claude-code",
-      "summary": "feat(asm): contract v0.2 with review must-fixes and round-scoped confidence (#170)"
-    },
-    {
-      "sha": "2148f5ab",
-      "date": "2026-12-08",
-      "platform": "claude-code",
-      "summary": "archive: GUMAS 2.5 design docs, seed-99 run and exhibit site (local-only sweep #2) (#169)"
-    },
-    {
-      "sha": "27e36673",
-      "date": "2026-12-08",
+      "sha": "bd5f431",
+      "date": "2026-12-26",
       "platform": "codex",
-      "summary": "feat(verify): report superseded L2 identities as warnings (#166)"
+      "summary": "OCP-009 | Monitor published entry routes and registry freshness (#419)"
     },
     {
-      "sha": "0551cc8e",
-      "date": "2026-12-08",
+      "sha": "9f586dd",
+      "date": "2026-12-26",
       "platform": "claude-code",
-      "summary": "docs(asm): adapter discovery for ASM-002/ASM-003 and D1-D3 decisions (#167)"
+      "summary": "Measure the new GUMAS boarding fire hold on 48 fresh seeds (#427)"
+    },
+    {
+      "sha": "7ba51d8",
+      "date": "2026-12-26",
+      "platform": "claude-code",
+      "summary": "ASM run 6: G3 passes on fresh SCN-0301, G4 fails 1 of 15 checks (no training) (#426)"
+    },
+    {
+      "sha": "d45cc1d",
+      "date": "2026-12-26",
+      "platform": "claude-code",
+      "summary": "chore(registry): repin CanonRec to d0651a6 (#425)"
+    },
+    {
+      "sha": "a1e96ac",
+      "date": "2026-12-26",
+      "platform": "claude-code",
+      "summary": "chore(queue): record the Codex findings on GUMAS P4 to P6 (#424)"
+    },
+    {
+      "sha": "7f74300",
+      "date": "2026-12-26",
+      "platform": "claude-code",
+      "summary": "GUMAS | Multi-seed measurement of fidelity packets P3 to P6 (#423)"
+    },
+    {
+      "sha": "82ba741",
+      "date": "2026-12-26",
+      "platform": "claude-code",
+      "summary": "feat(asm): design run 6 and propose G4 metric 0.4.0 (no training) (#421)"
     }
   ],
   "security_events": [
@@ -2074,7 +2105,7 @@
   ],
   "pending_for_next_session": [],
   "known_state": {
-    "main_sha": "6cbc1da601ef8184b77c7e921ec5d7947dd1b399",
+    "main_sha": "e0d4112",
     "local_branches": [
       "codex/charforge-capsule-implementation-2026-06-14",
       "codex/root-control-plane-local-2026-03-25",

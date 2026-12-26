@@ -1,0 +1,204 @@
+{
+  "authority": "simulation",
+  "classification": "internal_simulation",
+  "created_at": "2026-12-26T00:00:00Z",
+  "event_information": {
+    "atom_count": 22000,
+    "baseline": "copy_previous_turn",
+    "conditional_entropy_bits_per_atom": 0.428936,
+    "conditioning": "previous_turn",
+    "distinct_event_type_count": 22,
+    "joint_entropy_bits_per_atom": 0.456113,
+    "minimum_conditional_entropy_bits": 0.05,
+    "status": "passed"
+  },
+  "gate": {
+    "evidence_refs": [
+      "GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_001_generator.py"
+    ],
+    "id": "G1.5",
+    "name": "teacher_sufficiency",
+    "required_before": "repo_local_adapter_expansion_or_training",
+    "status": "passed"
+  },
+  "known_limitations": [
+    "Unique world trajectories measured: 50 (masks and epistemic seeds do not change the world).",
+    "Non-canonical families are ASM-002A generator choices (knob positions), not canon.",
+    "Evaluation only: scenario diversity is not evaluated; leakage is checked against asm-002d.",
+    "Probability targets (QSFE tiers): mask-full 0.0000 bits given previous turn (1 distinct of 1000). Decision against the 0.05 bit floor: use as a signal under no mask; under mask-full the target carries no teacher signal, so it is not a training target there and probability_mae there is not evidence of skill. No QSFE change: the L2 learner drops these targets from run 4 on (RULING-2026-12-13-AURORA-LLM-LAYERS), and a fix would be a QSFE major bump that re-seals every dataset."
+  ],
+  "planned_generation_grid": {
+    "horizons": [
+      20
+    ],
+    "scenario_parameter_sets": [
+      "l2.scn-0301.occupation-and-insurgency.default"
+    ],
+    "world_seeds": [
+      20000,
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010,
+      20011,
+      20012,
+      20013,
+      20014,
+      20015,
+      20016,
+      20017,
+      20018,
+      20019,
+      20020,
+      20021,
+      20022,
+      20023,
+      20024,
+      20025,
+      20026,
+      20027,
+      20028,
+      20029,
+      20030,
+      20031,
+      20032,
+      20033,
+      20034,
+      20035,
+      20036,
+      20037,
+      20038,
+      20039,
+      20040,
+      20041,
+      20042,
+      20043,
+      20044,
+      20045,
+      20046,
+      20047,
+      20048,
+      20049
+    ]
+  },
+  "promotion": {
+    "eligible": false,
+    "reason": "simulation authority; ineligible by default (ASM authority_model)"
+  },
+  "record_type": "aurora_teacher_sufficiency_report",
+  "report_id": "asm.teacher-sufficiency.asm-002g.0.1.0",
+  "scenario_diversity": {
+    "declared_family_count": 1,
+    "dedup_method": "canonical_world_transition_signature (before, delta, event types) then distinct scenario_family",
+    "effective_family_count": 1,
+    "evaluation_only_reference": "asm-002d",
+    "minimum_effective_family_count": 2,
+    "status": "not_evaluated"
+  },
+  "schema_version": 2,
+  "source": {
+    "dataset_id": "asm.dataset.asm-002g",
+    "generator_refs": [
+      "asm-001-generator/0.1.0",
+      "asm-002-qsfe-bridge/0.1.0",
+      "asm-002-gumas-world-adapter/0.1.0"
+    ],
+    "measurement_window": {
+      "turn_end": 20,
+      "turn_start": 0
+    }
+  },
+  "trajectory_spread": {
+    "metric": "mean_over_faction_macro_fields_of_range_across_unique_world_streams",
+    "minimum_meaningful_spread": 0.02,
+    "observations": [
+      {
+        "spread": 0.011653,
+        "turn": 1
+      },
+      {
+        "spread": 0.020023,
+        "turn": 2
+      },
+      {
+        "spread": 0.023425,
+        "turn": 3
+      },
+      {
+        "spread": 0.028814,
+        "turn": 4
+      },
+      {
+        "spread": 0.038003,
+        "turn": 5
+      },
+      {
+        "spread": 0.041481,
+        "turn": 6
+      },
+      {
+        "spread": 0.042937,
+        "turn": 7
+      },
+      {
+        "spread": 0.042239,
+        "turn": 8
+      },
+      {
+        "spread": 0.04706,
+        "turn": 9
+      },
+      {
+        "spread": 0.050804,
+        "turn": 10
+      },
+      {
+        "spread": 0.055956,
+        "turn": 11
+      },
+      {
+        "spread": 0.06186,
+        "turn": 12
+      },
+      {
+        "spread": 0.067042,
+        "turn": 13
+      },
+      {
+        "spread": 0.074731,
+        "turn": 14
+      },
+      {
+        "spread": 0.08039,
+        "turn": 15
+      },
+      {
+        "spread": 0.095476,
+        "turn": 16
+      },
+      {
+        "spread": 0.103117,
+        "turn": 17
+      },
+      {
+        "spread": 0.107861,
+        "turn": 18
+      },
+      {
+        "spread": 0.104466,
+        "turn": 19
+      },
+      {
+        "spread": 0.101264,
+        "turn": 20
+      }
+    ],
+    "status": "passed"
+  }
+}

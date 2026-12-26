@@ -1,0 +1,77 @@
+{
+  "modes": {
+    "Passenger": {
+      "Nominal": {
+        "seconds": {
+          "oxygen": 7200.0,
+          "scrubber": 7200.0,
+          "battery": 7200.0,
+          "thermal": 5454.5
+        },
+        "limiting": "thermal",
+        "margin": 3550.5
+      },
+      "Elevated": {
+        "seconds": {
+          "oxygen": 4800.0,
+          "scrubber": 4800.0,
+          "battery": 7200.0,
+          "thermal": 4285.7
+        },
+        "limiting": "thermal",
+        "margin": 2381.7
+      }
+    },
+    "Medical": {
+      "Nominal": {
+        "seconds": {
+          "oxygen": 14400.0,
+          "scrubber": 14400.0,
+          "battery": 7200.0,
+          "thermal": 7500.0
+        },
+        "limiting": "battery",
+        "margin": 5296.0
+      },
+      "Elevated": {
+        "seconds": {
+          "oxygen": 9600.0,
+          "scrubber": 9600.0,
+          "battery": 7200.0,
+          "thermal": 6315.8
+        },
+        "limiting": "thermal",
+        "margin": 4411.8
+      }
+    },
+    "Rescue": {
+      "Nominal": {
+        "seconds": {
+          "oxygen": 5400.0,
+          "scrubber": 5400.0,
+          "battery": 7200.0,
+          "thermal": 4615.4
+        },
+        "limiting": "thermal",
+        "margin": 2711.4
+      },
+      "Elevated": {
+        "seconds": {
+          "oxygen": 3600.0,
+          "scrubber": 3600.0,
+          "battery": 7200.0,
+          "thermal": 3529.4
+        },
+        "limiting": "thermal",
+        "margin": 1625.4
+      }
+    }
+  },
+  "reference": 1904,
+  "width": 2.23606797749979,
+  "aisle": 1.0000000000000002,
+  "diagonal": 1.2806248474865698,
+  "axial_gap": 0.3999999999999999,
+  "drive_N_per_tonne": 3442.019409693614,
+  "brake_kwh_per_tonne": 0.027381358635326876
+}

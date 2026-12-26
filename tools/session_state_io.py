@@ -64,6 +64,7 @@ ARCHIVE_KEEP_DEFAULT = 10
 
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 import session_state_check  # noqa: E402
+from _workspace_common import is_ancestor, mainline_head  # noqa: E402
 
 
 def _now() -> str:
@@ -724,20 +725,14 @@ def reattribute_recent_commits(repo_root: Path, existing: list) -> tuple[list, i
 
 def op_record_commits(args: argparse.Namespace) -> int:
     """Mechanically refresh recent_commits + known_state.main_sha from git."""
-    import subprocess
-
-    def _git(*cmd: str) -> str:
-        return subprocess.run(["git", *cmd], capture_output=True, text=True,
-                              cwd=REPO_ROOT).stdout.strip()
-
     state = load()
-    head = _git("rev-parse", "HEAD")
+    head = mainline_head(REPO_ROOT)
     known = state.get("known_state", {}).get("main_sha", "")
-    # A recorded sha can vanish from local history (e.g. after a rebase);
+    # A recorded sha can be missing from history (e.g. after a squash merge);
     # fall back to the last 10 commits rather than silently recording none.
-    if known and not _git("rev-parse", "--verify", "--quiet", f"{known}^{{commit}}"):
+    if known and not is_ancestor(REPO_ROOT, known, "HEAD"):
         known = ""
-    records = commit_records(REPO_ROOT, f"{known}..HEAD") if known else commit_records(REPO_ROOT, "-10")
+    records = commit_records(REPO_ROOT, *([f"{known}..{head}"] if known else ["-10", head]))
     existing = state.get("recent_commits", [])
     reattributed = 0
     if getattr(args, "reattribute", False):
