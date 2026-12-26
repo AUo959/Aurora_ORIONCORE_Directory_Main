@@ -1,7 +1,7 @@
 # ASM run 6 design and G4 metric 0.4.0 predeclaration (2026-12-26)
 
-Status: PROPOSED (queue item `aurora-llm-asm-run6-g4-design`). Section 3 freezes only when the owner adopts it.
-Layer: L2 only. Authority: simulation. Authorizes nothing: no dataset was built, no model was trained, and `first_slice.model_training_authorized` stays false.
+Status: ADOPTED 2026-12-26 by the owner (queue items `aurora-llm-asm-run6-g4-design` and `aurora-llm-asm-run6-owner-go`). Section 3 is frozen under RULING-2026-12-26-ASM-G4-METRIC-0-4-0, and section 4 runs once under RULING-2026-12-26-ASM-RUN6-GO. Source: `ASM_002G_DISCLOSURE_REVIEW__2026-12-26.md` section 4.
+Layer: L2 only. Authority: simulation. No training is authorized; `first_slice.model_training_authorized` stays false.
 
 ## 1. Summary
 

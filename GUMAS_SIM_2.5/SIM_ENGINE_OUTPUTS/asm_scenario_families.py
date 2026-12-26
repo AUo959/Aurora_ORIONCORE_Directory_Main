@@ -356,6 +356,22 @@ FAMILY_TABLE: Dict[str, Dict[str, Any]] = {
             "Norm enforcement": 0.75,
         },
     },
+    # ASM-002G evaluation-only family (run 6; RULING-2026-12-26-ASM-002G-LICENSE). Chosen by the rule in
+    # asm_run6/ASM_RUN6_DESIGN__2026-12-26.md section 4: SCN-0301 is in the Star Wars-derived expansion block
+    # (setting-neutral abstraction; only the family id reaches records). Additive, so earlier config hashes are
+    # unchanged. Same reading of the knob text as above: strained 0.6, totalizing 0.9, uneven 0.4, constrained 0.3,
+    # strong 0.75, and "hidden->public" as the midpoint 0.5 (as "rare->common").
+    "l2.scn-0301.occupation-and-insurgency": {
+        "card": "SCN-0301",
+        "positions": {
+            "Scarcity": 0.6,
+            "Institution strength": 0.9,
+            "Power distribution": 0.4,
+            "Transparency": 0.5,
+            "Mobility": 0.3,
+            "Norm enforcement": 0.75,
+        },
+    },
 }
 
 ASM_002A_FAMILIES = (
@@ -379,6 +395,7 @@ ASM_002E_EVALUATION = (
     "l2.scn-0008.untrusted-messenger",
 )
 ASM_002F_EVALUATION = ("l2.scn-0708.one-vs-many-selves",)
+ASM_002G_EVALUATION = ("l2.scn-0301.occupation-and-insurgency",)
 ASM_002E_EXCLUDED = {"SCN-0001": "all knobs full-range spans: compiles to the identity, equal to gumas_canonical_v1"}
 
 
