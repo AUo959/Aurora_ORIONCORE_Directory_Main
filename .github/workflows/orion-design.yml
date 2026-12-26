@@ -1,0 +1,78 @@
+name: Orion design tests
+
+# The design tests (tests/ORION__TEST__*.py) are standalone scripts that pytest
+# does not collect, and they reproduce only against pinned sources. This job
+# provisions those pins from catalog/orion_design_pins.json and runs them all.
+
+on:
+  push:
+    branches: [main]
+    paths: &design_paths
+      - 'tools/ORION__ANALYSIS__*'
+      - 'tests/ORION__TEST__*'
+      - 'catalog/ORION__*'
+      - 'docs/ORION__*'
+      - 'reports/ORION__*'
+      - 'catalog/orion_design_pins.json'
+      - 'tools/orion_design_tests.py'
+      - 'tests/requirements-orion-design.txt'
+      - '.github/workflows/orion-design.yml'
+  pull_request:
+    branches: [main]
+    paths: *design_paths
+
+permissions:
+  contents: read
+
+jobs:
+  design-tests:
+    name: Orion design tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          # One study reads source files from an earlier ORIONCORE commit.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Read source pins
+        id: pins
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          sources = json.load(open("catalog/orion_design_pins.json"))["sources"]
+          for name, pin in sources.items():
+              print(f"{name.lower()}={pin['revision']}")
+          print(f"liora_path={sources['LIORA_PORT']['path']}")
+          PY
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: AUo959/CanonRec
+          ref: ${{ steps.pins.outputs.canonrec }}
+          path: .orion-pins/canonrec
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: AUo959/aurora-cloudbank-symbolic
+          ref: ${{ steps.pins.outputs.cloudbank }}
+          path: .orion-pins/cloudbank
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ steps.pins.outputs.liora_port }}
+          path: .orion-pins/liora
+          persist-credentials: false
+      - name: Install dependencies
+        run: |
+          python -m pip install --only-binary=:all: -r tests/requirements-orion-design.txt
+      - name: Run the design tests
+        env:
+          CANONREC: ${{ github.workspace }}/.orion-pins/canonrec
+          CLOUDBANK: ${{ github.workspace }}/.orion-pins/cloudbank
+          LIORA_PORT: ${{ github.workspace }}/.orion-pins/liora/${{ steps.pins.outputs.liora_path }}
+        run: python tools/orion_design_tests.py

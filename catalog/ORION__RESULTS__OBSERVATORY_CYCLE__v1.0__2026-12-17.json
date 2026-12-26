@@ -1,0 +1,404 @@
+{
+  "separate_evening_events": [
+    {
+      "hour": 15,
+      "room": "Crew Lounge",
+      "activity": "story swap"
+    },
+    {
+      "hour": 16,
+      "room": "Crew Lounge",
+      "activity": "coffee"
+    },
+    {
+      "hour": 17,
+      "room": "Crew Lounge",
+      "activity": "coffee"
+    },
+    {
+      "hour": 19,
+      "room": "Crew Lounge",
+      "activity": "coffee"
+    },
+    {
+      "hour": 20,
+      "room": "Crew Lounge",
+      "activity": "movie night"
+    },
+    {
+      "hour": 21,
+      "room": "Crew Lounge",
+      "activity": "story swap"
+    }
+  ],
+  "cases": {
+    "normal": {
+      "review": {
+        "owner": "ORION.ENTITY.0001",
+        "roster_owner": "ORION.ENTITY.0008",
+        "dissent": false,
+        "ready_for_review": true
+      },
+      "pending": [
+        "bearing survey"
+      ],
+      "selected": "terrain approach",
+      "owner": "ORION.ENTITY.0008",
+      "technical_method": "verified note",
+      "minutes": {
+        "observed": 120
+      },
+      "relief": "relieved",
+      "transfer": 360,
+      "arrival": 344,
+      "through": 1,
+      "relay_confirmed": true,
+      "review_complete": true,
+      "outgoing_extra": 0,
+      "floor": "sample complete",
+      "options": {
+        "rest_sector": 368,
+        "breakfast": 368
+      },
+      "revision": [
+        "terrain-A",
+        17
+      ]
+    },
+    "survey": {
+      "review": {
+        "owner": "ORION.ENTITY.0001",
+        "roster_owner": "ORION.ENTITY.0008",
+        "dissent": true,
+        "ready_for_review": true
+      },
+      "pending": [
+        "terrain approach"
+      ],
+      "selected": "bearing survey",
+      "owner": "ORION.ENTITY.0008",
+      "technical_method": "verified note",
+      "minutes": {
+        "observed": 120
+      },
+      "relief": "relieved",
+      "transfer": 360,
+      "arrival": 344,
+      "through": 1,
+      "relay_confirmed": true,
+      "review_complete": true,
+      "outgoing_extra": 0,
+      "floor": "not requested",
+      "options": {
+        "rest_sector": 368,
+        "breakfast": 368
+      }
+    },
+    "late": {
+      "review": {
+        "owner": "ORION.ENTITY.0001",
+        "roster_owner": "ORION.ENTITY.0008",
+        "dissent": false,
+        "ready_for_review": true
+      },
+      "pending": [
+        "bearing survey"
+      ],
+      "selected": "terrain approach",
+      "owner": "ORION.ENTITY.0008",
+      "technical_method": "verified note",
+      "minutes": {
+        "observed": 80,
+        "uncovered": 40
+      },
+      "relief": "insufficient overlap",
+      "transfer": null,
+      "arrival": 369,
+      "through": 1,
+      "relay_confirmed": true,
+      "review_complete": false,
+      "outgoing_extra": 20,
+      "floor": "deferred"
+    },
+    "no_ack": {
+      "review": {
+        "owner": "ORION.ENTITY.0001",
+        "roster_owner": "ORION.ENTITY.0008",
+        "dissent": false,
+        "ready_for_review": true
+      },
+      "pending": [
+        "bearing survey"
+      ],
+      "selected": "terrain approach",
+      "owner": "ORION.ENTITY.0008",
+      "technical_method": "verified note",
+      "minutes": {
+        "observed": 80,
+        "uncovered": 40
+      },
+      "relief": "no bilateral confirmation",
+      "transfer": null,
+      "arrival": 344,
+      "through": 1,
+      "relay_confirmed": true,
+      "review_complete": false,
+      "outgoing_extra": 20,
+      "floor": "deferred"
+    },
+    "gap": {
+      "review": {
+        "owner": "ORION.ENTITY.0001",
+        "roster_owner": "ORION.ENTITY.0008",
+        "dissent": false,
+        "ready_for_review": true
+      },
+      "pending": [
+        "bearing survey"
+      ],
+      "selected": "terrain approach",
+      "owner": "ORION.ENTITY.0008",
+      "technical_method": "verified note",
+      "minutes": {
+        "observed": 120
+      },
+      "relief": "relieved",
+      "transfer": 360,
+      "arrival": 344,
+      "through": -1,
+      "relay_confirmed": true,
+      "review_complete": false,
+      "outgoing_extra": 0,
+      "floor": "deferred",
+      "options": {
+        "rest_sector": 368,
+        "breakfast": 368
+      }
+    },
+    "mismatch": {
+      "review": {
+        "owner": "ORION.ENTITY.0001",
+        "roster_owner": "ORION.ENTITY.0008",
+        "dissent": false,
+        "ready_for_review": true
+      },
+      "pending": [
+        "bearing survey"
+      ],
+      "selected": "terrain approach",
+      "owner": "ORION.ENTITY.0008",
+      "technical_method": "verified note",
+      "minutes": {
+        "observed": 60,
+        "bearing hold": 60
+      },
+      "relief": "relieved",
+      "transfer": 360,
+      "arrival": 344,
+      "through": 1,
+      "relay_confirmed": true,
+      "review_complete": false,
+      "outgoing_extra": 0,
+      "floor": "deferred",
+      "options": {
+        "rest_sector": 368,
+        "breakfast": 368
+      }
+    },
+    "stale": {
+      "review": {
+        "owner": "ORION.ENTITY.0001",
+        "roster_owner": "ORION.ENTITY.0008",
+        "dissent": false,
+        "ready_for_review": true
+      },
+      "pending": [
+        "bearing survey"
+      ],
+      "selected": "terrain approach",
+      "owner": "ORION.ENTITY.0008",
+      "technical_method": "unresolved",
+      "minutes": {
+        "observed": 60,
+        "technical hold": 60
+      },
+      "relief": "relieved",
+      "transfer": 360,
+      "arrival": 344,
+      "through": 1,
+      "relay_confirmed": true,
+      "review_complete": false,
+      "outgoing_extra": 0,
+      "floor": "deferred",
+      "options": {
+        "rest_sector": 368,
+        "breakfast": 368
+      }
+    },
+    "fallback": {
+      "review": {
+        "owner": "ORION.ENTITY.0001",
+        "roster_owner": "ORION.ENTITY.0008",
+        "dissent": false,
+        "ready_for_review": true
+      },
+      "pending": [
+        "bearing survey"
+      ],
+      "selected": "terrain approach",
+      "owner": "ORION.ENTITY.0008",
+      "technical_method": "live",
+      "minutes": {
+        "observed": 120
+      },
+      "relief": "relieved",
+      "transfer": 370,
+      "arrival": 344,
+      "through": 1,
+      "relay_confirmed": true,
+      "review_complete": true,
+      "outgoing_extra": 10,
+      "floor": "sample complete",
+      "options": {
+        "rest_sector": 378,
+        "breakfast": 378
+      },
+      "revision": [
+        "terrain-A",
+        17
+      ]
+    },
+    "closed": {
+      "review": {
+        "owner": "ORION.ENTITY.0001",
+        "roster_owner": "ORION.ENTITY.0008",
+        "dissent": false,
+        "ready_for_review": true
+      },
+      "pending": [
+        "bearing survey"
+      ],
+      "selected": "terrain approach",
+      "owner": "ORION.ENTITY.0008",
+      "technical_method": "verified note",
+      "minutes": {
+        "observed": 80,
+        "uncovered": 40
+      },
+      "relief": "collar unverified",
+      "transfer": null,
+      "arrival": null,
+      "through": 1,
+      "relay_confirmed": true,
+      "review_complete": false,
+      "outgoing_extra": 20,
+      "floor": "deferred"
+    },
+    "edge": {
+      "review": {
+        "owner": "ORION.ENTITY.0001",
+        "roster_owner": "ORION.ENTITY.0008",
+        "dissent": false,
+        "ready_for_review": true
+      },
+      "pending": [
+        "bearing survey"
+      ],
+      "selected": "terrain approach",
+      "owner": "ORION.ENTITY.0008",
+      "technical_method": "verified note",
+      "minutes": {
+        "observed": 120
+      },
+      "relief": "relieved",
+      "transfer": 360,
+      "arrival": 344,
+      "through": 1,
+      "relay_confirmed": true,
+      "review_complete": true,
+      "outgoing_extra": 0,
+      "floor": "detail unavailable",
+      "options": {
+        "rest_sector": 368,
+        "breakfast": 368
+      },
+      "first_block": 9,
+      "revision": [
+        "terrain-A",
+        17
+      ]
+    },
+    "crossing": {
+      "review": {
+        "owner": "ORION.ENTITY.0001",
+        "roster_owner": "ORION.ENTITY.0008",
+        "dissent": false,
+        "ready_for_review": true
+      },
+      "pending": [
+        "bearing survey"
+      ],
+      "selected": "terrain approach",
+      "owner": "ORION.ENTITY.0008",
+      "technical_method": "verified note",
+      "minutes": {
+        "observed": 120
+      },
+      "relief": "relieved",
+      "transfer": 360,
+      "arrival": 344,
+      "through": 1,
+      "relay_confirmed": true,
+      "review_complete": true,
+      "outgoing_extra": 0,
+      "floor": "stop",
+      "options": {
+        "rest_sector": 368,
+        "breakfast": 368
+      },
+      "first_block": 2,
+      "revision": [
+        "terrain-A",
+        17
+      ]
+    }
+  },
+  "queue_minutes_0_to_30": {
+    "note checked=True": {
+      "successful": 22,
+      "last_delay": 21,
+      "transfers": 22
+    },
+    "note checked=False": {
+      "successful": 0,
+      "last_delay": null,
+      "transfers": 22
+    },
+    "live checked=True": {
+      "successful": 12,
+      "last_delay": 11,
+      "transfers": 12
+    },
+    "live checked=False": {
+      "successful": 12,
+      "last_delay": 11,
+      "transfers": 12
+    },
+    "fallback checked=True": {
+      "successful": 22,
+      "last_delay": 21,
+      "transfers": 22
+    },
+    "fallback checked=False": {
+      "successful": 12,
+      "last_delay": 11,
+      "transfers": 12
+    }
+  },
+  "protected_minutes_per_shift": 120,
+  "separate_weekly_shared_events": {
+    "story swap": 3,
+    "movie night": 3,
+    "coffee": 1
+  }
+}

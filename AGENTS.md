@@ -1,5 +1,21 @@
 # Aurora / ORIONCORE Agent Reference
 
+<!-- ORIONCORE:BEGIN v1.0 -->
+## Aurora cross-repository work
+
+Use [ORIONCORE](https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/blob/main/docs/research/ORION__PROTOCOL__UNIVERSAL_ENTRY__v1.0__2026-12-26.md) as the project control plane. Read its [agent guidance](https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/blob/main/AGENTS.md) once per session alongside local instructions. Check authority, registration, the current queue, claims and open PRs before substantive work. Confirm scope and dependencies, use the applicable claim process, implement in the owning repository, validate and leave a linked handoff. If coordination is unavailable, disclose the gap and continue safe independent work only. A link grants no permission.
+<!-- ORIONCORE:END -->
+
+## Cross-repository orientation
+
+Run `python3 tools/orion.py orient --offline` for local guidance. See [shared claims and orientation](docs/research/ORION__GUIDE__SHARED_CLAIMS_AND_ORIENTATION__v1.0__2026-12-26.md) for the optional networked pilot. Existing local claims, review and permission rules still apply.
+
+## Orion research and crew cognition
+
+Before changing crew behavior, scientific workflows, simulation continuity or evaluation, read [How Orion Station can learn](docs/research/ORION__WHITE_PAPER__INDIVIDUAL_COGNITION_AND_INSTITUTIONAL_DISCOVERY__v1.0__2026-12-25.md) and the [research operations and development protocol](docs/research/ORION__PROTOCOL__RESEARCH_OPERATIONS_AND_DEVELOPMENT__v1.0__2026-12-25.md). Use protocol §§7–8 to check existing work, map changes to work IDs and record evidence. These documents guide development. They confer no operational authority or canon status.
+
+Orion Station physical design continues from `main`. Start at the [design checkpoint](docs/ORION__CHECKPOINT__STATION_DESIGN__v1.0__2026-12-26.md) and open each new phase as a PR against `main`, not on top of another draft.
+
 This file is the fast operational reference for agents working in the root
 workspace repo.
 
@@ -382,7 +398,11 @@ apart differed only in `generated_at`. A file that is always dirty is a file
 everyone learns to ignore, which is how eight surfaces sat uncommitted for
 three days and two resolved P1s went unrecorded for seventeen.
 
-**`session_state_freshness` now blocks at 10 commits behind HEAD.**
+**`session_state_freshness` now blocks at 10 commits behind main.**
+It also blocks when `known_state.main_sha` is not in history at all, which
+used to pass silently (2026-12-26). The tools record the newest commit shared
+with `origin/main`. A feature branch's own latest commit is unsuitable, because
+a squash merge drops it.
 Below that it stays a warning. It is in `REGENERABLE_CHECKS`, so the
 pre-commit wrapper heals it for you — it runs `tools/session_stop_hook.py`
 and stages `catalog/session_state.json` — and the block clears on the same

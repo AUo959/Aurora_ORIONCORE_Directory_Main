@@ -1,0 +1,172 @@
+{
+  "stops": {
+    "Station command": "Walk",
+    "Operations": "Walk",
+    "Medical": "Reserve accessible berth",
+    "Research labs": "Walk",
+    "Engineering": "Tool delivery study",
+    "Core threshold": "Walk to controlled gate",
+    "MCP crew lock": "Study reception interchange",
+    "Observatory deck": "Keep pedestrian access",
+    "Walking floor": "Study exterior reception"
+  },
+  "restricted": {
+    "Station command": 10,
+    "Operations": 28,
+    "Medical": 25,
+    "Research labs": 15,
+    "Engineering": 41,
+    "Core threshold": 31,
+    "MCP crew lock": null,
+    "Observatory deck": null,
+    "Walking floor": null
+  },
+  "trial": {
+    "Station command": 10,
+    "Operations": 28,
+    "Medical": 25,
+    "Research labs": 15,
+    "Engineering": 41,
+    "Core threshold": 31,
+    "MCP crew lock": 98,
+    "Observatory deck": 95,
+    "Walking floor": 205
+  },
+  "cargo": {
+    "Station command": 10,
+    "Operations": 28,
+    "Medical": 25,
+    "Research labs": 15,
+    "Engineering": null,
+    "Core threshold": null,
+    "MCP crew lock": 98,
+    "Observatory deck": 95,
+    "Walking floor": 205
+  },
+  "backup": {
+    "Station command": 10,
+    "Operations": 28,
+    "Medical": 25,
+    "Research labs": 15,
+    "Engineering": 41,
+    "Core threshold": 31,
+    "MCP crew lock": 98,
+    "Observatory deck": 113,
+    "Walking floor": 223
+  },
+  "spokes": {
+    "Transfer 0": 240,
+    "Quarters 1": 293,
+    "Galley and lounge": 346,
+    "Quarters 3": 293,
+    "Transfer 4": 240,
+    "Quarters 5": 293,
+    "Exercise and pickup": 346,
+    "Quarters 7": 293
+  },
+  "floor_reception": 308,
+  "freight": {
+    "Instrument": {
+      "480": {
+        "status": "defer",
+        "short": 120
+      },
+      "600": {
+        "status": "booked",
+        "start": 0,
+        "end": 600,
+        "slack": 0,
+        "last_delay": 90,
+        "second_delay": 480
+      },
+      "630": {
+        "status": "booked",
+        "start": 0,
+        "end": 600,
+        "slack": 30,
+        "last_delay": 90,
+        "second_delay": 480
+      },
+      "660": {
+        "status": "booked",
+        "start": 0,
+        "end": 600,
+        "slack": 60,
+        "last_delay": 90,
+        "second_delay": 480
+      },
+      "900": {
+        "status": "booked",
+        "start": 0,
+        "end": 600,
+        "slack": 300,
+        "last_delay": 90,
+        "second_delay": 480
+      }
+    },
+    "Tools": {
+      "480": {
+        "status": "defer",
+        "short": 150
+      },
+      "600": {
+        "status": "defer",
+        "short": 30
+      },
+      "630": {
+        "status": "booked",
+        "start": 0,
+        "end": 630,
+        "slack": 0,
+        "last_delay": 120,
+        "second_delay": 480
+      },
+      "660": {
+        "status": "booked",
+        "start": 0,
+        "end": 630,
+        "slack": 30,
+        "last_delay": 120,
+        "second_delay": 480
+      },
+      "900": {
+        "status": "booked",
+        "start": 0,
+        "end": 630,
+        "slack": 270,
+        "last_delay": 120,
+        "second_delay": 480
+      }
+    },
+    "Provisions": {
+      "480": {
+        "status": "defer",
+        "short": 180
+      },
+      "600": {
+        "status": "defer",
+        "short": 60
+      },
+      "630": {
+        "status": "defer",
+        "short": 30
+      },
+      "660": {
+        "status": "booked",
+        "start": 0,
+        "end": 660,
+        "slack": 0,
+        "last_delay": 150,
+        "second_delay": 480
+      },
+      "900": {
+        "status": "booked",
+        "start": 0,
+        "end": 660,
+        "slack": 240,
+        "last_delay": 150,
+        "second_delay": 480
+      }
+    }
+  }
+}
