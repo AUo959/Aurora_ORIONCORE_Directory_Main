@@ -155,6 +155,21 @@ def test_gate_fails_missing_rollouts_and_is_not_run_without_a_candidate() -> Non
     _expect(only["status"] == "not_run", only)
 
 
+def test_exact_baselines_are_compared_instead_of_divided_by() -> None:
+    """With a clock that is exact on state, a tied candidate meets the state bars and a worse one fails them."""
+    streams = rollout.build_streams(base._episodes("b"))  # noqa: SLF001
+    clock, branches = _clock(base._episodes("a")), _branches(streams, 0.2)  # noqa: SLF001
+    exact = _candidate(streams, 0.2)
+    checks = origins.build_report(streams, origins.Scoring(clock, branches, exact))["quality_gate"]["checks"]
+    _expect(all(ok for name, ok in checks.items() if "_state_" in name), checks)
+    worse = {key: {step: dict(record, world_state=base._state(0.9)) for step, record in steps.items()}  # noqa: SLF001
+             for key, steps in exact.items()}
+    checks = origins.build_report(streams, origins.Scoring(clock, branches, worse))["quality_gate"]["checks"]
+    _expect(not any(ok for name, ok in checks.items() if "_state_" in name), checks)
+    _expect(origins.expected_skill((0.0, 0.0), (0.0, 0.0)) == 0.0, "exact tie on events")
+    _expect(origins.expected_skill((0.1, 0.0), (0.0, 0.0)) == -1.0, "worse than an exact clock")
+
+
 def test_thresholds_are_the_predeclared_ones() -> None:
     """The bars match section 3 of the run-6 design."""
     _expect(origins.THRESHOLDS == {

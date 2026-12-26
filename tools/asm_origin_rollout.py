@@ -210,7 +210,9 @@ def event_curve(streams: Sequence[rollout.Stream], records_for: Callable[[rollou
 
 
 def expected_skill(candidate: Tuple[float, float], clock: Tuple[float, float]) -> float:
-    """Return 1 - expected Brier over the clock's, where expected Brier = excess + irreducible."""
+    """Return 1 - expected Brier over the clock's (excess + irreducible); against an exact clock, 0 or -1."""
+    if sum(clock) <= 0:
+        return 0.0 if sum(candidate) <= 0 else -1.0
     return round(1.0 - (candidate[0] + candidate[1]) / (clock[0] + clock[1]), 6)
 
 
@@ -270,10 +272,16 @@ def _state_curves(parts: Sequence[rollout.Stream], predictors: Dict[str, Any], v
     return curves
 
 
+def _state_ratio(error: Optional[float], low: float) -> Optional[float]:
+    """Return error over the best baseline's: 0 for an exact tie with an exact baseline, None (fails) if above it."""
+    if error is None or (low == 0 and error > 0):
+        return None
+    return round(error / low, 6) if low else 0.0
+
+
 def _candidate_block(curves: Record, events: Dict[str, List[Tuple[float, float]]]) -> Record:
     best = [min(curves[name][i]["state_mae"] for name in BASELINES) for i in range(len(curves["clock"]))]
-    ratios = [None if row["state_mae"] is None else round(row["state_mae"] / low, 6)
-              for row, low in zip(curves["candidate"], best)]
+    ratios = [_state_ratio(row["state_mae"], low) for row, low in zip(curves["candidate"], best)]
     return {
         "state_mae_ratio_to_best_baseline": ratios,
         "expected_brier_skill": [expected_skill(c, k) for c, k in zip(events["candidate"], events["clock"])],
