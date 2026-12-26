@@ -1,0 +1,171 @@
+{
+  "pins": {
+    "CanonRec": "8e850e0f7a1ce10f1837a3fce97dbcdb14cfce36",
+    "aurora-cloudbank-symbolic": "2b0a7a2dfac44d4bcb33328d814efdaea6488e08",
+    "Aurora_ORIONCORE_Directory_Main": "a2dfa1e0d0cb63ab6be0e95ac1bc9b646c1ff4df"
+  },
+  "sources": {
+    "tech": {
+      "repo": "CanonRec",
+      "path": "canon/L1/station/reference_sources/orion_station_full_technical_readout.md",
+      "sha256": "066232e5ecea676c27197f2eb17cddcdff82ea8db17afa3553a9c22961d19636"
+    },
+    "industry": {
+      "repo": "CanonRec",
+      "path": "canon/L1/station/reference_sources/orion_station_technical_addendum_equipment_and_personnel.md",
+      "sha256": "61049544daab119063a1988e43bdb60ded06d17df7190d14c88faffed18af2a6"
+    },
+    "sequence": {
+      "repo": "CanonRec",
+      "path": "canon/L1/station/physical_space/DATA__OrionStationPhysicalSpace__v1.0__2026-02-15.md",
+      "sha256": "91cf1c4be24a077bf86c51ca8ffd5b1c8635337c186c328d9f6f9d627ca5c3be"
+    },
+    "helios": {
+      "repo": "aurora-cloudbank-symbolic",
+      "path": "docs/archive/fleet/ORS-01_HELIOS_TECHNICAL.md",
+      "sha256": "cb19cd2ad618185a9d84e521586dbc785eed10a9d5523b4b8ce67b6d91343ec9"
+    },
+    "arch": {
+      "repo": "aurora-cloudbank-symbolic",
+      "path": "docs/archive/fleet/ORS-03_ARCHIMEDES_TECHNICAL.md",
+      "sha256": "44e794fdaeb24f94a58d82a7208812fafa10741d9b8d5773d4c38e723d9fb58d"
+    },
+    "pioneer": {
+      "repo": "aurora-cloudbank-symbolic",
+      "path": "docs/archive/fleet/ORS-04_PIONEER_TECHNICAL.md",
+      "sha256": "913d73cacaa3c09070409ee12f9ed0ff69e37d70283989719a0cae24c2a56b38"
+    }
+  },
+  "records": [
+    {
+      "id": "snapshot",
+      "source": "tech",
+      "lines": [
+        2,
+        13
+      ],
+      "authority": "reference",
+      "value": "2025-11-18",
+      "uncertainty": "Readout date, not completion date",
+      "family": "tech",
+      "depends_on": []
+    },
+    {
+      "id": "foundry",
+      "source": "industry",
+      "lines": [
+        148,
+        166
+      ],
+      "authority": "reference",
+      "value": "Northrop-Shimizu, 2023\u201324 Gamma production, titanium powder fusion and integration",
+      "uncertainty": "No hull-scale throughput or plant founding date",
+      "family": "industry",
+      "depends_on": []
+    },
+    {
+      "id": "staff",
+      "source": "industry",
+      "lines": [
+        965,
+        968
+      ],
+      "authority": "reference",
+      "value": "Fleet engineer from 2023 after Gateway work",
+      "uncertainty": "Career evidence only",
+      "family": "industry",
+      "depends_on": []
+    },
+    {
+      "id": "early_pioneer",
+      "source": "industry",
+      "lines": [
+        814,
+        814
+      ],
+      "authority": "reference",
+      "value": "2024-03-17",
+      "uncertainty": "Breach predates commissioning, identity or build status unresolved",
+      "family": "industry",
+      "depends_on": []
+    },
+    {
+      "id": "assembly",
+      "source": "sequence",
+      "lines": [
+        138,
+        138
+      ],
+      "authority": "proposed",
+      "value": "Core and spine, bearings, segmented ring, thermal and solar, port certification, life support",
+      "uncertainty": "Model order, not a dated construction log",
+      "family": "sequence",
+      "depends_on": []
+    },
+    {
+      "id": "keel",
+      "source": "helios",
+      "lines": [
+        408,
+        409
+      ],
+      "authority": "archive",
+      "value": "2024-08-15",
+      "uncertainty": "Helios keel during station construction, not station keel",
+      "family": "helios",
+      "depends_on": []
+    },
+    {
+      "id": "expansion",
+      "source": "arch",
+      "lines": [
+        627,
+        628
+      ],
+      "authority": "archive",
+      "value": "2024-10-29",
+      "uncertainty": "Module Bay Alpha integration, no link established to Logistics Alpha",
+      "family": "arch",
+      "depends_on": []
+    },
+    {
+      "id": "solar",
+      "source": "arch",
+      "lines": [
+        639,
+        644
+      ],
+      "authority": "archive",
+      "value": "2025-02-18",
+      "uncertainty": "Power and occupancy quantities conflict with readout, no numerical use",
+      "family": "arch",
+      "depends_on": []
+    },
+    {
+      "id": "titanium",
+      "source": "arch",
+      "lines": [
+        803,
+        810
+      ],
+      "authority": "archive",
+      "value": "Earth orbit titanium at six-month intervals",
+      "uncertainty": "Illustrative work order, not bulk shipping history",
+      "family": "arch",
+      "depends_on": []
+    },
+    {
+      "id": "first_supply",
+      "source": "pioneer",
+      "lines": [
+        524,
+        525
+      ],
+      "authority": "archive",
+      "value": "2024-11-12",
+      "uncertainty": "First supply mission in archive, commissioning Nov 8",
+      "family": "pioneer",
+      "depends_on": []
+    }
+  ]
+}

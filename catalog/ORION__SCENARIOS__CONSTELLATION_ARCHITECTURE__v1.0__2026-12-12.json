@@ -1,0 +1,26 @@
+{
+  "seed": 42,
+  "years": 6,
+  "sites": {
+    "yard": [12, 12, 48],
+    "plant": [16, 36, 144],
+    "depot": [6, 8, 48],
+    "terminal": [8, 30, 72],
+    "lab": [6, 12, 48]
+  },
+  "networks": {
+    "central": ["yard"],
+    "distributed": ["yard", "plant"],
+    "depots": ["yard", "plant", "depot", "terminal"],
+    "research": ["yard", "plant", "depot", "terminal", "lab"]
+  },
+  "repair_hours": 8,
+  "team_posts": 4,
+  "plant_posts": 12,
+  "lab_posts": 8,
+  "profiles": {
+    "remote": [0, 0.95],
+    "mixed": [0.02, 0.8],
+    "manual": [0.1, 0.5]
+  }
+}

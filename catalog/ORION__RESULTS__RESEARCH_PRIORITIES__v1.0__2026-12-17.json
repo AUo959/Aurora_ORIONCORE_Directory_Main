@@ -1,0 +1,5858 @@
+{
+  "prompt": {
+    "paired": {
+      "transport": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 12
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 5,
+          "work": 1,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 12
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "origin": 4,
+          "state": "repeat"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 12
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 6
+        },
+        {
+          "day": 8,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 7,
+          "state": "waiting"
+        },
+        {
+          "day": 9,
+          "work": 1,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 7,
+          "state": "repeat"
+        },
+        {
+          "day": 10,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 12
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 12
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 10,
+          "state": "waiting"
+        },
+        {
+          "day": 12,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 12
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 10,
+          "state": "repeat"
+        }
+      ],
+      "trade": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 5,
+          "work": 1,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "origin": 4,
+          "state": "repeat"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 7,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 8,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "state": "quiet"
+        }
+      ],
+      "volume": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 6
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 5,
+          "state": "waiting"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 5,
+          "state": "repeat"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 8,
+          "state": "repeat"
+        },
+        {
+          "day": 11,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "reopened",
+          "baseline": 6,
+          "previous": {
+            "day": 7,
+            "result": "repeat"
+          }
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 11,
+          "state": "waiting"
+        }
+      ]
+    },
+    "single": {
+      "transport": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 1,
+          "observed": {
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 6
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 5,
+          "state": "waiting"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 5,
+          "state": "repeat"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 1,
+          "observed": {
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 8,
+          "state": "repeat"
+        },
+        {
+          "day": 11,
+          "work": 1,
+          "observed": {
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "reopened",
+          "baseline": 6,
+          "previous": {
+            "day": 7,
+            "result": "repeat"
+          }
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 11,
+          "state": "waiting"
+        }
+      ],
+      "trade": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "backlog": 12
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 5,
+          "work": 1,
+          "observed": {
+            "backlog": 12
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "origin": 4,
+          "state": "repeat"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "backlog": 12
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 7,
+          "work": 0,
+          "observed": {
+            "backlog": 12
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 8,
+          "work": 0,
+          "observed": {
+            "backlog": 12
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "backlog": 12
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "backlog": 12
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "backlog": 12
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "backlog": 12
+          },
+          "state": "quiet"
+        }
+      ],
+      "volume": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 7,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 8,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "quiet"
+        }
+      ]
+    },
+    "duty surge": {
+      "transport": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 12
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 12
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "origin": 4,
+          "state": "on duty"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 12
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "origin": 4,
+          "state": "on duty"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 12
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "origin": 4,
+          "state": "repeat"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 12
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 12
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 12
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 8,
+          "state": "repeat"
+        },
+        {
+          "day": 11,
+          "work": 1,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 6
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 11,
+          "state": "waiting"
+        }
+      ],
+      "trade": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "origin": 4,
+          "state": "on duty"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "origin": 4,
+          "state": "on duty"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "origin": 4,
+          "state": "repeat"
+        },
+        {
+          "day": 8,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "state": "quiet"
+        }
+      ],
+      "volume": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "state": "on duty"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "on duty"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 6
+        },
+        {
+          "day": 8,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 7,
+          "state": "waiting"
+        },
+        {
+          "day": 9,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 7,
+          "state": "repeat"
+        },
+        {
+          "day": 10,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 10,
+          "state": "waiting"
+        },
+        {
+          "day": 12,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 10,
+          "state": "repeat"
+        }
+      ]
+    },
+    "no archive": {
+      "transport": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 12
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 5,
+          "work": 1,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 12
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "origin": 4,
+          "state": "repeat"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 12
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 6
+        },
+        {
+          "day": 8,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 7,
+          "state": "waiting"
+        },
+        {
+          "day": 9,
+          "work": 1,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 7,
+          "state": "repeat"
+        },
+        {
+          "day": 10,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 12
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 12
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 10,
+          "state": "waiting"
+        },
+        {
+          "day": 12,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 12
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 10,
+          "state": "repeat"
+        }
+      ],
+      "trade": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 5,
+          "work": 1,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "origin": 4,
+          "state": "repeat"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 7,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 8,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "state": "quiet"
+        }
+      ],
+      "volume": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 6
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 5,
+          "state": "waiting"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 5,
+          "state": "repeat"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 8,
+          "state": "repeat"
+        },
+        {
+          "day": 11,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 6
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 11,
+          "state": "waiting"
+        }
+      ]
+    }
+  },
+  "late": {
+    "paired": {
+      "transport": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 1,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 24
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 6
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 5,
+          "state": "waiting"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 24
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 5,
+          "state": "repeat"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Next time backlog = 0, will arrivals be below 12?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 24
+          },
+          "question": "Next time backlog = 0, will arrivals be below 12?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Next time backlog = 0, will arrivals be below 12?",
+          "origin": 8,
+          "state": "repeat"
+        },
+        {
+          "day": 11,
+          "work": 1,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 24
+          },
+          "question": "Next time backlog = 24, will arrivals be above 6?",
+          "state": "opened",
+          "baseline": 0
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Next time backlog = 24, will arrivals be above 6?",
+          "origin": 11,
+          "state": "waiting"
+        }
+      ],
+      "trade": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 6,
+          "work": 1,
+          "observed": {
+            "backlog": 0,
+            "unmet": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 7,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 6,
+          "state": "waiting"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "backlog": 0,
+            "unmet": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 6,
+          "state": "repeat"
+        },
+        {
+          "day": 9,
+          "work": 1,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "question": "Will backlog = 24 recur within three periods?",
+          "state": "opened",
+          "baseline": 0
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 0
+          },
+          "question": "Will backlog = 24 recur within three periods?",
+          "origin": 9,
+          "state": "waiting"
+        },
+        {
+          "day": 11,
+          "work": 1,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "question": "Will backlog = 24 recur within three periods?",
+          "origin": 9,
+          "state": "repeat"
+        },
+        {
+          "day": 12,
+          "work": 1,
+          "observed": {
+            "backlog": 0,
+            "unmet": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "state": "reopened",
+          "baseline": 24,
+          "previous": {
+            "day": 8,
+            "result": "repeat"
+          }
+        }
+      ],
+      "volume": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 6
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 5,
+          "state": "waiting"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 5,
+          "state": "repeat"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 8,
+          "state": "repeat"
+        },
+        {
+          "day": 11,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "reopened",
+          "baseline": 6,
+          "previous": {
+            "day": 7,
+            "result": "repeat"
+          }
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 11,
+          "state": "waiting"
+        }
+      ]
+    },
+    "single": {
+      "transport": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 1,
+          "observed": {
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 6
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 5,
+          "state": "waiting"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 5,
+          "state": "repeat"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 1,
+          "observed": {
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 8,
+          "state": "repeat"
+        },
+        {
+          "day": 11,
+          "work": 1,
+          "observed": {
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "reopened",
+          "baseline": 6,
+          "previous": {
+            "day": 7,
+            "result": "repeat"
+          }
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 11,
+          "state": "waiting"
+        }
+      ],
+      "trade": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "backlog": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "backlog": 24
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "backlog": 24
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 6,
+          "work": 1,
+          "observed": {
+            "backlog": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 7,
+          "work": 0,
+          "observed": {
+            "backlog": 24
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 6,
+          "state": "waiting"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "backlog": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 6,
+          "state": "repeat"
+        },
+        {
+          "day": 9,
+          "work": 1,
+          "observed": {
+            "backlog": 24
+          },
+          "question": "Will backlog = 24 recur within three periods?",
+          "state": "opened",
+          "baseline": 0
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "backlog": 0
+          },
+          "question": "Will backlog = 24 recur within three periods?",
+          "origin": 9,
+          "state": "waiting"
+        },
+        {
+          "day": 11,
+          "work": 1,
+          "observed": {
+            "backlog": 24
+          },
+          "question": "Will backlog = 24 recur within three periods?",
+          "origin": 9,
+          "state": "repeat"
+        },
+        {
+          "day": 12,
+          "work": 1,
+          "observed": {
+            "backlog": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "state": "reopened",
+          "baseline": 24,
+          "previous": {
+            "day": 8,
+            "result": "repeat"
+          }
+        }
+      ],
+      "volume": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "unmet": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 7,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 8,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "quiet"
+        }
+      ]
+    },
+    "duty surge": {
+      "transport": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 24
+          },
+          "state": "on duty"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "state": "on duty"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 24
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 6
+        },
+        {
+          "day": 8,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 7,
+          "state": "waiting"
+        },
+        {
+          "day": 9,
+          "work": 1,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 24
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 7,
+          "state": "repeat"
+        },
+        {
+          "day": 10,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Next time backlog = 0, will arrivals be below 12?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 24
+          },
+          "question": "Next time backlog = 0, will arrivals be below 12?",
+          "origin": 10,
+          "state": "waiting"
+        },
+        {
+          "day": 12,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Next time backlog = 0, will arrivals be below 12?",
+          "origin": 10,
+          "state": "repeat"
+        }
+      ],
+      "trade": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "on duty"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 0
+          },
+          "state": "on duty"
+        },
+        {
+          "day": 7,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "backlog": 0,
+            "unmet": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 1,
+          "observed": {
+            "backlog": 0,
+            "unmet": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 8,
+          "state": "repeat"
+        },
+        {
+          "day": 11,
+          "work": 1,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "question": "Will backlog = 24 recur within three periods?",
+          "state": "opened",
+          "baseline": 0
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 0
+          },
+          "question": "Will backlog = 24 recur within three periods?",
+          "origin": 11,
+          "state": "waiting"
+        }
+      ],
+      "volume": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "state": "on duty"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "on duty"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 6
+        },
+        {
+          "day": 8,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 7,
+          "state": "waiting"
+        },
+        {
+          "day": 9,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 7,
+          "state": "repeat"
+        },
+        {
+          "day": 10,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 10,
+          "state": "waiting"
+        },
+        {
+          "day": 12,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 10,
+          "state": "repeat"
+        }
+      ]
+    },
+    "no archive": {
+      "transport": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 1,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 24
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 6
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 5,
+          "state": "waiting"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 24
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 5,
+          "state": "repeat"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Next time backlog = 0, will arrivals be below 12?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 24
+          },
+          "question": "Next time backlog = 0, will arrivals be below 12?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Next time backlog = 0, will arrivals be below 12?",
+          "origin": 8,
+          "state": "repeat"
+        },
+        {
+          "day": 11,
+          "work": 1,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 24
+          },
+          "question": "Next time backlog = 24, will arrivals be above 6?",
+          "state": "opened",
+          "baseline": 0
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Next time backlog = 24, will arrivals be above 6?",
+          "origin": 11,
+          "state": "waiting"
+        }
+      ],
+      "trade": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 6,
+          "work": 1,
+          "observed": {
+            "backlog": 0,
+            "unmet": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 7,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 6,
+          "state": "waiting"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "backlog": 0,
+            "unmet": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 6,
+          "state": "repeat"
+        },
+        {
+          "day": 9,
+          "work": 1,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "question": "Will backlog = 24 recur within three periods?",
+          "state": "opened",
+          "baseline": 0
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 0
+          },
+          "question": "Will backlog = 24 recur within three periods?",
+          "origin": 9,
+          "state": "waiting"
+        },
+        {
+          "day": 11,
+          "work": 1,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "question": "Will backlog = 24 recur within three periods?",
+          "origin": 9,
+          "state": "repeat"
+        },
+        {
+          "day": 12,
+          "work": 1,
+          "observed": {
+            "backlog": 0,
+            "unmet": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "state": "opened",
+          "baseline": 24
+        }
+      ],
+      "volume": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 6
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 5,
+          "state": "waiting"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 5,
+          "state": "repeat"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 8,
+          "state": "repeat"
+        },
+        {
+          "day": 11,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 6
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 11,
+          "state": "waiting"
+        }
+      ]
+    }
+  },
+  "mixed": {
+    "paired": {
+      "transport": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 24
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 4,
+          "state": "waiting"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": -12
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 4,
+          "state": "waiting"
+        },
+        {
+          "day": 7,
+          "work": 0,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 12
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 4,
+          "state": "abandoned"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Next time arrivals = 6, will backlog be below 12?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 9,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "question": "Next time arrivals = 6, will backlog be below 12?",
+          "origin": 8,
+          "state": "counterexample"
+        },
+        {
+          "day": 10,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "question": "Will backlog = 24 recur within three periods?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 11,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "question": "Will backlog = 24 recur within three periods?",
+          "origin": 10,
+          "state": "repeat"
+        },
+        {
+          "day": 12,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "state": "reopened",
+          "baseline": 24,
+          "previous": {
+            "day": 7,
+            "result": "abandoned"
+          }
+        }
+      ],
+      "trade": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "backlog": 0,
+            "unmet": 12
+          },
+          "question": "Next time backlog = 0, will unmet be above 0?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "question": "Next time backlog = 0, will unmet be above 0?",
+          "origin": 4,
+          "state": "waiting"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "backlog": -12,
+            "unmet": 12
+          },
+          "question": "Next time backlog = 0, will unmet be above 0?",
+          "origin": 4,
+          "state": "waiting"
+        },
+        {
+          "day": 7,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "question": "Next time backlog = 0, will unmet be above 0?",
+          "origin": 4,
+          "state": "abandoned"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "question": "Next time unmet = 24, will backlog be below 12?",
+          "state": "opened",
+          "baseline": 0
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "question": "Next time unmet = 24, will backlog be below 12?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "question": "Next time unmet = 24, will backlog be below 12?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "question": "Next time unmet = 24, will backlog be below 12?",
+          "origin": 8,
+          "state": "abandoned"
+        },
+        {
+          "day": 12,
+          "work": 1,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "question": "Next time unmet = 24, will backlog be below 24?",
+          "state": "opened",
+          "baseline": 0
+        }
+      ],
+      "volume": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "unmet": 12,
+            "arrivals": 6
+          },
+          "question": "Will unmet = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 0
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will unmet = 12 recur within three periods?",
+          "origin": 4,
+          "state": "waiting"
+        },
+        {
+          "day": 6,
+          "work": 1,
+          "observed": {
+            "unmet": 12,
+            "arrivals": 6
+          },
+          "question": "Will unmet = 12 recur within three periods?",
+          "origin": 4,
+          "state": "repeat"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Next time unmet = 0, will arrivals be above 6?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 8,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "question": "Next time unmet = 0, will arrivals be above 6?",
+          "origin": 7,
+          "state": "waiting"
+        },
+        {
+          "day": 9,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Next time unmet = 0, will arrivals be above 6?",
+          "origin": 7,
+          "state": "counterexample"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 12,
+          "work": 1,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "question": "Will unmet = 24 recur within three periods?",
+          "state": "opened",
+          "baseline": 0
+        }
+      ]
+    },
+    "single": {
+      "transport": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 1,
+          "observed": {
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 6
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 5,
+          "state": "waiting"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 5,
+          "state": "repeat"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 9,
+          "work": 1,
+          "observed": {
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 8,
+          "state": "repeat"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "quiet"
+        }
+      ],
+      "trade": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "backlog": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "backlog": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "backlog": 24
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 4,
+          "state": "waiting"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "backlog": -12
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 4,
+          "state": "waiting"
+        },
+        {
+          "day": 7,
+          "work": 0,
+          "observed": {
+            "backlog": 12
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 4,
+          "state": "abandoned"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "backlog": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "state": "reopened",
+          "baseline": 12,
+          "previous": {
+            "day": 7,
+            "result": "abandoned"
+          }
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "backlog": 24
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "backlog": 24
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "backlog": 24
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 8,
+          "state": "abandoned"
+        },
+        {
+          "day": 12,
+          "work": 1,
+          "observed": {
+            "backlog": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "state": "reopened",
+          "baseline": 24,
+          "previous": {
+            "day": 11,
+            "result": "abandoned"
+          }
+        }
+      ],
+      "volume": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "unmet": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "unmet": 12
+          },
+          "question": "Will unmet = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 0
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "question": "Will unmet = 12 recur within three periods?",
+          "origin": 4,
+          "state": "waiting"
+        },
+        {
+          "day": 6,
+          "work": 1,
+          "observed": {
+            "unmet": 12
+          },
+          "question": "Will unmet = 12 recur within three periods?",
+          "origin": 4,
+          "state": "repeat"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "unmet": 0
+          },
+          "question": "Will unmet = 0 recur within three periods?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 8,
+          "work": 0,
+          "observed": {
+            "unmet": 24
+          },
+          "question": "Will unmet = 0 recur within three periods?",
+          "origin": 7,
+          "state": "waiting"
+        },
+        {
+          "day": 9,
+          "work": 1,
+          "observed": {
+            "unmet": 0
+          },
+          "question": "Will unmet = 0 recur within three periods?",
+          "origin": 7,
+          "state": "repeat"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 12,
+          "work": 1,
+          "observed": {
+            "unmet": 24
+          },
+          "question": "Will unmet = 24 recur within three periods?",
+          "state": "opened",
+          "baseline": 0
+        }
+      ]
+    },
+    "duty surge": {
+      "transport": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 24
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 4,
+          "state": "on duty"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": -12
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 4,
+          "state": "on duty"
+        },
+        {
+          "day": 7,
+          "work": 0,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 12
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 4,
+          "state": "abandoned"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Next time arrivals = 6, will backlog be below 12?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 9,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "question": "Next time arrivals = 6, will backlog be below 12?",
+          "origin": 8,
+          "state": "counterexample"
+        },
+        {
+          "day": 10,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "question": "Will backlog = 24 recur within three periods?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 11,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "question": "Will backlog = 24 recur within three periods?",
+          "origin": 10,
+          "state": "repeat"
+        },
+        {
+          "day": 12,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "state": "reopened",
+          "baseline": 24,
+          "previous": {
+            "day": 7,
+            "result": "abandoned"
+          }
+        }
+      ],
+      "trade": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "backlog": 0,
+            "unmet": 12
+          },
+          "question": "Next time backlog = 0, will unmet be above 0?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "question": "Next time backlog = 0, will unmet be above 0?",
+          "origin": 4,
+          "state": "on duty"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "backlog": -12,
+            "unmet": 12
+          },
+          "question": "Next time backlog = 0, will unmet be above 0?",
+          "origin": 4,
+          "state": "on duty"
+        },
+        {
+          "day": 7,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "question": "Next time backlog = 0, will unmet be above 0?",
+          "origin": 4,
+          "state": "abandoned"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "question": "Next time unmet = 24, will backlog be below 12?",
+          "state": "opened",
+          "baseline": 0
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "question": "Next time unmet = 24, will backlog be below 12?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "question": "Next time unmet = 24, will backlog be below 12?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "question": "Next time unmet = 24, will backlog be below 12?",
+          "origin": 8,
+          "state": "abandoned"
+        },
+        {
+          "day": 12,
+          "work": 1,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "question": "Next time unmet = 24, will backlog be below 24?",
+          "state": "opened",
+          "baseline": 0
+        }
+      ],
+      "volume": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "unmet": 12,
+            "arrivals": 6
+          },
+          "question": "Will unmet = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 0
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will unmet = 12 recur within three periods?",
+          "origin": 4,
+          "state": "on duty"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "unmet": 12,
+            "arrivals": 6
+          },
+          "question": "Will unmet = 12 recur within three periods?",
+          "origin": 4,
+          "state": "on duty"
+        },
+        {
+          "day": 7,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will unmet = 12 recur within three periods?",
+          "origin": 4,
+          "state": "abandoned"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "question": "Next time unmet = 24, will arrivals be below 12?",
+          "state": "opened",
+          "baseline": 0
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Next time unmet = 24, will arrivals be below 12?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Next time unmet = 24, will arrivals be below 12?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Next time unmet = 24, will arrivals be below 12?",
+          "origin": 8,
+          "state": "abandoned"
+        },
+        {
+          "day": 12,
+          "work": 1,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "question": "Will unmet = 24 recur within three periods?",
+          "state": "opened",
+          "baseline": 0
+        }
+      ]
+    },
+    "no archive": {
+      "transport": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 24
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 4,
+          "state": "waiting"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": -12
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 4,
+          "state": "waiting"
+        },
+        {
+          "day": 7,
+          "work": 0,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 12
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "origin": 4,
+          "state": "abandoned"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Next time arrivals = 6, will backlog be below 12?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 9,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "question": "Next time arrivals = 6, will backlog be below 12?",
+          "origin": 8,
+          "state": "counterexample"
+        },
+        {
+          "day": 10,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "question": "Will backlog = 24 recur within three periods?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 11,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "question": "Will backlog = 24 recur within three periods?",
+          "origin": 10,
+          "state": "repeat"
+        },
+        {
+          "day": 12,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Will backlog = 0 recur within three periods?",
+          "state": "opened",
+          "baseline": 24
+        }
+      ],
+      "trade": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "backlog": 0,
+            "unmet": 12
+          },
+          "question": "Next time backlog = 0, will unmet be above 0?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "question": "Next time backlog = 0, will unmet be above 0?",
+          "origin": 4,
+          "state": "waiting"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "backlog": -12,
+            "unmet": 12
+          },
+          "question": "Next time backlog = 0, will unmet be above 0?",
+          "origin": 4,
+          "state": "waiting"
+        },
+        {
+          "day": 7,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 0
+          },
+          "question": "Next time backlog = 0, will unmet be above 0?",
+          "origin": 4,
+          "state": "abandoned"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "question": "Next time unmet = 24, will backlog be below 12?",
+          "state": "opened",
+          "baseline": 0
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "question": "Next time unmet = 24, will backlog be below 12?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "question": "Next time unmet = 24, will backlog be below 12?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "question": "Next time unmet = 24, will backlog be below 12?",
+          "origin": 8,
+          "state": "abandoned"
+        },
+        {
+          "day": 12,
+          "work": 1,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "question": "Next time unmet = 24, will backlog be below 24?",
+          "state": "opened",
+          "baseline": 0
+        }
+      ],
+      "volume": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "unmet": 12,
+            "arrivals": 6
+          },
+          "question": "Will unmet = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 0
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Will unmet = 12 recur within three periods?",
+          "origin": 4,
+          "state": "waiting"
+        },
+        {
+          "day": 6,
+          "work": 1,
+          "observed": {
+            "unmet": 12,
+            "arrivals": 6
+          },
+          "question": "Will unmet = 12 recur within three periods?",
+          "origin": 4,
+          "state": "repeat"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 12
+          },
+          "question": "Next time unmet = 0, will arrivals be above 6?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 8,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "question": "Next time unmet = 0, will arrivals be above 6?",
+          "origin": 7,
+          "state": "waiting"
+        },
+        {
+          "day": 9,
+          "work": 1,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "question": "Next time unmet = 0, will arrivals be above 6?",
+          "origin": 7,
+          "state": "counterexample"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 12,
+          "work": 1,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "question": "Will unmet = 24 recur within three periods?",
+          "state": "opened",
+          "baseline": 0
+        }
+      ]
+    }
+  },
+  "silent": {
+    "paired": {
+      "transport": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": -12
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "state": "opened",
+          "baseline": 0
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 12
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "origin": 4,
+          "state": "waiting"
+        },
+        {
+          "day": 6,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": -12
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "origin": 4,
+          "state": "repeat"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 12
+          },
+          "question": "Next time backlog = 12, will arrivals be above 6?",
+          "state": "opened",
+          "baseline": -12
+        },
+        {
+          "day": 8,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Next time backlog = 12, will arrivals be above 6?",
+          "origin": 7,
+          "state": "waiting"
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Next time backlog = 12, will arrivals be above 6?",
+          "origin": 7,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Next time backlog = 12, will arrivals be above 6?",
+          "origin": 7,
+          "state": "abandoned"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "state": "quiet"
+        }
+      ],
+      "trade": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "backlog": -12,
+            "unmet": 24
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "state": "opened",
+          "baseline": 0
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 4
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "origin": 4,
+          "state": "waiting"
+        },
+        {
+          "day": 6,
+          "work": 1,
+          "observed": {
+            "backlog": -12,
+            "unmet": 20
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "origin": 4,
+          "state": "repeat"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "backlog": 12,
+            "unmet": 4
+          },
+          "question": "Next time backlog = 12, will unmet be below 20?",
+          "state": "opened",
+          "baseline": -12
+        },
+        {
+          "day": 8,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 20
+          },
+          "question": "Next time backlog = 12, will unmet be below 20?",
+          "origin": 7,
+          "state": "waiting"
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "question": "Next time backlog = 12, will unmet be below 20?",
+          "origin": 7,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "question": "Next time backlog = 12, will unmet be below 20?",
+          "origin": 7,
+          "state": "abandoned"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "state": "quiet"
+        }
+      ],
+      "volume": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 1,
+          "observed": {
+            "unmet": 4,
+            "arrivals": 12
+          },
+          "question": "Next time arrivals = 12, will unmet be below 24?",
+          "state": "opened",
+          "baseline": 6
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "unmet": 20,
+            "arrivals": 6
+          },
+          "question": "Next time arrivals = 12, will unmet be below 24?",
+          "origin": 5,
+          "state": "waiting"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "unmet": 4,
+            "arrivals": 12
+          },
+          "question": "Next time arrivals = 12, will unmet be below 24?",
+          "origin": 5,
+          "state": "repeat"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "unmet": 20,
+            "arrivals": 6
+          },
+          "question": "Next time unmet = 20, will arrivals be below 12?",
+          "state": "opened",
+          "baseline": 4
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "question": "Next time unmet = 20, will arrivals be below 12?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "question": "Next time unmet = 20, will arrivals be below 12?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "question": "Next time unmet = 20, will arrivals be below 12?",
+          "origin": 8,
+          "state": "abandoned"
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "state": "quiet"
+        }
+      ]
+    },
+    "single": {
+      "transport": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 1,
+          "observed": {
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": 6
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 5,
+          "state": "waiting"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "arrivals": 12
+          },
+          "question": "Will arrivals = 12 recur within three periods?",
+          "origin": 5,
+          "state": "repeat"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 9,
+          "work": 1,
+          "observed": {
+            "arrivals": 6
+          },
+          "question": "Will arrivals = 6 recur within three periods?",
+          "origin": 8,
+          "state": "repeat"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "arrivals": 6
+          },
+          "state": "quiet"
+        }
+      ],
+      "trade": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "backlog": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "backlog": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "backlog": -12
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "state": "opened",
+          "baseline": 0
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "backlog": 12
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "origin": 4,
+          "state": "waiting"
+        },
+        {
+          "day": 6,
+          "work": 1,
+          "observed": {
+            "backlog": -12
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "origin": 4,
+          "state": "repeat"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "backlog": 12
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "state": "opened",
+          "baseline": -12
+        },
+        {
+          "day": 8,
+          "work": 0,
+          "observed": {
+            "backlog": 0
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "origin": 7,
+          "state": "waiting"
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "backlog": 0
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "origin": 7,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "backlog": 0
+          },
+          "question": "Will backlog = 12 recur within three periods?",
+          "origin": 7,
+          "state": "abandoned"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "backlog": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "backlog": 0
+          },
+          "state": "quiet"
+        }
+      ],
+      "volume": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "unmet": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "unmet": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "unmet": 24
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 1,
+          "observed": {
+            "unmet": 4
+          },
+          "question": "Will unmet = 4 recur within three periods?",
+          "state": "opened",
+          "baseline": 24
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "unmet": 20
+          },
+          "question": "Will unmet = 4 recur within three periods?",
+          "origin": 5,
+          "state": "waiting"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "unmet": 4
+          },
+          "question": "Will unmet = 4 recur within three periods?",
+          "origin": 5,
+          "state": "repeat"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "unmet": 20
+          },
+          "question": "Will unmet = 20 recur within three periods?",
+          "state": "opened",
+          "baseline": 4
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "unmet": 24
+          },
+          "question": "Will unmet = 20 recur within three periods?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "unmet": 24
+          },
+          "question": "Will unmet = 20 recur within three periods?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "unmet": 24
+          },
+          "question": "Will unmet = 20 recur within three periods?",
+          "origin": 8,
+          "state": "abandoned"
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "unmet": 24
+          },
+          "state": "quiet"
+        }
+      ]
+    },
+    "duty surge": {
+      "transport": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": -12
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "state": "opened",
+          "baseline": 0
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 12
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "origin": 4,
+          "state": "on duty"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": -12
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "origin": 4,
+          "state": "on duty"
+        },
+        {
+          "day": 7,
+          "work": 0,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 12
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "origin": 4,
+          "state": "abandoned"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Next time backlog = 0, will arrivals be below 12?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 9,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Next time backlog = 0, will arrivals be below 12?",
+          "origin": 8,
+          "state": "repeat"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "state": "quiet"
+        }
+      ],
+      "trade": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "backlog": -12,
+            "unmet": 24
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "state": "opened",
+          "baseline": 0
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 4
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "origin": 4,
+          "state": "on duty"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "backlog": -12,
+            "unmet": 20
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "origin": 4,
+          "state": "on duty"
+        },
+        {
+          "day": 7,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 4
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "origin": 4,
+          "state": "abandoned"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "backlog": 0,
+            "unmet": 20
+          },
+          "question": "Next time backlog = 0, will unmet be above 4?",
+          "state": "opened",
+          "baseline": 12
+        },
+        {
+          "day": 9,
+          "work": 1,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "question": "Next time backlog = 0, will unmet be above 4?",
+          "origin": 8,
+          "state": "repeat"
+        },
+        {
+          "day": 10,
+          "work": 1,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "question": "Will unmet = 24 recur within three periods?",
+          "state": "opened",
+          "baseline": 20
+        },
+        {
+          "day": 11,
+          "work": 1,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "question": "Will unmet = 24 recur within three periods?",
+          "origin": 10,
+          "state": "repeat"
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "state": "quiet"
+        }
+      ],
+      "volume": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "unmet": 4,
+            "arrivals": 12
+          },
+          "state": "on duty"
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "unmet": 20,
+            "arrivals": 6
+          },
+          "state": "on duty"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "unmet": 4,
+            "arrivals": 12
+          },
+          "question": "Next time unmet = 4, will arrivals be above 6?",
+          "state": "opened",
+          "baseline": 20
+        },
+        {
+          "day": 8,
+          "work": 0,
+          "observed": {
+            "unmet": 20,
+            "arrivals": 6
+          },
+          "question": "Next time unmet = 4, will arrivals be above 6?",
+          "origin": 7,
+          "state": "waiting"
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "question": "Next time unmet = 4, will arrivals be above 6?",
+          "origin": 7,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "question": "Next time unmet = 4, will arrivals be above 6?",
+          "origin": 7,
+          "state": "abandoned"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "state": "quiet"
+        }
+      ]
+    },
+    "no archive": {
+      "transport": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": -12
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "state": "opened",
+          "baseline": 0
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 12
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "origin": 4,
+          "state": "waiting"
+        },
+        {
+          "day": 6,
+          "work": 1,
+          "observed": {
+            "arrivals": 6,
+            "backlog": -12
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "origin": 4,
+          "state": "repeat"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "arrivals": 12,
+            "backlog": 12
+          },
+          "question": "Next time backlog = 12, will arrivals be above 6?",
+          "state": "opened",
+          "baseline": -12
+        },
+        {
+          "day": 8,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Next time backlog = 12, will arrivals be above 6?",
+          "origin": 7,
+          "state": "waiting"
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Next time backlog = 12, will arrivals be above 6?",
+          "origin": 7,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "question": "Next time backlog = 12, will arrivals be above 6?",
+          "origin": 7,
+          "state": "abandoned"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "arrivals": 6,
+            "backlog": 0
+          },
+          "state": "quiet"
+        }
+      ],
+      "trade": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "backlog": 24,
+            "unmet": 0
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 1,
+          "observed": {
+            "backlog": -12,
+            "unmet": 24
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "state": "opened",
+          "baseline": 0
+        },
+        {
+          "day": 5,
+          "work": 0,
+          "observed": {
+            "backlog": 12,
+            "unmet": 4
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "origin": 4,
+          "state": "waiting"
+        },
+        {
+          "day": 6,
+          "work": 1,
+          "observed": {
+            "backlog": -12,
+            "unmet": 20
+          },
+          "question": "Will backlog = -12 recur within three periods?",
+          "origin": 4,
+          "state": "repeat"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "backlog": 12,
+            "unmet": 4
+          },
+          "question": "Next time backlog = 12, will unmet be below 20?",
+          "state": "opened",
+          "baseline": -12
+        },
+        {
+          "day": 8,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 20
+          },
+          "question": "Next time backlog = 12, will unmet be below 20?",
+          "origin": 7,
+          "state": "waiting"
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "question": "Next time backlog = 12, will unmet be below 20?",
+          "origin": 7,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "question": "Next time backlog = 12, will unmet be below 20?",
+          "origin": 7,
+          "state": "abandoned"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "backlog": 0,
+            "unmet": 24
+          },
+          "state": "quiet"
+        }
+      ],
+      "volume": [
+        {
+          "day": 1,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 2,
+          "work": 0,
+          "observed": {
+            "unmet": 0,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 3,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "state": "baseline"
+        },
+        {
+          "day": 4,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "state": "quiet"
+        },
+        {
+          "day": 5,
+          "work": 1,
+          "observed": {
+            "unmet": 4,
+            "arrivals": 12
+          },
+          "question": "Next time arrivals = 12, will unmet be below 24?",
+          "state": "opened",
+          "baseline": 6
+        },
+        {
+          "day": 6,
+          "work": 0,
+          "observed": {
+            "unmet": 20,
+            "arrivals": 6
+          },
+          "question": "Next time arrivals = 12, will unmet be below 24?",
+          "origin": 5,
+          "state": "waiting"
+        },
+        {
+          "day": 7,
+          "work": 1,
+          "observed": {
+            "unmet": 4,
+            "arrivals": 12
+          },
+          "question": "Next time arrivals = 12, will unmet be below 24?",
+          "origin": 5,
+          "state": "repeat"
+        },
+        {
+          "day": 8,
+          "work": 1,
+          "observed": {
+            "unmet": 20,
+            "arrivals": 6
+          },
+          "question": "Next time unmet = 20, will arrivals be below 12?",
+          "state": "opened",
+          "baseline": 4
+        },
+        {
+          "day": 9,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "question": "Next time unmet = 20, will arrivals be below 12?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 10,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "question": "Next time unmet = 20, will arrivals be below 12?",
+          "origin": 8,
+          "state": "waiting"
+        },
+        {
+          "day": 11,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "question": "Next time unmet = 20, will arrivals be below 12?",
+          "origin": 8,
+          "state": "abandoned"
+        },
+        {
+          "day": 12,
+          "work": 0,
+          "observed": {
+            "unmet": 24,
+            "arrivals": 6
+          },
+          "state": "quiet"
+        }
+      ]
+    }
+  }
+}
