@@ -30,7 +30,7 @@ One earlier launch was refused by the authorization guard before any data was re
 | Measure | Run 7 | Phase rate table | Needed |
 | --- | --- | --- | --- |
 | Captured share, mean of turns 6 and 11 | 0.325 (0.399 and 0.251) | 0.178 | at least 0.186 |
-| Squared error over the clock's noise floor, branch odds | 0.0179 | 0.0209 | below the table |
+| Excess squared error, branch odds | 0.0179 | 0.0209 | below the table |
 | Squared error, one-step odds | 0.00621 | 0.00661 | below the table |
 
 SCN-0004 also chose the settings, so these figures are optimistic.
