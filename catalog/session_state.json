@@ -936,21 +936,6 @@
       "approval_required": false
     },
     {
-      "id": "lost-intent-c4-l1-population",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "root",
-      "description": "Plan Phase 4 C4 (lost-intent inventory): CloudBank #1449 L1 runtime formalization (discovery-through-observation, crew complement, progressive persona resolution), #1452 L1 population model (crew complement vs identified personnel vs persona resolution), #1455 typed population semantics replacing ambiguous personnel counters. Reopened from stale-bot closure 2026-12-12; no queue item existed.",
-      "created_at": "2026-12-23T08:19:33Z",
-      "updated_at": "2026-12-23T08:19:33Z",
-      "review_at": "2026-12-30T00:00:00Z",
-      "next_action": "Read #1449/#1452/#1455 acceptance criteria, map each to evidence on CloudBank main (L1 crew registry, entity reconciliation, station state), build only what has none. Crew facts come from canon via the L1 resolver (Aurora owns L1); unknown counts stay UNKNOWN.",
-      "definition_of_done": "Each criterion of #1449, #1452, #1455 mapped to a named test on main or delivered by a merged PR; issues closed completed with evidence comments.",
-      "approval_required": false
-    },
-    {
       "id": "codex-review-cloudbank-1908",
       "status": "ready",
       "priority": "low",
@@ -1956,9 +1941,16 @@
       "completed_at": "2026-12-24T07:39:44Z",
       "platform": "claude-code",
       "detail": "CloudBank #1912. The station orders its own parts by message and can refuse growth. With 180 days of parts aboard and its own orders, no fault waits even when a ship is lost; a fixed Earth schedule leaves faults waiting up to 101 days."
+    },
+    {
+      "id": "lost-intent-c4-l1-population",
+      "status": "completed",
+      "completed_at": "2026-12-26T10:54:03Z",
+      "platform": "claude-code",
+      "detail": "CloudBank #1917 (2ac55646, Codex review clean): typed population counts derived from the staff registry and pinned canon index (42 named, 36 resolved, 6 partial), 81 rejected as complement (no source; complement stays UNKNOWN), unnamed crew identified without raising the complement, current_crew/total_personnel deprecated. #1452 and #1455 closed with criterion-to-test comments; umbrella #1449 closes with the Pilot addendum status fix. Open conflict: crew capacity 250 (CloudBank) vs 150 (CanonRec readout), recorded in config/l1_population_model.json."
     }
   ],
-  "last_updated": "2026-12-24T07:39:44Z",
+  "last_updated": "2026-12-26T10:54:03Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
   "tool_versions": {
