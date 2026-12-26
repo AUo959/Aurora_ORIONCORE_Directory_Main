@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "review_id": "pr-20261219-orion-design-stack-interim",
+  "interim": true,
+  "review_scope": "Mid-stream review. The design work is ongoing; this review lands in the middle of it and does not judge unfinished phases. Findings apply to the stack as of 9X (#322 head 8406744) and should be carried into later phases.",
+  "target": {
+    "repository": "AUo959/Aurora_ORIONCORE_Directory_Main",
+    "prs": "#200 through #322 (108 codex/orion-* stacked drafts), plus CanonRec #31 as a dependency",
+    "diff_base": "a2dfa1e0d0cb63ab6be0e95ac1bc9b646c1ff4df",
+    "tip": "8406744 (codex/orion-integrated-p9x, PR #322)",
+    "main_at_review": "f1b06f73",
+    "change_class": "significant",
+    "domain": "orion-l1-station-design"
+  },
+  "author_platform": "codex",
+  "reviewer_platform": "claude-code",
+  "reviewed_at": "2026-12-19T18:30:00Z",
+  "warrant_level": "artifact",
+  "verdict": "approve-with-notes",
+  "verdict_scope": "Direction and method approved to continue. Not ready to land: f1-f4, f6 and f7 gate landing.",
+  "reverified_gates": [
+    {
+      "gate": "stack tests, CanonRec main + CloudBank main",
+      "command": "for t in tests/ORION__TEST__*.py; do python3 $t; done (CANONREC, CLOUDBANK set)",
+      "result": "fail",
+      "evidence": "30 of 108 test files pass; failures from f1, f2, f3"
+    },
+    {
+      "gate": "stack tests at documented pins",
+      "command": "same, CANONREC=CanonRec 786b12c (PR #31), CLOUDBANK=2b0a7a2d, LIORA_PORT=#198 crew_life.py, scipy+numpy installed",
+      "result": "pass-with-exception",
+      "evidence": "107 of 108 pass; LIVING_RESEARCH_STATION fails (f5). Python 3.13.18, 74 s"
+    },
+    {
+      "gate": "additive-only diff",
+      "command": "git diff --shortstat a2dfa1e 8406744",
+      "result": "pass",
+      "evidence": "542 files changed, 166336 insertions(+), 0 deletions"
+    },
+    {
+      "gate": "canon conformance spot check",
+      "command": "compare wheel geometry with CanonRec canon/L1/station/physical_space and reference_sources",
+      "result": "pass",
+      "evidence": "67.07 m, 2 rpm, 0.30 g consistent"
+    },
+    {
+      "gate": "arithmetic re-derivation",
+      "command": "hand re-derivation of ten published figures (f9)",
+      "result": "pass",
+      "evidence": "all within rounding"
+    },
+    {
+      "gate": "Codacy",
+      "command": "gh api .../commits/<head>/check-runs (Codacy output.title) for 108 PRs",
+      "result": "fail",
+      "evidence": "857 new issues total; gate max 0"
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "blocking",
+      "disposition": "must-fix",
+      "area": "landing-order",
+      "evidence": "Test run at #322 tip (8406744) with CANONREC=CanonRec main: 40 of 108 test files fail with FileNotFoundError canon/L1/station/ORION__PLAN__RESIDENTIAL_FACILITIES__v1.0__2026-12-15.json; all 40 pass that point once CanonRec is at PR #31 head 786b12c.",
+      "description": "The ORIONCORE stack reads a canon file that exists only in unmerged CanonRec draft #31. CanonRec #31 must land (and ORIONCORE repin CanonRec) before any phase that transitively loads it, or the loader must degrade when the plan is absent."
+    },
+    {
+      "id": "f2",
+      "severity": "blocking",
+      "disposition": "must-fix",
+      "area": "reproducibility",
+      "evidence": "16 test files (P0-P7 family: HISTORICAL_RECONSTRUCTION, INDUSTRIAL_*, WAYFARER_*, STATION_INTERVAL, ...) raise 'source drift state'. The register pins aurora-cloudbank-symbolic .aurora/SIMULATION_STATE.json by SHA-256 and reads it from the working tree. The pinned digest matches CloudBank 2b0a7a2d (#1790); CloudBank #1795 (weekly station refresh, #1793) rewrote the file on 2026-12-12. All 16 pass against a CloudBank worktree at 2b0a7a2d.",
+      "description": "Read pinned sources with `git show <sha>:<path>` (CONSTELLATION_ARCHAEOLOGY already does) or record the CloudBank commit beside the digest. Otherwise every Monday refresh breaks these tests again."
+    },
+    {
+      "id": "f3",
+      "severity": "blocking",
+      "disposition": "must-fix",
+      "area": "dependencies",
+      "evidence": "First run in a clean Python 3.13 env: ModuleNotFoundError: scipy from tools/ORION__ANALYSIS__ORBITAL_GEOGRAPHY (imported transitively by most 8x/9x tests). 6 scipy and 11 numpy imports across tools/tests; neither is declared in ORIONCORE requirements.",
+      "description": "Declare scipy and numpy (with versions) where ORIONCORE CI installs dependencies, or remove the dependency."
+    },
+    {
+      "id": "f4",
+      "severity": "blocking",
+      "disposition": "must-fix",
+      "area": "reproducibility",
+      "evidence": "LIORA_PORT is required for full regeneration of STATION_WEEK, OFF_WATCH, LIVING_RESEARCH_STATION and optional in STATION_INTERVAL/ACTING_COMMAND. The fixture is tools/crew_life.py from separate draft #198 at 7293c27 (sha256 3ccaa698...).",
+      "description": "Land #198 before the phases that need it, or vendor the digest-checked fixture under tests/fixtures so the stack is self-contained."
+    },
+    {
+      "id": "f5",
+      "severity": "note",
+      "disposition": "note",
+      "area": "reproducibility",
+      "evidence": "tests/ORION__TEST__LIVING_RESEARCH_STATION (9A) fails at the documented pins (CanonRec 786b12c, CloudBank 2b0a7a2, LIORA sha 3ccaa698) both at the tip and at its own commit f3baff2, Python 3.13: water_recycled_l 883.47 vs snapshot 882.0, a ~901.5 vs 900.0 total.",
+      "description": "Author to state the Python version and environment used, or regenerate the snapshot. 1 of 108 test files not reproduced."
+    },
+    {
+      "id": "f6",
+      "severity": "blocking",
+      "disposition": "must-fix",
+      "area": "ci",
+      "evidence": "Only #200 (base main) runs 'Tests & Workspace Verification'; it is green. The 107 stacked PRs run only Codacy and secret scans. Codacy reports 857 new issues of at least minor severity across 108 codex/orion PRs (gate allows 0); e.g. #200: 3, #322: 15.",
+      "description": "Landing must re-run full CI on main-based PRs and clear or scope the Codacy findings (one-line docstrings, CCN<=8, <=50 NLOC, no bare assert)."
+    },
+    {
+      "id": "f7",
+      "severity": "blocking",
+      "disposition": "must-fix (owner)",
+      "area": "canon",
+      "evidence": "CanonRec #31 sets certainty CANON with registry_authority owner_delegated_design and states 'The Pilot authorized establishment of canonical residential facilities on 15 December 2026'. No RULING-* record or source citation for that authorization exists on CanonRec main or in this review's sources.",
+      "description": "The Pilot must confirm the delegation; then record it as a RULING-* entry with its source. The 11 m engineering trial inside the canon file is already superseded in the stack (9R carries 12 m rim, 14 m terminal sections), so keep dimensions out of the canon record or keep them explicitly provisional."
+    },
+    {
+      "id": "f8",
+      "severity": "note",
+      "disposition": "note",
+      "area": "coordination",
+      "evidence": "catalog/session_state.json on main (f1b06f7) has no task_queue item, review_debt entry or handoff for the Orion design stack; 113 drafts are invisible to the session-start protocol.",
+      "description": "This PR adds queue item orion-design-stack-landing so the next Codex or Claude session sees the review."
+    },
+    {
+      "id": "f9",
+      "severity": "note",
+      "disposition": "note (positive)",
+      "area": "method",
+      "evidence": "Independently re-derived: 67.07 m at 2 rpm = 0.300 g; R 60 m, 0.9 g -> 3.6625 rpm, 23.0 m/s; 48 m at 2 rpm = 0.215 g; 20 m at 2 rpm adds 0.0895 g, resultant 0.9044 g, paraboloid rise 0.99 m; +/-5 deg belt = 2.59x the 44 m disk; 0.9 g over 54 m = 477 J/kg; 9X break-even flux 159.3 W/m2 from +161.6/-42.1 kW at 80/180 W/m2 over 2037 m2; 9X entry interval 68-60.067 = 7.93 m; #31 arc 52.68 m and annulus 11,372.88 m3.",
+      "description": "All match the reports. The wheel (67.07 m, 2 rpm, ~0.30 g) agrees with CanonRec physical_space and the technical readout."
+    },
+    {
+      "id": "f10",
+      "severity": "note",
+      "disposition": "note (positive)",
+      "area": "canon",
+      "evidence": "Diff a2dfa1e..8406744 adds 542 files and deletes or modifies none. Every report is labeled offline/review-only; the viewer marks Established/Proposed/Unresolved; crew additions are sourced (e.g. Elian Marr from archives/recovered_prototypes/.../aurora_hr_state_after_new_hire.json, marked pre-arrival/provisional). The 0.9 g Observatory field is carried as unresolved with no accepted mechanism.",
+      "description": "No canon promotion in ORIONCORE. Additive-only means low merge-conflict risk against main, which has moved since a2dfa1e."
+    },
+    {
+      "id": "f11",
+      "severity": "note",
+      "disposition": "note",
+      "area": "landing",
+      "evidence": "The chain is 108 linear stacked PRs (#200 -> #322) plus side drafts #198, #199, #235 and CanonRec #29, #31.",
+      "description": "Recommend landing as four squashed phase PRs (P0-P6, 7A-7Z, 8A-8Z, 9A-9X) after f1-f4 and f6, with this interim review carried forward and a final review on the phase PRs."
+    }
+  ],
+  "follow_up_queue_items": [
+    "orion-design-stack-landing"
+  ]
+}

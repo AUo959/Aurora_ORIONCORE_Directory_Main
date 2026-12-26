@@ -11,13 +11,13 @@ Describe what changed and why.
 ## Continuity Workbench
 
 - Scope: L1 / L2 / L3 / documented control-plane-only exception
-- Preflight record ID(s), revision(s), and conflict-check result (sanitized):
-- Handoff record ID/revision or pending sync blocker:
-- Receipt shape check result; live access/revision verified separately:
-- Existing claims, draft PRs, and dependencies respected:
+- Preflight record IDs/revisions and conflict-check result (sanitized):
+- Handoff record ID/revision or pending-sync blocker:
+- Evidence references and receipt shape check; live verification separate:
+- Current OCP claims and dependencies checked:
 
 Do not paste private record content, credentials, or unsupported approval claims.
-See [Continuity Workbench Protocol](../docs/AURORA__PROTOCOL__CONTINUITY_WORKBENCH__v1.0__2026-12-19.md).
+See the [Continuity Workbench protocol](../docs/AURORA__PROTOCOL__CONTINUITY_WORKBENCH__v1.0__2026-12-19.md).
 
 ## Authority and evidence
 

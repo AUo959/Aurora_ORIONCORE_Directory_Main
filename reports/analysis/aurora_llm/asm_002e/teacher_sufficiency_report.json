@@ -1,0 +1,203 @@
+{
+  "authority": "simulation",
+  "classification": "internal_simulation",
+  "created_at": "2026-12-19T18:00:00Z",
+  "event_information": {
+    "atom_count": 66000,
+    "baseline": "copy_previous_turn",
+    "conditional_entropy_bits_per_atom": 0.435287,
+    "conditioning": "previous_turn",
+    "distinct_event_type_count": 22,
+    "joint_entropy_bits_per_atom": 0.460144,
+    "minimum_conditional_entropy_bits": 0.05,
+    "status": "passed"
+  },
+  "gate": {
+    "evidence_refs": [
+      "GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_001_generator.py"
+    ],
+    "id": "G1.5",
+    "name": "teacher_sufficiency",
+    "required_before": "repo_local_adapter_expansion_or_training",
+    "status": "passed"
+  },
+  "known_limitations": [
+    "Unique world trajectories measured: 150 (masks and epistemic seeds do not change the world).",
+    "Non-canonical families are ASM-002A generator choices (knob positions), not canon."
+  ],
+  "planned_generation_grid": {
+    "horizons": [
+      20
+    ],
+    "scenario_parameter_sets": [
+      "l2.scn-0002.contested-claim.default",
+      "l2.scn-0007.heist-of-meaning.default",
+      "l2.scn-0008.untrusted-messenger.default"
+    ],
+    "world_seeds": [
+      10000,
+      10001,
+      10002,
+      10003,
+      10004,
+      10005,
+      10006,
+      10007,
+      10008,
+      10009,
+      10010,
+      10011,
+      10012,
+      10013,
+      10014,
+      10015,
+      10016,
+      10017,
+      10018,
+      10019,
+      10020,
+      10021,
+      10022,
+      10023,
+      10024,
+      10025,
+      10026,
+      10027,
+      10028,
+      10029,
+      10030,
+      10031,
+      10032,
+      10033,
+      10034,
+      10035,
+      10036,
+      10037,
+      10038,
+      10039,
+      10040,
+      10041,
+      10042,
+      10043,
+      10044,
+      10045,
+      10046,
+      10047,
+      10048,
+      10049
+    ]
+  },
+  "promotion": {
+    "eligible": false,
+    "reason": "simulation authority; ineligible by default (ASM authority_model)"
+  },
+  "record_type": "aurora_teacher_sufficiency_report",
+  "report_id": "asm.teacher-sufficiency.asm-002e.0.1.0",
+  "scenario_diversity": {
+    "declared_family_count": 3,
+    "dedup_method": "canonical_world_transition_signature (before, delta, event types) then distinct scenario_family",
+    "effective_family_count": 3,
+    "minimum_effective_family_count": 2,
+    "status": "passed"
+  },
+  "schema_version": 2,
+  "source": {
+    "dataset_id": "asm.dataset.asm-002e",
+    "generator_refs": [
+      "asm-001-generator/0.1.0",
+      "asm-002-qsfe-bridge/0.1.0",
+      "asm-002-gumas-world-adapter/0.1.0"
+    ],
+    "measurement_window": {
+      "turn_end": 20,
+      "turn_start": 0
+    }
+  },
+  "trajectory_spread": {
+    "metric": "mean_over_faction_macro_fields_of_range_across_unique_world_streams",
+    "minimum_meaningful_spread": 0.02,
+    "observations": [
+      {
+        "spread": 0.016031,
+        "turn": 1
+      },
+      {
+        "spread": 0.021519,
+        "turn": 2
+      },
+      {
+        "spread": 0.023001,
+        "turn": 3
+      },
+      {
+        "spread": 0.029039,
+        "turn": 4
+      },
+      {
+        "spread": 0.037769,
+        "turn": 5
+      },
+      {
+        "spread": 0.041653,
+        "turn": 6
+      },
+      {
+        "spread": 0.048997,
+        "turn": 7
+      },
+      {
+        "spread": 0.052817,
+        "turn": 8
+      },
+      {
+        "spread": 0.056424,
+        "turn": 9
+      },
+      {
+        "spread": 0.063127,
+        "turn": 10
+      },
+      {
+        "spread": 0.065505,
+        "turn": 11
+      },
+      {
+        "spread": 0.07557,
+        "turn": 12
+      },
+      {
+        "spread": 0.077103,
+        "turn": 13
+      },
+      {
+        "spread": 0.083823,
+        "turn": 14
+      },
+      {
+        "spread": 0.085531,
+        "turn": 15
+      },
+      {
+        "spread": 0.081888,
+        "turn": 16
+      },
+      {
+        "spread": 0.088033,
+        "turn": 17
+      },
+      {
+        "spread": 0.089959,
+        "turn": 18
+      },
+      {
+        "spread": 0.089161,
+        "turn": 19
+      },
+      {
+        "spread": 0.093778,
+        "turn": 20
+      }
+    ],
+    "status": "passed"
+  }
+}

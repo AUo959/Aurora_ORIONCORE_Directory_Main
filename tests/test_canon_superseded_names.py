@@ -1,132 +1,138 @@
-"""Conflict scans must read rename rulings, not just compare entity records.
+"""Conflict scans must read rename rulings, not just compare entity records."""
 
-The gap
--------
-A conflict scan compares a candidate against existing ENTITY RECORDS. It never
-reads the rulings that declare a name superseded, so a *rename* passes cleanly
-while a duplicate string is caught.
-
-On 2026-07-20 canon ruled ``"Galactic Security Bureau" -> canonical Union
-Intelligence Bureau``. On 2026-07-21 ``char_sarina_vael`` was promoted as
-"Director of the Galactic Security Bureau (GSB)" with a conflict scan recording
-"zero name/office collisions". Both statements were true as written — no other
-record used that string. The scan simply had not read the ruling issued the day
-before, which is why that record's notes say "No GSB org record exists yet".
-
-The precision that matters
---------------------------
-A superseded name in an IDENTITY field is a finding; the same string in an
-alias or a documented conflict block is CORRECT — that is canon recording its
-own drift. ``char_zylox_rhaegos`` keeps "Zylox Verrin" among its aliases quite
-deliberately, and a naive substring check would flag exactly the record that did
-the right thing. These tests pin both directions, because a checker that punishes
-good bookkeeping will be turned off.
-"""
+# A conflict scan compares a candidate against existing entity records. It never
+# reads the rulings that declare a name superseded, so a rename passes cleanly
+# while a duplicate string is caught. On 2026-07-20 canon ruled "Galactic
+# Security Bureau" -> canonical Union Intelligence Bureau; on 2026-07-21
+# char_sarina_vael was promoted as "Director of the Galactic Security Bureau
+# (GSB)" with a scan recording zero collisions.
+#
+# A superseded name in an identity field is a finding; the same string in an
+# alias, a documented conflict block or a former-tenure record is canon recording
+# its own drift. These tests pin both directions, because a checker that punishes
+# good bookkeeping will be turned off.
 
 from __future__ import annotations
 
 import json
 import sys
+import tempfile
+import unittest
 from pathlib import Path
-
-import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 
+import canon_superseded_names as csn  # noqa: E402
+
 CANON_L2 = REPO_ROOT / "GUMAS_SIM_2.5" / "CanonRec" / "canon" / "L2"
-
-pytestmark = pytest.mark.skipif(
-    not CANON_L2.is_dir(), reason="CanonRec not checked out"
-)
+GSB_RULING = 'early agency name "Galactic Security Bureau" -> canonical **Union Intelligence Bureau**'
 
 
-@pytest.fixture(scope="module")
-def rulings():
-    from canon_superseded_names import load_rulings
-    return load_rulings()
+def _canon(tmp: str, record: dict) -> Path:
+    """Write the GSB ruling and one record into a temporary canon tree."""
+    canon = Path(tmp)
+    (canon / "rulings.md").write_text(GSB_RULING, encoding="utf-8")
+    (canon / "rec.json").write_text(json.dumps(record), encoding="utf-8")
+    return canon
 
 
-# --- the index ------------------------------------------------------------
+class RulingParsingTests(unittest.TestCase):
+    """Both ruling shapes are read cleanly from wrapped markdown."""
 
-def test_known_rulings_are_indexed(rulings):
-    """Both rulings in canon must be found."""
-    pairs = {(r["superseded"], r["canonical"]) for r in rulings}
-    assert ("Galactic Security Bureau", "Union Intelligence Bureau") in pairs
-    assert ("Zylox Verrin", "Zylox Rhaegos") in pairs
+    def test_wrapped_declarations_yield_clean_names(self):
+        """Matching whitespace-normalised text keeps newlines out of captured names."""
+        wrapped = (
+            'Superseded-draft notes (not canon): early surname "Zylox Verrin" → canonical **Zylox\n'
+            'Rhaegos**; early agency name "Galactic Security Bureau" → canonical **Union Intelligence\n'
+            'Bureau**.\n'
+        )
+        raw = [m.group(3) for m in csn.RENAME.finditer(wrapped)]
+        self.assertTrue(any("\n" in name for name in raw), "fixture no longer spans a break")
+        clean = [m.group(3) for m in csn.RENAME.finditer(" ".join(wrapped.split()))]
+        self.assertEqual(clean, ["Zylox Rhaegos", "Union Intelligence Bureau"])
 
-
-def test_declarations_spanning_a_line_break_yield_clean_names(rulings):
-    """Canon markdown wraps these declarations mid-sentence.
-
-    Both real rulings straddle a hard line break. The failure this guards is
-    subtler than "finds nothing": the pattern DOES match wrapped text, because
-    `[^*]` matches newlines — it just captures 'Zylox\nRhaegos'. A canonical name
-    carrying an embedded newline compares equal to nothing and would silently
-    never match a record, so the checker would report zero findings and look
-    healthy.
-
-    Hence the parser normalises whitespace before matching, and this pins the
-    property that actually matters: the captured names are clean.
-    """
-    from canon_superseded_names import RENAME
-    wrapped = (
-        'Superseded-draft notes (not canon): early surname "Zylox Verrin" → canonical **Zylox\n'
-        'Rhaegos**; early agency name "Galactic Security Bureau" → canonical **Union Intelligence\n'
-        'Bureau**.\n'
-    )
-    raw = [m.group(3) for m in RENAME.finditer(wrapped)]
-    assert any("\n" in name for name in raw), "fixture no longer spans a break"
-
-    clean = [m.group(3) for m in RENAME.finditer(" ".join(wrapped.split()))]
-    assert clean == ["Zylox Rhaegos", "Union Intelligence Bureau"]
-    assert all("\n" not in name for name in clean)
-
-    # and the indexed rulings are clean for the same reason
-    assert all("\n" not in r["canonical"] and "\n" not in r["superseded"] for r in rulings)
+    def test_retitle_form_is_parsed(self):
+        """The Durn/Saros ruling uses 'earlier title ... retitled', not an arrow."""
+        text = (
+            'led the Marshals under the earlier title **"Director of the Galactic Marshals"** (alias\n'
+            '"The Iron Sentinel"). The office was subsequently retitled **Chief Marshal** and passed on.'
+        )
+        found = [(m.group(1), m.group(2)) for m in csn.RETITLE.finditer(" ".join(text.split()))]
+        self.assertEqual(found, [("Director of the Galactic Marshals", "Chief Marshal")])
 
 
-# --- the check ------------------------------------------------------------
+class CheckTests(unittest.TestCase):
+    """Identity fields count; documented history does not."""
 
-def test_identity_field_use_is_a_violation():
-    """The case that motivated this: a role asserting a superseded agency."""
-    from canon_superseded_names import find_violations
-    hits = {(v["entity_id"], v["field"]) for v in find_violations()}
-    assert ("char_sarina_vael", "role") in hits
+    def test_identity_field_use_is_a_violation(self):
+        """A role asserting a superseded agency is reported."""
+        with tempfile.TemporaryDirectory() as tmp:
+            canon = _canon(tmp, {"entity_kind": "character", "entity_id": "char_x",
+                                 "role": "Analyst, Galactic Security Bureau"})
+            hits = {(v["entity_id"], v["field"]) for v in csn.find_violations(canon=canon)}
+        self.assertEqual(hits, {("char_x", "role")})
+
+    def test_documented_conflict_blocks_are_not_violations(self):
+        """A conflict block naming both forms is not itself a finding."""
+        with tempfile.TemporaryDirectory() as tmp:
+            canon = _canon(tmp, {
+                "entity_kind": "character", "entity_id": "char_y", "role": "Liaison",
+                "agency_name_conflict": {"question": "Galactic Security Bureau or UIB?", "status": "OPEN"},
+            })
+            self.assertEqual(csn.find_violations(canon=canon), [])
+
+    def test_former_tenure_is_a_documented_mention(self):
+        """A role under the earlier name marked former is history, not a claim."""
+        with tempfile.TemporaryDirectory() as tmp:
+            canon = _canon(tmp, {
+                "entity_kind": "character", "entity_id": "char_z",
+                "role": "Director of the Galactic Security Bureau (GSB)",
+                "office_tenure": {"office": "Director of the Galactic Security Bureau (GSB)",
+                                  "tenure": "former"},
+            })
+            self.assertEqual(csn.find_violations(canon=canon), [])
+            self.assertEqual([a["entity_id"] for a in csn.find_annotations(canon=canon)], ["char_z"])
+
+    def test_violations_carry_their_authority(self):
+        """A finding cites the ruling, or it cannot be acted on."""
+        with tempfile.TemporaryDirectory() as tmp:
+            canon = _canon(tmp, {"entity_kind": "character", "entity_id": "char_x",
+                                 "title": "Galactic Security Bureau chief"})
+            violations = csn.find_violations(canon=canon)
+        self.assertEqual([v["authority"] for v in violations], ["rulings.md"])
+
+    def test_no_rulings_means_no_findings(self):
+        """Fail quiet, not loud, when there is nothing to check against."""
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(csn.find_violations(canon=Path(tmp)), [])
 
 
-def test_aliases_preserving_a_superseded_name_are_not_violations():
-    """char_zylox_rhaegos keeps "Zylox Verrin" as an alias, correctly.
+@unittest.skipUnless(CANON_L2.is_dir(), "CanonRec not checked out")
+class LiveCanonTests(unittest.TestCase):
+    """Properties of the committed CanonRec canon at the registry pin."""
 
-    This is the false positive a naive substring check produces, and it would
-    land on the record that documented its own rename properly.
-    """
-    from canon_superseded_names import find_violations, find_annotations
-    assert "char_zylox_rhaegos" not in {v["entity_id"] for v in find_violations()}
-    assert "char_zylox_rhaegos" in {a["entity_id"] for a in find_annotations()}
+    def test_known_rulings_are_indexed(self):
+        """The rename rulings and the retitled Marshals office are found."""
+        pairs = {(r["superseded"], r["canonical"]) for r in csn.load_rulings()}
+        for pair in (("Galactic Security Bureau", "Union Intelligence Bureau"),
+                     ("Zylox Verrin", "Zylox Rhaegos"),
+                     ("Director of the Galactic Marshals", "Chief Marshal")):
+            self.assertIn(pair, pairs)
 
+    def test_aliases_preserving_a_superseded_name_are_mentions(self):
+        """char_zylox_rhaegos keeps "Zylox Verrin" as an alias, correctly."""
+        self.assertNotIn("char_zylox_rhaegos", {v["entity_id"] for v in csn.find_violations()})
+        self.assertIn("char_zylox_rhaegos", {a["entity_id"] for a in csn.find_annotations()})
 
-def test_documented_conflict_blocks_are_not_violations():
-    """A record may discuss a superseded name at length without asserting it.
+    def test_sarina_vael_former_tenure_is_documented(self):
+        """Her GSB tenure is canon under the 2026-11-30 sequence ruling."""
+        self.assertIn("char_sarina_vael", {a["entity_id"] for a in csn.find_annotations()})
 
-    char_sarina_vael carries an agency_name_conflict block that names both forms.
-    Only its `role` should count — otherwise recording the conflict would itself
-    become a second finding.
-    """
-    from canon_superseded_names import find_violations
-    fields = {v["field"] for v in find_violations() if v["entity_id"] == "char_sarina_vael"}
-    assert fields == {"role"}
-
-
-def test_violations_carry_their_authority():
-    """A finding must cite the ruling, or it cannot be acted on."""
-    from canon_superseded_names import find_violations
-    for v in find_violations():
-        assert v["authority"].endswith(".md")
-        assert v["canonical"] and v["superseded"]
+    def test_current_canon_has_no_violations(self):
+        """Every L2 record is canonical or documents the superseded name as history."""
+        self.assertEqual(csn.find_violations(), [])
 
 
-def test_no_rulings_means_no_findings(tmp_path):
-    """Fail quiet, not loud, when there is nothing to check against."""
-    from canon_superseded_names import find_violations
-    assert find_violations(canon=tmp_path) == []
+if __name__ == "__main__":
+    unittest.main()

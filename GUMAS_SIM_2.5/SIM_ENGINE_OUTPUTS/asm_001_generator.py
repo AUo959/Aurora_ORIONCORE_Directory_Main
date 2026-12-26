@@ -28,7 +28,9 @@ import hashlib
 import importlib
 import json
 import math
+import platform
 import sys
+from collections import Counter
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
@@ -64,6 +66,8 @@ class GridSpec:
     world_seeds: Tuple[int, ...] = WORLD_SEEDS
     epistemic_seeds: Tuple[int, ...] = EPISTEMIC_SEEDS
     masks: Tuple[Any, ...] = bridge.ASM_001_MASKS
+    # Evaluation-only grids name the training grid they are checked against (asm_evaluation_split).
+    evaluation_reference: Optional[str] = None
 
     @property
     def dataset_id(self) -> str:
@@ -127,6 +131,8 @@ def grid_hash(spec: GridSpec = ASM_001) -> str:
     if spec.families != (None,):
         body["families"] = [None if f is None else f.record() for f in spec.families]
         body["split_by_family"] = [list(item) for item in spec.split_by_family]
+    if spec.evaluation_reference:
+        body["evaluation_reference"] = spec.evaluation_reference
     return adapter.sha256_ref(body)
 
 
@@ -192,6 +198,76 @@ def event_information(streams: Sequence[Sequence[List[str]]]) -> Dict[str, Any]:
     }
 
 
+def _entropy(counts: Iterable[int], total: int) -> float:
+    return -sum(n / total * math.log2(n / total) for n in counts if n)
+
+
+def _tier_vector(episode: Dict[str, Any]) -> Tuple[float, ...]:
+    targets = sorted(episode["targets"]["probability_targets"], key=lambda t: t["target_id"])
+    return tuple(round(float(t["probability"]), 6) for t in targets)
+
+
+Vector = Tuple[float, ...]
+
+
+def _turn_pairs(streams: Sequence[Sequence[Vector]]) -> List[Tuple[Vector, Vector]]:
+    return [(s[i - 1], s[i]) for s in streams for i in range(1, len(s))]
+
+
+def _conditional_bits(pairs: Sequence[Tuple[Vector, Vector]]) -> float:
+    if not pairs:
+        return 0.0
+    previous = Counter(before for before, _ in pairs)
+    return -sum(n / len(pairs) * math.log2(n / previous[k[0]]) for k, n in Counter(pairs).items())
+
+
+def _mask_information(streams: Sequence[Sequence[Vector]]) -> Dict[str, Any]:
+    flat = [v for s in streams for v in s]
+    pairs = _turn_pairs(streams)
+    counts = Counter(flat)
+    return {
+        "turn_records": len(flat),
+        "distinct_vectors": len(counts),
+        "joint_entropy_bits": round(_entropy(counts.values(), len(flat)), 6) + 0.0,
+        "conditional_entropy_bits": round(_conditional_bits(pairs), 6) + 0.0,
+        "changed_turns": sum(1 for before, now in pairs if before != now),
+        "transitions": len(pairs),
+    }
+
+
+# Per evidence mask, the entropy of the QSFE tier-probability vector (queue F1 / G1.5). Joint entropy is over all
+# turn records; conditional entropy is given the same stream's previous turn, the same baseline as
+# event_information. Values are rounded to 6 dp before counting.
+def probability_target_information(streams_by_mask: Dict[str, Sequence[Sequence[Vector]]]) -> Dict[str, Any]:
+    """Return the per-mask entropy of the QSFE tier-probability vector."""
+    return {mask: _mask_information(streams) for mask, streams in sorted(streams_by_mask.items())}
+
+
+def _probability_section(results: Sequence[StreamResult]) -> Dict[str, Any]:
+    by_mask: Dict[str, List[List[Tuple[float, ...]]]] = {}
+    for result in results:
+        by_mask.setdefault(result.config.mask.mask_id, []).append([_tier_vector(e) for e, _ in result.pairs])
+    return probability_target_information(by_mask)
+
+
+def probability_target_decision(info: Dict[str, Any]) -> str:
+    """Route F1: keep probability targets only under masks that clear the predeclared G1.5 floor."""
+    keep = [m for m, row in info.items() if row["conditional_entropy_bits"] >= MIN_CONDITIONAL_ENTROPY_BITS]
+    drop = [m for m in info if m not in keep]
+    measured = "; ".join(
+        f"{m} {row['conditional_entropy_bits']:.4f} bits given previous turn "
+        f"({row['distinct_vectors']} distinct of {row['turn_records']})"
+        for m, row in info.items()
+    )
+    return (
+        f"Probability targets (QSFE tiers): {measured}. Decision against the {MIN_CONDITIONAL_ENTROPY_BITS} bit floor: "
+        f"use as a signal under {', '.join(keep) or 'no mask'}; under {', '.join(drop) or 'no mask'} the target "
+        "carries no teacher signal, so it is not a training target there and probability_mae there is not "
+        "evidence of skill. No QSFE change: the L2 learner drops these targets from run 4 on "
+        "(RULING-2026-12-13-AURORA-LLM-LAYERS), and a fix would be a QSFE major bump that re-seals every dataset."
+    )
+
+
 def macro_vector(world_state: Dict[str, Any]) -> List[float]:
     """Return the faction-mean of each macro field of a world slice."""
     factions = list(world_state["factions"].values())
@@ -212,15 +288,22 @@ def _status(value: Optional[float], threshold: float) -> str:
     return "failed" if value is None or value < threshold else "passed"
 
 
-def _diversity(results: Sequence[StreamResult]) -> Dict[str, Any]:
+def _diversity(results: Sequence[StreamResult], spec: GridSpec = ASM_001) -> Dict[str, Any]:
     declared = sorted({e["scenario"]["scenario_family"] for r in results for e, _ in r.pairs})
     effective = effective_family_count(results)
+    # Diversity is a training-data requirement; an evaluation-only grid never trains, so it is not evaluated.
+    if spec.evaluation_reference:
+        return dict(_diversity_counts(declared, effective), status="not_evaluated",
+                    evaluation_only_reference=spec.evaluation_reference)
+    return dict(_diversity_counts(declared, effective), status=_status(effective, MIN_EFFECTIVE_FAMILIES))
+
+
+def _diversity_counts(declared: Sequence[str], effective: int) -> Dict[str, Any]:
     return {
         "declared_family_count": len(declared),
         "effective_family_count": effective,
         "dedup_method": DEDUP_METHOD,
         "minimum_effective_family_count": MIN_EFFECTIVE_FAMILIES,
-        "status": _status(effective, MIN_EFFECTIVE_FAMILIES),
     }
 
 
@@ -250,12 +333,19 @@ def _spread_section(worlds: Sequence[List[Dict[str, Any]]]) -> Dict[str, Any]:
     }
 
 
-def _report_limitations(spec: GridSpec, worlds: Sequence[List[Dict[str, Any]]]) -> List[str]:
+def _report_limitations(
+    spec: GridSpec, worlds: Sequence[List[Dict[str, Any]]], results: Sequence[StreamResult] = ()
+) -> List[str]:
     notes = [f"Unique world trajectories measured: {len(worlds)} (masks and epistemic seeds do not change the world)."]
     if spec.families == (None,):
         notes.append("ASM-001 has one scenario family by design; diversity routes to the ASM-002A compiler.")
     else:
         notes.append("Non-canonical families are ASM-002A generator choices (knob positions), not canon.")
+    if spec.evaluation_reference:
+        notes.append(f"Evaluation only: scenario diversity is not evaluated; leakage is checked against "
+                     f"{spec.evaluation_reference}.")
+    if results:
+        notes.append(probability_target_decision(_probability_section(results)))
     return notes
 
 
@@ -265,9 +355,9 @@ def teacher_report(results: Sequence[StreamResult], created_at: str, spec: GridS
     sections = {
         "event_information": _event_section(worlds),
         "trajectory_spread": _spread_section(worlds),
-        "scenario_diversity": _diversity(results),
+        "scenario_diversity": _diversity(results, spec),
     }
-    passed = all(section["status"] == "passed" for section in sections.values())
+    passed = all(section["status"] in ("passed", "not_evaluated") for section in sections.values())
     return {
         "schema_version": 2,
         "record_type": "aurora_teacher_sufficiency_report",
@@ -293,7 +383,7 @@ def teacher_report(results: Sequence[StreamResult], created_at: str, spec: GridS
             "required_before": "repo_local_adapter_expansion_or_training",
             "evidence_refs": ["GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_001_generator.py"],
         },
-        "known_limitations": _report_limitations(spec, worlds),
+        "known_limitations": _report_limitations(spec, worlds, results),
         "promotion": {"eligible": False, "reason": adapter.PROMOTION_REASON},
     }
 
@@ -374,7 +464,24 @@ def records_valid(summary: Dict[str, Any]) -> bool:
 
 def split_assignment(results: Sequence[StreamResult], spec: GridSpec) -> Dict[str, Any]:
     """Return the family-grouped split and its leakage check for the grid (system spec section 13)."""
+    if spec.evaluation_reference:
+        return evaluation_split_assignment(spec)
     return family_split.split_assignment(results, spec.split_by_family)
+
+
+def evaluation_split_assignment(spec: GridSpec) -> Dict[str, Any]:
+    """Return the split of an evaluation-only grid, checked against its reference training grid."""
+    import asm_evaluation_split as evaluation  # local import: only evaluation-only grids need it
+
+    reference = GRIDS[spec.evaluation_reference]()
+    mask = spec.masks[0]
+    record = {
+        "name": reference.name,
+        "grid_hash": grid_hash(reference),
+        "signatures": evaluation.grid_signatures(reference.families, reference.world_seeds, mask),
+    }
+    evaluated = evaluation.grid_signatures(spec.families, spec.world_seeds, mask)
+    return evaluation.evaluation_split(spec.split_by_family, evaluated, record)
 
 
 @dataclass(frozen=True)
@@ -422,11 +529,19 @@ SEED_POLICY: Dict[str, Any] = {
     "derivation": "Explicit grid seeds per scope; fresh GUMAS and QSFE engines per stream; no shared RNG.",
 }
 
+# Traces hash per platform: numpy's Generator.beta reaches the platform libm, which can move a QSFE
+# population draw by one ulp (ASM trace determinism receipt, 2026-12-21). Episodes and splits do not.
+TRACE_PLATFORM_LIMITATION = (
+    "traces.jsonl sha256 is platform-scoped (see generation_receipt host); another platform's traces may differ "
+    "in the network hash and float last places only. Check with tools/asm_trace_compare.py."
+)
+
 ASM_001_LIMITATIONS = [
     "One scenario family: G2 cannot pass and the split leakage check is not_run (contract first_slice, f1).",
     "Episode count is per turn record (12 streams x 20 turns); the 12 governed episodes are the streams.",
     "Traces are restricted_simulation, so the manifest takes that classification.",
     "Shards live outside Git at the owner-chosen data home; only hashes are committed.",
+    TRACE_PLATFORM_LIMITATION,
 ]
 
 FAMILY_LIMITATIONS = [
@@ -435,6 +550,7 @@ FAMILY_LIMITATIONS = [
     "Traces are restricted_simulation, so the manifest takes that classification.",
     "Shards and splits.json live outside Git at the owner-chosen data home; only hashes are committed.",
     "One intervention family (mediation offer); counterfactual pairs are world-only and recorded in the receipt.",
+    TRACE_PLATFORM_LIMITATION,
 ]
 
 
@@ -619,6 +735,7 @@ def run(api: bridge.QsfeApi, options: RunOptions, semantic: Any) -> Dict[str, An
         "qsfe_version": api.version,
         "semantic_validator": semantic.VALIDATOR_VERSION,
         "training_authorized": False,
+        "host": host_platform(),
         "quality_gates": gates,
         "epistemic_signal": epistemic_signal(results),
         "streams": streams,
@@ -628,6 +745,18 @@ def run(api: bridge.QsfeApi, options: RunOptions, semantic: Any) -> Dict[str, An
         receipt["counterfactual_pairs"] = counterfactual_pairs(spec)
     _write_json(options.out / "generation_receipt.json", receipt)
     return receipt
+
+
+def host_platform() -> Dict[str, str]:
+    """Return the platform facts that scope the traces hash."""
+    import numpy
+
+    return {
+        "system": platform.system(),
+        "machine": platform.machine(),
+        "python": platform.python_version(),
+        "numpy": numpy.__version__,
+    }
 
 
 def _write_json(path: Path, value: Dict[str, Any]) -> None:
@@ -684,6 +813,9 @@ GRIDS = {
     "asm-002b": asm_002b_spec,
     "asm-002c": asm_002c_spec,
     "asm-002d": lambda: importlib.import_module("asm_002d_grid").spec(),
+    "asm-002e": lambda: importlib.import_module("asm_002e_grid").spec(),
+    "asm-002f": lambda: importlib.import_module("asm_002f_grid").spec(),
+    "asm-002g": lambda: importlib.import_module("asm_002g_grid").spec(),
 }
 
 

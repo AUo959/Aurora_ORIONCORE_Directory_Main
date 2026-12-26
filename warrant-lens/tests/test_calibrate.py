@@ -26,9 +26,15 @@ from warrant_lens.calibrate import (
     write_labelled_trace,
 )
 from warrant_lens.config_loader import load_app_config, load_fit_table, load_taxonomy
-from warrant_lens.emit_trace import write_trace
+from warrant_lens.emit_trace import archive_version_tag, write_trace
 from warrant_lens.pipeline import analyze
 from warrant_lens.warrant import ClaimContext
+
+
+def _expect(condition: object, message: object = "expectation failed") -> None:
+    """Fail the test with message when condition is falsy."""
+    if not condition:
+        pytest.fail(str(message))
 
 
 @pytest.fixture
@@ -71,7 +77,7 @@ def trace_path(tmp_path):
 def test_filename_conventions_preserve_archival_format(trace_path):
     lab = labelled_filename(trace_path)
     rep = report_filename(trace_path)
-    assert lab.name.startswith("WARRANTLENS__TRACE__calibration-fixture__v1.0__")
+    _expect(lab.name.startswith(f"WARRANTLENS__TRACE__calibration-fixture__{archive_version_tag()}__"), lab.name)
     assert lab.name.endswith(".labels.jsonl")
     assert rep.name.endswith(".calibration.md")
 

@@ -1,11 +1,25 @@
 # Aurora / ORIONCORE Agent Reference
 
-This file is the fast operational reference for agents working in the root
-workspace repo.
+<!-- ORIONCORE:BEGIN v1.0 -->
+## Aurora cross-repository work
+
+Use [ORIONCORE](https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/blob/main/docs/research/ORION__PROTOCOL__UNIVERSAL_ENTRY__v1.0__2026-12-26.md) as the project control plane. Read its [agent guidance](https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/blob/main/AGENTS.md) once per session alongside local instructions. Check authority, registration, the current queue, claims and open PRs before substantive work. Confirm scope and dependencies, use the applicable claim process, implement in the owning repository, validate and leave a linked handoff. If coordination is unavailable, disclose the gap and continue safe independent work only. A link grants no permission.
+<!-- ORIONCORE:END -->
+
+## Cross-repository orientation
+
+Run `python3 tools/orion.py orient --offline` for local guidance. See [shared claims and orientation](docs/research/ORION__GUIDE__SHARED_CLAIMS_AND_ORIENTATION__v1.0__2026-12-26.md) for the optional networked pilot. Existing local claims, review and permission rules still apply.
 
 ## Continuity Workbench (design work and handoffs)
 
-Pilot-directed: consult the private [Aurora Continuity Workbench](https://aurora-orion-continuity.auo959.chatgpt.site) for any L1/L2/L3 design-affecting work before mutation and at handoff. Read the [Aurora Continuity Workbench Protocol](docs/AURORA__PROTOCOL__CONTINUITY_WORKBENCH__v1.0__2026-12-19.md) for Archy preflight, RiverThread delta, live record IDs/revisions, same-layer scope, conflict checks and receipt validation. Use the authenticated Workbench plugin when available; report unavailable access and preserve a pending handoff rather than claiming synchronization. The register is coordination evidence only, not a replacement for this repo's session queue, current GitHub state, canonical owner surfaces, claim checks or promotion gates. Do not store private ledger content or credentials in a public repo. Control-plane-only work requires an explicit documented applicability decision; never infer one for layer work.
+Use the private [Aurora Continuity Workbench](https://aurora-orion-continuity.auo959.chatgpt.site) for scoped L1/L2/L3 design work at entry and handoff. Follow the [Workbench protocol](docs/AURORA__PROTOCOL__CONTINUITY_WORKBENCH__v1.0__2026-12-19.md) after the OCP orientation. Check live record revisions and conflicts. Access unavailable means pending sync, not fabricated clearance. Independently authorized nonconflicting work can continue under existing gates. Preserve the pending receipt. Do not expose private ledger data or credentials. The Workbench supplements the root queue, claims, repo evidence and canon review; it confers no execution authority.
+
+## Orion research and crew cognition
+
+Before changing crew behavior, scientific workflows, simulation continuity or evaluation, read [How Orion Station can learn](docs/research/ORION__WHITE_PAPER__INDIVIDUAL_COGNITION_AND_INSTITUTIONAL_DISCOVERY__v1.0__2026-12-25.md) and the [research operations and development protocol](docs/research/ORION__PROTOCOL__RESEARCH_OPERATIONS_AND_DEVELOPMENT__v1.0__2026-12-25.md). Use protocol §§7–8 to check existing work, map changes to work IDs and record evidence. These documents guide development. They confer no operational authority or canon status.
+
+This file is the fast operational reference for agents working in the root
+workspace repo.
 
 ## Workspace location (since 2026-07-01)
 
@@ -503,8 +517,7 @@ choice actually remains.
 5. Check `tool_versions` for tools installed since you last worked here.
 6. Run `git log --oneline -5` to see what landed since `last_updated`.
 7. Check active project-focus announcements with `python3 tools/project_focus_announcement.py --summary` if the startup hook did not already print them. These announcements are advisory focus guidance; they do not authorize nested-repo mutation or canon promotion.
-8. Apply the Continuity Workbench protocol to the affected layer; record the
-   preflight receipt or the documented control-plane-only exception.
+8. Apply scoped Workbench preflight or record pending sync. Do not bypass existing gates.
 
 ### On session end (do this before closing, unless the session made no meaningful changes)
 
@@ -524,8 +537,7 @@ choice actually remains.
    queue decision. Do not record approval without concrete evidence.
 3. Run `set-summary`, `record-commits`, and `make session-state-check`.
 4. Update `tool_versions` if anything was installed.
-5. Record the scoped Workbench handoff and observed revision (or pending sync
-   blocker); preserve the existing queue transition and audit evidence.
+5. Record the scoped Workbench handoff and observed new revision or pending-sync receipt.
 6. Push to origin so the other platform sees it immediately.
 
 ### Named workflows

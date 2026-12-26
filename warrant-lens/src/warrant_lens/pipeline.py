@@ -8,10 +8,10 @@ the in-text source extractor.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Iterable, Optional
 
-from .classify import classify
+from .classify import ClassifiedSegment, classify
 from .config_loader import (
     AppConfig,
     FitTable,
@@ -20,6 +20,7 @@ from .config_loader import (
     load_fit_table,
     load_taxonomy,
 )
+from .consensus import find_settled_claim
 from .filter import filter_demanding
 from .llm_client import HeuristicClient, LLMClient
 from .model import (
@@ -88,7 +89,9 @@ def analyze(
     # Demanding claims: [5] restate before [4] warrant flag is rendered (P7).
     for idx, cs in enumerate(flt.demanding):
         restated = restate(cs, client)
-        ctx = contexts.get(idx, ClaimContext())
+        ctx, consensus_basis = _apply_consensus(
+            cs, fit_table, contexts.get(idx, ClaimContext())
+        )
         warrant, flag = check_warrant(cs, fit_table, ctx)
         records.append(
             ClaimRecord(
@@ -102,12 +105,26 @@ def analyze(
                 attention_flag=flag,
                 standard_invoked=standard,
                 tool_extensions=restated.extensions,
+                consensus_basis=consensus_basis,
             )
         )
 
     # Stable order by span position for deterministic output.
     records.sort(key=lambda r: (r.span.start, r.span.end))
     return PipelineResult(records=records, standard_invoked=standard)
+
+
+def _apply_consensus(
+    cs: ClassifiedSegment, fit_table: FitTable, ctx: ClaimContext
+) -> tuple[ClaimContext, Optional[str]]:
+    """Mark a claim settled when it matches an encoded settled question (SPEC §7)."""
+    # Caller-supplied settledness (True or False) always wins.
+    if ctx.settled is not None:
+        return ctx, None
+    hit = find_settled_claim(cs.segment.text, cs.claim_type, fit_table.settled_claims(ctx.domain))
+    if hit is None:
+        return ctx, None
+    return replace(ctx, settled=True), f"{hit.claim_id}: {hit.consensus_basis}"
 
 
 def _claim_id(start: int, end: int) -> str:

@@ -91,3 +91,48 @@ python -m tools.canon_ops_http --canonrec /path/to/CanonRec \
 ```
 
 Send JSON requests with `Authorization: Bearer <token>`. `POST /v1/query` accepts a Canon Operations query within the configured snapshot and source scope. `POST /v1/provenance` accepts `layer`, `kind`, and `record_id`. `POST /v1/status` accepts `request_id` and returns the pinned journal entry with its receipt. Missing requests return an `unknown` finding. Staging and execution continue through the operator CLI.
+
+## Vertical slice (issue #50)
+
+`tools/canon_ops_vertical_slice.py` runs the whole chain on one synthetic, labelled fixture in a scratch directory:
+
+1. A QGIA forecast package with assumptions, unknowns and an untrusted note is staged on L1 through the bridge.
+2. The L1 approval receipt selects two scenario branches.
+3. Each branch's seed is staged on L2, with the naming receipt the v1 contract requires.
+4. The approved GUMAS run executes and then replays for each branch. The two receipts must match.
+5. Each run is registered with `attach_outcome` in `deterministic_simulation` mode, which yields one Station Chronicle atom per branch.
+6. An outcome and a Brier calibration record are attached to the forecast.
+7. A promotion review is requested. It returns `NEEDS_REVIEW` and changes nothing.
+8. The chain is projected into the CloudBank Quantum snapshot format and into an AuroraOS provenance view, and the two are checked for the same layer, source and receipt on every entry.
+
+The fixture CanonRec data repository is created inside the scratch directory with fixed commit dates, so its snapshot ID and every receipt are stable for a given engine commit. No file in any checkout is changed.
+
+```bash
+python -m tools.canon_ops_vertical_slice --out /tmp/slice
+python -m tools.canon_ops_vertical_slice --out /tmp/slice --contract-canonrec /path/to/CanonRec
+```
+
+Without `--contract-canonrec`, requests are checked for content and artifact digests and the AuroraOS view reads the journal history. With it, every request passes the published v1 validator at the pinned contract commit, and provenance also queries the pinned snapshot. `evidence.json` holds:
+
+- the refs and the fixture manifest;
+- the request and receipt inventory;
+- the replay comparison and the layer gates;
+- the Chronicle atoms;
+- both read models, with `promotion_ready_claimed: false`.
+
+`tests/test_canon_ops_vertical_slice.py` runs the happy path once and checks each negative path at its boundary:
+
+- direct QGIA-to-GUMAS dispatch;
+- a request for an operation that creates canon;
+- evidence altered after approval;
+- a reused request ID with changed content;
+- a stale expected state;
+- a missing approval receipt;
+- a cross-layer target;
+- a tampered run receipt and tampered run output;
+- a replay that drifts;
+- a duplicate Chronicle registration;
+- the journal being unavailable (reads continue from the verified export);
+- a prompt-injection note inside a source, which stays data.
+
+Set `CANON_OPS_CONTRACT_CANONREC` to a CanonRec clone to run the same slice through the published validator. The intake now refuses a missing required gate or a cross-layer target itself, so the bounded run without the contract still stops both at the bridge.

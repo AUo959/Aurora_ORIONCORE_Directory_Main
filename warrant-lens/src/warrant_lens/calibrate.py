@@ -14,13 +14,18 @@ Recall (best effort — requires labelling unflagged claims too):
     Only meaningful if the user also labelled the silent claims; otherwise
     reported as null.
 
+Precision target (SPEC §10 precision_bias, §8.1 "tune hard for precision"):
+    The report checks overall precision, and precision per reason code,
+    against config.yaml precision_bias. Reason codes below it are named so
+    the operator knows which kind of flag is costing attention.
+
 Two modes:
   - interactive: prompt-by-prompt at the terminal, in span order. Skippable.
   - file: read labels from a CSV (claim_id,worth_attention[,notes]).
 
 Both write the canonical labelled-trace file with the same archival convention
 plus a `.labels` suffix, e.g.
-    WARRANTLENS__TRACE__topic__v1.0__YYYY-MM-DD.labels.jsonl
+    WARRANTLENS__TRACE__topic__vX.X__YYYY-MM-DD.labels.jsonl
 """
 from __future__ import annotations
 
@@ -31,6 +36,8 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 from typing import Iterable, Optional, TextIO
+
+from .config_loader import load_app_config
 
 
 VALID_LABELS = {"yes", "no", "unsure"}
@@ -76,6 +83,46 @@ class CalibrationReport:
     """Counts keyed by 'flagged_yes', 'flagged_no', 'flagged_unsure',
     'silent_yes', 'silent_no', 'silent_unsure'."""
 
+    precision_bias: Optional[float] = None
+    """SPEC §10 target precision for flags; None skips the target check."""
+
+    precision_by_reason: dict[str, float] = field(default_factory=dict)
+    """Precision of yes/no-labelled flagged claims, keyed by reason_code."""
+
+    @property
+    def meets_precision_bias(self) -> Optional[bool]:
+        """Return whether precision reaches precision_bias, or None when either is unknown."""
+        if self.precision is None or self.precision_bias is None:
+            return None
+        return self.precision >= self.precision_bias
+
+    @property
+    def reasons_below_bias(self) -> list[str]:
+        """Return reason codes whose labelled precision is below precision_bias."""
+        bias = self.precision_bias
+        if bias is None:
+            return []
+        return [code for code, p in self.precision_by_reason.items() if p < bias]
+
+    def _precision_target_lines(self) -> list[str]:
+        """Return the markdown lines for the precision_bias target section."""
+        if self.precision_bias is None:
+            return []
+        verdict = {True: "met", False: "**below target**", None: "_not computable_"}
+        lines = [
+            "## Precision target (precision_bias)",
+            "",
+            f"- Target: {self.precision_bias:.3f} (config.yaml `precision_bias`, SPEC §10)",
+            f"- Overall: {verdict[self.meets_precision_bias]}",
+            f"- Reason codes below target: {', '.join(self.reasons_below_bias) or 'none'}",
+            "",
+        ]
+        if self.precision_by_reason:
+            lines += ["| reason_code | precision |", "|---|---:|"]
+            lines += [f"| {c} | {p:.3f} |" for c, p in self.precision_by_reason.items()]
+            lines.append("")
+        return lines
+
     def to_markdown(self, source_trace: Optional[Path] = None) -> str:
         lines: list[str] = []
         lines.append("# Warrant Lens — Calibration Report")
@@ -103,6 +150,7 @@ class CalibrationReport:
         else:
             lines.append(f"- Recall (estimated): **{self.recall:.3f}**")
         lines.append("")
+        lines.extend(self._precision_target_lines())
         lines.append("## Confusion matrix")
         lines.append("")
         lines.append("| | yes | no | unsure |")
@@ -252,63 +300,57 @@ def label_interactive(
 # Scoring
 # ---------------------------------------------------------------------------
 
-def compute_report(labelled: list[LabelledRecord]) -> CalibrationReport:
-    confusion: dict[str, int] = {}
-
-    def bump(key: str) -> None:
-        confusion[key] = confusion.get(key, 0) + 1
-
-    n_total = len(labelled)
-    n_flagged = sum(1 for lr in labelled if lr.flagged)
-    n_silent = n_total - n_flagged
-    n_lf = 0
-    n_ls = 0
-
-    flagged_yes = 0
-    flagged_no = 0
-    silent_yes = 0
-    silent_no = 0
-
+def precision_by_reason(labelled: Iterable[LabelledRecord]) -> dict[str, float]:
+    """Return precision of yes/no-labelled flagged claims grouped by reason code."""
+    tallies: dict[str, list[int]] = {}
     for lr in labelled:
-        wa = lr.worth_attention
-        if wa not in VALID_LABELS:
-            continue
-        bucket = ("flagged" if lr.flagged else "silent") + "_" + wa
-        bump(bucket)
-        if lr.flagged:
-            n_lf += 1
-            if wa == "yes":
-                flagged_yes += 1
-            elif wa == "no":
-                flagged_no += 1
-        else:
-            n_ls += 1
-            if wa == "yes":
-                silent_yes += 1
-            elif wa == "no":
-                silent_no += 1
+        if lr.flagged and lr.worth_attention in {"yes", "no"}:
+            tally = tallies.setdefault(lr.reason_code or "UNKNOWN", [0, 0])
+            tally[0 if lr.worth_attention == "yes" else 1] += 1
+    return {code: yes / (yes + no) for code, (yes, no) in sorted(tallies.items())}
 
-    denom_p = flagged_yes + flagged_no
-    precision = (flagged_yes / denom_p) if denom_p > 0 else None
+
+def _ratio(num: int, denom: int) -> Optional[float]:
+    """Return num / denom, or None when denom is zero."""
+    return num / denom if denom else None
+
+
+def _confusion_counts(labelled: Iterable[LabelledRecord]) -> dict[str, int]:
+    """Return counts keyed '<flagged|silent>_<yes|no|unsure>' for labelled records only."""
+    # Only buckets that occur get a key.
+    confusion: dict[str, int] = {}
+    for lr in labelled:
+        if lr.worth_attention in VALID_LABELS:
+            key = ("flagged_" if lr.flagged else "silent_") + str(lr.worth_attention)
+            confusion[key] = confusion.get(key, 0) + 1
+    return confusion
+
+
+def compute_report(
+    labelled: list[LabelledRecord], precision_bias: Optional[float] = None
+) -> CalibrationReport:
+    """Score labelled records: precision, best-effort recall and the precision_bias check."""
+    confusion = _confusion_counts(labelled)
+    n_flagged = sum(1 for lr in labelled if lr.flagged)
+    flagged_yes = confusion.get("flagged_yes", 0)
+    n_ls = sum(confusion.get(f"silent_{wa}", 0) for wa in VALID_LABELS)
 
     # Recall only computable if at least one silent claim was labelled
     # (otherwise the denominator is just flagged_yes and recall == 1.0 by
     # construction — meaningless).
-    if n_ls > 0:
-        all_yes = flagged_yes + silent_yes
-        recall = (flagged_yes / all_yes) if all_yes > 0 else None
-    else:
-        recall = None
+    recall = _ratio(flagged_yes, flagged_yes + confusion.get("silent_yes", 0)) if n_ls else None
 
     return CalibrationReport(
-        n_total=n_total,
+        n_total=len(labelled),
         n_flagged=n_flagged,
-        n_silent=n_silent,
-        n_labelled_flagged=n_lf,
+        n_silent=len(labelled) - n_flagged,
+        n_labelled_flagged=sum(confusion.get(f"flagged_{wa}", 0) for wa in VALID_LABELS),
         n_labelled_silent=n_ls,
-        precision=precision,
+        precision=_ratio(flagged_yes, flagged_yes + confusion.get("flagged_no", 0)),
         recall=recall,
         confusion=confusion,
+        precision_bias=precision_bias,
+        precision_by_reason=precision_by_reason(labelled),
     )
 
 
@@ -323,10 +365,12 @@ def run_calibration(
     interactive: bool = False,
     label_silent: bool = False,
     out_dir: Optional[Path] = None,
+    precision_bias: Optional[float] = None,
 ) -> tuple[Path, Path, CalibrationReport]:
     """Return (labelled_jsonl_path, report_md_path, report).
 
     Exactly one of labels_csv / interactive must be provided.
+    precision_bias defaults to config.yaml's value when not given.
     """
     if not labels_csv and not interactive:
         raise ValueError("Provide labels_csv or set interactive=True.")
@@ -339,7 +383,7 @@ def run_calibration(
     else:
         labelled = label_from_csv(records, labels_csv)  # type: ignore[arg-type]
 
-    report = compute_report(labelled)
+    report = compute_report(labelled, precision_bias=_resolve_precision_bias(precision_bias))
 
     target_dir = out_dir or trace_path.parent
     target_dir.mkdir(parents=True, exist_ok=True)
@@ -349,3 +393,8 @@ def run_calibration(
     write_labelled_trace(lab_path, labelled)
     rep_path.write_text(report.to_markdown(source_trace=trace_path), encoding="utf-8")
     return lab_path, rep_path, report
+
+
+def _resolve_precision_bias(value: Optional[float]) -> float:
+    """Return value, or config.yaml precision_bias when value is None."""
+    return load_app_config().precision_bias if value is None else value

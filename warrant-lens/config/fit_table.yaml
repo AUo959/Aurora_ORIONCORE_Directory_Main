@@ -48,7 +48,7 @@ domains:
       strong: [official_docs, source_code_repository, peer_reviewed_primary_body]
       weak:   [self_published_blog, social_media]
 
-# Settled-claim consensus markers (used by warrant.py to derive domain_consensus).
+# Settled-claim consensus markers (read by config_loader / consensus.py, SPEC §7).
 # Only field-internal artifacts. Never public-sentiment signals (Principle: see
 # SPEC §7 — discourse-level controversy must not influence the verdict).
 settled_claim_markers:
@@ -58,3 +58,32 @@ settled_claim_markers:
       - position_statement_body   # field-society position statements
     # If a claim's owning field has produced these and a synthesis report agrees,
     # the claim is treated as settled. Otherwise: default to frontier handoff.
+
+    # Settled questions (SPEC §7). A claim counts as settled ONLY when it
+    # matches an entry here; everything else keeps the frontier handoff.
+    #
+    # An entry matches when EVERY match_all group has at least one of its terms
+    # in the claim text (lower-case substring match). Matching names the
+    # settled QUESTION, not the side argued: "X has warmed" and "X has not
+    # warmed" match the same entry, so the verdict never depends on which
+    # conclusion is argued (T-CLIMATE). Keep entries narrow: a miss only adds
+    # a frontier note, a wrong match hides one.
+    #
+    # consensus_basis names the field-internal artifact that settles the
+    # question. It is copied into each matching ClaimRecord as consensus_basis.
+    #
+    # Seed entries are the two claims this module's acceptance tests already
+    # treat as settled (T-CLIMATE, T-PRIMARY), with the artifact kinds named in
+    # the consensus_bearing_source_classes comments above. Extend deliberately.
+    settled_claims:
+      - id: global_surface_warming_since_1900
+        consensus_basis: "synthesis_report: IPCC assessment reports"
+        match_all:
+          - [planet, global, earth]
+          - [warm]
+          - ["1850", "1880", "1900", pre-industrial, preindustrial, industrial era]
+      - id: smoking_causes_lung_cancer
+        consensus_basis: "synthesis_report: US Surgeon General reports on smoking and health"
+        match_all:
+          - [smok]
+          - [lung cancer]

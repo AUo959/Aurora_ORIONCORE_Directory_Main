@@ -158,13 +158,13 @@
       "repo": "root",
       "description": "Verify the redacted AWS IAM access-key ID has been deactivated in AWS console; historical catalog/session_state.json references require owner-approved remediation or baseline acceptance.",
       "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
+      "updated_at": "2026-12-21T04:05:54Z",
       "review_at": "2026-08-27T20:06:05Z",
-      "next_action": "[migrated] Verify the redacted AWS IAM access-key ID has been deactivated in AWS console;",
+      "next_action": "Owner deactivates or deletes the old AWS access key (ending K4ZA) per the Claude Duet task; then accept the historical redacted references as baseline and complete this item.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
       "approval_required": false,
       "waiting_on": "owner",
-      "trigger": "Owner reviews the queue and rules on this item."
+      "trigger": "Tracked in the Claude Duet task 'Retire the old AWS key and SonarCloud token' (2026-12-21). Close this item when that task records the step done. Steps for the AWS key ending K4ZA are on that task."
     },
     {
       "id": "roadmap-1.1",
@@ -217,26 +217,15 @@
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "CloudBank R1-R10 review (intake/Aurora_CloudBank_Review_R1_R10.md): all 7 P0 deployment-blockers verified fixed as of CloudBank HEAD 2026-07-08; residual P1/P3 hardening still open (spot-verified P3-2 provenance hash still 'pass', P3-4 _detect_unauthorized_access still 'return False'). Audit remaining P1/P2/P3/stub items line-by-line and fix in CloudBank nested repo.",
       "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-09-10T20:06:05Z",
-      "next_action": "[migrated] CloudBank R1-R10 review (intake/Aurora_CloudBank_Review_R1_R10.md): all 7 P0 deployment-blockers verified fixed as of CloudBank HEAD 2026-07-08;",
+      "updated_at": "2026-12-22T05:30:00Z",
+      "review_at": "2027-01-05T17:00:00Z",
+      "next_action": "Remaining from intake review R1-R10: Phase 2 persistence (MonitoringSystem alert/incident counts, AuMemManager persist/restore, SubroutineRegistry execution history); Phase 4 stubs S-1/S-2 (knowledge sync returns 0), S-5 forecast stubs, S-6 AuMem persist/restore; Phase 5 singleton locks (registry, agent, firewall, DLP tracker), per-request instantiation in api_enhanced.py, auto-register env gate, counter naming.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false
-    },
-    {
-      "id": "qgia-runtime-onepager-route",
-      "status": "ready",
-      "assigned_to": "either",
-      "priority": "medium",
-      "kind": "work",
-      "repo": "CanonRec",
-      "description": "Route QGIA_Runtime_OnePager.md (root loose, 406 ln, v4.2.1) into the QGIA knowledge domain. Genuine unrecovered artifact: portable LLM-executable analytic process export (identity/checklist/axioms/math toolkit/SATs). Not in qgia repos or CanonRec. Owner picks target repo (qgia-knowledge-library-main or -spine-main) + path. Dependency: resolve R13 (qgia-knowledge-library dirty tree) first.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-09-10T20:06:05Z",
-      "next_action": "[migrated] Route QGIA_Runtime_OnePager.md (root loose, 406 ln, v4.2.1) into the QGIA knowledge domain.",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false
+      "approval_required": false,
+      "progress_note": "2026-12-22: Phase 3 (P3-1..P3-9) fixed with one test each, CloudBank #1870 (77f39b4).",
+      "evidence_refs": [
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1870"
+      ]
     },
     {
       "id": "tobias-qin-draft-reconcile",
@@ -284,40 +273,6 @@
       "approval_required": false
     },
     {
-      "id": "naming-gate-owner-records",
-      "status": "waiting",
-      "assigned_to": "owner",
-      "priority": "medium",
-      "kind": "decision",
-      "repo": "root",
-      "description": "Your L2 naming-admission gate (a242f3e, effective 2026-07-22) flags 10 char records from your parallel buildout as lacking naming_receipt/naming_exemption: char_aveline_soryn, char_calder_vey, char_corin_hale, char_eira_valkyrie, char_iven_raal, char_maelin_saye, char_mara_venn, char_selene_ark, char_sera_thalen, char_tessa_korr. All predate the gate (grandfathered; CI only checks PR-diff files so they won't block unless re-touched). NOT modified by me \u2014 your records: add naming_receipt (if minted via NameService) or naming_exemption (owner_locked/recovered_source) as appropriate. All 26 of my salvage/capsule character records now carry recovered_source exemptions and pass the gate.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-08-27T20:06:05Z",
-      "next_action": "[migrated] Your L2 naming-admission gate (a242f3e, effective 2026-07-22) flags 10 char records from your parallel buildout as lacking naming_receipt/naming_exemption: char_aveline_soryn, char_calder_vey, char_corin_hale, char_eira_valkyrie, char_iven_raal, char_maelin_saye, char_mara_venn, char_selene_ark, char_sera_thalen, char_tessa_korr.",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false,
-      "waiting_on": "owner",
-      "trigger": "Owner reviews the queue and rules on this item."
-    },
-    {
-      "id": "amelia-rivers-l1-check",
-      "status": "waiting",
-      "assigned_to": "owner",
-      "priority": "low",
-      "kind": "decision",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "L1 (not L2): AURORA_GUMAS_STAFF_REGISTRY_SSOT profile amelia-rivers has no matching canon/L1/characters record. Previously identified as an L1 dev/expert-panel persona (Simulation Architect reviewer) rather than an in-world Orion Station crew member. Owner: confirm whether she is a station crew member needing an L1 record, or a meta/dev persona to leave out.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-08-27T20:06:05Z",
-      "next_action": "[migrated] L1 (not L2): AURORA_GUMAS_STAFF_REGISTRY_SSOT profile amelia-rivers has no matching canon/L1/characters record.",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false,
-      "waiting_on": "owner",
-      "trigger": "Owner reviews the queue and rules on this item."
-    },
-    {
       "id": "warrant-lens-root-relocation",
       "status": "ready",
       "assigned_to": "either",
@@ -346,23 +301,6 @@
       "next_action": "[migrated] Establish seat-of-government / duty-station locations in canon.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
       "approval_required": false
-    },
-    {
-      "id": "omega9-sentinel-roster-framing",
-      "status": "waiting",
-      "assigned_to": "owner",
-      "priority": "low",
-      "kind": "decision",
-      "repo": "root",
-      "description": "FRAMING QUESTION (owner): is the Sentinel unit roster part of the SETTING, or per-run simulation state? Omega9_Emergence_Log records Sentinel Omega-9 and Event.Kaelor_Chainfire.v1 (first documented emergent adaptive route logic; Extraction Point Theta-4 -> Sector Epsilon-G). None of Omega-9, Kaelor Chainfire, Epsilon-G, Theta-4 exist in canon. It was NOT promoted because it is simulation instance output (SimTime stamp, sentinel_id, L1 review team), which Canon Protocol \u00a75 treats as tertiary. If Sentinel units are setting entities rather than run state, this routes through the reconciler as an evidentiary question. Distinct from Omega-Veil (rogue AI warlord, already canon).",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-08-27T20:06:05Z",
-      "next_action": "[migrated] FRAMING QUESTION (owner): is the Sentinel unit roster part of the SETTING, or per-run simulation state? Omega9_Emergence_Log records Sentinel Omega-9 and Event.Kaelor_Chainfire.v1 (first documented emergent adaptive route logic;",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false,
-      "waiting_on": "owner",
-      "trigger": "Owner reviews the queue and rules on this item."
     },
     {
       "id": "sovereign-nexus-crisis-event",
@@ -410,21 +348,6 @@
       "approval_required": false
     },
     {
-      "id": "kaelors-rift-sentinel-command-overlap",
-      "status": "ready",
-      "assigned_to": "either",
-      "priority": "medium",
-      "kind": "work",
-      "repo": "root",
-      "description": "Canon lists Elias Radek as the Judicator Prime's Sentinel-Commander while the Kaelor's Rift log gives Colonel Idris Vale as Sentinel strike lead. Not a contradiction on its face (ship's company vs Marshal Intelligence Directorate strike lead) but the relationship is unstated. Route through aurora-canon-reconciler conflict scan.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-09-10T20:06:05Z",
-      "next_action": "[migrated] Canon lists Elias Radek as the Judicator Prime's Sentinel-Commander while the Kaelor's Rift log gives Colonel Idris Vale as Sentinel strike lead.",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false
-    },
-    {
       "id": "l2-location-subtype-classification",
       "status": "ready",
       "assigned_to": "either",
@@ -440,23 +363,6 @@
       "approval_required": false
     },
     {
-      "id": "cloudbank-local-backlog-publication-2026-08-11",
-      "status": "waiting",
-      "assigned_to": "owner",
-      "priority": "high",
-      "kind": "decision",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "Review and authorize the next CloudBank publication pass from isolated local branches: 1482 hardening cb8da9bc requires a compatibility decision for pre-hardening runtime 1.2 persisted runs; 1381 local merge 9d59340f and 1343 fix d677fccc need push and CI refresh; issue implementations 1453 at 2cd6741b, 1457 at 58285cc0, and 1456 at 4f53486c are locally validated and should be published draft-only if authorized. PR 1492 remains blocked by a missing required CI Check and needs an authorized check rerun or a new event. Keep the live L1 experiment isolated and do not merge, close, comment, resolve threads, mark ready, dispatch workflows, promote canon, or INIT without explicit authorization.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-08-27T20:06:05Z",
-      "next_action": "[migrated] Review and authorize the next CloudBank publication pass from isolated local branches: 1482 hardening cb8da9bc requires a compatibility decision for pre-hardening runtime 1.2 persisted runs;",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false,
-      "waiting_on": "owner",
-      "trigger": "Owner reviews the queue and rules on this item."
-    },
-    {
       "id": "ace-next-scope",
       "status": "ready",
       "assigned_to": "either",
@@ -468,21 +374,6 @@
       "updated_at": "2026-08-27T20:06:05Z",
       "review_at": "2026-09-10T20:06:05Z",
       "next_action": "[migrated] ACE now has executable RETRIEVED_CANON, DERIVED_CANON, GENERATED_CANON, CANON_REVISION, TRUE_CONFLICT, and EXECUTION_BLOCKED semantics;",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false
-    },
-    {
-      "id": "worktree-uncommitted-sweep",
-      "status": "ready",
-      "assigned_to": "either",
-      "priority": "medium",
-      "kind": "work",
-      "repo": "root",
-      "description": "Uncommitted work in /private/tmp worktrees is invisible to every status check that looks at the main tree, and /private/tmp is subject to OS cleanup. The L1 embodiment work sat there with zero commits on its branch and was nearly lost. Add a check (Stop hook or make target) that walks 'git worktree list' for every registered repo and reports dirty worktrees plus branches with zero commits, so fragile work surfaces automatically instead of by chance.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-09-10T20:06:05Z",
-      "next_action": "[migrated] Uncommitted work in /private/tmp worktrees is invisible to every status check that looks at the main tree, and /private/tmp is subject to OS cleanup.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
       "approval_required": false
     },
@@ -547,134 +438,25 @@
       "approval_required": false
     },
     {
-      "id": "gsb-uib-directorship-conflict",
-      "status": "ready",
-      "assigned_to": "either",
-      "priority": "medium",
-      "kind": "work",
-      "repo": "root",
-      "description": "char_sarina_vael is 'Director of the Galactic Security Bureau (GSB)' while char_callan_deyrus is 'Head of Union Intelligence Bureau (UIB)', and canon rules GSB a superseded draft name for the UIB \u2014 two records heading one agency. Sarina Vael was promoted 2026-07-21 with a conflict scan recording 'zero name/office collisions'; the GSB->UIB ruling is dated 2026-07-20, one day earlier, and was not consulted. Readings: sequence (earlier-era director, parallel to Durn->Saros), duplication across salvage generations, or genuinely distinct bodies. NOT decided \u2014 the Durn/Saros case had an explicit owner retcon ruling and this has none. Recorded on both records with conflict_flags gsb_uib_directorship.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-09-10T20:06:05Z",
-      "next_action": "[migrated] char_sarina_vael is 'Director of the Galactic Security Bureau (GSB)' while char_callan_deyrus is 'Head of Union Intelligence Bureau (UIB)', and canon rules GSB a superseded draft name for the UIB \u2014 two records heading one agency.",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false
-    },
-    {
-      "id": "superseded-name-check-wiring",
-      "status": "ready",
-      "assigned_to": "either",
-      "priority": "medium",
-      "kind": "work",
-      "repo": "root",
-      "description": "tools/canon_superseded_names.py exists and passes but is not wired into any gate. Options: call it from the aurora-canon-reconciler conflict scan so promotions consult rename rulings at the point of decision (the original gap), and/or add it to workspace_verify as a warning-level check. Also currently parses only the 'early X name \"A\" -> canonical **B**' form; the Durn/Saros retitling ('under the earlier title ... subsequently retitled') is a second, unparsed shape worth adding.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-09-10T20:06:05Z",
-      "next_action": "[migrated] tools/canon_superseded_names.py exists and passes but is not wired into any gate.",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false
-    },
-    {
-      "id": "constellation-connectivity-publication-2026-08-19",
-      "status": "ready",
-      "assigned_to": "codex",
-      "priority": "high",
-      "kind": "work",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "Publish the coordinated integration/connectivity-pass-2026-08-19 stack after explicit nested-repo scope is confirmed: CloudBank cb35bfc5, qgia-knowledge-library 4f3a8bd1, qgia-knowledge-spine 7856e43a, then root 6349b1f8. Live 2026-08-26 audit found all branches current or cleanly mergeable. Open PRs without merging; validate and later merge in order hub, spokes, root. Root publication-debt reconciliation PR #83 records the 54 settled historical decisions and reduces the non-exempt ledger to this four-branch stack after merge.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-08-27T20:06:05Z",
-      "next_action": "[migrated] Publish the coordinated integration/connectivity-pass-2026-08-19 stack after explicit nested-repo scope is confirmed: CloudBank cb35bfc5, qgia-knowledge-library 4f3a8bd1, qgia-knowledge-spine 7856e43a, then root 6349b1f8.",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false
-    },
-    {
-      "id": "gumas-phase11-controls-contract",
-      "status": "ready",
-      "assigned_to": "either",
-      "priority": "high",
-      "kind": "work",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "Successor to gumas-phase10-reporter. Per DTER v2.1 on agent/gumas-flash-rebellion-battle-baseline (draft PR CloudBank #1506), current phase is Phase 11: authority-safe determinism/substitution controls contract plus a refusing preflight. DEFINE ONLY, do not execute. Three controls: A same-input exact replay (byte-identical ledger, termination, report, exporter identities); B class substitution (change only the versioned CanonRec class input, prove permitted resolved physical deltas, unchanged generic engine must propagate); C polity substitution (same for polity input, doctrine/command/resource deltas). The contract must separate four identities per control: source/CanonRec input, resolved tactical-input, T0/run/ledger, and report/export. Preflight must fail closed and refuse execution unless the owner separately opens the execution gate. Control A/B/C execution and Run 0 remain BLOCKED pending the committed contract and explicit owner execution authority.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-08-27T20:06:05Z",
-      "review_at": "2026-08-27T20:06:05Z",
-      "next_action": "[migrated] Successor to gumas-phase10-reporter.",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false
-    },
-    {
-      "id": "prose-ledger-outcome-vocabulary-normalization",
-      "status": "ready",
-      "priority": "low",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "root",
-      "description": "Normalize prose_ledger_triage.outcome across the 25 records triaged before the vocabulary existed: 23 carry no outcome key and 2 carry prose sentences instead of a term. Derive each from the content already in the record (enriched / corroborated / no_content / misresolved); do not re-triage. Found by the 2026-09-01 audit of 02d6a40, which backfilled the 8 same-shaped records from that commit. Exit condition: every record with a triage block has an outcome drawn from the vocabulary, and a test asserts it.",
-      "created_at": "2026-09-01T16:51:49Z",
-      "updated_at": "2026-09-01T16:51:49Z",
-      "review_at": "2026-09-01T16:51:49Z",
-      "next_action": "Normalize prose_ledger_triage.outcome across the 25 records triaged before the vocabulary existed: 23 carry no outcome key and 2 carry prose sentences instead of a term. Derive each from the content already in the record (enriched / corroborated / no_content / misresolved); do not re-triage. Found by the 2026-09-01 audit of 02d6a40, which backfilled the 8 same-shaped records from that commit. Exit condition: every record with a triage block has an outcome drawn from the vocabulary, and a test asserts it.",
-      "definition_of_done": "The described work is completed and validated.",
-      "approval_required": false
-    },
-    {
-      "id": "connectivity-pass-pr-or-retire",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "root",
-      "description": "publication_debt reports 3 unpublished_branch entries, all now pushed with no open PR: root integration/connectivity-pass-2026-08-19 (3 commits ahead), aurora-cloudbank-symbolic-main integration/connectivity-pass-2026-08-19 (1 ahead), and aurora-cloudbank-symbolic-main codex/cloudbank-issue-1504-root-declaration-precommit (1 ahead). The GH007 block that kept the root branch off origin is resolved; what remains is whether each branch lands or is retired.",
-      "created_at": "2026-09-08T04:12:16Z",
-      "updated_at": "2026-09-08T04:12:16Z",
-      "review_at": "2026-09-22T00:00:00Z",
-      "next_action": "Open a PR per branch, or retire the branch deliberately and record the exemption.",
-      "definition_of_done": "publication_debt scan reports zero non-exempt entries.",
-      "approval_required": false,
-      "evidence_refs": [
-        "publication_debt scan, 2026-09-08: 3 entries, +65 exempted",
-        "reports/analysis/ORION__AUDIT__L3_SALVAGE_PASS__v1.2__2026-09-08.md"
-      ]
-    },
-    {
-      "id": "plugin-constellation-peer-review-20260930",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "claude-code",
-      "kind": "work",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "Complementary review of CloudBank plug-in consolidation #1622; debt rd-20260930-plugin-constellation.",
-      "created_at": "2026-10-01T01:31:56Z",
-      "updated_at": "2026-10-01T01:31:56Z",
-      "review_at": "2026-10-07T01:30:00Z",
-      "next_action": "Independently verify the four-file diff, source hashes, identity boundaries and canon checks; record a peer-review receipt.",
-      "definition_of_done": "Complementary receipt recorded and debt cleared or concrete findings assigned.",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/plugin_constellation_landing_20260930.md"
-      ]
-    },
-    {
       "id": "gh-cloudbank-1233",
-      "status": "ready",
+      "status": "waiting",
       "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
+      "assigned_to": "owner",
+      "kind": "decision",
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "[GitHub aurora-cloudbank-symbolic#1233] Ethics documentation follow-ups (consolidated). Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1233 on 2026-11-27 (issue closed with pointer). Full body, 2 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1233.md.",
       "created_at": "2026-11-27T17:15:17Z",
-      "updated_at": "2026-11-27T17:15:17Z",
-      "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/cloudbank-1233.md (original issue body and comment history) and resume from its last recorded state.",
+      "updated_at": "2026-12-22T05:30:00Z",
+      "review_at": "2027-01-05T17:00:00Z",
+      "next_action": "Hash the candidate packages and internal files listed in the custody retrieval worklist (CloudBank #1873) on the machine that holds the workspace; then fill the matching custody fields in recovered_protocol_manifest.json. Gate-001B evidence and scan dispositions remain external.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1233.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
-        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1233"
-      ]
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1233",
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1873"
+      ],
+      "waiting_on": "owner",
+      "trigger": "Travis runs the package and internal-file hash checks in CloudBank docs/ethics/recovered_protocols/CUSTODY_RETRIEVAL_WORKLIST.md on the local Aurora workspace and shares the results."
     },
     {
       "id": "gh-cloudbank-1361",
@@ -685,32 +467,38 @@
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "[GitHub aurora-cloudbank-symbolic#1361] security: resolve SHADOWFAX identity and custody ambiguity across ORD runtime surfaces. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1361 on 2026-11-27 (issue closed with pointer). Full body, 1 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1361.md.",
       "created_at": "2026-11-27T17:15:17Z",
-      "updated_at": "2026-11-27T17:15:17Z",
-      "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/cloudbank-1361.md (original issue body and comment history) and resume from its last recorded state.",
+      "updated_at": "2026-12-22T05:30:00Z",
+      "review_at": "2027-01-05T17:00:00Z",
+      "next_action": "Revision 2 of Gate-001A (CloudBank #1872) resolved the ORD-3 finding through the lineage record and runtime name gate (#1869). Open: GATE-001A-R2-F001, attribute the OPAL2 SHERLOCK/WATSON tools' lineage (independent opal2.* namespace or held behind the custody gate), then a revision 3 retest. The SHADOWFAX internal file is still to be attributed and hashed via docs/ethics/recovered_protocols/CUSTODY_RETRIEVAL_WORKLIST.md.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1361.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
-        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1361"
-      ]
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1361",
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1869",
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1872"
+      ],
+      "progress_note": "2026-12-22: CloudBank #1869 (runtime identifier register + regression gate, ORD-3 lineage from the MCP Shuttle Bay spec; cleanup script keeps the custody bundle); #1872 Gate-001A revision 2 retest."
     },
     {
       "id": "gh-cloudbank-1380",
-      "status": "ready",
+      "status": "waiting",
       "priority": "medium",
       "assigned_to": "either",
       "kind": "work",
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "[GitHub aurora-cloudbank-symbolic#1380] security(continuity): define trust, consent, revocation, retention, and execution-default-off controls. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1380 on 2026-11-27 (issue closed with pointer). Full body, 2 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1380.md.",
       "created_at": "2026-11-27T17:15:17Z",
-      "updated_at": "2026-11-27T17:15:17Z",
-      "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/cloudbank-1380.md (original issue body and comment history) and resume from its last recorded state.",
+      "updated_at": "2026-12-22T05:30:00Z",
+      "review_at": "2027-01-19T17:00:00Z",
+      "next_action": "Phases 1-4 done: libraries (CloudBank #1824); persisted consent/grant/confirmation records + /v1/continuity/policy decisions (#1840); restore apply gated on a stored allowed decision re-evaluated at apply time and bound to the staged checkpoint revision (#1842); policy records, revocations and decisions mirrored to the Insight Ledger through a durable outbox (#1843, Codex-reviewed). Cross-tenant use is denied by construction (tenant-scoped records, POL-D014/POL-D025, tested); a cross-tenant sharing feature would need independently verified authority in each tenant per policy. Remaining: gate relay and publication once those live routes exist.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1380.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
         "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1380"
-      ]
+      ],
+      "progress_note": "2026-12-19: phase 1 merged (CloudBank #1824, 43925c6). 2026-12-22: checked main 786364d..77f39b4: /v1/continuity has object, alias and asset routes only; relay and publication remain plan-only, so the policy gate has nothing live to wrap yet.",
+      "waiting_on": "artifact",
+      "trigger": "A live continuity relay or publication route lands on CloudBank main (today relay_transfer.py only plans offline transfers and no publication route exists)."
     },
     {
       "id": "gh-cloudbank-1459",
@@ -731,77 +519,24 @@
       ]
     },
     {
-      "id": "gh-cloudbank-1467",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "[GitHub aurora-cloudbank-symbolic#1467] feat: implement RiverCycle Phase 1 passive diagnostics. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1467 on 2026-11-27 (issue closed with pointer). Full body, 1 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1467.md.",
-      "created_at": "2026-11-27T17:15:18Z",
-      "updated_at": "2026-11-28T18:30:00Z",
-      "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Phase 0 (#1466) passed 2026-11-28 on CloudBank main a436a5dd; build RiverCycle Phase 1 passive diagnostics against that baseline. Read catalog/backlog_archive/cloudbank-1467.md for scope and acceptance criteria, and reports/analysis/aurora_llm/T3_PHASE0_BASELINE_RECEIPT__cloudbank-1466__2026-11-28.md for the baseline, seed 1337 and metric set.",
-      "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1467.md are met on main, with evidence linked here.",
-      "approval_required": false,
-      "evidence_refs": [
-        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1467",
-        "reports/analysis/aurora_llm/T3_PHASE0_BASELINE_RECEIPT__cloudbank-1466__2026-11-28.md"
-      ]
-    },
-    {
-      "id": "gh-cloudbank-1468",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "[GitHub aurora-cloudbank-symbolic#1468] research: define the Aurora native learner foundation. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1468 on 2026-11-27 (issue closed with pointer). Full body, 1 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1468.md.",
-      "created_at": "2026-11-27T17:15:18Z",
-      "updated_at": "2026-11-27T17:15:18Z",
-      "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/cloudbank-1468.md (original issue body and comment history) and resume from its last recorded state.",
-      "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1468.md are met on main, with evidence linked here.",
-      "approval_required": false,
-      "evidence_refs": [
-        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1468"
-      ]
-    },
-    {
-      "id": "gh-cloudbank-1469",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "[GitHub aurora-cloudbank-symbolic#1469] research: refine canon-grounded GUMAS pressure and recovery dynamics. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1469 on 2026-11-27 (issue closed with pointer). Full body, 1 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1469.md.",
-      "created_at": "2026-11-27T17:15:18Z",
-      "updated_at": "2026-11-27T17:15:18Z",
-      "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/cloudbank-1469.md (original issue body and comment history) and resume from its last recorded state.",
-      "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1469.md are met on main, with evidence linked here.",
-      "approval_required": false,
-      "evidence_refs": [
-        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1469"
-      ]
-    },
-    {
       "id": "gh-cloudbank-1477",
-      "status": "ready",
+      "status": "waiting",
       "priority": "high",
       "assigned_to": "either",
       "kind": "work",
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "[GitHub aurora-cloudbank-symbolic#1477] ci: SONAR_TOKEN is unauthorized \u2014 every SonarCloud API query returns 401. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1477 on 2026-11-27 (issue closed with pointer). Full body, 2 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1477.md. Open linked PRs: aurora-cloudbank-symbolic#1506.",
       "created_at": "2026-11-27T17:15:18Z",
-      "updated_at": "2026-11-27T17:15:18Z",
+      "updated_at": "2026-12-21T04:05:54Z",
       "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/cloudbank-1477.md (original issue body and comment history) and resume from its last recorded state.",
+      "next_action": "Owner revokes the older SonarCloud tokens per the Claude Duet task; the current working token stays. Complete this item when that is recorded.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1477.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
         "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1477"
-      ]
+      ],
+      "waiting_on": "owner",
+      "trigger": "Tracked in the Claude Duet task 'Retire the old AWS key and SonarCloud token' (2026-12-21). Close this item when that task records the step done. Owner decision 2026-12-21: keep the current working SonarCloud token and revoke only the older ones."
     },
     {
       "id": "gh-cloudbank-1504",
@@ -828,15 +563,18 @@
       "assigned_to": "either",
       "kind": "work",
       "repo": "aurora-cloudbank-symbolic-main",
-      "description": "[GitHub aurora-cloudbank-symbolic#1526] feat(salvage): build provenance-aware corpus archaeology and intent recovery engine. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1526 on 2026-11-27 (issue closed with pointer). Full body, 11 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1526.md. Open linked PRs: aurora-cloudbank-symbolic#1506. Branch(es) named in the issue but not on the remote, may exist only in a local clone/worktree: feat/1526-corpus-archaeology-phase1.",
+      "description": "[GitHub aurora-cloudbank-symbolic#1526] feat(salvage): build provenance-aware corpus archaeology and intent recovery engine. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1526 on 2026-11-27 (issue closed with pointer). Full body, 11 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1526.md. Phase 1 archaeology (#1533) and the in-memory custody-release adapter (#1536) are merged. Historical link #1506 closed unmerged and is not an archaeology dependency.",
       "created_at": "2026-11-27T17:15:18Z",
-      "updated_at": "2026-11-27T17:15:18Z",
+      "updated_at": "2026-12-09T02:47:11Z",
       "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/cloudbank-1526.md (original issue body and comment history) and resume from its last recorded state.",
+      "next_action": "Reconcile the archived acceptance criteria with merged #1533 and #1536; identify remaining work as separately scoped candidates. Do not rebuild either landed slice or treat custody release as authorship, authority, or implementation evidence.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1526.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
-        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1526"
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1526",
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1533",
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1536",
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1506"
       ]
     },
     {
@@ -855,24 +593,6 @@
       "approval_required": false,
       "evidence_refs": [
         "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1527"
-      ]
-    },
-    {
-      "id": "gh-cloudbank-1528",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "[GitHub aurora-cloudbank-symbolic#1528] feat(gumas): restore simulation-native RiverCycle pressure and feedback regulator. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1528 on 2026-11-27 (issue closed with pointer). Full body, 0 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1528.md.",
-      "created_at": "2026-11-27T17:15:18Z",
-      "updated_at": "2026-11-27T17:15:18Z",
-      "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/cloudbank-1528.md (original issue body and comment history) and resume from its last recorded state.",
-      "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1528.md are met on main, with evidence linked here.",
-      "approval_required": false,
-      "evidence_refs": [
-        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1528"
       ]
     },
     {
@@ -948,24 +668,6 @@
       ]
     },
     {
-      "id": "gh-cloudbank-1534",
-      "status": "ready",
-      "priority": "high",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "[GitHub aurora-cloudbank-symbolic#1534] ci: align SonarQube Automatic Analysis scope with repository intent. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1534 on 2026-11-27 (issue closed with pointer). Full body, 0 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1534.md.",
-      "created_at": "2026-11-27T17:15:18Z",
-      "updated_at": "2026-11-27T17:15:18Z",
-      "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/cloudbank-1534.md (original issue body and comment history) and resume from its last recorded state.",
-      "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1534.md are met on main, with evidence linked here.",
-      "approval_required": false,
-      "evidence_refs": [
-        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1534"
-      ]
-    },
-    {
       "id": "gh-cloudbank-1578",
       "status": "ready",
       "priority": "medium",
@@ -984,24 +686,6 @@
       ]
     },
     {
-      "id": "gh-orioncore-46",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "root",
-      "description": "[GitHub Aurora_ORIONCORE_Directory_Main#46] governance(continuity): define canonical trust, consent, retention, revocation, and execution-risk policy. Migrated from GitHub issue https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/46 on 2026-11-27 (issue closed with pointer). Full body, 1 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/orioncore-46.md.",
-      "created_at": "2026-11-27T17:15:19Z",
-      "updated_at": "2026-11-27T17:15:19Z",
-      "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/orioncore-46.md (original issue body and comment history) and resume from its last recorded state.",
-      "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/orioncore-46.md are met on main, with evidence linked here.",
-      "approval_required": false,
-      "evidence_refs": [
-        "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/46"
-      ]
-    },
-    {
       "id": "gh-orioncore-47",
       "status": "ready",
       "priority": "medium",
@@ -1010,9 +694,9 @@
       "repo": "root",
       "description": "[GitHub Aurora_ORIONCORE_Directory_Main#47] epic(canon-ops): connect QGIA, CanonRec, GUMAS, AuroraOS, and CloudBank. Migrated from GitHub issue https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/47 on 2026-11-27 (issue closed with pointer). Full body, 0 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/orioncore-47.md.",
       "created_at": "2026-11-27T17:15:19Z",
-      "updated_at": "2026-11-27T17:15:19Z",
+      "updated_at": "2026-12-23T02:00:00Z",
       "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/orioncore-47.md (original issue body and comment history) and resume from its last recorded state.",
+      "next_action": "Phases 0, 1 and 3 are done (#50 merged as #378). Phase 2 remains: cloudbank-quantum-en #33 (render the slice's two-branch snapshot in place of the one-branch fixture; duplicate, receipt-mismatch and stale-state errors; keyboard path) and AuroraOS #10 (canon_query merged in AuroraOS #18; canon_propose, canon_explain_chain and tests remain). Both clients can read the read models that tools/canon_ops_vertical_slice.py writes to evidence.json.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/orioncore-47.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
@@ -1020,58 +704,26 @@
       ]
     },
     {
-      "id": "gh-orioncore-50",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "root",
-      "description": "[GitHub Aurora_ORIONCORE_Directory_Main#50] test(canon-ops): prove the end-to-end QGIA-to-CanonRec vertical slice. Migrated from GitHub issue https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/50 on 2026-11-27 (issue closed with pointer). Full body, 0 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/orioncore-50.md.",
-      "created_at": "2026-11-27T17:15:19Z",
-      "updated_at": "2026-11-27T17:15:19Z",
-      "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/orioncore-50.md (original issue body and comment history) and resume from its last recorded state.",
-      "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/orioncore-50.md are met on main, with evidence linked here.",
-      "approval_required": false,
-      "evidence_refs": [
-        "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/50"
-      ]
-    },
-    {
       "id": "gh-orioncore-90",
-      "status": "ready",
+      "status": "waiting",
       "priority": "medium",
-      "assigned_to": "either",
+      "assigned_to": "owner",
       "kind": "work",
       "repo": "root",
       "description": "[GitHub Aurora_ORIONCORE_Directory_Main#90] [Work Order] GPT-6 adoption across Aurora runtime and agent surfaces. Migrated from GitHub issue https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/90 on 2026-11-27 (issue closed with pointer). Full body, 2 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/orioncore-90.md. Open linked PRs: Aurora_ORIONCORE_Directory_Main#101.",
       "created_at": "2026-11-27T17:15:19Z",
-      "updated_at": "2026-11-27T17:15:19Z",
+      "updated_at": "2026-12-23T13:10:00Z",
       "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/orioncore-90.md (original issue body and comment history) and resume from its last recorded state.",
+      "next_action": "The offline T1 eval harness is built (CloudBank #1859; receipt reports/analysis/aurora_llm/T1_EVAL_HARNESS_RECEIPT__2026-12-21.md), and the #95 delegated-execution contract is merged (#381). What is left is the paid live run: the owner's go with a dollar cap, plus an OpenAI key where the run executes (no CI workflow has one). The offline plan puts the worst case for the 8 tasks at about $0.17 for GPT-6.1 Sol and $0.83 for GPT-6 Astra. GPT-6 Luna is not in CloudBank's model catalog, so it cannot be scored until it is added with a dated price. Claude output prices are unrecorded, so leave Claude out of the first run or record them first.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/orioncore-90.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
-        "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/90"
-      ]
-    },
-    {
-      "id": "gh-orioncore-95",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "root",
-      "description": "[GitHub Aurora_ORIONCORE_Directory_Main#95] [Architecture] Define delegated-agent execution and validated state-delta contract. Migrated from GitHub issue https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/95 on 2026-11-27 (issue closed with pointer). Full body, 1 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/orioncore-95.md.",
-      "created_at": "2026-11-27T17:15:19Z",
-      "updated_at": "2026-11-27T17:15:19Z",
-      "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/orioncore-95.md (original issue body and comment history) and resume from its last recorded state.",
-      "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/orioncore-95.md are met on main, with evidence linked here.",
-      "approval_required": false,
-      "evidence_refs": [
-        "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/95"
-      ]
+        "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/90",
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1859",
+        "reports/analysis/aurora_llm/T1_EVAL_HARNESS_RECEIPT__2026-12-21.md"
+      ],
+      "waiting_on": "owner",
+      "trigger": "The owner says yes to the paid eval run, with a cap, and adds an OpenAI key where the run executes."
     },
     {
       "id": "repair-legacy-simulation-authority-surfaces",
@@ -1094,121 +746,19 @@
       ]
     },
     {
-      "id": "friday-action-brief-end-to-end-acceptance",
-      "status": "waiting",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "watch",
-      "repo": "root",
-      "description": "Verify the real Friday scheduled Action Brief, fresh-chat recovery and rendered follow-up activation; component checks have passed but these gates remain unverified.",
-      "created_at": "2026-10-02T02:04:21Z",
-      "updated_at": "2026-10-02T02:04:21Z",
-      "review_at": "2026-10-02T13:00:00Z",
-      "next_action": "Observe the actual automation dispatch and validate its generated brief against saved context and live evidence; test fresh-chat recovery and follow-up activation through supported UI.",
-      "definition_of_done": "Actual scheduler run identified with timestamp; generated brief validates source completeness, stable IDs, retained decisions, completed-task recognition and unresolved-action carry-forward; fresh-chat recovery and real follow-up activation evidenced.",
-      "approval_required": false,
-      "waiting_on": "date",
-      "trigger": "Friday 2026-10-02 09:00 America/New_York scheduled dispatch; owner may initiate Run now when available.",
-      "evidence_refs": [
-        "reports/analysis/friday_action_brief_acceptance_20261001.md"
-      ]
-    },
-    {
-      "id": "gh-cloudbank-1711-provenance",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "[GitHub aurora-cloudbank-symbolic#1711, split 2026-11-28] Root/CanonRec provenance checks for the GUMAS Unified P0-P6 stack, carried over from gh-cloudbank-1711 after its Codacy half merged via CloudBank #1741. Scope in catalog/backlog_archive/cloudbank-1711.md (source authority / CanonRec reconciliation, root/CloudBank integration checks).",
-      "created_at": "2026-11-28T02:42:27Z",
-      "updated_at": "2026-11-28T02:42:27Z",
-      "review_at": "2026-12-27T17:00:00Z",
-      "next_action": "Read catalog/backlog_archive/cloudbank-1711.md, run the root/CanonRec provenance and integration checks against CloudBank main be83f040, and record the results with evidence.",
-      "definition_of_done": "Root/CanonRec provenance checks from catalog/backlog_archive/cloudbank-1711.md are recorded with evidence linked here.",
-      "approval_required": false,
-      "evidence_refs": [
-        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1711",
-        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1741"
-      ]
-    },
-    {
-      "id": "gumas-ew-adaptation",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "AUo959/aurora-cloudbank-symbolic",
-      "description": "GUMAS battle runtime: Phase-4 commanders keep ACTIVE_JAM even when no friendly ship has a firing solution. Stealthy survivors track at ~445 q1000, below MAX_EFFECT_FIRE 500; PASSIVE_TRACK's +75 bonus would reach ~520. Add EW adaptation so a fleet without a fire-quality track switches to PASSIVE_TRACK.",
-      "created_at": "2026-11-28T17:25:37Z",
-      "updated_at": "2026-11-28T17:25:37Z",
-      "review_at": "2026-12-05T00:00:00Z",
-      "next_action": "Add a Phase-4 EW rule keyed on the live observation's best engageable contact quality vs the fire threshold; amend the command-policy spec; regenerate Run 0 + controls evidence in CloudBank.",
-      "definition_of_done": "CloudBank PR merged with spec amendment, tests, and regenerated evidence that CI reproduces byte for byte.",
-      "approval_required": false
-    },
-    {
-      "id": "gumas-stealth-fire-threshold-calibration",
-      "status": "ready",
-      "priority": "low",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "AUo959/aurora-cloudbank-symbolic",
-      "description": "GUMAS battle runtime: stealth values for Sentinel/Obsidian classes vs Phase-6 fire thresholds (MAX_EFFECT_FIRE 500, CONTROLLED_FIRE 650) make surviving stealth ships effectively untargetable, so battles end in standoff. Unclear whether this is intended.",
-      "created_at": "2026-11-28T17:25:37Z",
-      "updated_at": "2026-11-28T17:25:37Z",
-      "review_at": "2026-12-05T00:00:00Z",
-      "next_action": "Run the canon conflict check: compare CanonRec class stealth/sensor doctrine against the Phase-6 contact-quality formula and thresholds; record whether the outcome matches canon and adjust calibration only through the spec-amendment process.",
-      "definition_of_done": "Written finding (in CloudBank simulation/specs) stating whether the stealth/threshold interaction is canon-consistent, plus any calibration PR it implies.",
-      "approval_required": false
-    },
-    {
-      "id": "gumas-propellant-model",
-      "status": "ready",
-      "priority": "low",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "AUo959/aurora-cloudbank-symbolic",
-      "description": "GUMAS battle runtime has no propellant/delta-v budget. Speed caps (4 km/s tactical, amendment 2026-11-28b) bound guidance but WITHDRAW_VECTOR still burns at full throttle with no cost.",
-      "created_at": "2026-11-28T17:25:37Z",
-      "updated_at": "2026-11-28T17:25:37Z",
-      "review_at": "2026-12-12T00:00:00Z",
-      "next_action": "Draft a Phase-5 propellant/delta-v amendment (per-class budget from canon, throttle draws it down, empty tanks force HOLD/coast) and assess evidence impact.",
-      "definition_of_done": "Spec amendment and implementation merged in CloudBank with regenerated evidence, or a recorded decision that propellant is out of scope for v2.",
-      "approval_required": false
-    },
-    {
       "id": "gumas-class-kit-fidelity-packets",
       "status": "ready",
       "priority": "high",
-      "assigned_to": "claude-code",
+      "assigned_to": "codex",
       "kind": "work",
       "repo": "root",
       "description": "GUMAS class/kit fidelity packets P1-P6 (vessel-aware resolver, size tier, point defence, mounts, boarding missions, support/screen) per catalog/handoffs/CODEX__GUMAS_CLASS_KIT_AUDIT_REPLY__2026-11-30.md; Claude implements in CloudBank, Codex measures and reviews.",
       "created_at": "2026-11-30T00:28:58Z",
-      "updated_at": "2026-11-30T00:28:58Z",
-      "review_at": "2026-11-30T00:28:58Z",
-      "next_action": "GUMAS class/kit fidelity packets P1-P6 (vessel-aware resolver, size tier, point defence, mounts, boarding missions, support/screen) per catalog/handoffs/CODEX__GUMAS_CLASS_KIT_AUDIT_REPLY__2026-11-30.md; Claude implements in CloudBank, Codex measures and reviews.",
-      "definition_of_done": "The described work is completed and validated.",
+      "updated_at": "2026-12-26T14:33:03Z",
+      "review_at": "2027-01-02T00:00:00Z",
+      "next_action": "Items (a) to (e) are implemented in CloudBank PR #1919 (Phase-6 v1.8.0): (a) the side holds fire during INSERT only when waiting for the craft is expected to beat the guns; (b) a mission whose carrier is out of action before INSERT aborts; (c) a missed point-defence draw is recorded; (d) one weapon text can name several kinds; (e) air-screen adjustments must be -150 to 0. Run 0 evidence is regenerated there. Measured on 48 fresh seeds (reports/analysis/gumas_p5_fire_hold_20261226/README.md): boarding-side wins 37 of 48, against 25 under the old hold and 38 without boarding. Next: Codex reviews #1919. The bot was at its usage limit on 2026-12-26, so request the review again, resolve any findings, then merge.",
+      "definition_of_done": "Items (a) to (e) are fixed or declined with a recorded reason, with Codex review and regenerated Run 0 evidence where Phase 6 changes.",
       "approval_required": false
-    },
-    {
-      "id": "aurora-llm-asm-g15-tier-saturation",
-      "status": "ready",
-      "priority": "low",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "Aurora_ORIONCORE_Directory_Main",
-      "description": "G1.5 input: QSFE tier probabilities sit on the tier-bound corner (0.66/0.25/0.09) on every turn under mask-full and mask-factions, so probability_targets carry no per-turn signal there (finding F1 in the ASM-002 QSFE bridge receipt). Belief-delta targets do vary.",
-      "created_at": "2026-12-09T04:05:18Z",
-      "updated_at": "2026-12-09T04:05:18Z",
-      "review_at": "2026-12-23T00:00:00Z",
-      "next_action": "Measure in the ASM-001 G1.5 teacher-sufficiency report; if a QSFE change is warranted, route it to CloudBank as a forecast-changing change (QSFE major bump), not an adapter tweak.",
-      "definition_of_done": "G1.5 report states the probability-target entropy per mask and a routed decision (accept, drop the target, or CloudBank change).",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/ASM_002_QSFE_BRIDGE_RECEIPT__2026-12-09.md"
-      ]
     },
     {
       "id": "lost-intent-tier-b-revival",
@@ -1219,101 +769,186 @@
       "repo": "aurora-cloudbank-symbolic",
       "description": "Revive or reject-with-evidence the Tier B lost capabilities in the 2026-12-12 inventory (B1 #1369 children, B3 ARC chain, B4 Probabilistic Query Nexus, B5 GPT-6 adoption, B6 OPAL2 roadmap, B7 unwired modules, B8 OrganizationalIntelligence, B9 #1622).",
       "created_at": "2026-12-12T02:23:13Z",
-      "updated_at": "2026-12-13T06:30:00Z",
+      "updated_at": "2026-12-24T07:10:00Z",
       "review_at": "2026-12-26T00:00:00Z",
-      "next_action": "B1: #1374 phases 2-6 (checkpoint id+receipt, staged restore, approved mutation, rollback, API). B5 -> LLM steward. B6 awaits owner priority.",
+      "next_action": "C8 OPAL2 #1304 DONE 2026-12-24 (issue closed, all phases checked): Phase 4 = CloudBank #1908 (908c01c1): modules/opal2/workshop.py CLI (scaffold/build/test/run/export/publish/enqueue/work/status/core-wheel), artifact_registry.py (content-addressed, pluggable Storage, OPR codes), worker_queue.py (SQLite leases, publisher re-check, run_isolated; OPQ codes), core_package.py (deterministic stdlib-only opal2-core wheel from tool_contract.py). Owner choices left open by design: hosted registry store; separate repo for opal2-core. Post-merge Codex review queued (codex-review-cloudbank-1908). Phase 3: #1903/#1904. Remaining Tier B: C4 (lost-intent-c4-l1-population), C3 (owner spend gate / codex).",
       "definition_of_done": "Each Tier B item has a backlog archive record and a queue item or an evidence-backed rejection",
       "approval_required": false,
       "evidence_refs": [
         "reports/analysis/lost_intent_inventory__2026-12-12.md"
       ],
-      "progress_note": "2026-12-13: B1 #1368 identity/alias registry DONE (CloudBank #1800, #1804; issue closed); #1374 phase 1 manifest validator merged (#1803). B7 docs (#1798), B8 verified working, #465 (#1797), VSA bind fix (#1796). B3/B4 restored earlier (#1789). B9 DONE 2026-12-13: Codex #1776 merged (4682bbd), #1622 archived + closed."
+      "progress_note": "2026-12-19: all B1 #1369 children now have phase 1 merged in CloudBank: #1370 entity/anchor reconciliation (#1819), #1380 policy + #1371 interpretive memory (#1824), #1378 replay/inheritance (#1825), #1379 relay + offline transfer planning (#1826), #1373 typed command contracts (#1827), #1372 presentation profile (#1828). Earlier: #1368 and #1374 DONE (2026-12-13).\n2026-12-20: owner-call list retired per Travis (decide through processes): crew nature human, L3 frameworks software, Aurora layer ALL, HALO/relays L1 from canon (CloudBank #1838); #46 adopted via Claude review of Codex #119 (ORIONCORE #338); B6 ordered by the #196 plan."
     },
     {
-      "id": "aurora-llm-asm-trace-determinism",
+      "id": "aurora-llm-asm-nightly-battery",
+      "status": "waiting",
+      "priority": "medium",
+      "assigned_to": "owner",
+      "kind": "decision",
+      "repo": "Aurora_ORIONCORE_Directory_Main",
+      "description": "Design a nightly Mac job that runs engine-only GUMAS rollouts with event-odds sidecars into ~/dev/aurora-asm-data/ (outside Git), committing only manifests and hashes. Volume for run 5. Plan: reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md step D.",
+      "created_at": "2026-12-14T12:50:01Z",
+      "updated_at": "2026-12-21T10:00:00Z",
+      "review_at": "2026-12-28T12:00:00Z",
+      "next_action": "Battery script, launchd proposal and cloud dry run are in (reports/analysis/aurora_llm/ASM_NIGHTLY_BATTERY_PROPOSAL__2026-12-21.md): engine-only, fresh seeds per night above every sealed grid, training families only, never overwrites, nothing auto-committed. Remaining: owner decides whether to install the LaunchAgent on the Mac (steps in the proposal).",
+      "definition_of_done": "Battery script and schedule proposal merged; Travis approves installing it on the Mac.",
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/ASM_NIGHTLY_BATTERY_PROPOSAL__2026-12-21.md",
+        "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
+      ],
+      "waiting_on": "owner",
+      "trigger": "Owner says to install (or not to install) the nightly battery LaunchAgent on the Mac."
+    },
+    {
+      "id": "orion-design-stack-landing",
+      "status": "ready",
+      "priority": "high",
+      "assigned_to": "codex",
+      "kind": "work",
+      "repo": "Aurora_ORIONCORE_Directory_Main",
+      "description": "Orion Station design stack (ORIONCORE #200-#322, 108 stacked codex/orion-* drafts, plus CanonRec #31) has an INTERIM Claude peer review, written mid-stream while the design work continues: reports/analysis/peer_reviews/pr-20261219-orion-design-stack-interim.md. Anyone extending the stack (Codex or Claude) reads it first and carries its findings into new phases.",
+      "created_at": "2026-12-19T17:40:44Z",
+      "updated_at": "2026-12-19T17:40:44Z",
+      "review_at": "2026-12-26T14:00:00Z",
+      "next_action": "Before adding the next Orion phase, read the interim review and fix f2 (read pinned CloudBank sources via git show <sha>:<path>; the weekly station refresh breaks 16 tests), f3 (declare scipy/numpy) and f4 (vendor or land the #198 LIORA_PORT fixture). Reply to findings on #322.",
+      "definition_of_done": "f1-f4 and f6 resolved, CanonRec #31 landed with its Pilot authorization recorded as a RULING (f7), stack landed on main as phase PRs with a final peer-review receipt.",
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/peer_reviews/pr-20261219-orion-design-stack-interim.json"
+      ]
+    },
+    {
+      "id": "codex-review-cloudbank-1823-size-tiers",
       "status": "ready",
       "priority": "medium",
+      "assigned_to": "codex",
+      "kind": "work",
+      "repo": "aurora-cloudbank-symbolic-main",
+      "description": "Post-merge Codex review of CloudBank #1823 (GUMAS P2 size tiers, merged 2026-12-19 on Travis's card while Codex was out of review quota). Check the hull-type vocabulary, the UNKNOWN rule for role divisions (Reliant, Sentinel), and keeping tiers off Run 0 until a paired-seed corpus exists.",
+      "created_at": "2026-12-19T22:57:04Z",
+      "updated_at": "2026-12-19T22:57:04Z",
+      "review_at": "2026-12-22T14:00:00Z",
+      "next_action": "Review CloudBank #1823 (squash ba68c226) and run a paired-seed corpus with and without SCENARIO__P17_SIZE_TIER_CONTROL; file findings as a CloudBank PR or issue.",
+      "definition_of_done": "Codex review receipt committed under reports/analysis/peer_reviews/ and any findings fixed or filed.",
+      "approval_required": false
+    },
+    {
+      "id": "cloudbank-anthropic-tool-forwarding",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "claude-code",
+      "kind": "work",
+      "repo": "aurora-cloudbank-symbolic-main",
+      "description": "CloudBank UnifiedAIInterface._execute_anthropic does not forward request.functions, so Claude models can never make tool calls through the unified interface (found by the T1 eval harness, CloudBank PR #1859).",
+      "created_at": "2026-12-21T12:52:50Z",
+      "updated_at": "2026-12-21T12:52:50Z",
+      "review_at": "2026-12-28T12:00:00Z",
+      "next_action": "Forward request.functions as Anthropic tools (input_schema from parameters) and map tool_use blocks into AIResponse.function_calls in the OpenAI-compatible shape; add tests with a mocked client.",
+      "definition_of_done": "Fix merged in CloudBank with tests; T1 tool-call task can pass for Claude models.",
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/T1_EVAL_HARNESS_RECEIPT__2026-12-21.md"
+      ]
+    },
+    {
+      "status": "ready",
       "assigned_to": "either",
       "kind": "work",
+      "approval_required": false,
+      "created_at": "2026-12-22T06:30:00Z",
+      "updated_at": "2026-12-22T06:30:00Z",
+      "review_at": "2027-01-22T17:00:00Z",
+      "id": "gumas-pressure-recovery-followups",
+      "priority": "medium",
+      "repo": "Aurora_ORIONCORE_Directory_Main",
+      "description": "Root follow-ups from CloudBank #1878 (#1469 spec section 7): GUMAS RiverCycle adapter, fixture runner, reconstruction-target review (R2), complacency calibration report (R1), and canon proposals through CanonRec.",
+      "next_action": "Build PR 1 from the spec's section 7: a passive GUMAS RiverCycle adapter over GUMASState/TickResult with an on/off equivalence test. Running the six fixtures (PR 2) is a simulation run and goes through the owner's normal gates.",
+      "definition_of_done": "The five follow-ups in CloudBank docs/specs/GUMAS__SPEC__PRESSURE_RECOVERY_DYNAMICS__v0.1__2026-12-22.md section 7 are each merged or explicitly declined, with deterministic tests and rollback.",
+      "evidence_refs": [
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1878"
+      ]
+    },
+    {
+      "status": "ready",
+      "assigned_to": "either",
+      "kind": "work",
+      "approval_required": false,
+      "created_at": "2026-12-22T06:30:00Z",
+      "updated_at": "2026-12-22T06:30:00Z",
+      "review_at": "2027-01-22T17:00:00Z",
+      "id": "riverthread-legacy-reconciliation",
+      "priority": "low",
+      "repo": "aurora-cloudbank-symbolic-main",
+      "description": "Open items from the #1528 lineage report: legacy riverthread_processor.js drift status depends on wall-clock time and always reads drift; connectedAgents lists L1 relays under l2; getStatus hard-codes deployed true; riverthread_config.json named in the live relay capsule is missing; Thermax memory-sovereignty overlap waits on #1527.",
+      "next_action": "Propose narrow, non-destructive fixes (terminology, measured status) in one PR; leave drift thresholds unchanged; take memory-sovereignty items with the #1527 contract.",
+      "definition_of_done": "Each open item in CloudBank docs/architecture/RIVERCYCLE__REPORT__RIVERTHREAD_LINEAGE_RECONCILIATION__v1.0__2026-12-22.md is fixed, recorded as intended, or moved to its owning issue, with nothing deleted.",
+      "evidence_refs": [
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1876"
+      ]
+    },
+    {
+      "id": "gh-cloudbank-1634-sdk-reproof",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "codex",
+      "kind": "work",
+      "repo": "aurora-cloudbank-symbolic",
+      "description": "[GitHub aurora-cloudbank-symbolic#1634] Codex Responses read-only spike (#1625), reopened 2026-12-12 by lost-intent recovery. Claude revival review 2026-12-21: changes-requested; spike pins openai 3.6.0 but main locks 3.66.0 (#1812), and httpx.Timeout breaks on openai 3.x/httpx2 (main fix: CloudBank #1861).",
+      "created_at": "2026-12-21T13:34:17Z",
+      "updated_at": "2026-12-21T13:34:17Z",
+      "review_at": "2026-12-28T00:00:00Z",
+      "next_action": "Re-prove the spike against openai==3.66.0: update the version gate, test_locked_sdk_beta_transport and scripts/spikes/README.md; use openai.Timeout; update the branch from main and re-run CI. Review: https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1634#pullrequestreview-6441125235",
+      "definition_of_done": "#1634 green on a branch current with main, review findings f1/f2 resolved, then merged on owner card or kept as documented draft with a stated next step.",
+      "approval_required": false
+    },
+    {
+      "id": "continuity-single-operator-confirmation",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "claude-code",
+      "kind": "work",
       "repo": "root",
-      "description": "asm-002b traces.jsonl regenerated on macOS arm64 differs from the Linux seal (episodes and splits byte-identical). Find the float source and make traces cross-platform byte-stable, or record traces as platform-scoped in the manifest.",
-      "created_at": "2026-12-12T20:47:47Z",
-      "updated_at": "2026-12-12T20:47:47Z",
-      "review_at": "2026-12-12T20:47:47Z",
-      "next_action": "asm-002b traces.jsonl regenerated on macOS arm64 differs from the Linux seal (episodes and splits byte-identical). Find the float source and make traces cross-platform byte-stable, or record traces as platform-scoped in the manifest.",
+      "description": "CloudBank continuity policy: confirmations must come from a different admin (policy_api.py create_confirmation), stricter than ORIONCORE policy #46 ('responsible authority'). With one human owner, relay/sensitive copy/export/restore can't complete without a second admin identity. Add an opt-in single-operator mode (off by default) letting the owner confirm their own action with receipts stamped self_confirmed; tests for both modes.",
+      "created_at": "2026-12-23T06:53:51Z",
+      "updated_at": "2026-12-23T06:53:51Z",
+      "review_at": "2026-12-23T06:53:51Z",
+      "next_action": "CloudBank continuity policy: confirmations must come from a different admin (policy_api.py create_confirmation), stricter than ORIONCORE policy #46 ('responsible authority'). With one human owner, relay/sensitive copy/export/restore can't complete without a second admin identity. Add an opt-in single-operator mode (off by default) letting the owner confirm their own action with receipts stamped self_confirmed; tests for both modes.",
       "definition_of_done": "The described work is completed and validated.",
       "approval_required": false
     },
     {
-      "id": "aurora-llm-asm-g4-rollout-harness",
+      "id": "codex-review-cloudbank-1908",
       "status": "ready",
-      "priority": "high",
-      "assigned_to": "claude-code",
+      "priority": "low",
+      "assigned_to": "codex",
       "kind": "work",
-      "repo": "Aurora_ORIONCORE_Directory_Main",
-      "description": "Implement G4 rollout metric asm-eval-metrics/0.3.0 in tools/asm_eval_harness.py per the predeclaration in reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md section 3: open-loop rollouts at h=1,5,10,20, persistence and empirical-drift baseline rollouts, invalid-transition rate per step, counterfactual sign-agreement report. No model is run.",
-      "created_at": "2026-12-14T12:50:01Z",
-      "updated_at": "2026-12-14T12:50:01Z",
-      "review_at": "2026-12-21T12:00:00Z",
-      "next_action": "Add rollout scoring to the harness with fixture-stream tests; keep 0.2.0 G3 output unchanged.",
-      "definition_of_done": "Harness emits a g4 block with the predeclared bars; tests pass; Codacy clean; PR merged.",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
-      ]
+      "repo": "aurora-cloudbank-symbolic",
+      "description": "Post-merge Codex review of CloudBank #1908 (OPAL2 #1304 Phase 4: workshop CLI, artifact registry, SQLite worker queue, opal2-core wheel). Merged 2026-12-24 without Codex because Codex hit its review usage limit (peer-review protocol section 4: significant, recommended).",
+      "created_at": "2026-12-24T06:54:17Z",
+      "updated_at": "2026-12-24T06:54:17Z",
+      "review_at": "2026-12-31T00:00:00Z",
+      "next_action": "Comment @codex review on a fresh PR or review 908c01c1 directly; file fixes as new CloudBank PRs.",
+      "definition_of_done": "Codex review of the #1908 diff recorded; any real findings fixed or answered.",
+      "approval_required": false
     },
     {
-      "id": "aurora-llm-asm-002e-fresh-families",
-      "status": "ready",
-      "priority": "high",
-      "assigned_to": "claude-code",
-      "kind": "work",
-      "repo": "Aurora_ORIONCORE_Directory_Main",
-      "description": "Compile unseen Core-set cards SCN-0001, SCN-0002, SCN-0007, SCN-0008 as evaluation-only ASM families (asm-002e: 50 world seeds each, asm-002d mask and epistemic seed), seal G1/G1.5/G2 and draft the disclosure review. Plan: reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md step B.",
-      "created_at": "2026-12-14T12:50:01Z",
-      "updated_at": "2026-12-14T12:50:01Z",
-      "review_at": "2026-12-21T12:00:00Z",
-      "next_action": "Add family positions to asm_scenario_families.py and an asm_002e_grid.py; generate and seal.",
-      "definition_of_done": "asm-002e manifest, splits and baseline report committed; disclosure review drafted; license go card posted to Travis.",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
-      ]
-    },
-    {
-      "id": "aurora-llm-asm-run4-generalization",
+      "id": "aurora-llm-asm-run7-clock-residual-design",
       "status": "ready",
       "priority": "medium",
       "assigned_to": "claude-code",
       "kind": "work",
-      "repo": "Aurora_ORIONCORE_Directory_Main",
-      "description": "Score the frozen run-4 checkpoint (775c644d..., event head 49240c3c...) on asm-002e for per-family G3 and G4, on the Mac. Inference only; no weights change. Plan: reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md step C.",
-      "created_at": "2026-12-14T12:50:01Z",
-      "updated_at": "2026-12-14T12:50:01Z",
-      "review_at": "2026-12-21T12:00:00Z",
-      "next_action": "After the G4 harness and asm-002e land, post one go card for the evaluation, then run it via Mac Remote Control.",
-      "definition_of_done": "Evaluation receipts committed under reports/analysis/aurora_llm/asm_run4_generalization/ with hashes; result reported.",
+      "repo": "root",
+      "description": "Design run 7 (no training): a model trained on the residual from the turn clock for state increments and event odds, aimed at the turn-6 state check run 6 missed. Metric 0.4.0 bars stay frozen.",
+      "created_at": "2026-12-26T13:44:07Z",
+      "updated_at": "2026-12-26T13:44:07Z",
+      "review_at": "2027-01-02T12:00:00Z",
+      "next_action": "Specify the residual targets, damping selection on SCN-0004 and the predeclared evaluation; pick a fresh family by the run-6 rule (SCN-0301 is seen) on unused world seeds; prepare the go request.",
+      "definition_of_done": "Run-7 design receipt merged with a fresh family named and the training go request posted.",
       "approval_required": false,
       "evidence_refs": [
-        "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
-      ]
-    },
-    {
-      "id": "aurora-llm-asm-nightly-battery",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "claude-code",
-      "kind": "work",
-      "repo": "Aurora_ORIONCORE_Directory_Main",
-      "description": "Design a nightly Mac job that runs engine-only GUMAS rollouts with event-odds sidecars into ~/dev/aurora-asm-data/ (outside Git), committing only manifests and hashes. Volume for run 5. Plan: reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md step D.",
-      "created_at": "2026-12-14T12:50:01Z",
-      "updated_at": "2026-12-14T12:50:01Z",
-      "review_at": "2026-12-28T12:00:00Z",
-      "next_action": "Write the battery script and launchd plist proposal; dry-run in the cloud.",
-      "definition_of_done": "Battery script and schedule proposal merged; Travis approves installing it on the Mac.",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
+        "reports/analysis/aurora_llm/asm_run6/ASM_RUN6_RESULT__2026-12-26.md",
+        "reports/analysis/aurora_llm/asm_run6/ASM_RUN6_DESIGN__2026-12-26.md"
       ]
     }
   ],
@@ -1898,11 +1533,455 @@
       "completed_at": "2026-12-14T12:50:01Z",
       "platform": "claude-code",
       "detail": "Planned 2026-12-14 by the weekly steward check-in: reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md (G4 predeclaration + steps A-D, queued as aurora-llm-asm-g4-rollout-harness, -002e-fresh-families, -run4-generalization, -nightly-battery)."
+    },
+    {
+      "id": "aurora-llm-asm-g4-rollout-harness",
+      "status": "completed",
+      "completed_at": "2026-12-19T22:12:33Z",
+      "platform": "claude-code",
+      "detail": "G4 metric asm-eval-metrics/0.3.0 in tools/asm_rollout_harness.py (G3 0.2.0 unchanged without frozen stats); frozen asm-002d train reference sha 3cda06cd...; PR #327. Receipt reports/analysis/aurora_llm/asm_002e/ASM_002E_G4_BASELINE_RECEIPT__2026-12-19.md.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
+      ]
+    },
+    {
+      "id": "aurora-llm-asm-002e-fresh-families",
+      "status": "completed",
+      "completed_at": "2026-12-19T22:12:33Z",
+      "platform": "claude-code",
+      "detail": "asm-002e sealed at 7de9e157: SCN-0002/0007/0008 test, 150 streams, G1+G1.5 passed, G2 pending license; SCN-0001 excluded (identity = canonical training world). G4 baseline report committed; disclosure review drafted; license+go card posted. PR #327.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
+      ]
+    },
+    {
+      "id": "aurora-llm-asm-002e-license-and-run4-eval-go",
+      "status": "completed",
+      "completed_at": "2026-12-19T23:01:41Z",
+      "platform": "claude-code",
+      "detail": "Travis chose 'Confirm license and go' 2026-12-19T23:00:36Z: RULING-2026-12-19-ASM-002E-LICENSE + RULING-2026-12-19-ASM-RUN4-EVAL-GO; G2 resealed at 7de9e157.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/ASM_002E_DISCLOSURE_REVIEW__2026-12-19.md",
+        "reports/analysis/aurora_llm/asm_002e/ASM_002E_G4_BASELINE_RECEIPT__2026-12-19.md"
+      ],
+      "gate_scope": "authority_selection",
+      "decision_options": [
+        "Confirm license and go for the run-4 evaluation",
+        "Confirm license only; hold the evaluation"
+      ],
+      "trigger": "owner card answer",
+      "approval_evidence": "Decision card cmsg_019wdetTPJoLN9B7pn3GP1BW6z9cu8hmDd9kLFX6LDVL3k in project thread 'Build the G4 rollout harness for ASM'; recorded in reports/analysis/aurora_llm/ASM_002E_DISCLOSURE_REVIEW__2026-12-19.md section 5"
+    },
+    {
+      "id": "aurora-llm-asm-run4-generalization",
+      "status": "completed",
+      "completed_at": "2026-12-19T23:27:04Z",
+      "platform": "claude-code",
+      "detail": "Frozen run-4 on asm-002e (Mac, inference only, RULING-2026-12-19-ASM-RUN4-EVAL-GO): G3 PASSED (state 0.00488 vs 0.007731, skill 0.118, F1 0.824); G4 FAILED (h20 state, event skill -0.033, technology_level overshoot). Receipt reports/analysis/aurora_llm/asm_run4/generalization_002e/ASM_RUN4_GENERALIZATION_RESULT__2026-12-19.md.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md"
+      ]
+    },
+    {
+      "id": "gh-orioncore-174",
+      "status": "completed",
+      "completed_at": "2026-12-20T00:16:21Z",
+      "platform": "claude-code",
+      "detail": "Archived in catalog/backlog_archive/orioncore-174.md; #174 closed with pointer after this lands.",
+      "evidence_refs": [
+        "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/pull/174",
+        "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/pull/326"
+      ]
+    },
+    {
+      "id": "gumas-hull-type-reliant-sentinel",
+      "status": "completed",
+      "completed_at": "2026-12-20T03:18:00Z",
+      "platform": "claude-code",
+      "detail": "ACE pass 2026-12-20 (CanonRec #37, merged f12f14f; receipts reports/ace_runs/p2_hull_types__2026-12-20): Judicator supercarrier (retrieved); Sentinel class_hull_type=special_operations_carrier and Palisade heavy_carrier materialized from World Bible 5.1 on Travis's card; Reliant hull type and supercarrier-vs-heavy-carrier size UNKNOWN with receipts (no committed source). No size-tier change."
+    },
+    {
+      "id": "gh-orioncore-46",
+      "status": "completed",
+      "completed_at": "2026-12-20T03:14:01Z",
+      "platform": "claude-code",
+      "detail": "Policy adopted 2026-12-20 via independent Claude review of Codex PR #119 (approve-with-notes): reports/analysis/peer_reviews/pr-20261220-continuity-package-policy.{json,md}; implemented in CloudBank #1824.",
+      "evidence_refs": [
+        "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/46"
+      ]
+    },
+    {
+      "id": "amelia-rivers-l1-check",
+      "status": "completed",
+      "completed_at": "2026-12-20T17:34:14Z",
+      "platform": "claude-code",
+      "detail": "Resolved in CanonRec: Dr. Amelia Rivers is L1 crew, ORION.ENTITY.0055 (canon/L1/characters/ORION.ENTITY.0055__amelia-rivers.md). DRIFT_LOG wrongful-exclusion entry supersedes the 2026-07-21 dev-panel exclusion; recorded as owner-ruled and source-cited (ACE 2026-12-09 pass).",
+      "trigger": "Owner reviews the queue and rules on this item.",
+      "approval_evidence": "Owner ruling recorded in CanonRec DRIFT_LOG.md (Amelia Rivers wrongful-exclusion entry, ORION.ENTITY.0055) and reports/ace_runs/intake_remainder__2026-12-09/README.md."
+    },
+    {
+      "id": "gsb-uib-directorship-conflict",
+      "status": "completed",
+      "completed_at": "2026-12-20T17:34:14Z",
+      "platform": "claude-code",
+      "detail": "Resolved in CanonRec: char_sarina_vael.agency_name_conflict status 'RESOLVED 2026-11-30: sequence' (earlier-era GSB director, UIB successor)."
+    },
+    {
+      "id": "gumas-phase11-controls-contract",
+      "status": "completed",
+      "completed_at": "2026-12-20T17:34:14Z",
+      "platform": "claude-code",
+      "detail": "Delivered by CloudBank #1738 (merged a436a5dd, superseding draft #1506): Phase-11 controls harness with committed Run 0 and Control A/B/C evidence; spec simulation/specs/GUMAS__SPEC__DETERMINISM_SUBSTITUTION_CONTROLS_RUN0__v1.0__2026-11-28.md."
+    },
+    {
+      "id": "gumas-ew-adaptation",
+      "status": "completed",
+      "completed_at": "2026-12-20T17:34:14Z",
+      "platform": "claude-code",
+      "detail": "Delivered by CloudBank #1745 (merged 2026-11-29): Phase-4 policy v1.1.0 EW adaptation switches to passive when that lifts track quality across the max-effect fire threshold (425-575 band)."
+    },
+    {
+      "id": "gumas-stealth-fire-threshold-calibration",
+      "status": "completed",
+      "completed_at": "2026-12-20T17:34:15Z",
+      "platform": "claude-code",
+      "detail": "Resolved by CloudBank #1745 (merged 2026-11-29): canon check GUMAS__FINDING__STEALTH_VS_FIRE_CONTROL_CANON_CHECK against the Dark Star Incident; hostile-ID memory and versioned ROE (MAX_EFFECT_FIRE may engage suspected_hostile) end the stealth standoff."
+    },
+    {
+      "id": "plugin-constellation-peer-review-20260930",
+      "status": "cancelled",
+      "completed_at": "2026-12-20T17:34:19Z",
+      "platform": "claude-code",
+      "detail": "Review target gone: CloudBank #1622 closed unmerged, superseded by #1776 (merged 4682bbd); gh-cloudbank-1622 already completed 2026-12-13.",
+      "evidence_refs": [
+        "reports/analysis/plugin_constellation_landing_20260930.md"
+      ]
+    },
+    {
+      "id": "cloudbank-local-backlog-publication-2026-08-11",
+      "status": "cancelled",
+      "completed_at": "2026-12-20T17:34:19Z",
+      "platform": "claude-code",
+      "detail": "Superseded: every item it names has since landed or closed on GitHub. PRs #1482, #1492, #1381 and #1343 merged; issues #1453, #1456 and #1457 closed (Aug-Sep 2026). No owner decision remains.",
+      "trigger": "Owner reviews the queue and rules on this item."
+    },
+    {
+      "id": "friday-action-brief-end-to-end-acceptance",
+      "status": "cancelled",
+      "completed_at": "2026-12-20T17:34:19Z",
+      "platform": "claude-code",
+      "detail": "Stale: trigger was the 2026-10-02 scheduled dispatch; no observation was recorded in the 11 weeks since. Reopen with a new date if the Friday Action Brief automation is still in use.",
+      "evidence_refs": [
+        "reports/analysis/friday_action_brief_acceptance_20261001.md"
+      ],
+      "trigger": "Friday 2026-10-02 09:00 America/New_York scheduled dispatch; owner may initiate Run now when available."
+    },
+    {
+      "id": "gh-cloudbank-1534",
+      "status": "completed",
+      "completed_at": "2026-12-20T18:30:42Z",
+      "platform": "claude-code",
+      "detail": "Repo side done: CloudBank #1847 (dd3505d1) adds .sonarcloud.properties mirroring sonar-project.properties scope (sources, tests, exclusions, CPD, Python version) and declares it in the root registry. Rule suppressions stay in SonarCloud project settings.",
+      "evidence_refs": [
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1534"
+      ]
+    },
+    {
+      "id": "worktree-uncommitted-sweep",
+      "status": "completed",
+      "completed_at": "2026-12-21T01:17:01Z",
+      "platform": "claude-code",
+      "detail": "tools/worktree_sweep.py + make worktree-sweep: read-only sweep of git worktree list for the root and every locally present registry repo; reports dirty worktrees, branches with no commits beyond the base branch, and worktrees under temporary directories (--strict exits 1, --json). Tests in tests/test_worktree_sweep.py."
+    },
+    {
+      "id": "prose-ledger-outcome-vocabulary-normalization",
+      "status": "completed",
+      "completed_at": "2026-12-21T01:17:33Z",
+      "platform": "claude-code",
+      "detail": "CanonRec #38 (230934ea): 25 L2 records normalized from existing content (23 enriched, 2 misresolved with the original sentence kept as outcome_note), each marked outcome_backfilled; test_prose_ledger_outcomes.py enforces the vocabulary; DRIFT_LOG entry added."
+    },
+    {
+      "id": "constellation-connectivity-publication-2026-08-19",
+      "status": "completed",
+      "completed_at": "2026-12-21T03:53:59Z",
+      "platform": "claude-code",
+      "detail": "Landed 2026-12-21. Hub part merged earlier as CloudBank #1546; spine part obsolete (qgia-knowledge-spine #9 removed spine-notify-hub.yml); library publish-gate fix merged as qgia-knowledge-library #8 (first successful qgia.knowledge.updated dispatch, router validate-event passed); root part replayed onto main as ORIONCORE #349; hub node registration merged as CloudBank #1851. Manual Constellation Health Audit run 50724152733: all six audited nodes in sync at 1.1.0-alpha, ORIONCORE-CONTROL included."
+    },
+    {
+      "id": "connectivity-pass-pr-or-retire",
+      "status": "completed",
+      "completed_at": "2026-12-21T03:53:59Z",
+      "platform": "claude-code",
+      "detail": "All connectivity-pass branches resolved 2026-12-21: CloudBank part landed as #1546; library as qgia-knowledge-library #8; root as ORIONCORE #349 with hub registration CloudBank #1851; spine part retired as obsolete. The integration/connectivity-pass-2026-08-19 branches remain on origin and can be deleted.",
+      "evidence_refs": [
+        "publication_debt scan, 2026-09-08: 3 entries, +65 exempted",
+        "reports/analysis/ORION__AUDIT__L3_SALVAGE_PASS__v1.2__2026-09-08.md"
+      ]
+    },
+    {
+      "id": "superseded-name-check-wiring",
+      "status": "completed",
+      "completed_at": "2026-12-21T04:11:14Z",
+      "platform": "claude-code",
+      "detail": "Wired at the point of decision: CanonRec #39 adds aurora-canon-reconciler/scripts/superseded_names.py; validate_entity.py blocks an identity that uses a superseded name (SUPERSEDED_NAME_ASSERTED) and validate_repository.py checks every record. Both parsers now read the 'earlier title ... retitled' form (Director of the Galactic Marshals -> Chief Marshal). Records that document the old name as history (tenure former, or a RESOLVED conflict block) are exempt, which clears char_sarina_vael per the 2026-11-30 sequence ruling. Current canon: 3 rulings, 0 violations in both checkers."
+    },
+    {
+      "id": "naming-gate-owner-records",
+      "status": "completed",
+      "completed_at": "2026-12-21T04:18:30Z",
+      "platform": "claude-code",
+      "detail": "Settled by the gate's own policy, not an owner decision. canon/L2/registries/L2_NAMING_ADMISSION_POLICY__v1.0__2026-07-22.md: 'Existing canonical records are grandfathered. Editing an existing record does not retroactively manufacture a receipt.' All ten records (char_aveline_soryn, calder_vey, corin_hale, eira_valkyrie, iven_raal, maelin_saye, mara_venn, selene_ark, sera_thalen, tessa_korr) were committed 2026-07-21/22 before the gate merged (a242f3e, 2026-07-22 20:29 -0400), and the l2-name-admission-gate workflow checks only newly added files (--diff-filter=A). No receipt or exemption is required; a rename of any of them would go through the gate.",
+      "trigger": "Owner reviews the queue and rules on this item."
+    },
+    {
+      "id": "omega9-sentinel-roster-framing",
+      "status": "completed",
+      "completed_at": "2026-12-21T04:18:30Z",
+      "platform": "claude-code",
+      "detail": "Settled by docs/AURORA_GOVERNANCE__REFERENCE__STATE_CLASSIFICATION_MODEL__v2.0__2026-07-27.md, which postdates the Canon Protocol 'tertiary' reading this item was framed against. Simulation is not a canon-status category (3.1): a simulated event can be Current Canon as a record only when it is stable, deterministic and committed with section 8 provenance (run ID, seed or replay key, baseline commit, tool version, roles). Whether the Sentinel roster is setting or run state does not decide it. The Omega9_Emergence_Log (2025-04 GUI prototype export, SimTime stamp, no run ID, seed or baseline commit) does not meet section 8, so it is reference_data (7): preserved in the archive, not promoted. Omega-9, Event.Kaelor_Chainfire.v1, Theta-4 and Epsilon-G stay out of canon unless a deterministic, provenance-complete replay produces them.",
+      "trigger": "Owner reviews the queue and rules on this item."
+    },
+    {
+      "id": "kaelors-rift-sentinel-command-overlap",
+      "status": "completed",
+      "completed_at": "2026-12-21T04:19:42Z",
+      "platform": "claude-code",
+      "detail": "No conflict at the records. event_battle_of_kaelors_rift (CanonRec) names Colonel Idris Vale, Marshal Intelligence Directorate, as commander of the Sentinel strike teams; char_elias_radek holds the Sentinel-Commander office in the Judicator Prime's ship's company (JUDICATOR_PRIME_PROMOTION__2026-07-21) and is not a participant in that event. Distinct offices in distinct organisations, so nothing contradicts. No source states a command relationship between them, and Canon Protocol Rule 1 (do not invent closure) leaves it UNKNOWN rather than inferred."
+    },
+    {
+      "id": "gumas-exploratory-campaign-followup-20261129",
+      "status": "completed",
+      "completed_at": "2026-11-30T00:54:03Z",
+      "platform": "codex",
+      "detail": "Completed independent review of Claude root #148 summary and eight-case cc65c919 re-baseline. 42 focused tests and all artifact checks pass; decoded replay and committed control identity match. Returned consumer corrections, attribution conflicts and P1 matrix. Review receipt: reports/analysis/peer_reviews/pr-20261129-gumas-class-kit-audit.json. Data: reports/analysis/simulation_rebaseline_20261129/. Landed 2026-12-21 via ORIONCORE #149 as evidence only; its queue items were superseded by the class/kit packets item (P1 merged as CloudBank #1753)."
+    },
+    {
+      "id": "aurora-llm-asm-trace-determinism",
+      "status": "completed",
+      "completed_at": "2026-12-21T08:30:50Z",
+      "platform": "claude-code",
+      "detail": "Mac traces differ from the Linux seal because numpy Generator.beta in the QSFE population reaches the platform libm (one-ulp differences); a one-ulp probe on Linux reproduces the Mac pattern exactly (episodes and splits identical, traces differ by at most 6.7e-16 plus the network hash). Traces recorded as platform-scoped (generator limitation and receipt host); tools/asm_trace_compare.py checks equivalence. Receipt: reports/analysis/aurora_llm/ASM_TRACE_DETERMINISM_RECEIPT__2026-12-21.md"
+    },
+    {
+      "id": "gumas-propellant-model",
+      "status": "completed",
+      "completed_at": "2026-12-21T09:19:11Z",
+      "platform": "claude-code",
+      "detail": "Merged CloudBank #1856 (786364d2, Phase-5 v1.2.0): opt-in delta-v budget per ship; thrust is capped by what one substep can pay for, the trapezoid of the two thrust samples is charged, and an empty budget coasts under gravity. CanonRec leaves the fuel model open (Judicator Prime propulsion spec), so budgets come only from a scenario propellant block as a SCENARIO_ASSUMPTION with a required basis. Unbudgeted runs unchanged (100-step equivalence vs 943078f); Run 0 evidence regenerated, all controls pass. Single-seed P3 comparison: no budget 342 steps loyalist rout; 5 km/s budget (just below the 5.6 km/s median spend) 611 steps standoff stalemate, 16 of 38 ships ran dry. Not modelled: command policy blind to remaining delta-v; no refuelling."
+    },
+    {
+      "id": "aurora-llm-asm-g15-tier-saturation",
+      "status": "completed",
+      "completed_at": "2026-12-21T09:19:11Z",
+      "platform": "claude-code",
+      "detail": "Probability-target entropy per mask measured (receipt reports/analysis/aurora_llm/ASM_G15_PROBABILITY_TARGET_ENTROPY__2026-12-21.md): constant under mask-full and mask-factions (0 bits; asm-002b and all 3,000 asm-002e records), 0.508 bits given previous turn under mask-conflicts-treaties. Decision: accept, scoped to mask-conflicts-treaties; no CloudBank change (learner drops these targets since run 4; a fix would be a QSFE major bump). New G1.5 reports carry the measurement and decision.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/ASM_002_QSFE_BRIDGE_RECEIPT__2026-12-09.md"
+      ]
+    },
+    {
+      "id": "gh-cloudbank-1711-provenance",
+      "status": "completed",
+      "completed_at": "2026-12-21T09:22:21Z",
+      "platform": "claude-code",
+      "detail": "Root/CanonRec provenance and integration checks recorded (reports/analysis/CLOUDBANK_1711_PROVENANCE_RECEIPT__2026-12-21.md), all six pass: registry CloudBank pin 33b78102 carries the whole P0-P6 stack and equals main for gumas_unified; CanonRec pin f12f14fd is on main; 209/209 unified tests pass on main 786364d2 and all five scenario outputs are byte-identical to P6 reference 2bfb38f3; no canon/L1/QGIA imports or I/O; no fixture id or name collides with CanonRec; CloudBank observe_ace_identity accepts root's ACE sandbox contract on real registry pins and refuses authority or missing-pin worlds. Codacy complexity debt on #1711 is outside this item.",
+      "evidence_refs": [
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1711",
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1741",
+        "reports/analysis/CLOUDBANK_1711_PROVENANCE_RECEIPT__2026-12-21.md"
+      ]
+    },
+    {
+      "id": "gh-cloudbank-1467",
+      "status": "completed",
+      "completed_at": "2026-12-22T06:30:00Z",
+      "platform": "claude-code",
+      "detail": "RiverCycle Phase 1 passive diagnostics merged in CloudBank #1875 (369c4c3): versioned types, nine formulas, a v1 JSON schema, uuid-normalized fixtures and an on/off harness. Seed 1337 at 12/96/288 ticks and seed 42: projections identical with RiverCycle on and off and the replay-generator counter unchanged. The quarantined crew complement reads unavailable. Overhead is recorded in the spec (1.3 to 12.8 ms per observed tick, growing with run length).",
+      "evidence_refs": [
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1467",
+        "reports/analysis/aurora_llm/T3_PHASE0_BASELINE_RECEIPT__cloudbank-1466__2026-11-28.md",
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1875",
+        "docs/specs/RIVERCYCLE__SPEC__PHASE1_PASSIVE_DIAGNOSTICS__v1.0__2026-12-22.md (CloudBank)"
+      ]
+    },
+    {
+      "id": "gh-cloudbank-1528",
+      "status": "completed",
+      "completed_at": "2026-12-22T06:30:00Z",
+      "platform": "claude-code",
+      "detail": "Merged in CloudBank #1876 (6d5e7c2). Phase 0 lineage report classifies riverthread_processor.js, both RIVERTHREAD_808 configs, layer docs and Narrative River; nothing legacy was changed. Phase 1 passive RiverCycle state: deterministic flows, pressures (no response field), conserving reservoirs, evidence-resolved sediment and observed/candidate feedback returns, plus a versioned projection that validates against the Narrative River models. Open items from the report are queued as riverthread-legacy-reconciliation.",
+      "evidence_refs": [
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1528",
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1876",
+        "docs/architecture/RIVERCYCLE__REPORT__RIVERTHREAD_LINEAGE_RECONCILIATION__v1.0__2026-12-22.md (CloudBank)"
+      ]
+    },
+    {
+      "id": "gh-cloudbank-1468",
+      "status": "completed",
+      "completed_at": "2026-12-22T06:30:00Z",
+      "platform": "claude-code",
+      "detail": "Merged in CloudBank #1877 (5a78d92). The native learner foundation is the root Aurora State Model, whose contract already adopts #1468 as ASM-INV-009..013. An ADR maps every acceptance criterion to root evidence at 25649ea, and asm_evaluation_record() gives RiverCycle frames a read-only ASM evaluation shape (telemetry class, evaluation authority, no training signal). No new learner and no new training issue from CloudBank.",
+      "evidence_refs": [
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1468",
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1877",
+        "docs/architecture/RIVERCYCLE__ADR__NATIVE_LEARNER_FOUNDATION_RECONCILIATION__v1.0__2026-12-22.md (CloudBank)"
+      ]
+    },
+    {
+      "id": "gh-cloudbank-1469",
+      "status": "completed",
+      "completed_at": "2026-12-22T06:30:00Z",
+      "platform": "claude-code",
+      "detail": "Merged in CloudBank #1878 (9de46d4). Spec maps the scope onto root tools/mech_gov_001.py and the canon GUMAS state model (CanonRec c597209) with a source/authority matrix, outcome-forcing risks R1-R5 (complacency constants calibrated toward a limit cycle; reconstruction pulling toward fixed targets), agency/quarantine invariants as tests, and six declarative scenario fixtures. No runtime change and no simulation run. Root follow-ups are queued as gumas-pressure-recovery-followups.",
+      "evidence_refs": [
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1469",
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1878",
+        "docs/specs/GUMAS__SPEC__PRESSURE_RECOVERY_DYNAMICS__v0.1__2026-12-22.md (CloudBank)"
+      ]
+    },
+    {
+      "id": "aurora-llm-asm-run5-rollout-design",
+      "status": "completed",
+      "completed_at": "2026-12-23T01:33:12Z",
+      "platform": "claude-code",
+      "detail": "Run 5 ran once on the owner's Mac (RULING-2026-12-23-ASM-RUN5-GO): G3 passed on fresh SCN-0708 (state MAE 0.004445 vs 0.007376, Brier skill 0.130, F1 0.833); G4 failed 3 of 8 checks (event skill mean 1-10 -0.027; h20 state 0.1007 vs 0.0759). Bounds fix worked (0 invariant violations). Receipt reports/analysis/aurora_llm/asm_run5/ASM_RUN5_RESULT__2026-12-23.md; relocked; PR #379.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run5/ASM_RUN5_DESIGN__2026-12-21.md",
+        "reports/analysis/aurora_llm/asm_run4/generalization_002e/ASM_RUN4_GENERALIZATION_RESULT__2026-12-19.md"
+      ],
+      "trigger": "Owner answers the run-5 go card (asm-002f license and run go).",
+      "approval_evidence": "Owner card 'Confirm license and go' 2026-12-23T01:02:21Z, recorded in reports/analysis/aurora_llm/asm_run5/authorization.json"
+    },
+    {
+      "id": "qgia-runtime-onepager-route",
+      "status": "completed",
+      "completed_at": "2026-12-23T02:00:00Z",
+      "platform": "claude-code",
+      "detail": "Merged in qgia-knowledge-spine #10 (d01ce3f) as methods/qgia-runtime-one-pager.md, byte for byte (sha256 4712bae3). The spine README says the spine owns the methodology layer, and the ORIONCORE archive README points the file there, so no owner pick was needed; it also stays clear of the library's local dirty tree (R13). Index republished on main.",
+      "evidence_refs": [
+        "https://github.com/AUo959/qgia-knowledge-spine/pull/10"
+      ]
+    },
+    {
+      "id": "gh-orioncore-50",
+      "status": "completed",
+      "completed_at": "2026-12-23T02:00:00Z",
+      "platform": "claude-code",
+      "detail": "Merged in #378 (f925cda). tools/canon_ops_vertical_slice.py runs the whole chain on one labelled synthetic fixture: L1 forecast staging, approval of two branches, L2 seeds, native GUMAS runs with matching replays, run registration with two Chronicle atoms, outcome with Brier calibration, and a promotion-review request that changes nothing. CloudBank and AuroraOS read models agree. 13 negative paths stop at their boundary. The opt-in contract test passes the published v1 validator. The intake now refuses a missing gate or a cross-layer target itself.",
+      "evidence_refs": [
+        "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/pull/378",
+        "reports/analysis/CANON_OPS_VERTICAL_SLICE_RECEIPT__2026-12-23.md"
+      ]
+    },
+    {
+      "id": "gh-orioncore-95",
+      "status": "completed",
+      "completed_at": "2026-12-23T02:00:00Z",
+      "platform": "claude-code",
+      "detail": "Merged in #381 (25cb195). catalog/contracts/aurora_delegated_execution_v1.json defines the envelope, three authority classes, forbidden operations and surfaces, model roles and separate single-agent and Multi-agent lifecycles. tools/delegated_execution.py decides each candidate delta without applying it (staging deltas go to the Canon Operations bridge; runtime deltas need a registered transition contract). Child tickets CloudBank #1625 and AuroraOS #13 stay open. No CanonRec ticket.",
+      "evidence_refs": [
+        "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/pull/381",
+        "docs/AURORA__SPEC__DELEGATED_EXECUTION_STATE_DELTA__v1.0__2026-12-23.md"
+      ]
+    },
+    {
+      "id": "codex-review-cloudbank-1886",
+      "status": "completed",
+      "completed_at": "2026-12-23T06:26:01Z",
+      "platform": "claude-code",
+      "detail": "Codex post-merge review of CloudBank #1886 (a8ee777) found no major issues (2026-12-23)."
+    },
+    {
+      "id": "orion-operator-runtime-link",
+      "status": "completed",
+      "completed_at": "2026-12-23T06:23:29Z",
+      "platform": "claude-code",
+      "detail": "Merged CloudBank #1893 (3d6aac7c). Food, water and spares share launch capacity; the operator runs with OrionL1Runtime in an in-memory rehearsal. Station events do not yet change the operator.",
+      "evidence_refs": [
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1882"
+      ]
+    },
+    {
+      "id": "orion-builder-simulation",
+      "status": "completed",
+      "completed_at": "2026-12-24T05:55:09Z",
+      "platform": "claude-code",
+      "detail": "CloudBank #1906 merged (e6f357ae). 16 to 78 years and about 3,200 to 3,800 launches. The founding simulation settles on no name, so the name stays UNKNOWN. Project Reflex (2038) fits the v2.6 dossier's own clock (2147) and conflicts with the 2023 to 2025 fleet and readout dates; the conflict is open. Canon record: CanonRec #41 (STAGING), awaiting the owner's merge answer."
+    },
+    {
+      "id": "orion-builder-founding-purpose",
+      "status": "completed",
+      "completed_at": "2026-12-24T06:39:16Z",
+      "platform": "claude-code",
+      "detail": "Builder recovered as the Global Cooperative Scientific Initiative (GCSI), a body with wider work than Orion, from a June 2025 chat export. Tested in CloudBank #1907; recorded at STAGING in CanonRec #41 (9e37f48). No builder found for the other eight nodes. Record calendar conflict moved to orion-record-calendar."
+    },
+    {
+      "id": "orion-record-calendar",
+      "status": "completed",
+      "completed_at": "2026-12-24T07:04:40Z",
+      "platform": "claude-code",
+      "detail": "Resolved by the Pilot's reading, 2026-12-24: records dated 2023 on describe a secret prototype; the station is built from 2081. No date changed. CanonRec #42 (dbd1318) moved the parent institution record to CANON_PROMOTE. Tested in CloudBank #1909.",
+      "evidence_refs": [
+        "CanonRec:canon/L1/station/PARENT_INSTITUTION.md"
+      ]
+    },
+    {
+      "id": "orion-prototype-builder",
+      "status": "completed",
+      "completed_at": "2026-12-24T07:18:09Z",
+      "platform": "claude-code",
+      "detail": "CloudBank #1910. No searched record names the prototype's builder, so it stays UNKNOWN. An ordinary build needs 3,208 to 3,807 launches, 43% to 51% of all orbital launch attempts on public record, so the secret technology most likely covers lift or off-Earth mass, and few insiders could have known. Reopen only on new sourced evidence.",
+      "evidence_refs": [
+        "CanonRec:canon/L1/station/PARENT_INSTITUTION.md"
+      ]
+    },
+    {
+      "id": "orion-operator-station-feedback",
+      "status": "completed",
+      "completed_at": "2026-12-24T07:39:44Z",
+      "platform": "claude-code",
+      "detail": "CloudBank #1912. The station orders its own parts by message and can refuse growth. With 180 days of parts aboard and its own orders, no fault waits even when a ship is lost; a fixed Earth schedule leaves faults waiting up to 101 days."
+    },
+    {
+      "id": "aurora-llm-asm-run6-g4-design",
+      "status": "completed",
+      "completed_at": "2026-12-26T10:51:00Z",
+      "platform": "claude-code",
+      "detail": "Design receipt reports/analysis/aurora_llm/asm_run6/ASM_RUN6_DESIGN__2026-12-26.md: the metric 0.3.0 event bar is unreachable from a cold start, a per-turn lookup table beats run 5 there, G4 metric 0.4.0 is proposed, and a training-free re-anchored run 5 is proposed as run 6 with fresh family SCN-0301. No training. Follow-up: aurora-llm-asm-run6-owner-go.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run5/ASM_RUN5_RESULT__2026-12-23.md"
+      ]
+    },
+    {
+      "id": "lost-intent-c4-l1-population",
+      "status": "completed",
+      "completed_at": "2026-12-26T10:54:03Z",
+      "platform": "claude-code",
+      "detail": "CloudBank #1917 (2ac55646, Codex review clean): typed population counts derived from the staff registry and pinned canon index (42 named, 36 resolved, 6 partial), 81 rejected as complement (no source; complement stays UNKNOWN), unnamed crew identified without raising the complement, current_crew/total_personnel deprecated. #1452 and #1455 closed with criterion-to-test comments; umbrella #1449 closes with the Pilot addendum status fix. Open conflict: crew capacity 250 (CloudBank) vs 150 (CanonRec readout), recorded in config/l1_population_model.json."
+    },
+    {
+      "id": "aurora-llm-asm-run6-owner-go",
+      "status": "completed",
+      "completed_at": "2026-12-26T13:44:06Z",
+      "platform": "claude-code",
+      "detail": "Run 6 evaluated once on asm-002g without training: G3 passed, G4 metric 0.4.0 failed 1 of 15 checks (turn 6 state 0.972/0.967 vs 0.95). Receipt reports/analysis/aurora_llm/asm_run6/ASM_RUN6_RESULT__2026-12-26.md.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run6/ASM_RUN6_DESIGN__2026-12-26.md"
+      ],
+      "gate_scope": "authority_selection",
+      "decision_options": [
+        "Adopt metric 0.4.0, license asm-002g and run the training-free evaluation (recommended)",
+        "Adopt metric 0.4.0, but train a clock-residual model instead",
+        "Hold run 6"
+      ],
+      "trigger": "Owner picks an option on the run-6 decision card.",
+      "approval_evidence": "Travis chose 'Adopt test, license data, run it' on the run-6 decision card, 2026-12-26 13:32:59 UTC; recorded in reports/analysis/aurora_llm/ASM_002G_DISCLOSURE_REVIEW__2026-12-26.md section 4"
     }
   ],
-  "last_updated": "2026-12-14T12:51:06Z",
+  "last_updated": "2026-12-26T13:44:07Z",
   "last_platform": "claude-code",
-  "last_session_summary": "Weekly Aurora LLM steward check-in 2026-12-14: status tool clean; charter refreshed for run 4's G3 pass; run-4 follow-up planned with a G4 rollout predeclaration (reports/analysis/aurora_llm/asm_run4/ASM_RUN4_FOLLOWUP_PLAN__2026-12-14.md); four follow-up queue items added.",
+  "last_session_summary": "ASM run 6 evaluated once on fresh asm-002g without training: G3 passed, G4 (metric 0.4.0) failed 1 of 15 checks. Next: run-7 clock-residual design.",
   "tool_versions": {
     "gitleaks": "8.30.1",
     "codacy-analysis-cli": "installed (bundled Agentlinter 0.3.3)",
@@ -2200,7 +2279,7 @@
     }
   ],
   "publication_debt": {
-    "checked_at": "2026-11-30T12:55:27Z",
+    "checked_at": "2026-12-24T06:39:17Z",
     "entries": [],
     "rule": "Clear by publishing (push + PR) or deliberately retiring; the next session reads this FIRST."
   },

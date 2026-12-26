@@ -77,6 +77,35 @@
     "handoff_requires": "handoff_record_id + handoff_revision in records; status must be unprotected",
     "control_plane_exemption_requires": "scope_reason",
     "offline_checker": "tools/aurora_workbench_receipt.py",
-    "proof_limit": "Validates self-reported receipt shape and scope only; no live authentication, source/PR verification or revision check."
+    "proof_limit": "Validates self-reported receipt shape and scope only; no live authentication, source/PR verification or revision check.",
+    "pending_sync": "Nonzero receipt result. Workbench unavailable alone is not an execution prohibition; independently authorized nonconflicting work may continue under current OCP, queue, claim and review gates. Preserve evidence and pending handoff. Known unresolved conflicts block dependent work.",
+    "all_handoffs_require_evidence": true
+  },
+  "reconciliation": {
+    "source_authority": "ORIONCORE queue/claims and authoritative repository evidence; CanonRec for canon; scoped runtime producers for observations",
+    "coordination": [
+      "OCP-001–008",
+      "OCP-009 (proposed review)"
+    ],
+    "operational_awareness": [
+      "AWARE-001",
+      "AWARE-002",
+      "AWARE-003",
+      "AWARE-004",
+      "AWARE-005",
+      "AWARE-006"
+    ],
+    "scope": "separate layer records, no cross-layer dependencies",
+    "live_evidence_fields": [
+      "source scope",
+      "source revision",
+      "observed_at",
+      "published_at",
+      "collected_at",
+      "coverage",
+      "lifecycle",
+      "disposition"
+    ],
+    "proof_limit": "A repository update or Workbench reconciliation is not proof of live observations, framework clearance or deployment."
   }
 }
