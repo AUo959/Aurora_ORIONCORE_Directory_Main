@@ -3,9 +3,9 @@
 - Dataset: `asm.dataset.asm-002i` version 0.1.0 (grid `asm-002i`, evaluation only: the run-7 confirmation family).
   Layer: L2 only (RULING-2026-12-13-AURORA-LLM-LAYERS).
 - Prepared: 2026-12-26, Claude Code. Basis: `asm_run7/ASM_RUN7_CONFIRMATION_DESIGN__2026-12-26.md`.
-- **Status: PROPOSED. Not licensed. No data exists.**
+- **Status: CONFIRMED by the owner, 2026-12-26 (RULING-2026-12-26-ASM-002I-LICENSE, section 4).**
 
-## 1. What the dataset would be made of
+## 1. What the dataset is made of
 
 | Source | Catalog block | Role | What reaches the records |
 | --- | --- | --- | --- |
@@ -25,9 +25,16 @@
 ## 3. Conclusion
 
 The grounds are the same as for ASM-002A to ASM-002H: the code is first-party and MIT-licensed, and the card contributes
-only numeric parameters. If the owner confirms, licenses are resolved for internal evaluation only. Public release of the
+only numeric parameters. Licenses are resolved for internal evaluation only. Public release of the
 data, or of any result that republishes it, stays out of scope.
 
 ## 4. Owner confirmation
 
-Pending.
+Travis (AUo959) chose "License SCN-0107 and score once" on 2026-12-26 at 20:15:49 UTC, on the decision card "Score run 7
+once on a second new scenario, SCN-0107?" in the project thread "Design Aurora State Model run 7". The option read:
+"Licenses SCN-0107 for internal testing. I build the test set and score the unchanged run 7 once on your Mac: $0, no
+training." It is recorded as two rulings:
+
+- **RULING-2026-12-26-ASM-002I-LICENSE:** licenses are resolved for internal use of `asm.dataset.asm-002i` 0.1.0.
+- **RULING-2026-12-26-ASM-RUN7-CONFIRM-GO:** one evaluation (G3 and G4 metric 0.5.0) of the frozen run 7 on asm-002i, on the
+  owner's Mac, CPU only, $0. No training, no refit, no other data, no release.
