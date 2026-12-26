@@ -36,6 +36,16 @@ class EntryTests(unittest.TestCase):
         self.assertEqual(ocp.inspect(ocp.ROOT, ocp.CONTROL, self.registry[ocp.CONTROL],
                                      self.validator, self.templates), [])
 
+    def test_non_node_needs_discovery_only_while_hub_needs_manifest(self):
+        (self.base / ocp.MANIFEST).unlink()
+        self.assertIn("missing:" + ocp.MANIFEST, self.findings())
+        self.registry[self.name]["constellation"]["topology_role"] = (
+            "outside_constellation_topology"
+        )
+        self.assertEqual(self.findings(), [])
+        (self.base / ocp.DISCOVERY).unlink()
+        self.assertIn("missing:" + ocp.DISCOVERY, self.findings())
+
     def test_route_and_identity(self):
         self.entry["repository"] = ocp.CONTROL
         self.write(ocp.DISCOVERY, json.dumps(self.entry))

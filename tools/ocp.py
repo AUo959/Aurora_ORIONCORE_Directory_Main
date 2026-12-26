@@ -50,6 +50,8 @@ def inputs(root):
 def inspect(base, name, row, validator, templates):
     findings = []
     optional = ("CLAUDE.md", ".github/copilot-instructions.md")
+    role = (row.get("constellation") or {}).get("topology_role")
+    outside = role == "outside_constellation_topology"
     for file in [DISCOVERY, MANIFEST, *templates, *optional]:
         try:
             content = read(base, file)
@@ -61,7 +63,6 @@ def inspect(base, name, row, validator, templates):
                     findings.append("identity:" + file)
             elif file == MANIFEST:
                 node = json.loads(content)["node"]
-                role = (row.get("constellation") or {}).get("topology_role")
                 if node["repo"] != name.split("/")[1]:
                     findings.append("identity:" + file)
                 if role and role != "unknown" and node["role"] != role:
@@ -73,7 +74,7 @@ def inspect(base, name, row, validator, templates):
                         or content.count("<!-- ORIONCORE:END -->") != 1):
                     findings.append("drift:" + file)
         except FileNotFoundError:
-            if file not in optional:
+            if file not in optional and not (file == MANIFEST and outside):
                 findings.append("missing:" + file)
         except (OSError, UnicodeError):
             findings.append("unreadable:" + file)

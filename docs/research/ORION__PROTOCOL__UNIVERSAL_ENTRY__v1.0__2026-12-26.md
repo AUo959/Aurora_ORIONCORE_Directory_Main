@@ -14,7 +14,7 @@ Use [ORIONCORE](../../README.md) to coordinate work. The [authority policy](../.
 
 ## Maintainer procedure
 
-For an authorized rollout, copy the root [discovery example](../../.aurora/control-plane.json), changing only the top-level repository to the exact registered owner/name. Validate with the [schema](../../catalog/ocp/control-plane.schema.json). Resolve control-plane paths against the trusted ORIONCORE checkout. Keep the existing constellation manifest separate.
+For an authorized rollout, copy the root [discovery example](../../.aurora/control-plane.json), changing only the top-level repository to the exact registered owner/name. Validate with the [schema](../../catalog/ocp/control-plane.schema.json). Resolve control-plane paths against the trusted ORIONCORE checkout. Keep the existing constellation manifest separate. A repository registered as `outside_constellation_topology` needs the control-plane pointer but no runtime node manifest. A manifest claiming a runtime role there warrants review.
 
 Place the [reader block](../../catalog/ocp/README.md) near the start of README.md. Use the [agent block](../../catalog/ocp/AGENTS.md.in) in AGENTS.md and any existing CLAUDE.md or .github/copilot-instructions.md. Preserve all local instructions. Review differences inside a marked block before updating. Stop on duplicate or incomplete markers. Update the central templates first, then review each repository change separately. Keep this versioned protocol path available to prior clients.
 
