@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "review_id": "pr-20261226-orion-design-checkpoint",
+  "interim": false,
+  "supersedes": "pr-20261219-orion-design-stack-interim",
+  "review_scope": "Checkpoint review of the whole Orion design stack, P0 to 10P. P0 to 9X carry the interim review of 2026-12-19. This review re-ran every gate on the full stack and read the 18 phases added since (9Y to 10P). It checks reproducibility, evidence labels and landing safety. It does not certify the engineering.",
+  "target": {
+    "repository": "AUo959/Aurora_ORIONCORE_Directory_Main",
+    "prs": "#200 through #430 (126 codex/orion-* stacked drafts)",
+    "diff_base": "a2dfa1e0d0cb63ab6be0e95ac1bc9b646c1ff4df",
+    "tip": "d940691c3f55f5f497e10bbf5d1b1a734810f0c5",
+    "main_at_review": "6e0e349",
+    "change_class": "significant",
+    "domain": "orion-l1-station-design"
+  },
+  "author_platform": "codex",
+  "reviewer_platform": "claude-code",
+  "reviewed_at": "2026-12-26T20:15:00Z",
+  "warrant_level": "artifact",
+  "verdict": "approve-with-notes",
+  "verdict_scope": "Approved to land as review-only design evidence. No canon promotion. CanonRec #31 is not decided here.",
+  "reverified_gates": [
+    {
+      "gate": "additive-only diff",
+      "command": "git diff --name-status a2dfa1e0 d940691c",
+      "result": "pass",
+      "evidence": "624 files added, +185,873 lines, none modified or deleted"
+    },
+    {
+      "gate": "one linear chain",
+      "command": "git merge-base --is-ancestor <head> d940691c for all 126 PR heads",
+      "result": "pass",
+      "evidence": "Every draft head from #200 to #430 is an ancestor of the #430 head"
+    },
+    {
+      "gate": "merge with main",
+      "command": "git merge-tree --write-tree origin/main d940691c",
+      "result": "pass",
+      "evidence": "No conflicts, no overlapping paths; main at 6e0e349"
+    },
+    {
+      "gate": "design tests at pins",
+      "command": "python tools/orion_design_tests.py",
+      "result": "pass",
+      "evidence": "126 of 126 files on Python 3.12 and 3.13, numpy 2.5.5, scipy 1.18.1, hash seed 0"
+    },
+    {
+      "gate": "browser checks",
+      "command": "design tests with ORION_7F..8A_BROWSER set to Chromium",
+      "result": "pass",
+      "evidence": "25 of 25 files that carry browser checks"
+    },
+    {
+      "gate": "relative links",
+      "command": "resolve every relative Markdown link in the added docs",
+      "result": "pass",
+      "evidence": "3,761 links checked. Two pointed at a wrong date in the file name and are corrected in the landing PR"
+    },
+    {
+      "gate": "secrets and private material",
+      "command": "pattern search of the added files for keys, personal email addresses, home paths and the never-commit list",
+      "result": "pass",
+      "evidence": "No matches"
+    },
+    {
+      "gate": "arithmetic re-derivation, 9Y to 10P",
+      "command": "hand re-derivation of published figures",
+      "result": "pass",
+      "evidence": "Floor mass 114.0 t at 30 mm; refraction offset 15.61 mm; under-floor space 8.00, 4.57 and 3.82 m; corner distance 16.97 mm and reach 19.80 mm; four-face yields 65.61, 81.45 and 96.06 percent; Gamma cost $57.6 million"
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "disposition": "resolved",
+      "description": "Unmerged CanonRec #31 is now an explicit pinned input. The tests run against its commit, and the checkpoint page says the 112 cabins are not canon."
+    },
+    {
+      "id": "f2",
+      "disposition": "resolved",
+      "description": "The runner requires CloudBank at 2b0a7a2d, so the weekly station refresh no longer breaks the P0 to P7 tests."
+    },
+    {
+      "id": "f3",
+      "disposition": "resolved",
+      "description": "tests/requirements-orion-design.txt declares numpy and scipy."
+    },
+    {
+      "id": "f4",
+      "disposition": "resolved",
+      "description": "The Liora fixture is fetched from #198 at 7293c27d and refused if its digest differs."
+    },
+    {
+      "id": "f5",
+      "disposition": "resolved",
+      "description": "Cause found: the 9A result depends on Python set order. It reproduces with PYTHONHASHSEED=0, which the runner now sets. It fails with most other seeds."
+    },
+    {
+      "id": "f6",
+      "disposition": "resolved",
+      "description": "The landing PR runs full CI plus a new job for all 126 design tests, and Codacy passes on it. The individual drafts had shown style and complexity findings on the study scripts. Those scripts are unchanged."
+    },
+    {
+      "id": "f7",
+      "disposition": "resolved",
+      "description": "RULING-RESIDENTIAL-EXPANSION is recorded in CanonRec. It sets no cabin count, so CanonRec #31 stays a separate decision."
+    },
+    {
+      "id": "f11",
+      "disposition": "changed",
+      "description": "Landed as one checkpoint instead of four phase PRs. The chain is linear and only adds files, so splitting it would add review steps without isolating any risk."
+    },
+    {
+      "id": "f12",
+      "disposition": "resolved",
+      "description": "Four 10-series tests (10J to 10M) compared floats exactly and failed on GitHub's processors in the last digits. They now allow one part in a billion on floats. Counts, flags, text and structure must still match exactly."
+    },
+    {
+      "id": "f13",
+      "disposition": "resolved",
+      "description": "CodeQL raised 17 alerts on one display line in the 3D and Meridian viewers, where a menu label was written as HTML. The labels are fixed text in the same file, so it was not exploitable. The label is now written as plain text."
+    }
+  ],
+  "follow_up_queue_items": [
+    "orion-design-stack-landing"
+  ]
+}
