@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-import subprocess
+import subprocess  # nosec B404 - fixed git calls in a temp repo
 import sys
 from pathlib import Path
 from unittest import TestCase
