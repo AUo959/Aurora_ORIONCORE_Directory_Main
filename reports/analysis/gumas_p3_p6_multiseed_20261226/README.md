@@ -87,8 +87,9 @@ as fast as a boarding party can.
 
 ## Next steps
 
-1. **Decide the P5 fire hold.** Canon has seized command ships as well as destroyed ones, so the
-   packet should pay off sometimes. Candidates are holding only when an estimated seizure beats the
+1. **Decide the P5 fire hold.** In canon, Sentinel boarding was central to the Battle of
+   Kaelor's Rift (`event_battle_of_kaelors_rift`, a shipyard), so a packet that only ever costs battles
+   deserves a second look. Candidates are holding only when an estimated seizure beats the
    guns, or a shorter hold near contact. Either is a runtime change with its own PR and Codex review.
 2. **Test P6 and P4 split on fresh seeds** if their effect sizes matter. Do not add seeds to this set.
 
