@@ -195,13 +195,16 @@ def test_the_runner_writes_scorable_forecasts(tmp_path: Path, monkeypatch: pytes
     _expect_phase_table_error(paths["episodes"], folder / "one_step.jsonl")
 
 
+def _with_delta(episode: Dict[str, Any]) -> Dict[str, Any]:
+    """Fill in the teacher's state delta, which the shared fixture leaves empty."""
+    ops = runner.state_ops(episode["input"]["world_state_before"], episode["teacher"]["world_state_after"])
+    return dict(episode, targets=dict(episode["targets"], state_delta=ops))
+
+
 def _expect_phase_table_error(episodes_path: Path, predictions: Path) -> None:
     """Compare one-step predictions in the G3 harness with the table's own one-step error."""
     steps = {p["episode_id"]: p for p in harness.read_jsonl(predictions)}
-    episodes = [e for e in harness.read_jsonl(episodes_path) if e["episode_id"] in steps]
-    for episode in episodes:  # the fixture leaves the teacher's delta empty
-        truth = episode["teacher"]["world_state_after"]
-        episode["targets"]["state_delta"] = runner.state_ops(episode["input"]["world_state_before"], truth)
+    episodes = [_with_delta(e) for e in harness.read_jsonl(episodes_path) if e["episode_id"] in steps]
     scores = harness.evaluate(episodes, lambda e: steps[e["episode_id"]], ("clash",))
     streams = [fixtures._stream(world, 3 if world % 2 else 99) for world in range(8)]  # noqa: SLF001
     fitted = tables.fit_tables([tables.snapshots(stream) for stream in streams[:6]])
