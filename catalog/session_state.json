@@ -933,29 +933,22 @@
       "approval_required": false
     },
     {
-      "id": "aurora-llm-asm-run6-owner-go",
-      "status": "waiting",
-      "priority": "high",
-      "assigned_to": "owner",
-      "kind": "decision",
+      "id": "aurora-llm-asm-run7-clock-residual-design",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "claude-code",
+      "kind": "work",
       "repo": "root",
-      "description": "Owner decision for ASM run 6: adopt G4 metric 0.4.0, license asm-002g (SCN-0301) for internal evaluation, and go for one inference-only evaluation of the re-anchored frozen run-5 model. No training.",
-      "created_at": "2026-12-26T10:51:00Z",
-      "updated_at": "2026-12-26T10:51:00Z",
-      "review_at": "2026-12-30T12:00:00Z",
-      "next_action": "On a yes: record the three rulings, add the SCN-0301 family and the asm-002g grid (world seeds 20000-20049), seal it, write its branch odds, score G3 and G4 once on the Mac, commit the receipt.",
-      "definition_of_done": "Owner's choice recorded as RULING entries with the source message.",
-      "approval_required": true,
-      "waiting_on": "owner",
-      "trigger": "Owner picks an option on the run-6 decision card.",
+      "description": "Design run 7 (no training): a model trained on the residual from the turn clock for state increments and event odds, aimed at the turn-6 state check run 6 missed. Metric 0.4.0 bars stay frozen.",
+      "created_at": "2026-12-26T13:44:07Z",
+      "updated_at": "2026-12-26T13:44:07Z",
+      "review_at": "2027-01-02T12:00:00Z",
+      "next_action": "Specify the residual targets, damping selection on SCN-0004 and the predeclared evaluation; pick a fresh family by the run-6 rule (SCN-0301 is seen) on unused world seeds; prepare the go request.",
+      "definition_of_done": "Run-7 design receipt merged with a fresh family named and the training go request posted.",
+      "approval_required": false,
       "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run6/ASM_RUN6_RESULT__2026-12-26.md",
         "reports/analysis/aurora_llm/asm_run6/ASM_RUN6_DESIGN__2026-12-26.md"
-      ],
-      "gate_scope": "authority_selection",
-      "decision_options": [
-        "Adopt metric 0.4.0, license asm-002g and run the training-free evaluation (recommended)",
-        "Adopt metric 0.4.0, but train a clock-residual model instead",
-        "Hold run 6"
       ]
     }
   ],
@@ -1966,11 +1959,29 @@
       "completed_at": "2026-12-26T10:54:03Z",
       "platform": "claude-code",
       "detail": "CloudBank #1917 (2ac55646, Codex review clean): typed population counts derived from the staff registry and pinned canon index (42 named, 36 resolved, 6 partial), 81 rejected as complement (no source; complement stays UNKNOWN), unnamed crew identified without raising the complement, current_crew/total_personnel deprecated. #1452 and #1455 closed with criterion-to-test comments; umbrella #1449 closes with the Pilot addendum status fix. Open conflict: crew capacity 250 (CloudBank) vs 150 (CanonRec readout), recorded in config/l1_population_model.json."
+    },
+    {
+      "id": "aurora-llm-asm-run6-owner-go",
+      "status": "completed",
+      "completed_at": "2026-12-26T13:44:06Z",
+      "platform": "claude-code",
+      "detail": "Run 6 evaluated once on asm-002g without training: G3 passed, G4 metric 0.4.0 failed 1 of 15 checks (turn 6 state 0.972/0.967 vs 0.95). Receipt reports/analysis/aurora_llm/asm_run6/ASM_RUN6_RESULT__2026-12-26.md.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run6/ASM_RUN6_DESIGN__2026-12-26.md"
+      ],
+      "gate_scope": "authority_selection",
+      "decision_options": [
+        "Adopt metric 0.4.0, license asm-002g and run the training-free evaluation (recommended)",
+        "Adopt metric 0.4.0, but train a clock-residual model instead",
+        "Hold run 6"
+      ],
+      "trigger": "Owner picks an option on the run-6 decision card.",
+      "approval_evidence": "Travis chose 'Adopt test, license data, run it' on the run-6 decision card, 2026-12-26 13:32:59 UTC; recorded in reports/analysis/aurora_llm/ASM_002G_DISCLOSURE_REVIEW__2026-12-26.md section 4"
     }
   ],
-  "last_updated": "2026-12-26T10:54:03Z",
+  "last_updated": "2026-12-26T13:44:07Z",
   "last_platform": "claude-code",
-  "last_session_summary": "ASM run 6 designed without training: G4 metric 0.4.0 and a re-anchored frozen run-5 evaluation proposed; owner decision aurora-llm-asm-run6-owner-go is open.",
+  "last_session_summary": "ASM run 6 evaluated once on fresh asm-002g without training: G3 passed, G4 (metric 0.4.0) failed 1 of 15 checks. Next: run-7 clock-residual design.",
   "tool_versions": {
     "gitleaks": "8.30.1",
     "codacy-analysis-cli": "installed (bundled Agentlinter 0.3.3)",
