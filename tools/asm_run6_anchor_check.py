@@ -207,6 +207,7 @@ def load_model(args: argparse.Namespace) -> Tuple[run5_rollout.Frozen, Anchor]:
     """Load the frozen run-5 model (hash-checked) and fit its anchor on the sealed train split."""
     manifest = json.loads(args.train_manifest.read_text(encoding="utf-8"))
     harness.verify_shard(manifest, args.train_episodes)
+    harness.verify_artifact(manifest, args.train_splits, "splits.json")
     families = json.loads(args.train_splits.read_text(encoding="utf-8"))["families"]
     provenance = json.loads((args.run_dir / "provenance.json").read_text(encoding="utf-8"))
     vocab = feats.fit_vocabulary(train_episodes(args.train_episodes, families))

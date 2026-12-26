@@ -107,3 +107,16 @@ def test_check_refuses_an_unpinned_clock_and_an_output_inside_git(tmp_path: Path
     with pytest.raises((ValueError, SystemExit, RuntimeError)):
         anchor_check.main(setup["args"] + ["--clock-sha256", setup["sha"], "--out", str(inside)])
     _expect(not inside.exists(), "wrote inside the repository")
+
+
+def test_check_refuses_a_split_file_that_is_not_the_sealed_one(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Relabelling a held-out family as train must not reach the vocabulary or the anchor."""
+    setup = _setup(tmp_path, monkeypatch)
+    splits = json.loads(setup["paths"]["splits"].read_text(encoding="utf-8"))
+    splits["families"] = {family: "train" for family in splits["families"]}
+    altered = tmp_path / "altered" / "splits.json"
+    altered.parent.mkdir()
+    altered.write_text(json.dumps(splits), encoding="utf-8")
+    args = [str(altered) if value == str(setup["paths"]["splits"]) else value for value in setup["args"]]
+    with pytest.raises(ValueError):
+        anchor_check.main(args + ["--clock-sha256", setup["sha"], "--out", str(tmp_path / "check")])
