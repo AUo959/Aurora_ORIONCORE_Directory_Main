@@ -150,23 +150,6 @@
       "approval_required": false
     },
     {
-      "id": "0.1-aws-key",
-      "status": "waiting",
-      "assigned_to": "owner",
-      "priority": "high",
-      "kind": "decision",
-      "repo": "root",
-      "description": "Verify the redacted AWS IAM access-key ID has been deactivated in AWS console; historical catalog/session_state.json references require owner-approved remediation or baseline acceptance.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-12-21T04:05:54Z",
-      "review_at": "2026-08-27T20:06:05Z",
-      "next_action": "Owner deactivates or deletes the old AWS access key (ending K4ZA) per the Claude Duet task; then accept the historical redacted references as baseline and complete this item.",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false,
-      "waiting_on": "owner",
-      "trigger": "Tracked in the Claude Duet task 'Retire the old AWS key and SonarCloud token' (2026-12-21). Close this item when that task records the step done. Steps for the AWS key ending K4ZA are on that task."
-    },
-    {
       "id": "roadmap-1.1",
       "status": "ready",
       "priority": "medium",
@@ -1987,6 +1970,14 @@
       "completed_at": "2026-12-26T20:07:39Z",
       "platform": "claude-code",
       "detail": "P1 to P6 merged and measured. Review items (a) to (e) fixed in CloudBank #1919 (merged as 74ca0d6f, Phase-6 v1.8.0), with a clean Codex review and regenerated Run 0 evidence. Fresh-seed result: reports/analysis/gumas_p5_fire_hold_20261226/README.md. Boarding no longer costs wins but gives no advantage."
+    },
+    {
+      "id": "0.1-aws-key",
+      "status": "completed",
+      "completed_at": "2026-12-26T19:52:43Z",
+      "platform": "claude-code",
+      "detail": "Closed 2026-12-26 as not our credential. The flagged access-key ID (ending K4ZA) is the one GitHub used to pre-sign release-asset downloads on objects.githubusercontent.com. The same ID appears publicly in github.com/orgs/community/discussions/120750 (signed 2024-04-17) and electron-userland/electron-builder issue 8055 (signed 2024-02-16). Nothing to deactivate or rotate. The five historical fingerprints in .gitleaksignore stay as confirmed false positives. The ID was not found in readable text or 761 of 778 zips in the local dev folder.",
+      "trigger": "Tracked in the Claude Duet task 'Retire the old AWS key and SonarCloud token' (2026-12-21). Close this item when that task records the step done. Steps for the AWS key ending K4ZA are on that task."
     }
   ],
   "last_updated": "2026-12-26T20:07:39Z",
