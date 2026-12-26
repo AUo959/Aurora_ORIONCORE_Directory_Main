@@ -903,24 +903,6 @@
       "approval_required": false
     },
     {
-      "id": "aurora-llm-asm-run6-g4-design",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "claude-code",
-      "kind": "work",
-      "repo": "root",
-      "description": "Design run 6 for G4 (no training): event head vs the reference per-turn frequencies (validation-chosen blend), horizon-aware debiasing or shrinkage of state increments, and whether a baseline's own bound violations should count in G4 (predeclared metric change if adopted). Basis: reports/analysis/aurora_llm/asm_run5/ASM_RUN5_RESULT__2026-12-23.md section 5.",
-      "created_at": "2026-12-23T01:33:12Z",
-      "updated_at": "2026-12-23T01:33:12Z",
-      "review_at": "2026-12-28T12:00:00Z",
-      "next_action": "Diagnose run-5 rollouts (per-label event skill by step, per-leaf state bias) from the committed receipts and asm-002d validation rollouts; write the run-6 design and predeclaration with a fresh held-out family.",
-      "definition_of_done": "Run-6 design receipt merged with a fresh held-out family named and a go card posted.",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/asm_run5/ASM_RUN5_RESULT__2026-12-23.md"
-      ]
-    },
-    {
       "id": "continuity-single-operator-confirmation",
       "status": "ready",
       "priority": "medium",
@@ -933,21 +915,6 @@
       "review_at": "2026-12-23T06:53:51Z",
       "next_action": "CloudBank continuity policy: confirmations must come from a different admin (policy_api.py create_confirmation), stricter than ORIONCORE policy #46 ('responsible authority'). With one human owner, relay/sensitive copy/export/restore can't complete without a second admin identity. Add an opt-in single-operator mode (off by default) letting the owner confirm their own action with receipts stamped self_confirmed; tests for both modes.",
       "definition_of_done": "The described work is completed and validated.",
-      "approval_required": false
-    },
-    {
-      "id": "lost-intent-c4-l1-population",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "root",
-      "description": "Plan Phase 4 C4 (lost-intent inventory): CloudBank #1449 L1 runtime formalization (discovery-through-observation, crew complement, progressive persona resolution), #1452 L1 population model (crew complement vs identified personnel vs persona resolution), #1455 typed population semantics replacing ambiguous personnel counters. Reopened from stale-bot closure 2026-12-12; no queue item existed.",
-      "created_at": "2026-12-23T08:19:33Z",
-      "updated_at": "2026-12-23T08:19:33Z",
-      "review_at": "2026-12-30T00:00:00Z",
-      "next_action": "Read #1449/#1452/#1455 acceptance criteria, map each to evidence on CloudBank main (L1 crew registry, entity reconciliation, station state), build only what has none. Crew facts come from canon via the L1 resolver (Aurora owns L1); unknown counts stay UNKNOWN.",
-      "definition_of_done": "Each criterion of #1449, #1452, #1455 mapped to a named test on main or delivered by a merged PR; issues closed completed with evidence comments.",
       "approval_required": false
     },
     {
@@ -964,6 +931,32 @@
       "next_action": "Comment @codex review on a fresh PR or review 908c01c1 directly; file fixes as new CloudBank PRs.",
       "definition_of_done": "Codex review of the #1908 diff recorded; any real findings fixed or answered.",
       "approval_required": false
+    },
+    {
+      "id": "aurora-llm-asm-run6-owner-go",
+      "status": "waiting",
+      "priority": "high",
+      "assigned_to": "owner",
+      "kind": "decision",
+      "repo": "root",
+      "description": "Owner decision for ASM run 6: adopt G4 metric 0.4.0, license asm-002g (SCN-0301) for internal evaluation, and go for one inference-only evaluation of the re-anchored frozen run-5 model. No training.",
+      "created_at": "2026-12-26T10:51:00Z",
+      "updated_at": "2026-12-26T10:51:00Z",
+      "review_at": "2026-12-30T12:00:00Z",
+      "next_action": "On a yes: record the three rulings, add the SCN-0301 family and the asm-002g grid (world seeds 20000-20049), seal it, write its branch odds, score G3 and G4 once on the Mac, commit the receipt.",
+      "definition_of_done": "Owner's choice recorded as RULING entries with the source message.",
+      "approval_required": true,
+      "waiting_on": "owner",
+      "trigger": "Owner picks an option on the run-6 decision card.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run6/ASM_RUN6_DESIGN__2026-12-26.md"
+      ],
+      "gate_scope": "authority_selection",
+      "decision_options": [
+        "Adopt metric 0.4.0, license asm-002g and run the training-free evaluation (recommended)",
+        "Adopt metric 0.4.0, but train a clock-residual model instead",
+        "Hold run 6"
+      ]
     }
   ],
   "completed_tasks": [
@@ -1956,11 +1949,28 @@
       "completed_at": "2026-12-24T07:39:44Z",
       "platform": "claude-code",
       "detail": "CloudBank #1912. The station orders its own parts by message and can refuse growth. With 180 days of parts aboard and its own orders, no fault waits even when a ship is lost; a fixed Earth schedule leaves faults waiting up to 101 days."
+    },
+    {
+      "id": "aurora-llm-asm-run6-g4-design",
+      "status": "completed",
+      "completed_at": "2026-12-26T10:51:00Z",
+      "platform": "claude-code",
+      "detail": "Design receipt reports/analysis/aurora_llm/asm_run6/ASM_RUN6_DESIGN__2026-12-26.md: the metric 0.3.0 event bar is unreachable from a cold start, a per-turn lookup table beats run 5 there, G4 metric 0.4.0 is proposed, and a training-free re-anchored run 5 is proposed as run 6 with fresh family SCN-0301. No training. Follow-up: aurora-llm-asm-run6-owner-go.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run5/ASM_RUN5_RESULT__2026-12-23.md"
+      ]
+    },
+    {
+      "id": "lost-intent-c4-l1-population",
+      "status": "completed",
+      "completed_at": "2026-12-26T10:54:03Z",
+      "platform": "claude-code",
+      "detail": "CloudBank #1917 (2ac55646, Codex review clean): typed population counts derived from the staff registry and pinned canon index (42 named, 36 resolved, 6 partial), 81 rejected as complement (no source; complement stays UNKNOWN), unnamed crew identified without raising the complement, current_crew/total_personnel deprecated. #1452 and #1455 closed with criterion-to-test comments; umbrella #1449 closes with the Pilot addendum status fix. Open conflict: crew capacity 250 (CloudBank) vs 150 (CanonRec readout), recorded in config/l1_population_model.json."
     }
   ],
-  "last_updated": "2026-12-24T07:39:44Z",
+  "last_updated": "2026-12-26T10:54:03Z",
   "last_platform": "claude-code",
-  "last_session_summary": "GUMAS fidelity packet P2 merged (CloudBank #1823): opt-in size tiers from canon hull type, durability only; Reliant/Sentinel hull type UNKNOWN; Codex review queued post-merge.",
+  "last_session_summary": "ASM run 6 designed without training: G4 metric 0.4.0 and a re-anchored frozen run-5 evaluation proposed; owner decision aurora-llm-asm-run6-owner-go is open.",
   "tool_versions": {
     "gitleaks": "8.30.1",
     "codacy-analysis-cli": "installed (bundled Agentlinter 0.3.3)",
