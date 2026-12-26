@@ -121,7 +121,7 @@ Changing a bar after a run 7 score is seen needs a new predeclaration and anothe
 
 The run 6 rule takes the highest-scoring unused card with at least five of six knobs that state a readable position. No scored card is left: the others state contrasts, repeat a used family's knobs (SCN-0403, SCN-0405) or have too few readable knobs. So the rule moves to the unscored part of the shortlist, where four cards qualify.
 
-| Card | Largest knob distance from the nearest used family |
+| Card | Sum of knob differences to the nearest used family (header corrected 2026-12-26) |
 | --- | --- |
 | **SCN-0108 Human Specialist Guilds** | **0.65** |
 | SCN-0107 | 0.45 |
