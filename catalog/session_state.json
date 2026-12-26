@@ -901,19 +901,30 @@
       "approval_required": false
     },
     {
-      "id": "aurora-llm-asm-run7-confirmation",
-      "status": "ready",
+      "id": "aurora-llm-asm-run7-confirmation-go",
+      "status": "waiting",
       "priority": "high",
-      "assigned_to": "claude-code",
-      "kind": "work",
+      "assigned_to": "owner",
+      "kind": "decision",
       "repo": "root",
-      "description": "Prepare an evaluation-only confirmation of frozen ASM run 7 on a second fresh scenario family, with G4 metric 0.5.0 bars unchanged and no training. Pick the family by the asm-002h rule (SCN-0107 is the next most distant card), use new world seeds above 20099, write the disclosure review, then ask the owner for the license and one evaluation. Receipt: reports/analysis/aurora_llm/asm_run7/ASM_RUN7_RESULT__2026-12-26.md section 7.",
-      "created_at": "2026-12-26T20:03:02Z",
-      "updated_at": "2026-12-26T20:03:02Z",
-      "review_at": "2026-12-26T20:03:02Z",
-      "next_action": "Prepare an evaluation-only confirmation of frozen ASM run 7 on a second fresh scenario family, with G4 metric 0.5.0 bars unchanged and no training. Pick the family by the asm-002h rule (SCN-0107 is the next most distant card), use new world seeds above 20099, write the disclosure review, then ask the owner for the license and one evaluation. Receipt: reports/analysis/aurora_llm/asm_run7/ASM_RUN7_RESULT__2026-12-26.md section 7.",
-      "definition_of_done": "The described work is completed and validated.",
-      "approval_required": false
+      "description": "Owner decision: license SCN-0107 for internal evaluation (asm-002i) and approve one no-training evaluation of frozen ASM run 7 under G4 metric 0.5.0.",
+      "created_at": "2026-12-26T20:10:41Z",
+      "updated_at": "2026-12-26T20:10:41Z",
+      "review_at": "2026-12-30T12:00:00Z",
+      "next_action": "Owner answers the decision card. On a yes: add the asm-002i grid, get it reviewed, generate and seal the data, score once, commit the receipt.",
+      "definition_of_done": "Owner's choice recorded; if approved, frozen run 7 is scored once on asm-002i and the receipt is merged.",
+      "approval_required": true,
+      "waiting_on": "owner",
+      "trigger": "Owner picks an option on the confirmation card.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run7/ASM_RUN7_CONFIRMATION_DESIGN__2026-12-26.md"
+      ],
+      "gate_scope": "authority_selection",
+      "decision_options": [
+        "License SCN-0107 and run the one evaluation (recommended)",
+        "Build the richer dataset first",
+        "Hold"
+      ]
     }
   ],
   "completed_tasks": [
@@ -1985,9 +1996,16 @@
       ],
       "trigger": "Owner picks an option on the run 7 decision card.",
       "approval_evidence": "Owner chose 'Approve run 7' on the decision card, 2026-12-26 19:44:52Z (RULING-2026-12-26-ASM-RUN7-GO), and waived the Codex check of the unlock on a second card, 19:59Z."
+    },
+    {
+      "id": "aurora-llm-asm-run7-confirmation",
+      "status": "completed",
+      "completed_at": "2026-12-26T20:10:41Z",
+      "platform": "claude-code",
+      "detail": "Prepared: family SCN-0107, bars unchanged, disclosure review written. The license and the one evaluation wait on aurora-llm-asm-run7-confirmation-go."
     }
   ],
-  "last_updated": "2026-12-26T20:07:39Z",
+  "last_updated": "2026-12-26T20:10:41Z",
   "last_platform": "claude-code",
   "last_session_summary": "ASM run 7: one training run of event odds on the Mac, scored once on fresh asm-002h (SCN-0108). G4 metric 0.5.0 passed 22 of 22 and G3 passed; training relocked. A second fresh family must confirm before serving work.",
   "tool_versions": {
