@@ -1441,3 +1441,44 @@ def is_canonical_workspace_context(root: Path | None = None) -> bool:
     except (OSError, RuntimeError):
         return False
     return resolved == canonical_root
+
+
+# ── Session-state anchor ─────────────────────────────────────────────────
+#
+# `known_state.main_sha` must name a commit that stays on main. A feature
+# branch's own HEAD does not: a squash merge leaves it out of main's history,
+# and every later freshness check then compares against a commit nobody has.
+MAINLINE_REF = "refs/remotes/origin/main"
+
+
+def _anchor_git(root: Path, *args: str) -> subprocess.CompletedProcess[str]:
+    """Run one read-only git query in root."""
+    return subprocess.run(  # noqa: S603 # nosec B603, B607 - fixed git queries, no shell
+        ["git", *args], cwd=root, capture_output=True, text=True, check=False,  # noqa: S607
+    )
+
+
+def mainline_head(root: Path) -> str:
+    """Return the newest commit HEAD shares with origin/main, or HEAD without that ref."""
+    base = _anchor_git(root, "merge-base", "HEAD", MAINLINE_REF)
+    if base.returncode == 0 and base.stdout.strip():
+        return base.stdout.strip()
+    return _anchor_git(root, "rev-parse", "HEAD").stdout.strip()
+
+
+def is_ancestor(root: Path, sha: str, ref: str) -> bool:
+    """Report whether sha resolves and is contained in ref."""
+    return _anchor_git(root, "merge-base", "--is-ancestor", sha, ref).returncode == 0
+
+
+def commits_behind(root: Path, sha: str) -> int | None:
+    """Count mainline commits since sha, or None when sha is not in HEAD's history."""
+    if not is_ancestor(root, sha, "HEAD"):
+        return None
+    count = _anchor_git(root, "rev-list", "--count", f"{sha}..{mainline_head(root)}")
+    return int(count.stdout.strip()) if count.returncode == 0 else None
+
+
+def is_shallow(root: Path) -> bool:
+    """Report whether the clone lacks full history."""
+    return _anchor_git(root, "rev-parse", "--is-shallow-repository").stdout.strip() == "true"
