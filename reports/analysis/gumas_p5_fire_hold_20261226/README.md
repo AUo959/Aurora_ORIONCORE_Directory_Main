@@ -36,7 +36,17 @@ The last row repeats the first campaign's finding on new seeds (36 to 25 there, 
 All 144 battles ended normally. The 25 km/s speed is an assumption. At the default 8 km/s no insertion
 fits, so neither rule applies.
 
+## After review (Phase-6 fix 992c0be1)
+
+Codex found that the rule missed damage done in the step a mission is committed. That is now counted.
+The 48 `new_rule` battles were rerun with the fix and with the measured engine's Phase-6 source hash, so
+the draws are the same. This check was not part of the plan. Three battles changed: seed 17 no longer
+holds fire (same result), seed 42 holds for 7 steps instead of 10 (same result), and seed 44 is now a
+loyalist win. The new rule therefore wins 38 of 48, the same as without boarding. The tables above keep
+the declared run.
+
 ## Files
 
 `run_hold.py` and `analyze_hold.py` import the first campaign's runner and tests. `battles.jsonl` has one
 row per battle, and `summary.json` has the declared comparisons.
+`battles_after_review.jsonl` has the 48 reruns after the review fix.
