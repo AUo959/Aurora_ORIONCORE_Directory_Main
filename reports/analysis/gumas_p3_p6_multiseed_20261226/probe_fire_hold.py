@@ -14,6 +14,12 @@ def no_restriction(_state):
     return {}
 
 
+def rebel_flagship_lost(state):
+    """Tell whether the rebel flagship is out of action."""
+    return any(v["side_id"] == "rebel" and v["role"] == "flagship_command"
+               and v["disposition"] in campaign.OUT_OF_ACTION for v in state["vessels"])
+
+
 def probe(task):
     """Run one variant and record when the rebel flagship leaves action, and the hold length."""
     from simulation.runtime.gumas_battle_orchestrator import execute_macrostep
@@ -30,9 +36,7 @@ def probe(task):
         held += bool(kernel.restricted_objectives(state))
         result = execute_macrostep(state, inputs.baseline, inputs.run_context, checkpoint)
         state, checkpoint = result["committed_state"], result["checkpoint"]
-        lost = [v for v in state["vessels"] if v["side_id"] == "rebel" and v["role"] == "flagship_command"
-                and v["disposition"] in campaign.OUT_OF_ACTION]
-        if lost and flagship_out is None:
+        if flagship_out is None and rebel_flagship_lost(state):
             flagship_out = state["macrostep_index"]
     kernel.restricted_objectives = hold
     return {"variant": variant, "seed_index": index, "steps": state["macrostep_index"], "hold_steps": held,
