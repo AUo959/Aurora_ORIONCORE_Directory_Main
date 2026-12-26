@@ -754,10 +754,10 @@
       "repo": "root",
       "description": "GUMAS class/kit fidelity packets P1-P6 (vessel-aware resolver, size tier, point defence, mounts, boarding missions, support/screen) per catalog/handoffs/CODEX__GUMAS_CLASS_KIT_AUDIT_REPLY__2026-11-30.md; Claude implements in CloudBank, Codex measures and reviews.",
       "created_at": "2026-11-30T00:28:58Z",
-      "updated_at": "2026-12-26T12:50:02Z",
+      "updated_at": "2026-12-26T13:14:19Z",
       "review_at": "2027-01-02T00:00:00Z",
-      "next_action": "P1 to P6 are merged in CloudBank (#1753, #1823, #1841, #1852, #1854, #1855). The multi-seed measurement of P3 to P6 is done: reports/analysis/gumas_p3_p6_multiseed_20261226/README.md (336 battles, 48 shared seeds). One of 18 declared tests shows an effect: P5 missions at the assumed 25 km/s cut boarding-side wins from 36 to 25 of 48, because the side holds fire on the enemy flagship during INSERT; with the hold lifted, all 35 affected seeds return to the P3 winner. P5 at 8 km/s changes no outcome. No shift shown for P3, P4 or P6. Remaining: (1) Codex reviews of #1852, #1854 and #1855, which hit a usage limit; (2) a P5 fire-hold revision in its own CloudBank PR with Codex review.",
-      "definition_of_done": "Codex has reviewed CloudBank #1852, #1854 and #1855, and the P5 fire hold is revised or kept with a recorded reason.",
+      "next_action": "P1 to P6 are merged and P3 to P6 are measured (reports/analysis/gumas_p3_p6_multiseed_20261226/README.md): P5 missions at the assumed 25 km/s cut boarding-side wins from 36 to 25 of 48 because the side holds fire on the enemy flagship during INSERT; no shift shown for P3, P4 or P6. Codex reviews of CloudBank #1852, #1854 and #1855 completed 2026-12-26. All five comments were checked against main 2e7b18f and still apply. After the owner has seen the measurement, revise P5 in one CloudBank PR with Codex review: (a) change the INSERT fire hold; (b) #1854: abort PREPARE or SUPPRESS missions whose carrier is out of action (hit 3 of 48 measured battles); (c) #1854: record a missed point-defence draw as used in the mission and Phase-6 receipts. Separate small fixes, with no effect on current scenarios: (d) #1852: _text_weapons keeps only the first weapon kind in a text (none of the 73 pinned canon weapon texts names two); (e) #1855: screen_adjust_q1000 drops positive adjustments that the calibration loader accepts (current value is -40), so reject or honour them. Phase-6 edits change its source hash, so regenerate Run 0 evidence.",
+      "definition_of_done": "Items (a) to (e) are fixed or declined with a recorded reason, with Codex review and regenerated Run 0 evidence where Phase 6 changes.",
       "approval_required": false
     },
     {
