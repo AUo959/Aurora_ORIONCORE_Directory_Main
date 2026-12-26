@@ -76,6 +76,14 @@ side.
 Lifting the hold restores P3 but does not beat it. In this scenario guns disable the flagship at least
 as fast as a boarding party can.
 
+## Known P5 bug in 3 of the measured battles
+
+Codex's review of CloudBank #1854, completed after this campaign, found that a mission still launches
+when its carrier was already disabled or destroyed. A rerun of the 35 insertion seeds found this in
+3 battles: seeds 7, 18 and 20, with a seizure in 7 and 20. The result does not depend on them. Without
+those seeds, P5 at 25 km/s loses the loyalist victory in 10 battles and gains none (exact p = 0.002,
+Holm-adjusted 0.035). This exclusion is post hoc.
+
 ## Limits
 
 - One fleet pairing on one geometry, with Judicator Prime always on the loyalist side.
