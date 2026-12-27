@@ -28,9 +28,11 @@ import hashlib
 import importlib
 import json
 import math
+import multiprocessing
 import platform
 import sys
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
@@ -68,6 +70,8 @@ class GridSpec:
     masks: Tuple[Any, ...] = bridge.ASM_001_MASKS
     # Evaluation-only grids name the training grid they are checked against (asm_evaluation_split).
     evaluation_reference: Optional[str] = None
+    # Drawn grids (asm-003) pair family i with world seed i and schedule i, instead of crossing families and seeds.
+    drawn_interventions: Tuple[Tuple[adapter.InterventionSpec, ...], ...] = ()
 
     @property
     def dataset_id(self) -> str:
@@ -92,7 +96,13 @@ Pair = Tuple[Dict[str, Any], Dict[str, Any]]
 # --------------------------------------------------------------------------- grid
 
 
-def _config(family: Optional[adapter.ScenarioFamily], world: int, epistemic: int, mask: Any) -> adapter.WorldRunConfig:
+def _config(
+    family: Optional[adapter.ScenarioFamily],
+    world: int,
+    epistemic: int,
+    mask: Any,
+    interventions: Tuple[adapter.InterventionSpec, ...] = (bridge.ASM_001_INTERVENTION,),
+) -> adapter.WorldRunConfig:
     return adapter.WorldRunConfig(
         world_seed=world,
         epistemic_seed=epistemic,
@@ -100,20 +110,46 @@ def _config(family: Optional[adapter.ScenarioFamily], world: int, epistemic: int
         serialization_seed=SERIALIZATION_SEED,
         mask=mask,
         scenario_id=adapter.SCENARIO_FAMILY if family is None else family.family_id,
-        interventions=(bridge.ASM_001_INTERVENTION,),
+        interventions=interventions,
         family=family,
     )
+
+
+def _worlds(spec: GridSpec) -> List[Tuple[Any, ...]]:
+    """Return (family, world seed, interventions) for every world of the grid, in a fixed order."""
+    if spec.drawn_interventions:
+        if not len(spec.families) == len(spec.world_seeds) == len(spec.drawn_interventions):
+            raise ValueError("a drawn grid needs one world seed and one schedule per family")
+        return list(zip(spec.families, spec.world_seeds, spec.drawn_interventions))
+    fixed = (bridge.ASM_001_INTERVENTION,)
+    return [(family, world, fixed) for family in spec.families for world in spec.world_seeds]
 
 
 def grid_configs(spec: GridSpec = ASM_001) -> List[adapter.WorldRunConfig]:
     """Return the grid's stream configs in a fixed order (family, world, epistemic, mask)."""
     return [
-        _config(family, world, epistemic, mask)
-        for family in spec.families
-        for world in spec.world_seeds
+        _config(family, world, epistemic, mask, interventions)
+        for family, world, interventions in _worlds(spec)
         for epistemic in spec.epistemic_seeds
         for mask in spec.masks
     ]
+
+
+def _family_records(spec: GridSpec) -> List[Optional[Dict[str, Any]]]:
+    return [None if family is None else family.record() for family in spec.families]
+
+
+def _optional_hash_parts(spec: GridSpec) -> Dict[str, Any]:
+    """Return the parts only some grids have; leaving them out keeps the hashes of earlier grids."""
+    parts: Dict[str, Any] = {}
+    if spec.families != (None,):
+        parts["families"] = _family_records(spec)
+        parts["split_by_family"] = [list(item) for item in spec.split_by_family]
+    if spec.evaluation_reference:
+        parts["evaluation_reference"] = spec.evaluation_reference
+    if spec.drawn_interventions:
+        parts["drawn_interventions"] = [[item.as_record() for item in items] for items in spec.drawn_interventions]
+    return parts
 
 
 def grid_hash(spec: GridSpec = ASM_001) -> str:
@@ -128,11 +164,9 @@ def grid_hash(spec: GridSpec = ASM_001) -> str:
         "intervention": bridge.ASM_001_INTERVENTION.as_record(),
         "thresholds": [MIN_CONDITIONAL_ENTROPY_BITS, MIN_MEANINGFUL_SPREAD, MIN_EFFECTIVE_FAMILIES],
     }
-    if spec.families != (None,):
-        body["families"] = [None if f is None else f.record() for f in spec.families]
-        body["split_by_family"] = [list(item) for item in spec.split_by_family]
-    if spec.evaluation_reference:
-        body["evaluation_reference"] = spec.evaluation_reference
+    body.update(_optional_hash_parts(spec))
+    if spec.drawn_interventions:
+        del body["intervention"]
     return adapter.sha256_ref(body)
 
 
@@ -145,13 +179,25 @@ class StreamResult:
     pairs: List[Pair]
 
 
-def generate_grid(api: bridge.QsfeApi, options: bridge.StreamOptions, spec: GridSpec = ASM_001) -> List[StreamResult]:
-    """Generate and replay-classify every grid stream."""
-    results = []
-    for config in grid_configs(spec):
-        classification, pairs = bridge.generate_classified_stream(config, api, options)
-        results.append(StreamResult(config, classification, pairs))
-    return results
+def _generate_stream(config: adapter.WorldRunConfig) -> StreamResult:
+    api, options = _WORKER["inputs"]
+    return StreamResult(config, *bridge.generate_classified_stream(config, api, options))
+
+
+# Set just before the pool forks: the QSFE module and the validators cannot be pickled.
+_WORKER: Dict[str, Any] = {}
+
+
+def generate_grid(
+    api: bridge.QsfeApi, options: bridge.StreamOptions, spec: GridSpec = ASM_001, workers: int = 1
+) -> List[StreamResult]:
+    """Generate and replay-classify every grid stream; streams share no state, so workers never change a record."""
+    _WORKER["inputs"] = (api, options)
+    configs = grid_configs(spec)
+    if workers == 1:
+        return [_generate_stream(config) for config in configs]
+    with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("fork")) as pool:
+        return list(pool.map(_generate_stream, configs, chunksize=4))
 
 
 # --------------------------------------------------------------------------- G1.5 measurements
@@ -339,6 +385,8 @@ def _report_limitations(
     notes = [f"Unique world trajectories measured: {len(worlds)} (masks and epistemic seeds do not change the world)."]
     if spec.families == (None,):
         notes.append("ASM-001 has one scenario family by design; diversity routes to the ASM-002A compiler.")
+    elif spec.drawn_interventions:
+        notes.append("Every family is one drawn start world (asm_drawn_worlds, generator choice), not canon.")
     else:
         notes.append("Non-canonical families are ASM-002A generator choices (knob positions), not canon.")
     if spec.evaluation_reference:
@@ -466,7 +514,8 @@ def split_assignment(results: Sequence[StreamResult], spec: GridSpec) -> Dict[st
     """Return the family-grouped split and its leakage check for the grid (system spec section 13)."""
     if spec.evaluation_reference:
         return evaluation_split_assignment(spec)
-    return family_split.split_assignment(results, spec.split_by_family)
+    split = family_split.split_assignment(results, spec.split_by_family)
+    return family_split.with_start_world_check(split, results) if spec.drawn_interventions else split
 
 
 def evaluation_split_assignment(spec: GridSpec) -> Dict[str, Any]:
@@ -554,6 +603,20 @@ FAMILY_LIMITATIONS = [
 ]
 
 
+DRAWN_LIMITATIONS = [
+    "Every scenario family is one drawn start world with one stream (generator choice, no scenario card), not canon.",
+    "Half the streams have no intervention and half have one; an injected event also appears in that turn's labels.",
+    *FAMILY_LIMITATIONS[1:4],
+    TRACE_PLATFORM_LIMITATION,
+]
+
+
+def _limitations(spec: GridSpec) -> List[str]:
+    if spec.drawn_interventions:
+        return DRAWN_LIMITATIONS
+    return ASM_001_LIMITATIONS if spec.families == (None,) else FAMILY_LIMITATIONS
+
+
 @dataclass(frozen=True)
 class ManifestInputs:
     """Values the manifest records from one generation run."""
@@ -625,7 +688,7 @@ def build_manifest(inputs: ManifestInputs, spec: GridSpec = ASM_001) -> Dict[str
         "artifacts": inputs.artifacts,
         "quality_gates": inputs.quality_gates,
         "governance": _governance(inputs),
-        "known_limitations": ASM_001_LIMITATIONS if spec.families == (None,) else FAMILY_LIMITATIONS,
+        "known_limitations": _limitations(spec),
         "promotion": promotion,
     }
 
@@ -648,13 +711,12 @@ def _world_digests(config: adapter.WorldRunConfig) -> List[str]:
 def counterfactual_pairs(spec: GridSpec) -> List[Dict[str, Any]]:
     """Return the first turn where the world with the intervention departs from the world without it."""
     pairs = []
-    for family in spec.families:
-        for world in spec.world_seeds:
-            config = _config(family, world, spec.epistemic_seeds[0], spec.masks[0])
-            with_digest = _world_digests(config)
-            bare_digest = _world_digests(replace(config, interventions=()))
-            first = next((i + 1 for i, (a, b) in enumerate(zip(with_digest, bare_digest)) if a != b), None)
-            pairs.append({"family": config.scenario_family, "world_seed": world, "first_divergent_turn": first})
+    for family, world, interventions in _worlds(spec):
+        config = _config(family, world, spec.epistemic_seeds[0], spec.masks[0], interventions)
+        with_digest = _world_digests(config)
+        bare_digest = _world_digests(replace(config, interventions=()))
+        first = next((i + 1 for i, (a, b) in enumerate(zip(with_digest, bare_digest)) if a != b), None)
+        pairs.append({"family": config.scenario_family, "world_seed": world, "first_divergent_turn": first})
     return pairs
 
 
@@ -695,6 +757,7 @@ class RunOptions:
     created_at: str
     spec: GridSpec = ASM_001
     licenses_ref: Optional[str] = None
+    workers: int = 1
 
 
 def _stream_options(api: bridge.QsfeApi, created_at: str) -> bridge.StreamOptions:
@@ -709,7 +772,7 @@ def _stream_options(api: bridge.QsfeApi, created_at: str) -> bridge.StreamOption
 def run(api: bridge.QsfeApi, options: RunOptions, semantic: Any) -> Dict[str, Any]:
     """Generate the grid into options.out and return the generation receipt."""
     spec, stream_options = options.spec, _stream_options(api, options.created_at)
-    results = generate_grid(api, stream_options, spec)
+    results = generate_grid(api, stream_options, spec, options.workers)
     streams = [stream_summary(r, semantic) for r in results]
     report = teacher_report(results, options.created_at, spec)
     split = split_assignment(results, spec)
@@ -818,6 +881,7 @@ GRIDS = {
     "asm-002g": lambda: importlib.import_module("asm_002g_grid").spec(),
     "asm-002h": lambda: importlib.import_module("asm_002h_grid").spec(),
     "asm-002i": lambda: importlib.import_module("asm_002i_grid").spec(),
+    "asm-003": lambda: importlib.import_module("asm_003_grid").spec(),
 }
 
 
@@ -829,10 +893,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--out", type=Path, required=True, help="output directory (outside Git)")
     parser.add_argument("--grid", choices=tuple(GRIDS), default="asm-001")
     parser.add_argument("--licenses-ref", help="evidence ref for the owner's disclosure and license review (G2)")
+    parser.add_argument("--workers", type=int, default=1, help="processes; records do not depend on it")
     args = parser.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
     spec = GRIDS[args.grid]()
-    options = RunOptions(args.out, args.created_at, spec, args.licenses_ref)
+    options = RunOptions(args.out, args.created_at, spec, args.licenses_ref, args.workers)
     receipt = run(bridge.load_qsfe(args.cloudbank), options, _load_semantic_validator())
     g1 = next(gate for gate in receipt["quality_gates"] if gate["id"] == "G1")
     return 0 if g1["status"] == "passed" else 1
