@@ -24,6 +24,11 @@ PINS = {
     "config/mesh/relay_judgment_profiles.json": "02de5d25b202dd8f9a521f7f676cd95d6d941905"
 }
 AWARE_HEAD = "57a408afcd6bdb3d4fcd39e38e841a58d816f472"
+FIXED_AWARE_HEAD = "f1ade4439ed2c93b6846b27a049cec2e7491ba03"
+FIXED_PINS = {**PINS,
+    "src/aurora_orchestrator/operational_awareness.py": "5a08329bd516f9058b54baf529f80dd22297d480",
+    "src/aurora_orchestrator/operational_awareness_publishers.py": "c0e829f12dde6750dc8f9482cee499c0318f8c86",
+}
 RELAY_HEAD = "98121be51da4930d2dc144d2bb453b488f24e12e"
 NOW = datetime(2026, 12, 27, 4, 0, tzinfo=timezone.utc)
 
@@ -32,9 +37,9 @@ def git_blob(data):
     return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data, usedforsecurity=False).hexdigest()
 
 
-def stage_sources(awareness, relay, destination):
+def stage_sources(awareness, relay, destination, pins):
     """Verify exact source blobs before importing; copy only allowlisted files."""
-    for name, expected in PINS.items():
+    for name, expected in pins.items():
         source = relay if name.startswith(("tools/", "config/")) else awareness
         data = (source / name).read_bytes()
         if git_blob(data) != expected:
@@ -44,7 +49,7 @@ def stage_sources(awareness, relay, destination):
         target.write_bytes(data)
 
 
-def run_rehearsal(root):
+def run_rehearsal(root, expect_fixed=False):
     sys.path.insert(0, str(root))
     from src.aurora_orchestrator.operational_awareness import (
         CHANNELS, read_operational_awareness, attention_checks,
@@ -209,7 +214,13 @@ def run_rehearsal(root):
     tampered["measurements"]["event_count"] += 1
     filename.write_text(json.dumps(tampered))
     tamper_read = read_operational_awareness(later, mount)["layers"]["L1"]["station_runtime"]
-    return {"mode": "synthetic_contract_rehearsal", "source_heads": [AWARE_HEAD, RELAY_HEAD],
+    gap = tamper_read.get("binding_status") == "receipt_read"
+    if expect_fixed:
+        assert tamper_read.get("binding_status") == "invalid_receipt"
+    else:
+        assert gap
+    return {"mode": "synthetic_contract_rehearsal",
+            "source_heads": [FIXED_AWARE_HEAD if expect_fixed else AWARE_HEAD, RELAY_HEAD],
             "all_source_blobs_verified": True, "channels": 8,
             "unbound_l3": ["sentari", "glyphon", "harmion"],
             "l2_synthetic_registration_unavailable": True,
@@ -219,7 +230,7 @@ def run_rehearsal(root):
             "review_requests_per_round": len(initial_requests),
             "changed_request_digests": sum(a["request_digest"] != b["request_digest"]
                 for a, b in zip(initial_requests, subsequent_requests)),
-            "observed_reader_integrity_gap": tamper_read.get("binding_status") == "receipt_read",
+            "observed_reader_integrity_gap": gap,
             "model_calls": 0, "execution_authorized": False, "production_changed": False}
 
 
@@ -229,11 +240,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--awareness-checkout", type=Path, required=True)
     parser.add_argument("--relay-checkout", type=Path, required=True)
+    parser.add_argument("--expect-fixed", action="store_true",
+                        help="Replay with the exact repaired publisher/reader pins")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="orion-rehearsal-") as temporary:
         root = Path(temporary)
-        stage_sources(args.awareness_checkout, args.relay_checkout, root)
-        print(json.dumps(run_rehearsal(root), indent=2, sort_keys=True))
+        stage_sources(args.awareness_checkout, args.relay_checkout, root,
+                      FIXED_PINS if args.expect_fixed else PINS)
+        print(json.dumps(run_rehearsal(root, args.expect_fixed), indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":
