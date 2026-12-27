@@ -19,3 +19,8 @@ The root comparison tool ran against both source blobs obtained at exact revisio
 - CloudBank #1920 separately compares repeated reloads with uninterrupted operation using direct testimony, review and delayed correction.
 
 These probes do not cover every historical save, external dependency or private live state. Before adoption, the owner should review representative operational saves, especially those with nonempty staffing histories. Keep the prior binding if that check fails. Apply or revert the registry, policy, helper and test pins together. This proposal does not authorize any simulation command.
+
+## Follow-up, 27 December 2026
+
+- **Operational saves:** the four saved Orion runs on the owner's machine were checked read-only against 33b78102, f5ea15bc and e7d607c3. Two load and two are refused, with the same result on all three revisions.
+- **Pin moved to CloudBank 0b015a6e5f0a73e3fcb0584a61cd7182f792f692.** `simulation/l1_runtime.py` is the same blob as at f5ea15bc (0fab41fb), so the owner and helper blobs above still apply.
