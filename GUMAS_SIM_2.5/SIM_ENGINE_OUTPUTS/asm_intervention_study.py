@@ -8,41 +8,39 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import json
-import pickle
-import random
+import math
+import statistics
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
-import numpy as np
-
 import asm_001_generator as generator
 import asm_002d_grid as grid_002d
+import asm_drawn_worlds as drawn
 import asm_event_odds as event_odds
 import asm_rollout_branches as branches
 import asm_scenario_families as families
 import asm_world_adapter as adapter
-from models import ConflictPhase, EventType
+from models import EventType
 
-STUDY_VERSION = "asm-intervention-study/0.1.0"
+STUDY_VERSION = "asm-intervention-study/0.1.1"
 SEVERITY = 0.6
 HORIZON = 5
 ORIGINS = (5, 11)
 START_ORIGINS = (1, 6, 11)
 FIRST_SEED = 10_000
 COPY_SEED_BASE = 9_000_000_011
-JITTER = 0.15
-START_PHASES = (ConflictPhase.TENSION, ConflictPhase.ESCALATION, ConflictPhase.OPEN_CONFLICT)
-LEVELS = ("economic_strength", "population_stability", "military_strength", "reputation")
 # A turn counter in whole turns would drown every 0-to-1 field in a squared size.
 SKIPPED_LEAF = "/turns_active"
 TRAIN = (None, *grid_002d.TRAIN[:7])
 HELD_OUT = (
     families.ASM_002D_VALIDATION + families.ASM_002D_TEST + families.ASM_002H_EVALUATION + families.ASM_002I_EVALUATION
 )
+Matrix = List[List[float]]  # one row per world
 Arm = Tuple[EventType, Optional[str], Optional[str], Dict[str, Any]]
 ARMS: Dict[str, Arm] = {
     "military_escalation/existing": (EventType.MILITARY_ESCALATION, "velar_imperium", "galactic_union", {}),
@@ -99,8 +97,8 @@ def _leaves(state: Any) -> Dict[str, float]:
     return {path: value for path, value in leaves if not path.endswith(SKIPPED_LEAF)}
 
 
-def _copy_sums(frozen: bytes, specs: Sequence[adapter.InterventionSpec], seed: int, totals: List[Any]) -> None:
-    twin = pickle.loads(frozen)  # noqa: S301 - bytes made by rollout_half, never read from disk
+def _copy_sums(engine: Any, specs: Sequence[adapter.InterventionSpec], seed: int, totals: List[Any]) -> None:
+    twin = copy.deepcopy(engine)
     twin._rng.seed(seed)  # noqa: SLF001 - copy only
     for step, (counts, sums) in enumerate(totals):
         if step < len(specs):
@@ -115,9 +113,8 @@ def rollout_half(engine: Any, specs: Sequence[adapter.InterventionSpec], seeds: 
                  horizon: int) -> List[Tuple[Dict[str, float], Dict[str, float]]]:
     """Return per step the label odds and the mean of every leaf that all copies hold, over one set of dice."""
     totals: List[Any] = [({}, {}) for _ in range(horizon)]
-    frozen = pickle.dumps(engine)
     for seed in seeds:
-        _copy_sums(frozen, specs, seed, totals)
+        _copy_sums(engine, specs, seed, totals)
     known = set(_leaves(engine.get_state()))
     count = len(seeds)
     return [({k: v / count for k, v in counts.items()}, {k: v / count for k, v in sums.items() if k in known})
@@ -157,32 +154,14 @@ def effects_world(job: Tuple[Optional[str], int, Plan]) -> List[Dict[str, Any]]:
 # --------------------------------------------------------------------------- start worlds
 
 
-def _jittered(rng: random.Random, value: float) -> float:
-    return min(1.0, max(0.0, value + rng.uniform(-JITTER, JITTER)))
-
-
-def jitter_state(state: Any, rng: random.Random) -> None:
-    """Shift each faction's levels and trust, and draw each conflict's phase, in place."""
-    for faction in state.factions.values():
-        for level in LEVELS:
-            setattr(faction, level, _jittered(rng, getattr(faction, level)))
-        faction.trust_scores = {other: _jittered(rng, score) for other, score in faction.trust_scores.items()}
-    for conflict in state.conflicts.values():
-        conflict.phase = rng.choice(START_PHASES)
-
-
 def start_state(source: str, world: int) -> Any:
-    """Return a start world: a used family in turn, random knobs, or random knobs plus per-faction jitter."""
-    rng = random.Random(world)
+    """Return a start world: the canonical one, a used family in turn, random knobs, or random knobs plus jitter."""
+    if source == "one_family":
+        return families.build_default_scenario(scenario_id="study.one_family", seed=world)
     if source == "families":
         ids = (*grid_002d.TRAIN, *HELD_OUT)
         return families.compile_family(ids[world % len(ids)], families.load_cards()).build_state(world)
-    state = families.build_default_scenario(scenario_id=f"study.{source}", seed=world)
-    if source != "one_family":
-        families.apply_positions(state, {knob: round(rng.random(), 3) for knob in families.NUMERIC_KNOBS})
-    if source == "knobs_and_jitter":
-        jitter_state(state, rng)
-    return state
+    return drawn.DrawnWorld(world, drawn.JITTER if source == "knobs_and_jitter" else 0.0).build_state(world)
 
 
 def starts_world(job: Tuple[str, int, Plan]) -> List[Dict[str, Any]]:
@@ -202,22 +181,35 @@ def starts_world(job: Tuple[str, int, Plan]) -> List[Dict[str, Any]]:
 # --------------------------------------------------------------------------- sizes
 
 
-def _matrix(rows: Sequence[Dict[str, float]], keys: Sequence[str]) -> np.ndarray:
-    return np.array([[row.get(key, 0.0) for key in keys] for row in rows])
+def _matrix(rows: Sequence[Dict[str, float]], keys: Sequence[str]) -> Matrix:
+    return [[row.get(key, 0.0) for key in keys] for row in rows]
 
 
-def _size(first: np.ndarray, second: np.ndarray) -> float:
+def _minus(first: Matrix, second: Matrix) -> Matrix:
+    return [[a - b for a, b in zip(*rows)] for rows in zip(first, second)]
+
+
+def _column_means(matrix: Matrix) -> List[float]:
+    return [math.fsum(column) / len(matrix) for column in zip(*matrix)]
+
+
+def _off_center(matrix: Matrix, center: Sequence[float]) -> Matrix:
+    return [[value - middle for value, middle in zip(row, center)] for row in matrix]
+
+
+def _size(first: Matrix, second: Matrix) -> float:
     """Return the mean over worlds of the noise-free squared length (half A times half B)."""
-    return float((first * second).sum(axis=1).mean())
+    return math.fsum(a * b for rows in zip(first, second) for a, b in zip(*rows)) / len(first)
 
 
-def _shares(train: Sequence[np.ndarray], held: Sequence[np.ndarray]) -> Dict[str, float]:
+def _shares(train: Sequence[Matrix], held: Sequence[Matrix]) -> Dict[str, float]:
     """Return the held-out size of a quantity and the part its training mean leaves unexplained."""
-    table = (train[0].mean(axis=0) + train[1].mean(axis=0)) / 2
-    return {"size": _size(*held), "after_table": _size(held[0] - table, held[1] - table)}
+    # Each half is compared with its own half's table: a table shared by both halves would put its noise in the size.
+    residuals = [_off_center(ours, _column_means(table)) for ours, table in zip(held, train)]
+    return {"size": _size(*held), "after_table": _size(*residuals)}
 
 
-def _pair(records: Sequence[Dict[str, Any]], arm: str, step: int, part: int, keys: Sequence[str]) -> List[np.ndarray]:
+def _pair(records: Sequence[Dict[str, Any]], arm: str, step: int, part: int, keys: Sequence[str]) -> List[Matrix]:
     return [_matrix([r["arms"][arm][half][step][part] for r in records], keys) for half in (0, 1)]
 
 
@@ -230,13 +222,11 @@ def _keys(records: Sequence[Dict[str, Any]], part: int) -> List[str]:
 
 
 def _effect(groups: Dict[str, List[Any]], arm: str, step: int, part: int, keys: Sequence[str]) -> Dict[str, float]:
-    """Return the size of an arm's effect (arm minus control) at one step, without the injected event's own label"""
-    if part == 0 and arm != SHAM:
-        keys = [key for key in keys if key != f"gumas.{ARMS[arm][0].value}"]
+    """Return the size of an arm's effect (arm minus control) at one step."""
     pairs = {}
     for role, records in groups.items():
         treated, control = (_pair(records, name, step, part, keys) for name in (arm, CONTROL))
-        pairs[role] = [t - c for t, c in zip(treated, control)]
+        pairs[role] = [_minus(t, c) for t, c in zip(treated, control)]
     return _shares(pairs["train"], pairs["held_out"])
 
 
@@ -244,8 +234,8 @@ def _reference(groups: Dict[str, List[Any]], step: int, part: int, keys: Sequenc
     """Return how much bare worlds differ from the training mean at one step: the signal state alone carries."""
     pairs = {}
     for role, records in groups.items():
-        base = _matrix([r["before"] for r in records], keys) if part == 1 else 0.0
-        pairs[role] = [half - base for half in _pair(records, CONTROL, step, part, keys)]
+        base = _matrix([r["before"] if part == 1 else {} for r in records], keys)
+        pairs[role] = [_minus(half, base) for half in _pair(records, CONTROL, step, part, keys)]
     return _shares(pairs["train"], pairs["held_out"])
 
 
@@ -260,45 +250,57 @@ def _curve(measure: Callable[[int], Dict[str, float]], horizon: int) -> Dict[str
     return {name: [round(row[name], 7) for row in rows] for name in rows[0]}
 
 
-def _origin_effects(rows: Sequence[Dict[str, Any]], horizon: int) -> Dict[str, Any]:
+def _scored_keys(arm: str, step: int, repeat: int, part: Tuple[int, List[str]]) -> Tuple[int, List[str]]:
+    """Return the part and keys to compare: on an injection step the event's own label is an echo and is left out."""
+    if part[0] == 1 or arm == SHAM or step >= repeat:
+        return part
+    return 0, [key for key in part[1] if key != f"gumas.{ARMS[arm][0].value}"]
+
+
+def _arm_curves(groups: Dict[str, List[Any]], arm: str, plan: Plan, parts: Dict[str, Any]) -> Dict[str, Any]:
+    return {name: _curve(lambda s, part=part: _effect(groups, arm, s, *_scored_keys(arm, s, plan.repeat, part)),
+                         plan.horizon) for name, part in parts.items()}
+
+
+def _origin_effects(rows: Sequence[Dict[str, Any]], plan: Plan) -> Dict[str, Any]:
     """Return one origin's bare-world reference and the size of every arm's effect on event odds and state."""
     parts = {"events": (0, _keys(rows, 0)), "state": (1, _keys(rows, 1))}
     bare = _split(rows, CONTROL)
     entry: Dict[str, Any] = {"arms": {}, "keys": {name: len(keys) for name, (_, keys) in parts.items()}}
-    entry["bare_world"] = {name: _curve(lambda s, part=part: _reference(bare, s, *part), horizon)
+    entry["bare_world"] = {name: _curve(lambda s, part=part: _reference(bare, s, *part), plan.horizon)
                            for name, part in parts.items()}
     for arm in (SHAM, *ARMS):
         groups = _split(rows, arm)
         entry["arms"][arm] = {"worlds": {role: len(items) for role, items in groups.items()}}
         if all(groups.values()):
-            entry["arms"][arm].update({name: _curve(lambda s, part=part: _effect(groups, arm, s, *part), horizon)
-                                       for name, part in parts.items()})
+            entry["arms"][arm].update(_arm_curves(groups, arm, plan, parts))
     return entry
 
 
-def summarise_effects(records: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+def summarise_effects(records: Sequence[Dict[str, Any]], plan: Plan) -> Dict[str, Any]:
     """Return the effect report of every origin."""
-    horizon = len(records[0]["arms"][CONTROL][0])
-    return {str(origin): _origin_effects([r for r in records if r["origin"] == origin], horizon)
+    return {str(origin): _origin_effects([r for r in records if r["origin"] == origin], plan)
             for origin in sorted({r["origin"] for r in records})}
 
 
-def _start_skill(tensors: Tuple[np.ndarray, np.ndarray]) -> float:
+def _start_skill(first: Matrix, second: Matrix) -> float:
     """Return how much odds differ between worlds, as a ceiling on Brier skill over the turn clock."""
-    count, mean = len(tensors[0]), (tensors[0] + tensors[1]).mean(axis=0) / 2
-    first, second = (half - half.mean(axis=0) for half in tensors)
-    return float((first * second).sum() / (count - 1) / (mean * (1 - mean)).sum())
+    count, clock = len(first), _column_means([*first, *second])
+    spread = _size(*(_off_center(half, _column_means(half)) for half in (first, second)))
+    return spread * count / (count - 1) / math.fsum(rate * (1 - rate) for rate in clock)
+
+
+def _half_matrix(rows: Sequence[Dict[str, Any]], half: int, keys: Sequence[str]) -> Matrix:
+    return [[step[0].get(key, 0.0) for step in row["halves"][half] for key in keys] for row in rows]
 
 
 def _start_signal(rows: Sequence[Dict[str, Any]]) -> Dict[str, float]:
     """Return the skill ceiling of one source and origin with its jackknife standard error over worlds."""
     keys = sorted(set().union(*(step[0] for r in rows for half in r["halves"] for step in half)))
-    first, second = (np.array([_matrix([step[0] for step in r["halves"][half]], keys) for r in rows])
-                     for half in (0, 1))
-    left_out = np.array([_start_skill((np.delete(first, i, 0), np.delete(second, i, 0))) for i in range(len(rows))])
-    error = float(np.sqrt((len(rows) - 1) * left_out.var()))
-    return {"worlds": len(rows), "ceiling_brier_skill": round(_start_skill((first, second)), 6),
-            "standard_error": round(error, 6)}
+    first, second = _half_matrix(rows, 0, keys), _half_matrix(rows, 1, keys)
+    left_out = [_start_skill(first[:i] + first[i + 1:], second[:i] + second[i + 1:]) for i in range(len(rows))]
+    return {"worlds": len(rows), "ceiling_brier_skill": round(_start_skill(first, second), 6),
+            "standard_error": round(math.sqrt((len(rows) - 1) * statistics.pvariance(left_out)), 6)}
 
 
 def summarise_starts(records: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
@@ -332,13 +334,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     seeds = range(FIRST_SEED, FIRST_SEED + args.worlds)
     if args.part == "effects":
         jobs: List[Any] = [(family, seed, plan) for seed in seeds for family in (*TRAIN, *HELD_OUT)]
-        body = summarise_effects(_run(effects_world, jobs, args.workers))
+        body = summarise_effects(_run(effects_world, jobs, args.workers), plan)
     else:
         sources = ("one_family", "families", "knobs", "knobs_and_jitter")
         body = summarise_starts(_run(starts_world, [(s, seed, plan) for s in sources for seed in seeds],
                                      args.workers))
     report = {"record_type": f"asm_intervention_study_{args.part}", "study_version": STUDY_VERSION, "layer": "L2",
-              "worlds": args.worlds, "plan": asdict(plan), "severity": SEVERITY, "jitter": JITTER, "result": body}
+              "worlds": args.worlds, "plan": asdict(plan), "severity": SEVERITY, "jitter": drawn.JITTER, "result": body}
     args.out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return 0
 

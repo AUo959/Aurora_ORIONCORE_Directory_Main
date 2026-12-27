@@ -950,28 +950,21 @@
       "approval_required": false
     },
     {
-      "id": "aurora-llm-asm-003-direction",
-      "status": "waiting",
+      "id": "aurora-llm-asm-003-generate-and-measure",
+      "status": "ready",
       "priority": "high",
-      "assigned_to": "owner",
-      "kind": "decision",
+      "assigned_to": "claude-code",
+      "kind": "work",
       "repo": "root",
-      "description": "Choose the next ASM step: license asm-003 (drawn start worlds, no scenario cards) for internal use with no training, or pause ASM training and design engine-run forecasts.",
-      "created_at": "2026-12-27T04:36:17Z",
-      "updated_at": "2026-12-27T04:36:17Z",
+      "description": "Build the asm-003 generator additions, generate and seal the data for internal use, and measure how much hidden information costs the untrained tables. No training.",
+      "created_at": "2026-12-27T05:23:16Z",
+      "updated_at": "2026-12-27T05:23:16Z",
       "review_at": "2027-01-02T12:00:00Z",
-      "next_action": "Answer the decision card in the Aurora State Model thread.",
-      "definition_of_done": "Owner choice recorded with its evidence.",
-      "approval_required": true,
-      "waiting_on": "owner",
-      "trigger": "Owner answers the decision card.",
+      "next_action": "Add drawn worlds and per-stream interventions to the generator without moving earlier grid hashes.",
+      "definition_of_done": "Sealed receipts and the hidden-information measurement merged, with a recommendation on training.",
+      "approval_required": false,
       "evidence_refs": [
         "reports/analysis/aurora_llm/asm_003/ASM_003_VARIED_WORLDS_DESIGN__2026-12-27.md"
-      ],
-      "gate_scope": "authority_selection",
-      "decision_options": [
-        "License asm-003 for internal use",
-        "Forecast with the engine instead"
       ]
     }
   ],
@@ -2089,9 +2082,26 @@
       "evidence_refs": [
         "reports/analysis/aurora_llm/asm_run7/ASM_RUN7_CONFIRMATION_RESULT__2026-12-27.md"
       ]
+    },
+    {
+      "id": "aurora-llm-asm-003-direction",
+      "status": "completed",
+      "completed_at": "2026-12-27T05:23:16Z",
+      "platform": "claude-code",
+      "detail": "Choose the next ASM step: license asm-003 (drawn start worlds, no scenario cards) for internal use with no training, or pause ASM training and design engine-run forecasts.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_003/ASM_003_VARIED_WORLDS_DESIGN__2026-12-27.md"
+      ],
+      "gate_scope": "authority_selection",
+      "decision_options": [
+        "License asm-003 for internal use",
+        "Forecast with the engine instead"
+      ],
+      "trigger": "Owner answers the decision card.",
+      "approval_evidence": "Owner chose 'License and generate the data' on the decision card, 2026-12-27 04:38:29Z (RULING-2026-12-27-ASM-003-LICENSE)."
     }
   ],
-  "last_updated": "2026-12-27T04:36:17Z",
+  "last_updated": "2026-12-27T05:23:16Z",
   "last_platform": "claude-code",
   "last_session_summary": "Run 7 confirmed on a second family (#439). Designed asm-003: interventions are table-predictable, varied start worlds matter more; owner decision queued.",
   "tool_versions": {

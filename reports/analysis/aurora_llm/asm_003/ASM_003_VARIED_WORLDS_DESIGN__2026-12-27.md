@@ -1,13 +1,13 @@
 # ASM-003 design: varied start worlds first, interventions as coverage (2026-12-27)
 
-Status: DESIGN, proposed (queue item `aurora-llm-asm-varied-intervention-dataset`). No dataset was generated and no model was trained. Sections 4 and 5 bind only after the owner's decision in section 7.
+Status: DESIGN (queue item `aurora-llm-asm-varied-intervention-dataset`). Section 4 is APPROVED for internal generation (RULING-2026-12-27-ASM-003-LICENSE, section 7). Section 5 stays a proposal until a run is approved. No model was trained for this document.
 Canon status: non-canonical; simulation authority only (ASM-INV-011). Layer: L2 only.
 
 ## 1. Summary
 
 1. **Interventions change state, but they are not a learning problem.** A fixed table of average changes explains at least 93% of what one injected event does to state, on held-out families and pooled over event types.
 2. **No effect of one injected event on event odds could be measured** once the event's own label is left out.
-3. **Varied start worlds matter more.** They raise the most a perfect forecaster can gain over the turn clock from 0.6% to 1.8% at turn 1, and from 1.7% to 4.1% at turn 6 (Brier skill).
+3. **Varied start worlds matter more.** They raise the most a perfect forecaster can gain over the turn clock from 0.6% to 2.6% at turn 1, and from 1.7% to 4.8% at turn 6 (Brier skill).
 4. **That limit is still low.** Most GUMAS events are dice rolls. A model that captures 20 to 40% of the limit improves the clock's Brier score by 2% at most.
 5. **The engine is already the perfect forecaster when the full state is known.** 32 copies over 10 turns take about one second. A learned model is only worth more than that where part of the state is hidden, or where the engine cannot run.
 
@@ -15,7 +15,7 @@ Point 1 corrects the run 7 receipts, which treated the missing intervention data
 
 ## 2. What was measured
 
-Tool: `GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/asm_intervention_study.py`. Engine rollouts only, on families already seen and world seeds from 10000.
+Tools: `asm_intervention_study.py` and `asm_drawn_worlds.py` in `GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/`. Engine rollouts only, on families already seen and world seeds from 10000.
 
 - Each expected value is estimated twice with separate dice, and squared sizes multiply the two estimates. Noise then averages to zero.
 - A "sham" arm injects nothing and uses other dice. It shows how large pure noise looks.
@@ -30,10 +30,10 @@ Of 17 event types, 11 have a handler. `LEADER_CHANGE`, `TREATY_PROPOSAL`, `INTEL
 
 | Injected at | Quantity | Step 1 | Step 5 | Left after the table, step 5 | Bare world, step 5 |
 | --- | --- | --- | --- | --- | --- |
-| Turn 5 | State | 33.9 | 39.2 | 1.5 (4%) | 24.4 |
-| Turn 11 | State | 32.6 | 36.8 | 2.5 (7%) | 29.3 |
-| Turn 5 | Event odds | 4.1 | 6.4 | not resolved | 34.2 |
-| Turn 11 | Event odds | 5.4 | 1.6 | not resolved | 71.1 |
+| Turn 5 | State | 33.9 | 39.2 | 1.5 (4%) | 24.5 |
+| Turn 11 | State | 32.6 | 36.8 | 2.4 (7%) | 29.3 |
+| Turn 5 | Event odds | 4.1 | 6.5 | not resolved | 34.9 |
+| Turn 11 | Event odds | 5.4 | 2.4 | not resolved | 69.6 |
 
 - The event sizes are inside the noise: the sham arm alone ranges from -21 to 25.
 - Exceptions on state, where the table leaves more: escalating an existing conflict (14 to 27% at step 5), a shock to an already weak economy and the asm-001 mediation offer at turn 11 (about 21% each). These depend on the conflict's phase, on a floor in the handler, or on whether mediation was already open.
@@ -41,7 +41,7 @@ Of 17 event types, 11 have a handler. `LEADER_CHANGE`, `TREATY_PROPOSAL`, `INTEL
 ### 2.3 The same event five turns in a row (`effects_five_turns.json`)
 
 - State: the size grows to 269 at step 5, and the table still explains 97 to 99%.
-- Event odds: steps 6 to 10 average 10 against a bare-world 19. The sham arm averages -2 but swings from -31 to 35, so this is a hint, not a result.
+- Event odds: steps 6 to 10 average 11 against a bare-world 18. The sham arm averages -2 but swings from -31 to 35, so this is a hint, not a result.
 
 ### 2.4 Start worlds (`start_worlds.json`)
 
@@ -51,14 +51,18 @@ Best possible Brier skill over the turn clock, steps 1 to 5, 48 worlds per row, 
 | --- | --- | --- | --- |
 | One family (one start world) | 0.000 (0.001) | 0.020 (0.004) | 0.033 (0.004) |
 | The families used so far | 0.006 (0.002) | 0.017 (0.004) | 0.034 (0.004) |
-| Random knobs | 0.018 (0.002) | 0.034 (0.006) | 0.042 (0.005) |
-| **Random knobs and per-faction jitter** | **0.018 (0.002)** | **0.041 (0.005)** | **0.049 (0.005)** |
+| Random knobs | 0.027 (0.003) | 0.037 (0.005) | 0.055 (0.006) |
+| **Random knobs and per-faction jitter** | **0.026 (0.003)** | **0.048 (0.006)** | **0.054 (0.005)** |
 
-The gain from turn 1 and turn 6 is clear. From turn 11 it is about 2.5 standard errors.
+The gain over the families used so far is clear at all three turns (3 or more standard errors). Jitter adds little over random knobs alone.
 
 ### 2.5 A trap in the labels
 
 On the turn an event is injected, the engine lists it among that turn's events. Every sealed dataset therefore carries `gumas.mediation_offer` at turn 5. So far this was harmless, because the clock knows it too. With varied timing it would give any model that copies its input a large free gain over the clock. **The injected event's own label must not be scored on that turn.**
+
+### 2.6 Correction made in review
+
+Codex found two errors in the first version of the tool, before this design merged. One table was subtracted from both halves, which let its noise into the residual, and an event's own label was left out on every step instead of only on injection steps. Both are fixed and tested, and all three reports were regenerated. Start worlds now use the draw code asm-003 will use. No conclusion changed.
 
 ## 3. Consequences
 
@@ -106,7 +110,13 @@ If the forecaster sees the full state, the engine beats any model (section 1, po
 
 Asm-003 stores the full state, so a mask can be applied afterwards without generating new data. **Before any run on it, measure on the training split how much worse the tables get when conflicts or factions are hidden.** If the loss is large, the next run should target hidden state. If it is small, the case for more ASM training is weak, and this program should say so.
 
-## 7. Decision for the owner
+## 7. Decision
+
+**RULING-2026-12-27-ASM-003-LICENSE** (Travis, decision card, 2026-12-27 04:38:29 UTC): chose "License and generate the data" on "Generate the new varied-worlds data next, without training on it yet?". The option read: "Licenses asm-003 for internal use. I build, seal and measure it: $0, about 1 to 2 hours of computing. Any training run comes back to you."
+
+It covers asm-003 for internal use, and generating, sealing and measuring it. It does not cover training, scoring a model on the test streams, or public release. The data contains no scenario-card text or card-derived setting, so there is no third-party material to review.
+
+The options were:
 
 | Option | What it means |
 | --- | --- |
