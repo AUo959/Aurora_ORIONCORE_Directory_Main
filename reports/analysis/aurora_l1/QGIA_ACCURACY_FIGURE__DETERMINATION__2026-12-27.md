@@ -11,7 +11,7 @@
 
 | Check | Result |
 | --- | --- |
-| Aurora L1 lookup for "QGIA", "L1_QGIA" and the full name, at CanonRec `b4b9631c` | `NO_L1_RECORD` for each. The first receipt is `AURORA_L1_RESOLUTION__qgia__2026-12-27.json` |
+| Aurora L1 lookup for "QGIA", "L1_QGIA" and the full name, at CanonRec `4b9631cb` | `NO_L1_RECORD` for each. The first receipt is `AURORA_L1_RESOLUTION__qgia__2026-12-27.json` |
 | Text search of CanonRec for 84.7 and "721 pred" | No canon record states either |
 | `docs/QGIA-System-Spec-v4.md` in this repository | Attributes the figure to "721 predictions, 611 correct" |
 | Search of the eight project repositories | No record of those predictions |
