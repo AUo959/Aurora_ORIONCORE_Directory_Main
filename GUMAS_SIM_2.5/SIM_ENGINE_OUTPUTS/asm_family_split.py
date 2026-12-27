@@ -80,3 +80,14 @@ def split_assignment(results: Sequence[Any], split_by_family: Sequence[Tuple[str
         "unassigned_families": leakage["unassigned"],
         "group_keys": list(GROUP_KEYS),
     }
+
+
+def with_start_world_check(split: Dict[str, Any], results: Sequence[Any]) -> Dict[str, Any]:
+    """Return the split record of a drawn grid; it fails when two families start from the same world."""
+    owners: Dict[str, set] = {}
+    for result in results:
+        start = adapter.sha256_ref(result.pairs[0][0]["input"]["world_state_before"])
+        owners.setdefault(start, set()).add(result.config.scenario_family)
+    shared = sum(1 for names in owners.values() if len(names) > 1)
+    checked = dict(split, start_worlds=len(owners), shared_start_worlds=shared)
+    return dict(checked, leakage_check="failed") if shared else checked
