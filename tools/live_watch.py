@@ -58,6 +58,8 @@ from pathlib import Path
 from orion_station_simulation_v2 import OrionSimulationV2, Task, Agent
 from engine_advanced import GUMASAdvancedEngine
 from fastapi.testclient import TestClient
+from src.middleware.fastapi_security import generate_csrf_token
+from src.security.oauth2 import OAuth2Handler
 from src.servers.l2_integration_server import create_app
 
 ops = scenario["engine_ops"]
@@ -123,7 +125,10 @@ init_state = engine.init_scenario()
 station = Path(tempfile.mkdtemp(prefix="live_watch_"))
 for rel in ["config/mesh", "src/dashboard", "src/interfaces"]:
     shutil.copytree(rel, station / rel, dirs_exist_ok=True)
-mesh = TestClient(create_app(station))
+# The mesh answers only to a login. Speak from the Pilot's terminal.
+pilot_token = OAuth2Handler.create_access_token({"sub": "live-watch", "role": "admin"})
+pilot_login = {"Authorization": f"Bearer {pilot_token}", "X-CSRF-Token": generate_csrf_token("live-watch")}
+mesh = TestClient(create_app(station), headers=pilot_login)
 manifests = {}
 for mp in (station / "config" / "mesh" / "agents").glob("*.json"):
     m = json.loads(mp.read_text())
@@ -146,8 +151,7 @@ def downlink(agent_key, content):
     # stale prior-hour reply already sitting in the channel history.
     baseline = len(_reply_count(q))
     r = mesh.post("/api/mesh/messages", json={
-        "to": m["id"], "channel": channel, "content": content,
-        "sender_id": "pilot", "sender_name": "Pilot"})
+        "to": m["id"], "channel": channel, "content": content})
     if r.status_code != 200:
         return {"agent": m["display_name"], "ok": False, "reply": r.text[:120]}
     reply, deadline = None, time.time() + 4
