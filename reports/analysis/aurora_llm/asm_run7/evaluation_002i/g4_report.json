@@ -1,0 +1,3833 @@
+{
+  "gate_version": "asm-run7-gate/0.1.0",
+  "inputs_sha256": {
+    "branches": "4cc8ecf9feacfd5ee8b498175e15f00ca5e9d2c7346018bf9a0dc4bcd1bbed17",
+    "candidate": "607823f6d465fc020061760f6a08b24ce1116c82483d3edcaf569b93ede0799e",
+    "episodes": "f575a6bdad17847fe312463b51b5e55d27148189592e4662be282dddbef5fc77",
+    "median": "cf62e3e51f2f7dcbfb16951c63da13799b39fdf0af95e07496dea973e72f6013",
+    "run6": "965ecebf78de6f61745565223f65848ea7610e02b3279ab2fff0c46465fe2f02"
+  },
+  "invented_leaves": 0,
+  "metric_0_4_0_reports": {
+    "candidate": {
+      "clock_sha256": "986db210d518bd4ee68d989d2f9f2ccf1620aee1cbc4019f2197afeb6fd7ff8c",
+      "families": [
+        "l2.scn-0107.foreknowledge-trap"
+      ],
+      "harness_version": "asm-origin-rollout/0.1.0",
+      "metric_version": "asm-eval-metrics/0.4.0",
+      "origins": [
+        {
+          "candidate": {
+            "event_captured_share_h1_h5": 0.558416,
+            "expected_brier_skill": [
+              0.005204,
+              0.008709,
+              0.002159,
+              0.001616,
+              0.005085,
+              0.004201,
+              0.0001,
+              0.000221,
+              0.001278,
+              0.003917,
+              0.002306,
+              0.000646,
+              0.00456,
+              0.001508,
+              0.000904,
+              0.001432,
+              0.000961,
+              0.002147,
+              0.001853,
+              -0.004212
+            ],
+            "state_mae_ratio_to_best_baseline": [
+              0.910422,
+              0.933556,
+              0.938942,
+              0.943073,
+              0.940949,
+              0.92645,
+              0.917172,
+              0.901543,
+              0.869133,
+              0.854304,
+              0.866679,
+              0.879198,
+              0.88608,
+              0.888767,
+              0.895521,
+              0.900712,
+              0.901435,
+              0.912413,
+              0.923621,
+              0.926461
+            ]
+          },
+          "ceiling_expected_brier_skill": [
+            0.010753,
+            0.012235,
+            0.006279,
+            0.003332,
+            0.008236,
+            0.005285,
+            -4.6e-05,
+            0.001465,
+            0.000591,
+            0.006279,
+            0.002048,
+            0.000463,
+            0.006006,
+            0.002075,
+            0.002275,
+            0.005638,
+            0.002926,
+            0.001989,
+            0.002584,
+            0.003138
+          ],
+          "ceiling_state_mae": [
+            0.002434,
+            0.004305,
+            0.005305,
+            0.007142,
+            0.008988,
+            0.010072,
+            0.012341,
+            0.014821,
+            0.016712,
+            0.019423,
+            0.022134,
+            0.025703,
+            0.029146,
+            0.032773,
+            0.036999,
+            0.041296,
+            0.045586,
+            0.049382,
+            0.0533,
+            0.056729
+          ],
+          "horizon": 20,
+          "origin": 1,
+          "state_curves": {
+            "candidate": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.007399,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.012294,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.015378,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.018637,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.021145,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.023114,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.025701,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.028285,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.030258,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.032883,
+                "step": 10
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.036729,
+                "step": 11
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.040837,
+                "step": 12
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.044833,
+                "step": 13
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.048564,
+                "step": 14
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.052885,
+                "step": 15
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.056689,
+                "step": 16
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.060196,
+                "step": 17
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.063941,
+                "step": 18
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.067864,
+                "step": 19
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.071356,
+                "step": 20
+              }
+            ],
+            "clock": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.008127,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.013169,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.016378,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.019762,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.022472,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.024949,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.028022,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.031374,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.034814,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.038491,
+                "step": 10
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.042379,
+                "step": 11
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.046448,
+                "step": 12
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.050597,
+                "step": 13
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.054642,
+                "step": 14
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.059055,
+                "step": 15
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.062938,
+                "step": 16
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.066778,
+                "step": 17
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.070079,
+                "step": 18
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.073476,
+                "step": 19
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.07702,
+                "step": 20
+              }
+            ],
+            "drift": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.025144,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.039858,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.049363,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.055958,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.060818,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.06409,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.067254,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.069877,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.072205,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.074408,
+                "step": 10
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.075741,
+                "step": 11
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.077068,
+                "step": 12
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.077868,
+                "step": 13
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.078192,
+                "step": 14
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.078475,
+                "step": 15
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.078286,
+                "step": 16
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.077841,
+                "step": 17
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.077088,
+                "step": 18
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.076648,
+                "step": 19
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.07702,
+                "step": 20
+              }
+            ],
+            "persistence": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.036242,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.062664,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.084,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.102349,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.119161,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.134605,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.149981,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.164631,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.178803,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.192841,
+                "step": 10
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.205926,
+                "step": 11
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.21858,
+                "step": 12
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.230603,
+                "step": 13
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.241614,
+                "step": 14
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.252517,
+                "step": 15
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.262455,
+                "step": 16
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.271692,
+                "step": 17
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.279845,
+                "step": 18
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.287429,
+                "step": 19
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.294538,
+                "step": 20
+              }
+            ]
+          },
+          "streams": 50
+        },
+        {
+          "candidate": {
+            "event_captured_share_h1_h5": 0.179709,
+            "expected_brier_skill": [
+              0.011264,
+              0.002502,
+              0.000679,
+              -0.000854,
+              0.002132,
+              -0.001425,
+              -0.001811,
+              0.002015,
+              0.002039,
+              0.002358
+            ],
+            "state_mae_ratio_to_best_baseline": [
+              0.652123,
+              0.72565,
+              0.69436,
+              0.660917,
+              0.687981,
+              0.682411,
+              0.698501,
+              0.723954,
+              0.749396,
+              0.775722
+            ]
+          },
+          "ceiling_expected_brier_skill": [
+            0.045089,
+            0.011319,
+            0.010415,
+            0.009435,
+            0.012233,
+            0.00812,
+            0.006694,
+            0.010177,
+            0.010606,
+            0.009907
+          ],
+          "ceiling_state_mae": [
+            0.002314,
+            0.005129,
+            0.006987,
+            0.008447,
+            0.01109,
+            0.01378,
+            0.01683,
+            0.019998,
+            0.023389,
+            0.027092
+          ],
+          "horizon": 10,
+          "origin": 6,
+          "state_curves": {
+            "candidate": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.003318,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.006668,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.008876,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.010921,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.014493,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.017164,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.020508,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.024508,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.028827,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.033377,
+                "step": 10
+              }
+            ],
+            "clock": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.005088,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.009189,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.012783,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.016524,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.021066,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.025152,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.02936,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.033853,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.038467,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.043027,
+                "step": 10
+              }
+            ],
+            "drift": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.008034,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.014116,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.019199,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.023799,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.02909,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.033228,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.036941,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.040362,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.04359,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.046873,
+                "step": 10
+              }
+            ],
+            "persistence": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.016629,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.032686,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.047774,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.062341,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.076662,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.089974,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.102833,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.115053,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.126287,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.137247,
+                "step": 10
+              }
+            ]
+          },
+          "streams": 50
+        },
+        {
+          "candidate": {
+            "event_captured_share_h1_h5": 0.066509,
+            "expected_brier_skill": [
+              0.00429,
+              0.000912,
+              0.004627,
+              -0.00194,
+              0.003333,
+              0.001184,
+              -0.00282,
+              -0.007809,
+              0.005051,
+              0.00023
+            ],
+            "state_mae_ratio_to_best_baseline": [
+              0.340556,
+              0.432467,
+              0.45737,
+              0.477983,
+              0.501791,
+              0.547122,
+              0.560224,
+              0.591789,
+              0.630652,
+              0.646556
+            ]
+          },
+          "ceiling_expected_brier_skill": [
+            0.035239,
+            0.032982,
+            0.036996,
+            0.029245,
+            0.032729,
+            0.027954,
+            0.028266,
+            0.028294,
+            0.033485,
+            0.033342
+          ],
+          "ceiling_state_mae": [
+            0.002194,
+            0.004641,
+            0.00754,
+            0.010853,
+            0.013888,
+            0.017045,
+            0.020362,
+            0.022872,
+            0.026316,
+            0.029261
+          ],
+          "horizon": 10,
+          "origin": 11,
+          "state_curves": {
+            "candidate": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.002436,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.005709,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.008524,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.011213,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.014432,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.01838,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.021549,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.025125,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.029331,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.032847,
+                "step": 10
+              }
+            ],
+            "clock": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.007153,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.013201,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.018637,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.023815,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.029176,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.033871,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.038465,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.042456,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.046509,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.050803,
+                "step": 10
+              }
+            ],
+            "drift": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.007414,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.013503,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.018708,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.023459,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.028761,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.033594,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.038569,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.043351,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.048528,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.05407,
+                "step": 10
+              }
+            ],
+            "persistence": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.013955,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.027334,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.039975,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.051503,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.062565,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.072788,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.082138,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.090632,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.098572,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.105814,
+                "step": 10
+              }
+            ]
+          },
+          "streams": 50
+        }
+      ],
+      "quality_gate": {
+        "checks": {
+          "origin_11_events_not_worse_than_clock": true,
+          "origin_11_invalid_transition_rate_ok": true,
+          "origin_11_invariant_violation_rate_ok": true,
+          "origin_11_state_beats_best_baseline_h1_h5": true,
+          "origin_11_state_not_above_best_baseline_h10": true,
+          "origin_1_events_not_worse_than_clock": true,
+          "origin_1_invalid_transition_rate_ok": true,
+          "origin_1_invariant_violation_rate_ok": true,
+          "origin_1_state_near_best_baseline": true,
+          "origin_6_events_not_worse_than_clock": true,
+          "origin_6_invalid_transition_rate_ok": true,
+          "origin_6_invariant_violation_rate_ok": true,
+          "origin_6_state_beats_best_baseline_h1_h5": true,
+          "origin_6_state_not_above_best_baseline_h10": true,
+          "warm_event_captured_share_at_least_min": true
+        },
+        "id": "G4",
+        "metric_version": "asm-eval-metrics/0.4.0",
+        "status": "passed",
+        "warm_event_captured_share": 0.123109
+      },
+      "thresholds": {
+        "cold_state_mae_ratio_max_at_h1_h5_h10_h20": 1.05,
+        "expected_brier_skill_min_every_step": -0.01,
+        "invalid_transition_rate_max_every_step": 0.01,
+        "invariant_violation_rate_max_every_step": 0.01,
+        "warm_event_captured_share_min_mean_h1_h5": 0.1,
+        "warm_state_mae_ratio_max_at_h10": 1.0,
+        "warm_state_mae_ratio_max_at_h1_h5": 0.95
+      }
+    },
+    "median": {
+      "clock_sha256": "986db210d518bd4ee68d989d2f9f2ccf1620aee1cbc4019f2197afeb6fd7ff8c",
+      "families": [
+        "l2.scn-0107.foreknowledge-trap"
+      ],
+      "harness_version": "asm-origin-rollout/0.1.0",
+      "metric_version": "asm-eval-metrics/0.4.0",
+      "origins": [
+        {
+          "candidate": {
+            "event_captured_share_h1_h5": 0.0,
+            "expected_brier_skill": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "state_mae_ratio_to_best_baseline": [
+              0.910422,
+              0.933556,
+              0.938942,
+              0.943073,
+              0.940949,
+              0.92645,
+              0.917172,
+              0.901543,
+              0.869133,
+              0.854304,
+              0.866679,
+              0.879198,
+              0.88608,
+              0.888767,
+              0.895521,
+              0.900712,
+              0.901435,
+              0.912413,
+              0.923621,
+              0.926461
+            ]
+          },
+          "ceiling_expected_brier_skill": [
+            0.010753,
+            0.012235,
+            0.006279,
+            0.003332,
+            0.008236,
+            0.005285,
+            -4.6e-05,
+            0.001465,
+            0.000591,
+            0.006279,
+            0.002048,
+            0.000463,
+            0.006006,
+            0.002075,
+            0.002275,
+            0.005638,
+            0.002926,
+            0.001989,
+            0.002584,
+            0.003138
+          ],
+          "ceiling_state_mae": [
+            0.002434,
+            0.004305,
+            0.005305,
+            0.007142,
+            0.008988,
+            0.010072,
+            0.012341,
+            0.014821,
+            0.016712,
+            0.019423,
+            0.022134,
+            0.025703,
+            0.029146,
+            0.032773,
+            0.036999,
+            0.041296,
+            0.045586,
+            0.049382,
+            0.0533,
+            0.056729
+          ],
+          "horizon": 20,
+          "origin": 1,
+          "state_curves": {
+            "candidate": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.007399,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.012294,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.015378,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.018637,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.021145,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.023114,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.025701,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.028285,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.030258,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.032883,
+                "step": 10
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.036729,
+                "step": 11
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.040837,
+                "step": 12
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.044833,
+                "step": 13
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.048564,
+                "step": 14
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.052885,
+                "step": 15
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.056689,
+                "step": 16
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.060196,
+                "step": 17
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.063941,
+                "step": 18
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.067864,
+                "step": 19
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.071356,
+                "step": 20
+              }
+            ],
+            "clock": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.008127,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.013169,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.016378,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.019762,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.022472,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.024949,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.028022,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.031374,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.034814,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.038491,
+                "step": 10
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.042379,
+                "step": 11
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.046448,
+                "step": 12
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.050597,
+                "step": 13
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.054642,
+                "step": 14
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.059055,
+                "step": 15
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.062938,
+                "step": 16
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.066778,
+                "step": 17
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.070079,
+                "step": 18
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.073476,
+                "step": 19
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.07702,
+                "step": 20
+              }
+            ],
+            "drift": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.025144,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.039858,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.049363,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.055958,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.060818,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.06409,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.067254,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.069877,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.072205,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.074408,
+                "step": 10
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.075741,
+                "step": 11
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.077068,
+                "step": 12
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.077868,
+                "step": 13
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.078192,
+                "step": 14
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.078475,
+                "step": 15
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.078286,
+                "step": 16
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.077841,
+                "step": 17
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.077088,
+                "step": 18
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.076648,
+                "step": 19
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.07702,
+                "step": 20
+              }
+            ],
+            "persistence": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.036242,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.062664,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.084,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.102349,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.119161,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.134605,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.149981,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.164631,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.178803,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.192841,
+                "step": 10
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.205926,
+                "step": 11
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.21858,
+                "step": 12
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.230603,
+                "step": 13
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.241614,
+                "step": 14
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.252517,
+                "step": 15
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.262455,
+                "step": 16
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.271692,
+                "step": 17
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.279845,
+                "step": 18
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.287429,
+                "step": 19
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.294538,
+                "step": 20
+              }
+            ]
+          },
+          "streams": 50
+        },
+        {
+          "candidate": {
+            "event_captured_share_h1_h5": 0.0,
+            "expected_brier_skill": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "state_mae_ratio_to_best_baseline": [
+              0.756093,
+              0.81652,
+              0.795666,
+              0.757202,
+              0.750403,
+              0.788725,
+              0.821219,
+              0.837621,
+              0.851665,
+              0.863249
+            ]
+          },
+          "ceiling_expected_brier_skill": [
+            0.045089,
+            0.011319,
+            0.010415,
+            0.009435,
+            0.012233,
+            0.00812,
+            0.006694,
+            0.010177,
+            0.010606,
+            0.009907
+          ],
+          "ceiling_state_mae": [
+            0.002314,
+            0.005129,
+            0.006987,
+            0.008447,
+            0.01109,
+            0.01378,
+            0.01683,
+            0.019998,
+            0.023389,
+            0.027092
+          ],
+          "horizon": 10,
+          "origin": 6,
+          "state_curves": {
+            "candidate": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.003847,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.007503,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.010171,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.012512,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.015808,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.019838,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.024111,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.028356,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.032761,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.037143,
+                "step": 10
+              }
+            ],
+            "clock": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.005088,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.009189,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.012783,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.016524,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.021066,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.025152,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.02936,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.033853,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.038467,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.043027,
+                "step": 10
+              }
+            ],
+            "drift": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.008034,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.014116,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.019199,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.023799,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.02909,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.033228,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.036941,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.040362,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.04359,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.046873,
+                "step": 10
+              }
+            ],
+            "persistence": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.016629,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.032686,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.047774,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.062341,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.076662,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.089974,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.102833,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.115053,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.126287,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.137247,
+                "step": 10
+              }
+            ]
+          },
+          "streams": 50
+        },
+        {
+          "candidate": {
+            "event_captured_share_h1_h5": 0.0,
+            "expected_brier_skill": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "state_mae_ratio_to_best_baseline": [
+              0.848455,
+              0.925081,
+              0.869024,
+              0.878213,
+              0.888564,
+              0.917039,
+              0.904745,
+              0.914476,
+              0.930723,
+              0.929512
+            ]
+          },
+          "ceiling_expected_brier_skill": [
+            0.035239,
+            0.032982,
+            0.036996,
+            0.029245,
+            0.032729,
+            0.027954,
+            0.028266,
+            0.028294,
+            0.033485,
+            0.033342
+          ],
+          "ceiling_state_mae": [
+            0.002194,
+            0.004641,
+            0.00754,
+            0.010853,
+            0.013888,
+            0.017045,
+            0.020362,
+            0.022872,
+            0.026316,
+            0.029261
+          ],
+          "horizon": 10,
+          "origin": 11,
+          "state_curves": {
+            "candidate": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.006069,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.012212,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.016196,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.020602,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.025556,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.030807,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.034801,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.038825,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.043287,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.047222,
+                "step": 10
+              }
+            ],
+            "clock": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.007153,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.013201,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.018637,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.023815,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.029176,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.033871,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.038465,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.042456,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.046509,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.050803,
+                "step": 10
+              }
+            ],
+            "drift": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.007414,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.013503,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.018708,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.023459,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.028761,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.033594,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.038569,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.043351,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.048528,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.05407,
+                "step": 10
+              }
+            ],
+            "persistence": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.013955,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.027334,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.039975,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.051503,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.062565,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.072788,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.082138,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.090632,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.098572,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.105814,
+                "step": 10
+              }
+            ]
+          },
+          "streams": 50
+        }
+      ],
+      "quality_gate": {
+        "checks": {
+          "origin_11_events_not_worse_than_clock": true,
+          "origin_11_invalid_transition_rate_ok": true,
+          "origin_11_invariant_violation_rate_ok": true,
+          "origin_11_state_beats_best_baseline_h1_h5": true,
+          "origin_11_state_not_above_best_baseline_h10": true,
+          "origin_1_events_not_worse_than_clock": true,
+          "origin_1_invalid_transition_rate_ok": true,
+          "origin_1_invariant_violation_rate_ok": true,
+          "origin_1_state_near_best_baseline": true,
+          "origin_6_events_not_worse_than_clock": true,
+          "origin_6_invalid_transition_rate_ok": true,
+          "origin_6_invariant_violation_rate_ok": true,
+          "origin_6_state_beats_best_baseline_h1_h5": true,
+          "origin_6_state_not_above_best_baseline_h10": true,
+          "warm_event_captured_share_at_least_min": false
+        },
+        "id": "G4",
+        "metric_version": "asm-eval-metrics/0.4.0",
+        "status": "failed",
+        "warm_event_captured_share": 0.0
+      },
+      "thresholds": {
+        "cold_state_mae_ratio_max_at_h1_h5_h10_h20": 1.05,
+        "expected_brier_skill_min_every_step": -0.01,
+        "invalid_transition_rate_max_every_step": 0.01,
+        "invariant_violation_rate_max_every_step": 0.01,
+        "warm_event_captured_share_min_mean_h1_h5": 0.1,
+        "warm_state_mae_ratio_max_at_h10": 1.0,
+        "warm_state_mae_ratio_max_at_h1_h5": 0.95
+      }
+    },
+    "run6": {
+      "clock_sha256": "986db210d518bd4ee68d989d2f9f2ccf1620aee1cbc4019f2197afeb6fd7ff8c",
+      "families": [
+        "l2.scn-0107.foreknowledge-trap"
+      ],
+      "harness_version": "asm-origin-rollout/0.1.0",
+      "metric_version": "asm-eval-metrics/0.4.0",
+      "origins": [
+        {
+          "candidate": {
+            "event_captured_share_h1_h5": -0.618433,
+            "expected_brier_skill": [
+              -0.002884,
+              -0.00021,
+              -0.006158,
+              -0.0054,
+              -0.009953,
+              -0.006255,
+              -0.002914,
+              -0.004769,
+              -0.002683,
+              -0.002756,
+              -0.003054,
+              -0.000784,
+              -0.000273,
+              -0.002055,
+              -0.000741,
+              -0.0007,
+              0.000241,
+              0.000756,
+              0.000121,
+              0.000385
+            ],
+            "state_mae_ratio_to_best_baseline": [
+              0.995816,
+              1.003493,
+              1.010868,
+              1.0126,
+              1.006719,
+              1.003287,
+              0.988866,
+              0.986772,
+              0.986212,
+              0.983139,
+              0.978857,
+              0.974531,
+              0.976639,
+              0.979741,
+              0.981763,
+              0.983921,
+              0.985369,
+              0.988185,
+              0.989561,
+              0.990535
+            ]
+          },
+          "ceiling_expected_brier_skill": [
+            0.010753,
+            0.012235,
+            0.006279,
+            0.003332,
+            0.008236,
+            0.005285,
+            -4.6e-05,
+            0.001465,
+            0.000591,
+            0.006279,
+            0.002048,
+            0.000463,
+            0.006006,
+            0.002075,
+            0.002275,
+            0.005638,
+            0.002926,
+            0.001989,
+            0.002584,
+            0.003138
+          ],
+          "ceiling_state_mae": [
+            0.002434,
+            0.004305,
+            0.005305,
+            0.007142,
+            0.008988,
+            0.010072,
+            0.012341,
+            0.014821,
+            0.016712,
+            0.019423,
+            0.022134,
+            0.025703,
+            0.029146,
+            0.032773,
+            0.036999,
+            0.041296,
+            0.045586,
+            0.049382,
+            0.0533,
+            0.056729
+          ],
+          "horizon": 20,
+          "origin": 1,
+          "state_curves": {
+            "candidate": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.008093,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.013215,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.016556,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.020011,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.022623,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.025031,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.02771,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.030959,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.034334,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.037842,
+                "step": 10
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.041483,
+                "step": 11
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.045265,
+                "step": 12
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.049415,
+                "step": 13
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.053535,
+                "step": 14
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.057978,
+                "step": 15
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.061926,
+                "step": 16
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.065801,
+                "step": 17
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.069251,
+                "step": 18
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.072709,
+                "step": 19
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.076291,
+                "step": 20
+              }
+            ],
+            "clock": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.008127,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.013169,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.016378,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.019762,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.022472,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.024949,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.028022,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.031374,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.034814,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.038491,
+                "step": 10
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.042379,
+                "step": 11
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.046448,
+                "step": 12
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.050597,
+                "step": 13
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.054642,
+                "step": 14
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.059055,
+                "step": 15
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.062938,
+                "step": 16
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.066778,
+                "step": 17
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.070079,
+                "step": 18
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.073476,
+                "step": 19
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.07702,
+                "step": 20
+              }
+            ],
+            "drift": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.025144,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.039858,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.049363,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.055958,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.060818,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.06409,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.067254,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.069877,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.072205,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.074408,
+                "step": 10
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.075741,
+                "step": 11
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.077068,
+                "step": 12
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.077868,
+                "step": 13
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.078192,
+                "step": 14
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.078475,
+                "step": 15
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.078286,
+                "step": 16
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.077841,
+                "step": 17
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.077088,
+                "step": 18
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.076648,
+                "step": 19
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.07702,
+                "step": 20
+              }
+            ],
+            "persistence": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.036242,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.062664,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.084,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.102349,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.119161,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.134605,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.149981,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.164631,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.178803,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.192841,
+                "step": 10
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.205926,
+                "step": 11
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.21858,
+                "step": 12
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.230603,
+                "step": 13
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.241614,
+                "step": 14
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.252517,
+                "step": 15
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.262455,
+                "step": 16
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.271692,
+                "step": 17
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.279845,
+                "step": 18
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.287429,
+                "step": 19
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.294538,
+                "step": 20
+              }
+            ]
+          },
+          "streams": 50
+        },
+        {
+          "candidate": {
+            "event_captured_share_h1_h5": -0.064004,
+            "expected_brier_skill": [
+              0.004335,
+              -0.004695,
+              -0.002518,
+              -0.000607,
+              -0.00283,
+              -0.000842,
+              0.000578,
+              0.00074,
+              -0.000725,
+              0.000957
+            ],
+            "state_mae_ratio_to_best_baseline": [
+              0.936517,
+              0.933181,
+              0.918173,
+              0.905592,
+              0.908051,
+              0.912373,
+              0.920095,
+              0.922607,
+              0.925443,
+              0.930486
+            ]
+          },
+          "ceiling_expected_brier_skill": [
+            0.045089,
+            0.011319,
+            0.010415,
+            0.009435,
+            0.012233,
+            0.00812,
+            0.006694,
+            0.010177,
+            0.010606,
+            0.009907
+          ],
+          "ceiling_state_mae": [
+            0.002314,
+            0.005129,
+            0.006987,
+            0.008447,
+            0.01109,
+            0.01378,
+            0.01683,
+            0.019998,
+            0.023389,
+            0.027092
+          ],
+          "horizon": 10,
+          "origin": 6,
+          "state_curves": {
+            "candidate": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.004765,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.008575,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.011737,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.014964,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.019129,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.022948,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.027014,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.031233,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.035599,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.040036,
+                "step": 10
+              }
+            ],
+            "clock": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.005088,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.009189,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.012783,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.016524,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.021066,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.025152,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.02936,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.033853,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.038467,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.043027,
+                "step": 10
+              }
+            ],
+            "drift": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.008034,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.014116,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.019199,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.023799,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.02909,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.033228,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.036941,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.040362,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.04359,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.046873,
+                "step": 10
+              }
+            ],
+            "persistence": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.016629,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.032686,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.047774,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.062341,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.076662,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.089974,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.102833,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.115053,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.126287,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.137247,
+                "step": 10
+              }
+            ]
+          },
+          "streams": 50
+        },
+        {
+          "candidate": {
+            "event_captured_share_h1_h5": -0.033325,
+            "expected_brier_skill": [
+              -0.00357,
+              -0.000854,
+              -0.002103,
+              -0.001506,
+              0.002198,
+              -0.001199,
+              0.000974,
+              0.001345,
+              0.001163,
+              0.000872
+            ],
+            "state_mae_ratio_to_best_baseline": [
+              0.654131,
+              0.721385,
+              0.752321,
+              0.801526,
+              0.833907,
+              0.856314,
+              0.873287,
+              0.88991,
+              0.910533,
+              0.91967
+            ]
+          },
+          "ceiling_expected_brier_skill": [
+            0.035239,
+            0.032982,
+            0.036996,
+            0.029245,
+            0.032729,
+            0.027954,
+            0.028266,
+            0.028294,
+            0.033485,
+            0.033342
+          ],
+          "ceiling_state_mae": [
+            0.002194,
+            0.004641,
+            0.00754,
+            0.010853,
+            0.013888,
+            0.017045,
+            0.020362,
+            0.022872,
+            0.026316,
+            0.029261
+          ],
+          "horizon": 10,
+          "origin": 11,
+          "state_curves": {
+            "candidate": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.004679,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.009523,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.014021,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.018803,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.023984,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.028767,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.033591,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.037782,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.042348,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.046722,
+                "step": 10
+              }
+            ],
+            "clock": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.007153,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.013201,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.018637,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.023815,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.029176,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.033871,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.038465,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.042456,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.046509,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.050803,
+                "step": 10
+              }
+            ],
+            "drift": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.007414,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.013503,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.018708,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.023459,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.028761,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.033594,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.038569,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.043351,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.048528,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.05407,
+                "step": 10
+              }
+            ],
+            "persistence": [
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.013955,
+                "step": 1
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.027334,
+                "step": 2
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.039975,
+                "step": 3
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.051503,
+                "step": 4
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.062565,
+                "step": 5
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.072788,
+                "step": 6
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.082138,
+                "step": 7
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.090632,
+                "step": 8
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.098572,
+                "step": 9
+              },
+              {
+                "invalid_transition_rate": 0.0,
+                "invariant_violation_rate": 0.0,
+                "state_mae": 0.105814,
+                "step": 10
+              }
+            ]
+          },
+          "streams": 50
+        }
+      ],
+      "quality_gate": {
+        "checks": {
+          "origin_11_events_not_worse_than_clock": true,
+          "origin_11_invalid_transition_rate_ok": true,
+          "origin_11_invariant_violation_rate_ok": true,
+          "origin_11_state_beats_best_baseline_h1_h5": true,
+          "origin_11_state_not_above_best_baseline_h10": true,
+          "origin_1_events_not_worse_than_clock": true,
+          "origin_1_invalid_transition_rate_ok": true,
+          "origin_1_invariant_violation_rate_ok": true,
+          "origin_1_state_near_best_baseline": true,
+          "origin_6_events_not_worse_than_clock": true,
+          "origin_6_invalid_transition_rate_ok": true,
+          "origin_6_invariant_violation_rate_ok": true,
+          "origin_6_state_beats_best_baseline_h1_h5": true,
+          "origin_6_state_not_above_best_baseline_h10": true,
+          "warm_event_captured_share_at_least_min": false
+        },
+        "id": "G4",
+        "metric_version": "asm-eval-metrics/0.4.0",
+        "status": "failed",
+        "warm_event_captured_share": -0.048664
+      },
+      "thresholds": {
+        "cold_state_mae_ratio_max_at_h1_h5_h10_h20": 1.05,
+        "expected_brier_skill_min_every_step": -0.01,
+        "invalid_transition_rate_max_every_step": 0.01,
+        "invariant_violation_rate_max_every_step": 0.01,
+        "warm_event_captured_share_min_mean_h1_h5": 0.1,
+        "warm_state_mae_ratio_max_at_h10": 1.0,
+        "warm_state_mae_ratio_max_at_h1_h5": 0.95
+      }
+    }
+  },
+  "metric_version": "asm-eval-metrics/0.5.0",
+  "quality_gate": {
+    "added_checks": {
+      "no_invented_leaves": true,
+      "origin_11_state_beats_median_table_h1_h5": true,
+      "origin_11_state_not_above_median_table_h10": true,
+      "origin_1_state_near_median_table": true,
+      "origin_6_state_beats_median_table_h1_h5": true,
+      "origin_6_state_not_above_median_table_h10": true,
+      "warm_captured_share_beats_run6": true
+    },
+    "checks_0_4_0": {
+      "origin_11_events_not_worse_than_clock": true,
+      "origin_11_invalid_transition_rate_ok": true,
+      "origin_11_invariant_violation_rate_ok": true,
+      "origin_11_state_beats_best_baseline_h1_h5": true,
+      "origin_11_state_not_above_best_baseline_h10": true,
+      "origin_1_events_not_worse_than_clock": true,
+      "origin_1_invalid_transition_rate_ok": true,
+      "origin_1_invariant_violation_rate_ok": true,
+      "origin_1_state_near_best_baseline": true,
+      "origin_6_events_not_worse_than_clock": true,
+      "origin_6_invalid_transition_rate_ok": true,
+      "origin_6_invariant_violation_rate_ok": true,
+      "origin_6_state_beats_best_baseline_h1_h5": true,
+      "origin_6_state_not_above_best_baseline_h10": true,
+      "warm_event_captured_share_at_least_min": true
+    },
+    "id": "G4",
+    "metric_version": "asm-eval-metrics/0.5.0",
+    "status": "passed"
+  },
+  "state_ratio_to_median_table": {
+    "1": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "11": [
+      0.401384,
+      0.467491,
+      0.526303,
+      0.544268,
+      0.564721,
+      0.596618,
+      0.619206,
+      0.647135,
+      0.677594,
+      0.695587
+    ],
+    "6": [
+      0.86249,
+      0.888711,
+      0.872677,
+      0.872842,
+      0.916814,
+      0.865208,
+      0.850566,
+      0.864297,
+      0.879918,
+      0.898608
+    ]
+  },
+  "thresholds": {
+    "cold_state_mae_ratio_max_at_h1_h5_h10_h20": 1.05,
+    "cold_state_ratio_to_median_table_max_at_h1_h5_h10_h20": 1.05,
+    "expected_brier_skill_min_every_step": -0.01,
+    "invalid_transition_rate_max_every_step": 0.01,
+    "invariant_violation_rate_max_every_step": 0.01,
+    "invented_leaves_max": 0,
+    "warm_captured_share_margin_over_run6_min": 0.05,
+    "warm_event_captured_share_min_mean_h1_h5": 0.1,
+    "warm_state_mae_ratio_max_at_h10": 1.0,
+    "warm_state_mae_ratio_max_at_h1_h5": 0.95,
+    "warm_state_ratio_to_median_table_max_at_h10": 1.0,
+    "warm_state_ratio_to_median_table_max_at_h1_h5": 0.95
+  },
+  "warm_event_captured_share": {
+    "candidate": 0.123109,
+    "margin_over_run6": 0.171773,
+    "median": 0.0,
+    "run6": -0.048664
+  }
+}

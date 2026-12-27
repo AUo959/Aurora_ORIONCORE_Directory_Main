@@ -883,32 +883,6 @@
       "approval_required": false
     },
     {
-      "id": "aurora-llm-asm-run7-confirmation-go",
-      "status": "waiting",
-      "priority": "high",
-      "assigned_to": "owner",
-      "kind": "decision",
-      "repo": "root",
-      "description": "Owner decision: license SCN-0107 for internal evaluation (asm-002i) and approve one no-training evaluation of frozen ASM run 7 under G4 metric 0.5.0.",
-      "created_at": "2026-12-26T20:10:41Z",
-      "updated_at": "2026-12-26T20:10:41Z",
-      "review_at": "2026-12-30T12:00:00Z",
-      "next_action": "Owner answers the decision card. On a yes: add the asm-002i grid, get it reviewed, generate and seal the data, score once, commit the receipt.",
-      "definition_of_done": "Owner's choice recorded; if approved, frozen run 7 is scored once on asm-002i and the receipt is merged.",
-      "approval_required": true,
-      "waiting_on": "owner",
-      "trigger": "Owner picks an option on the confirmation card.",
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/asm_run7/ASM_RUN7_CONFIRMATION_DESIGN__2026-12-26.md"
-      ],
-      "gate_scope": "authority_selection",
-      "decision_options": [
-        "License SCN-0107 and run the one evaluation (recommended)",
-        "Build the richer dataset first",
-        "Hold"
-      ]
-    },
-    {
       "id": "orion-design-10q-from-main",
       "status": "ready",
       "priority": "high",
@@ -959,6 +933,24 @@
       "next_action": "Reconcile the recovered Nov 2025 crew agent upgrade (archives/recovered_prototypes/crew_agent_upgrade_2025-11/README.md) with the current L1 judgment work: ORIONCORE #413, #420 and CloudBank #1920, #1921, #1926. Take the authority and escalation table and the four collaboration patterns as candidate requirements and test cases. Do not port the 2025 code: it does not run, its ethics check fails open and its tool calls are not authorized. Done when each of the five phases is marked adopted, covered or rejected with a pointer.",
       "definition_of_done": "The described work is completed and validated.",
       "approval_required": false
+    },
+    {
+      "id": "aurora-llm-asm-varied-intervention-dataset",
+      "status": "ready",
+      "priority": "high",
+      "assigned_to": "claude-code",
+      "kind": "work",
+      "repo": "root",
+      "description": "Design an L2 training dataset with varied interventions (type, turn, none) and varied start worlds within each family, so an ASM model can learn what interventions do. Design only, no training.",
+      "created_at": "2026-12-27T04:10:00Z",
+      "updated_at": "2026-12-27T04:10:00Z",
+      "review_at": "2027-01-02T12:00:00Z",
+      "next_action": "List which interventions the GUMAS engine supports, measure their effect size and event-odds signal on seen families, then predeclare the grid, the counterfactual test and the bars.",
+      "definition_of_done": "A merged design with measured effect sizes, grid, held-out plan and pass bars, and an owner card for the license and any run.",
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run7/ASM_RUN7_CONFIRMATION_RESULT__2026-12-27.md"
+      ]
     }
   ],
   "completed_tasks": [
@@ -2047,11 +2039,29 @@
       "evidence_refs": [
         "reports/analysis/peer_reviews/pr-20261219-orion-design-stack-interim.json"
       ]
+    },
+    {
+      "id": "aurora-llm-asm-run7-confirmation-go",
+      "status": "completed",
+      "completed_at": "2026-12-27T04:10:00Z",
+      "platform": "claude-code",
+      "detail": "Frozen run 7 scored once on asm-002i: G4 metric 0.5.0 passed 22 of 22, G3 passed; captured share 0.123 against the 0.10 bar. Receipt: reports/analysis/aurora_llm/asm_run7/ASM_RUN7_CONFIRMATION_RESULT__2026-12-27.md (PR #439).",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_run7/ASM_RUN7_CONFIRMATION_DESIGN__2026-12-26.md"
+      ],
+      "gate_scope": "authority_selection",
+      "decision_options": [
+        "License SCN-0107 and run the one evaluation (recommended)",
+        "Build the richer dataset first",
+        "Hold"
+      ],
+      "trigger": "Owner picks an option on the confirmation card.",
+      "approval_evidence": "Owner chose 'License SCN-0107 and score once' on the decision card, 2026-12-26 20:15:49Z (RULING-2026-12-26-ASM-RUN7-CONFIRM-GO)."
     }
   ],
-  "last_updated": "2026-12-27T00:14:41Z",
+  "last_updated": "2026-12-27T04:10:00Z",
   "last_platform": "claude-code",
-  "last_session_summary": "ASM run 7: one training run of event odds on the Mac, scored once on fresh asm-002h (SCN-0108). G4 metric 0.5.0 passed 22 of 22 and G3 passed; training relocked. A second fresh family must confirm before serving work.",
+  "last_session_summary": "ASM run 7 confirmed on a second fresh family (asm-002i, SCN-0107), no training: G4 metric 0.5.0 passed 22 of 22 and G3 passed, with a thin event margin (0.123 against 0.10). Next: design a dataset with varied interventions and start worlds.",
   "tool_versions": {
     "gitleaks": "8.30.1",
     "codacy-analysis-cli": "installed (bundled Agentlinter 0.3.3)",
