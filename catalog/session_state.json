@@ -769,24 +769,6 @@
       "trigger": "Owner says to install (or not to install) the nightly battery LaunchAgent on the Mac."
     },
     {
-      "id": "orion-design-stack-landing",
-      "status": "ready",
-      "priority": "high",
-      "assigned_to": "codex",
-      "kind": "work",
-      "repo": "Aurora_ORIONCORE_Directory_Main",
-      "description": "Orion Station design stack (ORIONCORE #200-#322, 108 stacked codex/orion-* drafts, plus CanonRec #31) has an INTERIM Claude peer review, written mid-stream while the design work continues: reports/analysis/peer_reviews/pr-20261219-orion-design-stack-interim.md. Anyone extending the stack (Codex or Claude) reads it first and carries its findings into new phases.",
-      "created_at": "2026-12-19T17:40:44Z",
-      "updated_at": "2026-12-19T17:40:44Z",
-      "review_at": "2026-12-26T14:00:00Z",
-      "next_action": "Before adding the next Orion phase, read the interim review and fix f2 (read pinned CloudBank sources via git show <sha>:<path>; the weekly station refresh breaks 16 tests), f3 (declare scipy/numpy) and f4 (vendor or land the #198 LIORA_PORT fixture). Reply to findings on #322.",
-      "definition_of_done": "f1-f4 and f6 resolved, CanonRec #31 landed with its Pilot authorization recorded as a RULING (f7), stack landed on main as phase PRs with a final peer-review receipt.",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/peer_reviews/pr-20261219-orion-design-stack-interim.json"
-      ]
-    },
-    {
       "id": "codex-review-cloudbank-1823-size-tiers",
       "status": "ready",
       "priority": "medium",
@@ -924,6 +906,43 @@
         "License SCN-0107 and run the one evaluation (recommended)",
         "Build the richer dataset first",
         "Hold"
+      ]
+    },
+    {
+      "id": "orion-design-10q-from-main",
+      "status": "ready",
+      "priority": "high",
+      "assigned_to": "codex",
+      "kind": "work",
+      "repo": "Aurora_ORIONCORE_Directory_Main",
+      "description": "Orion Station design continues from main after the 2026-12-26 checkpoint (#438). Start at docs/ORION__CHECKPOINT__STATION_DESIGN__v1.0__2026-12-26.md. The next study is 10Q, briefed at the end of the 10P report.",
+      "created_at": "2026-12-26T20:20:16Z",
+      "updated_at": "2026-12-26T20:20:16Z",
+      "review_at": "2027-01-02T14:00:00Z",
+      "next_action": "Branch 10Q from main and open its PR against main. If a branch already sits on top of #430, run git merge origin/main in it once and point its PR at main. Add new dated files and leave the landed ones unedited.",
+      "definition_of_done": "10Q is on main through its own PR with the Orion design tests job green.",
+      "approval_required": false,
+      "evidence_refs": [
+        "docs/ORION__CHECKPOINT__STATION_DESIGN__v1.0__2026-12-26.md",
+        "reports/analysis/peer_reviews/pr-20261226-orion-design-checkpoint.md"
+      ]
+    },
+    {
+      "id": "orion-residential-canon-31",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "codex",
+      "kind": "work",
+      "repo": "CanonRec",
+      "description": "CanonRec draft #31 (112 private cabins) is the one canon input the landed Orion design depends on. RULING-RESIDENTIAL-EXPANSION authorizes the expansion but sets no cabin count, and the draft now conflicts with CanonRec main.",
+      "created_at": "2026-12-26T20:20:16Z",
+      "updated_at": "2026-12-26T20:20:16Z",
+      "review_at": "2027-01-02T14:00:00Z",
+      "next_action": "Resolve the conflict, take the count through ACE with a receipt, and mark the 11 m trial dimensions as provisional or superseded by 9R and 9X.",
+      "definition_of_done": "#31 is merged or closed with a receipt, and catalog/orion_design_pins.json is updated if the pinned commit changes.",
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/peer_reviews/pr-20261226-orion-design-checkpoint.md"
       ]
     }
   ],
@@ -2003,9 +2022,19 @@
       "completed_at": "2026-12-26T20:10:41Z",
       "platform": "claude-code",
       "detail": "Prepared: family SCN-0107, bars unchanged, disclosure review written. The license and the one evaluation wait on aurora-llm-asm-run7-confirmation-go."
+    },
+    {
+      "id": "orion-design-stack-landing",
+      "status": "completed",
+      "completed_at": "2026-12-26T20:20:16Z",
+      "platform": "claude-code",
+      "detail": "Landed on main in #438 as one checkpoint, P0 to 10P (126 drafts, #200 to #430). Review: reports/analysis/peer_reviews/pr-20261226-orion-design-checkpoint.md. Draft index: catalog/backlog_archive/orion-design-stack.md. CanonRec #31 continues as orion-residential-canon-31.",
+      "evidence_refs": [
+        "reports/analysis/peer_reviews/pr-20261219-orion-design-stack-interim.json"
+      ]
     }
   ],
-  "last_updated": "2026-12-26T20:10:41Z",
+  "last_updated": "2026-12-26T20:20:16Z",
   "last_platform": "claude-code",
   "last_session_summary": "ASM run 7: one training run of event odds on the Mac, scored once on fresh asm-002h (SCN-0108). G4 metric 0.5.0 passed 22 of 22 and G3 passed; training relocked. A second fresh family must confirm before serving work.",
   "tool_versions": {
