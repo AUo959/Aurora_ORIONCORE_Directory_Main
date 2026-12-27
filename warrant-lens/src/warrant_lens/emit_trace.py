@@ -1,7 +1,8 @@
 """Stage [6b] EMIT JSONL provenance trace.
 
 One ClaimRecord per line. Exportable, replayable, diffable. Filename follows
-Aurora archival convention: WARRANTLENS__TRACE__[topic]__v1.0__YYYY-MM-DD.jsonl
+Aurora archival convention: WARRANTLENS__TRACE__[topic]__vX.X__YYYY-MM-DD.jsonl,
+where vX.X is the package's major.minor version (see archive_version_tag).
 """
 from __future__ import annotations
 
@@ -11,15 +12,28 @@ from datetime import date
 from pathlib import Path
 from typing import Iterable
 
+from . import __version__
 from .model import ClaimRecord
+
+
+def archive_version_tag(version: str = __version__) -> str:
+    """Return the vX.X archival tag (major.minor) for a package version string."""
+    parts = version.split(".")
+    major = parts[0] or "0"
+    minor = parts[1] if len(parts) > 1 and parts[1] else "0"
+    return f"v{major}.{minor}"
+
+
+def safe_topic_slug(topic: str) -> str:
+    """Return topic reduced to filename-safe characters, or 'untopiced' if nothing is left."""
+    slug = "".join(c if c.isalnum() or c in {"-", "_"} else "-" for c in topic).strip("-")
+    return slug or "untopiced"
 
 
 def trace_filename(topic: str, when: date | None = None) -> str:
     when = when or date.today()
-    safe_topic = "".join(c if c.isalnum() or c in {"-", "_"} else "-" for c in topic).strip("-")
-    if not safe_topic:
-        safe_topic = "untopiced"
-    return f"WARRANTLENS__TRACE__{safe_topic}__v1.0__{when.isoformat()}.jsonl"
+    tag = archive_version_tag()
+    return f"WARRANTLENS__TRACE__{safe_topic_slug(topic)}__{tag}__{when.isoformat()}.jsonl"
 
 
 def write_trace(

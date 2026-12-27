@@ -31,6 +31,13 @@ Return:
 - Turns requested/completed
 - Last-turn summary string (or base tick counts in legacy mode)
 - Output JSON path and whether export succeeded
+- `run_record.json` beside the output: what happened, what decided it and how to replay it
+
+## Telling Aurora
+
+Aurora learns of a run only from a record on main. For a run worth knowing about, commit any engine changes,
+add `--publish`, and commit the new `reports/analysis/gumas_*/run_record.json`. `tools/gumas_memory_run.py` and
+`tools/observatory_240_cycle.py` take the same flag. Do not publish bulk or training runs.
 
 ## Resources
 

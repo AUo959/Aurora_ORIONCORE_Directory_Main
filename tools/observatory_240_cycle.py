@@ -45,6 +45,7 @@ sys.path.insert(0, str(REPO_ROOT / "GUMAS_SIM_2.5" / "SIM_ENGINE_OUTPUTS"))
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 
 import gumas_memory_run as H  # noqa: E402  the shipped pipeline
+import gumas_run_record  # noqa: E402
 from engine_advanced import GUMASAdvancedEngine  # noqa: E402
 from mech_gov_001 import (  # noqa: E402
     AssimilationModel,
@@ -642,12 +643,25 @@ def render_md(analyses, det_ok, when, turns, seeds) -> str:
 # --------------------------------------------------------------------------- #
 # main                                                                        #
 # --------------------------------------------------------------------------- #
+def _leave_record(metrics: dict, out_dir: Path, checked: bool | None, publish: bool) -> None:
+    """Write the short record of this exercise beside its artifacts and, when asked, where Aurora looks."""
+    files = [out_dir / "metrics.json", out_dir / "per_turn.csv"]
+    # Git stores LF, and the record holds the table's hash.
+    files[1].write_bytes(files[1].read_bytes().replace(b"\r\n", b"\n"))
+    record = gumas_run_record.observatory_record(metrics, files, gumas_run_record.code_state(), checked)
+    gumas_run_record.save(record, out_dir)
+    if publish:
+        gumas_run_record.publish(record, files=files)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--turns", type=int, default=240)
     ap.add_argument("--seeds", default="42,7,99")
     ap.add_argument("--no-determinism", action="store_true",
                     help="skip the (expensive) determinism double-run")
+    ap.add_argument("--publish", action="store_true",
+                    help="put the run record where Aurora looks once it is on main")
     args = ap.parse_args()
     seeds = [int(s) for s in args.seeds.split(",") if s.strip()]
     when = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -685,6 +699,8 @@ def main() -> int:
 
     md = render_md(analyses, det_ok, when, args.turns, seeds)
     (out_dir / "observatory_session.md").write_text(md)
+
+    _leave_record(metrics, out_dir, None if args.no_determinism else det_ok, args.publish)
 
     # console readout
     print(md)

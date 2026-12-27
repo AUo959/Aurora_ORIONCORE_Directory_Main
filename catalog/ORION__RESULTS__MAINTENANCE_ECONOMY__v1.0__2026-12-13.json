@@ -1,0 +1,604 @@
+{
+  "basis": {
+    "calendar": {
+      "nominal": {
+        "first_receipt": 163,
+        "first_food_gap": null
+      },
+      "late": {
+        "first_receipt": 223,
+        "first_food_gap": 210
+      },
+      "missed": {
+        "first_receipt": 340,
+        "first_food_gap": 210
+      }
+    },
+    "routine": 9.757200000000005,
+    "fleet": 15.0,
+    "mass": 84000,
+    "lot": 45,
+    "pins": {
+      "CanonRec": "8e850e0f7a1ce10f1837a3fce97dbcdb14cfce36",
+      "aurora-cloudbank-symbolic": "2b0a7a2dfac44d4bcb33328d814efdaea6488e08",
+      "Aurora_ORIONCORE_Directory_Main": "a2dfa1e0d0cb63ab6be0e95ac1bc9b646c1ff4df"
+    }
+  },
+  "seeds": [
+    0,
+    127
+  ],
+  "windows": 10,
+  "pools": {
+    "structure": [
+      48000,
+      0.01,
+      60,
+      3,
+      600,
+      0.85,
+      0.05,
+      0.85
+    ],
+    "seals": [
+      1000,
+      0.07,
+      6,
+      2,
+      400,
+      0.3,
+      0.3,
+      0.25
+    ],
+    "life_support": [
+      2000,
+      0.12,
+      8,
+      2,
+      300,
+      0.6,
+      0.45,
+      0.5
+    ],
+    "computing": [
+      1000,
+      0.15,
+      5,
+      1.2,
+      500,
+      0.45,
+      0.85,
+      0.2
+    ],
+    "power": [
+      6000,
+      0.07,
+      15,
+      2,
+      240,
+      0.65,
+      0.6,
+      0.6
+    ],
+    "thermal": [
+      4000,
+      0.1,
+      12,
+      2,
+      400,
+      0.65,
+      0.25,
+      0.75
+    ],
+    "shielding": [
+      18000,
+      0.02,
+      30,
+      3,
+      300,
+      0.8,
+      0.05,
+      0.9
+    ],
+    "habitation": [
+      4000,
+      0.08,
+      10,
+      2,
+      400,
+      0.7,
+      0.15,
+      0.65
+    ],
+    "fleet": [
+      300,
+      1.0,
+      10,
+      1.5,
+      150,
+      0.7,
+      0.5,
+      0.6
+    ],
+    "personal": [
+      4.8,
+      1.0,
+      2,
+      1.5,
+      480,
+      0.15,
+      0.35,
+      0.2
+    ]
+  },
+  "scenarios": {
+    "0.75/base": {
+      "annual": {
+        "gross": 289.391,
+        "repaired": 179.784,
+        "specialist": 49.886,
+        "used": 30.322,
+        "earth": 98.799,
+        "gap": 9.855
+      },
+      "annual_imports_by_pool": {
+        "structure": 0.475,
+        "seals": 9.159,
+        "life_support": 12.045,
+        "computing": 21.368,
+        "power": 10.208,
+        "thermal": 7.676,
+        "shielding": 0.83,
+        "habitation": 6.402,
+        "fleet": 8.72,
+        "personal": 2.403
+      },
+      "within_all": 0,
+      "within_total": 0,
+      "peak_p95": 72.139,
+      "opening_p95": 58.369
+    },
+    "0.75/no_recycling": {
+      "annual": {
+        "gross": 289.391,
+        "repaired": 179.784,
+        "specialist": 49.886,
+        "used": 0.0,
+        "earth": 129.121,
+        "gap": 39.121
+      },
+      "annual_imports_by_pool": {
+        "structure": 1.621,
+        "seals": 10.87,
+        "life_support": 16.024,
+        "computing": 21.961,
+        "power": 13.008,
+        "thermal": 15.502,
+        "shielding": 3.248,
+        "habitation": 12.73,
+        "fleet": 11.922,
+        "personal": 2.721
+      },
+      "within_all": 0,
+      "within_total": 0,
+      "peak_p95": 75.129,
+      "opening_p95": 212.234
+    },
+    "0.75/half_repair": {
+      "annual": {
+        "gross": 289.391,
+        "repaired": 89.892,
+        "specialist": 84.296,
+        "used": 43.2,
+        "earth": 175.813,
+        "gap": 85.813
+      },
+      "annual_imports_by_pool": {
+        "structure": 3.697,
+        "seals": 11.393,
+        "life_support": 22.37,
+        "computing": 30.218,
+        "power": 21.142,
+        "thermal": 20.33,
+        "shielding": 5.789,
+        "habitation": 17.94,
+        "fleet": 20.759,
+        "personal": 2.66
+      },
+      "within_all": 0,
+      "within_total": 0,
+      "peak_p95": 124.402,
+      "opening_p95": 463.294
+    },
+    "0.75/expanded": {
+      "annual": {
+        "gross": 289.391,
+        "repaired": 179.784,
+        "specialist": 49.886,
+        "used": 30.322,
+        "earth": 98.799,
+        "gap": 9.855
+      },
+      "annual_imports_by_pool": {
+        "structure": 0.475,
+        "seals": 9.159,
+        "life_support": 12.045,
+        "computing": 21.368,
+        "power": 10.208,
+        "thermal": 7.676,
+        "shielding": 0.83,
+        "habitation": 6.402,
+        "fleet": 8.72,
+        "personal": 2.403
+      },
+      "within_all": 0,
+      "within_total": 0,
+      "peak_p95": 72.139,
+      "opening_p95": 58.369
+    },
+    "0.75/other_cargo": {
+      "annual": {
+        "gross": 289.391,
+        "repaired": 179.784,
+        "specialist": 49.886,
+        "used": 30.322,
+        "earth": 108.799,
+        "gap": 18.856
+      },
+      "annual_imports_by_pool": {
+        "structure": 0.475,
+        "seals": 9.159,
+        "life_support": 12.045,
+        "computing": 21.368,
+        "power": 10.208,
+        "thermal": 7.676,
+        "shielding": 0.83,
+        "habitation": 6.402,
+        "fleet": 8.72,
+        "personal": 2.403
+      },
+      "within_all": 0,
+      "within_total": 0,
+      "peak_p95": 77.139,
+      "opening_p95": 108.318
+    },
+    "0.75/prior_returns": {
+      "annual": {
+        "gross": 289.391,
+        "repaired": 179.784,
+        "specialist": 49.886,
+        "used": 33.644,
+        "earth": 95.477,
+        "gap": 6.648
+      },
+      "annual_imports_by_pool": {
+        "structure": 0.352,
+        "seals": 8.962,
+        "life_support": 11.619,
+        "computing": 21.301,
+        "power": 9.885,
+        "thermal": 6.837,
+        "shielding": 0.556,
+        "habitation": 5.719,
+        "fleet": 8.366,
+        "personal": 2.367
+      },
+      "within_all": 0,
+      "within_total": 0,
+      "peak_p95": 58.773,
+      "opening_p95": 41.384
+    },
+    "1.0/base": {
+      "annual": {
+        "gross": 217.203,
+        "repaired": 134.939,
+        "specialist": 37.454,
+        "used": 22.682,
+        "earth": 79.096,
+        "gap": 1.329
+      },
+      "annual_imports_by_pool": {
+        "structure": 0.363,
+        "seals": 6.87,
+        "life_support": 9.044,
+        "computing": 16.08,
+        "power": 7.653,
+        "thermal": 5.775,
+        "shielding": 0.656,
+        "habitation": 4.79,
+        "fleet": 6.546,
+        "personal": 1.804
+      },
+      "within_all": 5,
+      "within_total": 128,
+      "peak_p95": 57.194,
+      "opening_p95": 12.194
+    },
+    "1.0/no_recycling": {
+      "annual": {
+        "gross": 217.203,
+        "repaired": 134.939,
+        "specialist": 37.454,
+        "used": 0.0,
+        "earth": 101.779,
+        "gap": 11.924
+      },
+      "annual_imports_by_pool": {
+        "structure": 1.218,
+        "seals": 8.151,
+        "life_support": 12.013,
+        "computing": 16.527,
+        "power": 9.737,
+        "thermal": 11.622,
+        "shielding": 2.451,
+        "habitation": 9.549,
+        "fleet": 8.954,
+        "personal": 2.043
+      },
+      "within_all": 0,
+      "within_total": 0,
+      "peak_p95": 60.354,
+      "opening_p95": 74.697
+    },
+    "1.0/half_repair": {
+      "annual": {
+        "gross": 217.203,
+        "repaired": 67.469,
+        "specialist": 63.277,
+        "used": 43.011,
+        "earth": 126.237,
+        "gap": 36.27
+      },
+      "annual_imports_by_pool": {
+        "structure": 1.879,
+        "seals": 8.412,
+        "life_support": 16.08,
+        "computing": 22.687,
+        "power": 15.019,
+        "thermal": 12.18,
+        "shielding": 2.897,
+        "habitation": 11.064,
+        "fleet": 14.528,
+        "personal": 1.975
+      },
+      "within_all": 0,
+      "within_total": 0,
+      "peak_p95": 96.54,
+      "opening_p95": 210.039
+    },
+    "1.0/expanded": {
+      "annual": {
+        "gross": 217.203,
+        "repaired": 134.939,
+        "specialist": 37.454,
+        "used": 22.682,
+        "earth": 79.096,
+        "gap": 1.329
+      },
+      "annual_imports_by_pool": {
+        "structure": 0.363,
+        "seals": 6.87,
+        "life_support": 9.044,
+        "computing": 16.08,
+        "power": 7.653,
+        "thermal": 5.775,
+        "shielding": 0.656,
+        "habitation": 4.79,
+        "fleet": 6.546,
+        "personal": 1.804
+      },
+      "within_all": 5,
+      "within_total": 128,
+      "peak_p95": 57.194,
+      "opening_p95": 12.194
+    },
+    "1.0/other_cargo": {
+      "annual": {
+        "gross": 217.203,
+        "repaired": 134.939,
+        "specialist": 37.454,
+        "used": 22.682,
+        "earth": 89.096,
+        "gap": 3.504
+      },
+      "annual_imports_by_pool": {
+        "structure": 0.363,
+        "seals": 6.87,
+        "life_support": 9.044,
+        "computing": 16.08,
+        "power": 7.653,
+        "thermal": 5.775,
+        "shielding": 0.656,
+        "habitation": 4.79,
+        "fleet": 6.546,
+        "personal": 1.804
+      },
+      "within_all": 0,
+      "within_total": 92,
+      "peak_p95": 62.194,
+      "opening_p95": 18.151
+    },
+    "1.0/prior_returns": {
+      "annual": {
+        "gross": 217.203,
+        "repaired": 134.939,
+        "specialist": 37.454,
+        "used": 25.164,
+        "earth": 76.615,
+        "gap": 0.116
+      },
+      "annual_imports_by_pool": {
+        "structure": 0.274,
+        "seals": 6.722,
+        "life_support": 8.725,
+        "computing": 16.03,
+        "power": 7.411,
+        "thermal": 5.147,
+        "shielding": 0.455,
+        "habitation": 4.283,
+        "fleet": 6.276,
+        "personal": 1.777
+      },
+      "within_all": 89,
+      "within_total": 128,
+      "peak_p95": 48.223,
+      "opening_p95": 1.265
+    },
+    "1.5/base": {
+      "annual": {
+        "gross": 144.754,
+        "repaired": 89.94,
+        "specialist": 24.944,
+        "used": 15.043,
+        "earth": 59.286,
+        "gap": 0.0
+      },
+      "annual_imports_by_pool": {
+        "structure": 0.249,
+        "seals": 4.558,
+        "life_support": 6.017,
+        "computing": 10.711,
+        "power": 5.105,
+        "thermal": 3.866,
+        "shielding": 0.466,
+        "habitation": 3.233,
+        "fleet": 4.364,
+        "personal": 1.201
+      },
+      "within_all": 128,
+      "within_total": 128,
+      "peak_p95": 42.45,
+      "opening_p95": 0.0
+    },
+    "1.5/no_recycling": {
+      "annual": {
+        "gross": 144.754,
+        "repaired": 89.94,
+        "specialist": 24.944,
+        "used": 0.0,
+        "earth": 74.329,
+        "gap": 0.009
+      },
+      "annual_imports_by_pool": {
+        "structure": 0.803,
+        "seals": 5.412,
+        "life_support": 7.995,
+        "computing": 11.009,
+        "power": 6.484,
+        "thermal": 7.768,
+        "shielding": 1.641,
+        "habitation": 6.391,
+        "fleet": 5.951,
+        "personal": 1.36
+      },
+      "within_all": 123,
+      "within_total": 128,
+      "peak_p95": 44.822,
+      "opening_p95": 0.0
+    },
+    "1.5/half_repair": {
+      "annual": {
+        "gross": 144.754,
+        "repaired": 44.97,
+        "specialist": 42.144,
+        "used": 31.203,
+        "earth": 88.095,
+        "gap": 5.07
+      },
+      "annual_imports_by_pool": {
+        "structure": 0.956,
+        "seals": 5.535,
+        "life_support": 10.53,
+        "computing": 15.093,
+        "power": 9.846,
+        "thermal": 7.456,
+        "shielding": 1.398,
+        "habitation": 7.005,
+        "fleet": 9.456,
+        "personal": 1.307
+      },
+      "within_all": 0,
+      "within_total": 97,
+      "peak_p95": 69.859,
+      "opening_p95": 26.696
+    },
+    "1.5/expanded": {
+      "annual": {
+        "gross": 144.754,
+        "repaired": 89.94,
+        "specialist": 24.944,
+        "used": 15.043,
+        "earth": 59.286,
+        "gap": 0.0
+      },
+      "annual_imports_by_pool": {
+        "structure": 0.249,
+        "seals": 4.558,
+        "life_support": 6.017,
+        "computing": 10.711,
+        "power": 5.105,
+        "thermal": 3.866,
+        "shielding": 0.466,
+        "habitation": 3.233,
+        "fleet": 4.364,
+        "personal": 1.201
+      },
+      "within_all": 128,
+      "within_total": 128,
+      "peak_p95": 42.45,
+      "opening_p95": 0.0
+    },
+    "1.5/other_cargo": {
+      "annual": {
+        "gross": 144.754,
+        "repaired": 89.94,
+        "specialist": 24.944,
+        "used": 15.043,
+        "earth": 69.286,
+        "gap": 0.063
+      },
+      "annual_imports_by_pool": {
+        "structure": 0.249,
+        "seals": 4.558,
+        "life_support": 6.017,
+        "computing": 10.711,
+        "power": 5.105,
+        "thermal": 3.866,
+        "shielding": 0.466,
+        "habitation": 3.233,
+        "fleet": 4.364,
+        "personal": 1.201
+      },
+      "within_all": 108,
+      "within_total": 128,
+      "peak_p95": 47.45,
+      "opening_p95": 2.45
+    },
+    "1.5/prior_returns": {
+      "annual": {
+        "gross": 144.754,
+        "repaired": 89.94,
+        "specialist": 24.944,
+        "used": 16.712,
+        "earth": 57.617,
+        "gap": 0.0
+      },
+      "annual_imports_by_pool": {
+        "structure": 0.19,
+        "seals": 4.46,
+        "life_support": 5.804,
+        "computing": 10.678,
+        "power": 4.945,
+        "thermal": 3.436,
+        "shielding": 0.328,
+        "habitation": 2.897,
+        "fleet": 4.181,
+        "personal": 1.183
+      },
+      "within_all": 128,
+      "within_total": 128,
+      "peak_p95": 37.02,
+      "opening_p95": 0.0
+    }
+  }
+}

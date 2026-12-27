@@ -109,7 +109,8 @@ def registered_repos(root: Path = REPO_ROOT) -> list[tuple[str, Path]]:
         payload = load_yaml_like(registry) or {}
         for entry in payload.get("repos", []):
             path = str(entry.get("path", ""))
-            if not path or path.startswith("~"):
+            # "." is the root's self-registration, already listed first.
+            if not path or path == "." or path.startswith("~"):
                 continue
             repo_path = root / path
             if (repo_path / ".git").exists():

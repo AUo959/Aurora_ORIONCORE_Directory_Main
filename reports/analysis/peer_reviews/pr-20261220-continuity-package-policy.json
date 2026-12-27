@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "review_id": "pr-20261220-continuity-package-policy",
+  "reviewed_debt_ids": [],
+  "target": {
+    "repository": "AUo959/Aurora_ORIONCORE_Directory_Main",
+    "commits": [
+      "9a0f6187566607f0156bbf3042eb87d6cf86a7fa"
+    ],
+    "diff_base": "6f28f881fb5eddf5c974b98e35f697183539bb54",
+    "pull_request": 119,
+    "governance_issue": 46,
+    "files": [
+      "docs/AURORA_CONTINUITY_PACKAGE_POLICY_v1.md"
+    ],
+    "change_class": "invariant-docs",
+    "domain": "continuity-package-policy",
+    "implementation_evidence": [
+      "AUo959/aurora-cloudbank-symbolic#1824 (src/collab/continuity/policy.py, policy_records.py, policy_decision.py)",
+      "AUo959/aurora-cloudbank-symbolic#1825, #1826, #1827, #1828 (replay, relay, command, presentation contracts citing this policy)"
+    ]
+  },
+  "author_platform": "codex",
+  "reviewer_platform": "claude-code",
+  "reviewed_at": "2026-12-20T03:30:00Z",
+  "warrant_level": "artifact",
+  "verdict": "approve-with-notes",
+  "summary": "The policy is internally consistent and implementable: six independent status dimensions, attributable transitions, consent scoping, retention actions, disabled-by-default execution and per-action high-impact confirmation. The CloudBank implementation reproduces every value set exactly and its tests pass. Three ambiguities are noted and the implementation's reading of each is recorded; none blocks adoption. Status moves from proposed to adopted.",
+  "reverified_gates": [
+    {
+      "gate": "value-set parity",
+      "command": "regex-extract each dimension row from the policy table and compare with the CloudBank policy.py enums",
+      "result": "pass",
+      "evidence": "6 of 6 dimensions match exactly (integrity, signature, organizational_trust, authorization, consent, package_lifecycle)"
+    },
+    {
+      "gate": "implementation tests",
+      "command": "pytest tests/test_continuity_policy.py tests/test_continuity_package.py (CloudBank main 5e871482)",
+      "result": "pass",
+      "evidence": "54 passed"
+    },
+    {
+      "gate": "link check",
+      "command": "ls docs/AURORA_GOVERNANCE__REFERENCE__STATE_CLASSIFICATION_MODEL__v2.0__2026-07-27.md",
+      "result": "pass",
+      "evidence": "linked State Classification Model exists"
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "note",
+      "evidence": "policy 'Transitions and validation', Organizational trust row: 'a documented decision can adopt trust or decline it'",
+      "description": "The target state of a declined review is not named. CloudBank encodes decline as pending -> none with decision_ref and issuing_authority evidence.",
+      "disposition": "accepted-with-note"
+    },
+    {
+      "id": "f2",
+      "severity": "note",
+      "evidence": "policy Consent row: 'not_required ... must be reevaluated if the operation, recipient, purpose, or data changes'",
+      "description": "Re-evaluation outcome is not a named transition. CloudBank permits not_required -> absent so a changed operation falls back to requiring consent.",
+      "disposition": "accepted-with-note"
+    },
+    {
+      "id": "f3",
+      "severity": "note",
+      "evidence": "policy Organizational trust row: 'Revoked decisions remain in history, and any subsequent trust requires a new decision'",
+      "description": "Whether a new decision may move revoked directly to trusted is open. CloudBank allows no transition out of revoked, so renewed trust starts a new subject-scope record; this is the conservative reading.",
+      "disposition": "accepted-with-note"
+    },
+    {
+      "id": "f4",
+      "severity": "nit",
+      "evidence": "policy line 3: 'Proposed governance policy pending review'",
+      "description": "Status line stays 'pending review' after an independent review exists.",
+      "disposition": "must-fix"
+    }
+  ],
+  "follow_up": "f4 fixed in the same change (status -> Adopted, citing this receipt). f1-f3 readings documented here; a v1.1 may name them explicitly."
+}

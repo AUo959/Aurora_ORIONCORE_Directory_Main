@@ -381,6 +381,19 @@ def test_pre_commit_mode_blocks_on_manifest_drift(workspace_root: Path) -> None:
     assert "manifest_top_level_coverage" in result.stdout
 
 
+@pytest.mark.parametrize("branch, head, accepted", [
+    ("main", "b" * 40, True),
+    ("HEAD", "a" * 40, True),
+    ("HEAD", "b" * 40, False),
+    ("feature", "a" * 40, False),
+])
+def test_detached_checkout_is_accepted_only_at_the_pin(branch: str, head: str, accepted: bool) -> None:
+    import workspace_verify
+
+    if workspace_verify.branch_matches_registry(branch, head, "main", "a" * 40) is not accepted:
+        pytest.fail(f"{branch} at {head[:4]} should be accepted={accepted}")
+
+
 def test_manual_verify_warns_for_missing_nested_repo_context(workspace_root: Path) -> None:
     repo_registry = {
         "generated_at": "2026-03-10T00:00:00Z",

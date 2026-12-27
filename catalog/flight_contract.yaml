@@ -19,9 +19,11 @@ flights:
     sys.path.insert(0, ".")
     from fastapi.testclient import TestClient
     from src.middleware.fastapi_security import generate_csrf_token
+    from src.security.oauth2 import OAuth2Handler
     from api.aurora_api import app
-    t = generate_csrf_token("flight")
-    h = {"Authorization": f"Bearer {t}", "X-CSRF-Token": t}
+    # These routes need a login above observer, plus a CSRF token.
+    login = OAuth2Handler.create_access_token({"sub": "flight", "role": "relay_operator"})
+    h = {"Authorization": f"Bearer {login}", "X-CSRF-Token": generate_csrf_token("flight")}
     c = TestClient(app)
     r = c.post("/checkpoint/create", json={"agent_id": "pilot", "label": "flight-check", "ethics_state": {"protocol": "Picard_Delta_3"}, "created_by": "pilot"}, headers=h)
     assert r.status_code == 201, r.text
@@ -36,9 +38,11 @@ flights:
     sys.path.insert(0, ".")
     from fastapi.testclient import TestClient
     from src.middleware.fastapi_security import generate_csrf_token
+    from src.security.oauth2 import OAuth2Handler
     from api.aurora_api import app
-    t = generate_csrf_token("flight")
-    h = {"Authorization": f"Bearer {t}", "X-CSRF-Token": t}
+    # These routes need a login above observer, plus a CSRF token.
+    login = OAuth2Handler.create_access_token({"sub": "flight", "role": "relay_operator"})
+    h = {"Authorization": f"Bearer {login}", "X-CSRF-Token": generate_csrf_token("flight")}
     c = TestClient(app)
     r = c.post("/qgia/forecast/example/iran", headers=h)
     assert r.status_code in (200, 201), r.text
@@ -49,8 +53,10 @@ flights:
     import sys
     sys.path.insert(0, ".")
     from fastapi.testclient import TestClient
+    from src.security.oauth2 import OAuth2Handler
     from api.aurora_api import app
-    c = TestClient(app)
+    login = OAuth2Handler.create_access_token({"sub": "flight", "role": "observer"})
+    c = TestClient(app, headers={"Authorization": f"Bearer {login}"})
     for path in ("/api/drift/health", "/api/drift/summary"):
         r = c.get(path)
         assert r.status_code == 200, f"{path}: {r.status_code}"
@@ -68,11 +74,16 @@ flights:
     sys.path.insert(0, ".")
     from pathlib import Path
     from fastapi.testclient import TestClient
+    from src.middleware.fastapi_security import generate_csrf_token
+    from src.security.oauth2 import OAuth2Handler
     from src.servers.l2_integration_server import create_app
     tmp = Path(tempfile.mkdtemp())
     for rel in ["config/mesh", "src/dashboard", "src/interfaces"]:
         shutil.copytree(rel, tmp / rel, dirs_exist_ok=True)
-    c = TestClient(create_app(tmp))
+    # The mesh answers only to a login. Speak from the Pilot's terminal.
+    pilot_token = OAuth2Handler.create_access_token({"sub": "flight", "role": "admin"})
+    pilot_login = {"Authorization": f"Bearer {pilot_token}", "X-CSRF-Token": generate_csrf_token("flight")}
+    c = TestClient(create_app(tmp), headers=pilot_login)
     r = c.post("/api/mesh/messages", json={"to": "Aurora", "channel": "direct:aurora", "content": "Flight check. Report status."})
     assert r.status_code == 200, r.text
     deadline = time.time() + 3
@@ -186,11 +197,14 @@ flights:
     import sys
     sys.path.insert(0, ".")
     from fastapi.testclient import TestClient
+    from src.security.oauth2 import OAuth2Handler
     from api.aurora_api import app
-    c = TestClient(app)
-    sensor_routes = [r for r in app.routes if getattr(r, "path", "").startswith("/api/sensors")]
+    login = OAuth2Handler.create_access_token({"sub": "flight", "role": "observer"})
+    c = TestClient(app, headers={"Authorization": f"Bearer {login}"})
+    # Read the schema: newer FastAPI versions nest included routers in app.routes.
+    sensor_routes = {p: m for p, m in app.openapi()["paths"].items() if p.startswith("/api/sensors")}
     assert sensor_routes, "sensor array not mounted"
-    mutating = [r.path for r in sensor_routes if r.methods - {"GET", "HEAD"}]
+    mutating = [p for p, m in sensor_routes.items() if set(m) & {"post", "put", "patch", "delete"}]
     assert not mutating, f"one-way principle violated: {mutating}"
     for path in ("/api/sensors/health/status", "/api/sensors/fusion/oscillation-health"):
         r = c.get(path)

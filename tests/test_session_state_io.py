@@ -233,6 +233,54 @@ class TestMutations(unittest.TestCase):
         self.assertFalse(item["approval_required"])
         self.assertIn("gate_reclassified_at", item)
 
+    def test_review_item_records_the_review_and_keeps_the_gate(self):
+        state = _valid_state()
+        before = dict(state["task_queue"][0])
+        self.path.write_text(sio.dumps_canonical(state))
+        args = self._ns(
+            item_id="task-2",
+            review_at="2999-01-01T00:00:00Z",
+            note="Still open.",
+            next_action="Take the first step.",
+            assigned_to=None,
+        )
+        self.assertEqual(sio.op_review_item(args), 0)
+        args.note, args.next_action = "Second look.", None
+        self.assertEqual(sio.op_review_item(args), 0)
+        item = json.loads(self.path.read_text())["task_queue"][0]
+        self.assertEqual(item["review_at"], "2999-01-01T00:00:00Z")
+        self.assertEqual(item["next_action"], "Take the first step.")
+        self.assertIn("review: Still open.\n", item["progress_note"])
+        self.assertTrue(item["progress_note"].endswith("review: Second look."))
+        for field in ("status", "assigned_to", "kind", "approval_required"):
+            self.assertEqual(item.get(field), before.get(field))
+
+    def test_review_item_refuses_bad_dates_unknown_items_and_gate_changes(self):
+        state = _valid_state()
+        self.path.write_text(sio.dumps_canonical(state))
+        saved = self.path.read_text()
+
+        def review(item_id="task-2", review_at="2999-01-01T00:00:00Z", assigned_to=None):
+            return sio.op_review_item(
+                self._ns(item_id=item_id, review_at=review_at, note="n", next_action=None, assigned_to=assigned_to)
+            )
+
+        for bad in ("2020-01-01T00:00:00Z", "2999-01-01T00:00:00", "soon"):
+            self.assertEqual(review(review_at=bad), 1)
+        self.assertEqual(review(item_id="missing"), 1)
+        self.assertEqual(self.path.read_text(), saved)
+        state["task_queue"][0]["approval_required"] = True
+        self.path.write_text(sio.dumps_canonical(state))
+        self.assertEqual(review(assigned_to="codex"), 1)
+
+    def test_review_item_stores_offset_dates_as_utc(self):
+        self.path.write_text(sio.dumps_canonical(_valid_state()))
+        for given in ("2999-01-01T00:00:00+00:00", "2998-12-31T19:00:00-05:00"):
+            args = self._ns(item_id="task-2", review_at=given, note="n", next_action=None, assigned_to=None)
+            self.assertEqual(sio.op_review_item(args), 0)
+            item = json.loads(self.path.read_text())["task_queue"][0]
+            self.assertEqual(item["review_at"], "2999-01-01T00:00:00Z")
+
     def test_wait_active_owner_gate_requires_decision_packet(self):
         rc = sio.op_wait_active(
             self._ns(

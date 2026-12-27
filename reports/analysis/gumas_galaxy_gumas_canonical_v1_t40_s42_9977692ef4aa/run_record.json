@@ -1,0 +1,59 @@
+{
+  "canon_promotion": false,
+  "canon_status": "non_canon_simulation_instance",
+  "checks_passed": true,
+  "evidence": [],
+  "finished_on": "2026-12-27",
+  "grade": "exploratory",
+  "kind": "study",
+  "layer": "L2",
+  "limits": [
+    "One galaxy with one seed. It shows how this run ended, not what would change the result.",
+    "Stability and risk are the engine's own scores, not measurements of anything real."
+  ],
+  "replay": {
+    "clean": true,
+    "command": "python skills/gumas-simulation-engine/scripts/run_gumas_advanced.py --turns 40 --seed 42 --output <folder>/state.json",
+    "commit": "SAME_AS_RECORD",
+    "expect": {
+      "event_ledger_sha256": "7baebc8a57e81c2d08a6859bb2cc67d66f74308c2d5f5b994c349ebdf9222444",
+      "final_state_sha256": "9977692ef4aa095542479423f1cb84ac0b6b039b83f2660454558691e7ad283e",
+      "where": "replay.expect in the run_record.json the command writes"
+    },
+    "inputs": {
+      "scenario_id": "gumas_canonical_v1",
+      "seed": 42,
+      "turns": 40
+    },
+    "repository": "AUo959/Aurora_ORIONCORE_Directory_Main"
+  },
+  "run_id": "GUMAS.GALAXY.gumas_canonical_v1.T40.S42.9977692ef4aa",
+  "schema": "aurora.gumas_run_record.v1",
+  "title": "Strategic galaxy run: gumas_canonical_v1, 40 turns, seed 42",
+  "what_decided_it": {
+    "basis": "engine_rule",
+    "measured": {
+      "stability_from_fewer_active_conflicts": 0.0375,
+      "stability_from_population_stability": -0.0676,
+      "stability_from_trust_between_factions": 0.0085,
+      "stability_from_trust_in_leaders": -0.1064
+    },
+    "summary": "Stability is a fixed weighted sum of four parts, so its change of -0.128 splits exactly. The largest part was trust in leaders (-0.106). What moved each part is not established by one run."
+  },
+  "what_happened": {
+    "measured": {
+      "active_conflicts_end": 0,
+      "active_insurgencies_end": 5,
+      "civil_war_onsets": 21,
+      "diplomatic_agreements": 33,
+      "rebellion_onsets": 10,
+      "risk_end": 0.5484,
+      "risk_start": 0.3531,
+      "stability_end": 0.4787,
+      "stability_start": 0.6067,
+      "state_fragmentations": 7,
+      "turns": 40
+    },
+    "summary": "After 40 turns stability went from 0.607 to 0.479 and risk from 0.353 to 0.548. Civil war broke out 21 times and 33 diplomatic agreements were reached. At the end 5 insurgencies and 0 conflicts between factions were active."
+  }
+}

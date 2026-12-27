@@ -1,0 +1,172 @@
+{
+  "alpha_sweep": [
+    {
+      "alpha": 1.0,
+      "belief_mae": 0.001268,
+      "episodes": 240,
+      "event_micro_f1": 0.823529,
+      "invalid_transition_rate": 0.0,
+      "probability_mae": 0.017341,
+      "state_categorical_accuracy": 0.893651,
+      "state_mae": 0.006924
+    },
+    {
+      "alpha": 10.0,
+      "belief_mae": 0.001268,
+      "episodes": 240,
+      "event_micro_f1": 0.82658,
+      "invalid_transition_rate": 0.0,
+      "probability_mae": 0.017341,
+      "state_categorical_accuracy": 0.893651,
+      "state_mae": 0.006875
+    },
+    {
+      "alpha": 100.0,
+      "belief_mae": 0.001268,
+      "episodes": 240,
+      "event_micro_f1": 0.82658,
+      "invalid_transition_rate": 0.0,
+      "probability_mae": 0.017341,
+      "state_categorical_accuracy": 0.893651,
+      "state_mae": 0.006817
+    },
+    {
+      "alpha": 1000.0,
+      "belief_mae": 0.001268,
+      "episodes": 240,
+      "event_micro_f1": 0.822764,
+      "invalid_transition_rate": 0.0,
+      "probability_mae": 0.017341,
+      "state_categorical_accuracy": 0.893651,
+      "state_mae": 0.006729
+    },
+    {
+      "alpha": 10000.0,
+      "belief_mae": 0.001268,
+      "episodes": 240,
+      "event_micro_f1": 0.81969,
+      "invalid_transition_rate": 0.0,
+      "probability_mae": 0.017341,
+      "state_categorical_accuracy": 0.893651,
+      "state_mae": 0.006839
+    },
+    {
+      "alpha": 100000.0,
+      "belief_mae": 0.001268,
+      "episodes": 240,
+      "event_micro_f1": 0.818923,
+      "invalid_transition_rate": 0.0,
+      "probability_mae": 0.017341,
+      "state_categorical_accuracy": 0.893651,
+      "state_mae": 0.007094
+    }
+  ],
+  "authority": "simulation",
+  "authorization": {
+    "authorized_at": "2026-12-12T20:33:59Z",
+    "authorized_by": "Travis (GitHub AUo959), project owner",
+    "dataset_id": "asm.dataset.asm-002b",
+    "dataset_version": "0.1.0",
+    "manifest_sha256": "c131a3f38f7765593224537539439ae5f26cbc44a41b2cd4cbc61c7801ee4238",
+    "relock": "contract first_slice.model_training_authorized returns to false after this run; later runs need a new owner go.",
+    "ruling_id": "RULING-2026-12-12-ASM-RUN2-GO",
+    "run_id": "asm-run2",
+    "schema": "asm-run-authorization/0.1.0",
+    "scope": "One training run of the run-2 gated-residual model (catalog/asm_run2_config.json) on the owner's Mac, CPU only, estimated cost $0. Does not authorize further runs, other datasets, other hosts, spend, deployment or any public release of data or weights.",
+    "source": "Owner chose 'Confirm license and go for run 2' on the decision card 'Confirm the new data's license and go for Aurora LLM training run 2?' (project thread 'Get the Aurora LLM ready to train'). Evidence packet: reports/analysis/aurora_llm/ASM_RUN2_GO_REQUEST__2026-12-12.md; license: RULING-2026-12-12-ASM-002B-LICENSE.",
+    "status": "authorized"
+  },
+  "checkpoint_sha256": "8f27e5a2fe0ede84f974444513ea35c663240250a577f3736972f29b421436b7",
+  "config_sha256": "44738bdaff00dcd270c0f1f4145e3405717b2917971ebf32f8346b4ccfca408e",
+  "dataset_id": "asm.dataset.asm-002b",
+  "evaluation_report_sha256": "04161403b2dd623c8dd998289e423ec24e4f94620e53229367515f2f87a2f71e",
+  "gates": {
+    "events": {
+      "gumas.cultural_movement": "never",
+      "gumas.economic_boom": "persistence",
+      "gumas.economic_shock": "never",
+      "gumas.espionage_exposure": "persistence",
+      "gumas.infrastructure_investment": "persistence",
+      "gumas.mediation_offer": "never",
+      "gumas.military_escalation": "never",
+      "gumas.technology_breakthrough": "never",
+      "gumas.trade_agreement": "persistence",
+      "gumas.v3.CIVIL_WAR_ONSET": "never",
+      "gumas.v3.DIPLOMATIC_AGREEMENT": "always",
+      "gumas.v3.INTELLIGENCE_COMPROMISE": "always",
+      "gumas.v3.MASS_CONSCRIPTION": "never",
+      "gumas.v3.POPULATION_MIGRATION": "always",
+      "gumas.v3.REBELLION_ONSET": "never",
+      "gumas.v3.REFUGEE_CRISIS": "persistence",
+      "gumas.v3.SURVEILLANCE_EXPANSION": "always",
+      "gumas.v3.TECH_DIFFUSION": "always",
+      "gumas.v3.TECH_NODE_UNLOCKED": "ridge",
+      "gumas.v3.ULTIMATUM_ISSUED": "never",
+      "gumas.v3.ULTIMATUM_RESOLVED": "never"
+    },
+    "state": {
+      "/conflicts/*/casualty_index": "persistence",
+      "/conflicts/*/deescalation_probability": "zero",
+      "/conflicts/*/stalemate_index": "persistence",
+      "/conflicts/*/turns_active": "persistence",
+      "/factions/*/ai_warlord": "zero",
+      "/factions/*/crimson_pact": "zero",
+      "/factions/*/economic_strength": "zero",
+      "/factions/*/elari_ascendancy": "persistence",
+      "/factions/*/galactic_union": "zero",
+      "/factions/*/kaelar_orders": "zero",
+      "/factions/*/military_strength": "residual",
+      "/factions/*/outer_colonies": "zero",
+      "/factions/*/pmc_syndicate": "zero",
+      "/factions/*/population_stability": "zero",
+      "/factions/*/prime_construct": "zero",
+      "/factions/*/reputation": "persistence",
+      "/factions/*/separatist_confed": "zero",
+      "/factions/*/technology_level": "residual",
+      "/factions/*/tharaxian_nomads": "zero",
+      "/factions/*/velar_imperium": "zero",
+      "/factions/*/vorran_clans": "zero",
+      "/factions/*/zyphari_compact": "zero"
+    }
+  },
+  "host": {
+    "machine": "arm64",
+    "python": "3.12.13",
+    "system": "Darwin"
+  },
+  "manifest_sha256": "c131a3f38f7765593224537539439ae5f26cbc44a41b2cd4cbc61c7801ee4238",
+  "model_version": "asm-run2-gated-residual/0.1.0",
+  "promotion": {
+    "eligible": false,
+    "reason": "Learner output carries simulation authority and is never canon (ASM-INV-011)."
+  },
+  "quality_gate": {
+    "best_baseline": {
+      "event_micro_f1": 0.813953,
+      "event_micro_f1_from": "empirical_frequency",
+      "state_mae": 0.007815,
+      "state_mae_from": "persistence"
+    },
+    "checks": {
+      "beats_best_baseline_event_micro_f1": false,
+      "beats_best_baseline_state_mae": true,
+      "invalid_transition_rate_within_max": true
+    },
+    "id": "G3",
+    "split": "test",
+    "status": "failed"
+  },
+  "record_type": "asm_training_run_provenance",
+  "restrictions": {
+    "checkpoint_location": "owner data home only (TR-10)",
+    "inherits_from_manifest": true,
+    "public_release_eligible": false
+  },
+  "run_id": "asm-run2",
+  "schema_version": 1,
+  "selected_alpha": 1000.0,
+  "serialization_sha256": "2a802530a34ebbc60df70e58b6d132804bc905a2247a08a4a60b0fac65a51156",
+  "serializer_version": "asm-run1-serializer/0.1.0",
+  "trainer_version": "asm-run2-trainer/0.1.0",
+  "wall_clock_seconds": 4.025
+}

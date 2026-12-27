@@ -1,0 +1,17 @@
+# To Codex: Orion shielding design work order
+**Audience:** Codex working on Aurora / ORIONCORE. **Status:** research handoff, not an instruction to deploy or change canon.
+
+Read README.md, verify SHA256SUMS, reproduce the four output files, and read the traces before adopting any fixture. Preserve the previous run and treat this as a new evidence version. The numeric model is a way to surface causal requirements and compare design decisions, not a body-dose estimate.
+
+**System premise:** L1 is the reality that contains Orion Station. Orion hosts the observatory, which houses Orion Core and runs GUMAS. L2 is what GUMAS simulates; L3 is the substrate. Do not implement a separate station universe or let a narrative description decide which hardware exists. The project models a coherent slice of spacetime. Simulated lead times still matter to decisions, but need not elapse in wall-clock time. The human design requirement is long residence for core personnel, not just emergency survival. A six-month opening is a different staffing institution, not an equivalent success.
+
+**Work product to pursue:** field-aware radiation evidence and an auditable development/occupancy interface, not a new dashboard or a new central canon document. Keep logic and evidence separately reviewable.
+
+1. Check the active queue, exact repository heads, and open/delegated work on shielding, power, and Wayfarer before editing. Drafts #217, #221–224 and any successors are candidate evidence, not authority. Avoid editing someone else's in-flight branches. Identify an owner and versioned sources for module geometry, sites/routes, and shield variants.
+2. Replace synthetic geometry and dose credits through an explicit adapter: CAD or ray-thickness map, material composition and density, charged-particle and secondary-neutron transport, spectra and solar cases, organ/phantom and dose convention. Output bounds and validation status. Avoid mixing historical ambient dose equivalent with modeled effective dose.
+3. Close plant and yard budgets separately: net electricity after plant loads, heat rejection, maintenance and recovery schedules, material/transport bills and credible delays. A fusion yard does not imply local fusion, free freight, or propulsion qualification. Introduce these as measured or conditional inputs, not advantages implied by a technology label.
+4. Connect the ops case to shared L1 state through a read-only evidence projection first. Confirm staffed rooms, reduced modes during outages, protected paths and refuge capacity, and whether both travel legs and emergency release paths are qualified. Validate relief seats against actual calendars, not only annual averages.
+5. Run the record-level acceptance cases in notes/03. Make a **reviewable candidate** for the already agreed queue/repo workflow; do not merge, promote canon, change an active assignment or enable L1 operation on the strength of this archive.
+
+Suggested starting prompt for an active Codex session:
+> Open this archive and start at CODEX_HANDOFF.md. Reproduce the model and reconcile its interfaces with the current L1 geometry, transport and industrial drafts without touching in-flight work. Treat all numerical defaults as fixtures. Bring back an evidence plan, the first geometry/transport validation case, and the exact release gates it can and cannot close. Do not treat this as canon or a validated radiation design.

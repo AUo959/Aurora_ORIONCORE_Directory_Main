@@ -22,6 +22,8 @@ CLI:
         --next-action TEXT --definition-of-done TEXT [lifecycle options]
     python3 tools/session_state_io.py start-item <id>
     python3 tools/session_state_io.py ready-item <id> --review-at TIMESTAMP
+    python3 tools/session_state_io.py review-item <id> --review-at TIMESTAMP --note TEXT
+        [--next-action TEXT] [--assigned-to PLATFORM]   # status and gates unchanged
     python3 tools/session_state_io.py complete-active [--detail TEXT]
     python3 tools/session_state_io.py complete-item <id> [--detail TEXT]
     python3 tools/session_state_io.py wait-active --waiting-on owner|external|artifact|date
@@ -64,6 +66,7 @@ ARCHIVE_KEEP_DEFAULT = 10
 
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 import session_state_check  # noqa: E402
+from _workspace_common import is_ancestor, mainline_head  # noqa: E402
 
 
 def _now() -> str:
@@ -386,6 +389,44 @@ def op_ready_item(args: argparse.Namespace) -> int:
     if findings:
         return _refuse(findings)
     print(f"session-state-io: returned '{args.item_id}' to ready")
+    return 0
+
+
+def _future_utc(timestamp: str) -> str | None:
+    """Return a future ISO timestamp in the queue's UTC form, or None if it is unusable."""
+    try:
+        parsed = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+        if parsed <= datetime.now(timezone.utc):
+            return None
+        return parsed.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def op_review_item(args: argparse.Namespace) -> int:
+    """Record that a queued item was reviewed, without touching its status or gates."""
+    state = load()
+    match, _queue = _find_queue_item(state, args.item_id)
+    if match is None:
+        print(f"session-state-io: no queue item with id '{args.item_id}'", file=sys.stderr)
+        return 1
+    review_at = _future_utc(args.review_at)
+    if review_at is None:
+        print("session-state-io: --review-at must be a future ISO timestamp with an offset", file=sys.stderr)
+        return 1
+    if args.assigned_to and match.get("approval_required") is True:
+        print("session-state-io: an owner gate can't be reassigned by a review", file=sys.stderr)
+        return 1
+    now = _now()
+    match["review_at"], match["updated_at"] = review_at, now
+    entry = f"{now[:10]} review: {args.note}"
+    match["progress_note"] = "\n".join(filter(None, [match.get("progress_note"), entry]))
+    match.update({k: v for k, v in (("next_action", args.next_action), ("assigned_to", args.assigned_to)) if v})
+    _touch_state(state, args.platform)
+    findings = save(state)
+    if findings:
+        return _refuse(findings)
+    print(f"session-state-io: reviewed '{args.item_id}', next on {review_at[:10]}")
     return 0
 
 
@@ -724,20 +765,14 @@ def reattribute_recent_commits(repo_root: Path, existing: list) -> tuple[list, i
 
 def op_record_commits(args: argparse.Namespace) -> int:
     """Mechanically refresh recent_commits + known_state.main_sha from git."""
-    import subprocess
-
-    def _git(*cmd: str) -> str:
-        return subprocess.run(["git", *cmd], capture_output=True, text=True,
-                              cwd=REPO_ROOT).stdout.strip()
-
     state = load()
-    head = _git("rev-parse", "HEAD")
+    head = mainline_head(REPO_ROOT)
     known = state.get("known_state", {}).get("main_sha", "")
-    # A recorded sha can vanish from local history (e.g. after a rebase);
+    # A recorded sha can be missing from history (e.g. after a squash merge);
     # fall back to the last 10 commits rather than silently recording none.
-    if known and not _git("rev-parse", "--verify", "--quiet", f"{known}^{{commit}}"):
+    if known and not is_ancestor(REPO_ROOT, known, "HEAD"):
         known = ""
-    records = commit_records(REPO_ROOT, f"{known}..HEAD") if known else commit_records(REPO_ROOT, "-10")
+    records = commit_records(REPO_ROOT, *([f"{known}..{head}"] if known else ["-10", head]))
     existing = state.get("recent_commits", [])
     reattributed = 0
     if getattr(args, "reattribute", False):
@@ -844,6 +879,13 @@ def main() -> int:
         help="Required when correcting a previously owner-gated item",
     )
 
+    p = sub.add_parser("review-item", help="Record a review of a queued item and set the next one")
+    p.add_argument("item_id")
+    p.add_argument("--review-at", required=True)
+    p.add_argument("--note", required=True, help="What the review found")
+    p.add_argument("--next-action")
+    p.add_argument("--assigned-to", choices=["codex", "claude-code", "either"])
+
     p = sub.add_parser("complete-active", help="Complete active_task and clear the active slot atomically")
     p.add_argument("--detail")
 
@@ -899,6 +941,7 @@ def main() -> int:
         "add-pending": op_add_pending,
         "start-item": op_start_item,
         "ready-item": op_ready_item,
+        "review-item": op_review_item,
         "complete-active": op_complete_active,
         "wait-active": op_wait_active,
         "park-active": op_park_active,

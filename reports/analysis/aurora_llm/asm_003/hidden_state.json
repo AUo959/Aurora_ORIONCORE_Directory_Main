@@ -1,0 +1,315 @@
+{
+  "check_version": "asm-hidden-state-check/0.1.0",
+  "dataset_id": "asm.dataset.asm-003",
+  "event_odds_share_one_clue": {
+    "turn_1": {
+      "all_conflicts_hidden": 0.49,
+      "all_factions_hidden": 0.128,
+      "every_second_faction_hidden": 0.533,
+      "nothing_hidden": 0.563,
+      "true_variance_per_world": 0.052286,
+      "worlds": 600
+    },
+    "turn_11": {
+      "all_conflicts_hidden": 0.284,
+      "all_factions_hidden": 0.225,
+      "every_second_faction_hidden": 0.274,
+      "nothing_hidden": 0.288,
+      "true_variance_per_world": 0.140147,
+      "worlds": 570
+    },
+    "turn_6": {
+      "all_conflicts_hidden": 0.31,
+      "all_factions_hidden": 0.231,
+      "every_second_faction_hidden": 0.299,
+      "nothing_hidden": 0.31,
+      "true_variance_per_world": 0.143585,
+      "worlds": 578
+    }
+  },
+  "hidden_field_share_one_clue": {
+    "before_turn_1": {
+      "all_conflicts_hidden": {
+        "stalemate_index": -0.023
+      },
+      "all_factions_hidden": {
+        "economic_strength": -0.021,
+        "military_strength": -0.017,
+        "population_stability": -0.021,
+        "reputation": -0.01,
+        "trust_scores": -0.011
+      },
+      "every_second_faction_hidden": {
+        "economic_strength": 0.415,
+        "military_strength": 0.133,
+        "population_stability": 0.397,
+        "reputation": 0.237,
+        "trust_scores": 0.003
+      }
+    },
+    "before_turn_11": {
+      "all_conflicts_hidden": {
+        "casualty_index": 0.002,
+        "deescalation_probability": -0.012,
+        "stalemate_index": -0.022,
+        "turns_active": -0.02
+      },
+      "all_factions_hidden": {
+        "economic_strength": 0.16,
+        "military_strength": -0.023,
+        "population_stability": 0.194,
+        "reputation": 0.041,
+        "trust_scores": -0.004
+      },
+      "every_second_faction_hidden": {
+        "economic_strength": 0.293,
+        "military_strength": 0.12,
+        "population_stability": 0.252,
+        "reputation": 0.23,
+        "trust_scores": 0.101
+      }
+    },
+    "before_turn_6": {
+      "all_conflicts_hidden": {
+        "casualty_index": 0.004,
+        "deescalation_probability": -0.003,
+        "stalemate_index": -0.013,
+        "turns_active": -0.029
+      },
+      "all_factions_hidden": {
+        "economic_strength": 0.114,
+        "military_strength": -0.027,
+        "population_stability": 0.187,
+        "reputation": 0.041,
+        "trust_scores": -0.011
+      },
+      "every_second_faction_hidden": {
+        "economic_strength": 0.372,
+        "military_strength": 0.126,
+        "population_stability": 0.357,
+        "reputation": 0.235,
+        "trust_scores": 0.051
+      }
+    }
+  },
+  "layer": "L2",
+  "odds_sha256": "6ebb8f496193de8c886ff274e33ec02eacf2e0a56e1ffecbe0d4003e0d8ae0d4",
+  "record_type": "asm_hidden_state_check",
+  "split": "train",
+  "start_if_knobs_known": {
+    "faction_error_with_knobs": 0.070172,
+    "faction_error_without_knobs": 0.075044,
+    "share": {
+      "economic_strength": 0.486,
+      "military_strength": 0.277,
+      "population_stability": 0.466,
+      "reputation": 0.309,
+      "stalemate_index": 1.0,
+      "trust_scores": 0.048
+    }
+  },
+  "table_state_error": {
+    "turn_11_step_1": {
+      "all_conflicts_hidden": {
+        "hidden_fields": 0.16939,
+        "hidden_fields_if_seen": 0.000915,
+        "state": 0.012564
+      },
+      "all_factions_hidden": {
+        "hidden_fields": 0.073926,
+        "hidden_fields_if_seen": 0.004049,
+        "state": 0.070165
+      },
+      "every_second_faction_hidden": {
+        "hidden_fields": 0.074062,
+        "hidden_fields_if_seen": 0.00428,
+        "state": 0.034436
+      },
+      "nothing_hidden": {
+        "state": 0.003887
+      }
+    },
+    "turn_11_step_10": {
+      "all_conflicts_hidden": {
+        "hidden_fields": 0.897731,
+        "hidden_fields_if_seen": 0.423719,
+        "state": 0.069096
+      },
+      "all_factions_hidden": {
+        "hidden_fields": 0.075139,
+        "hidden_fields_if_seen": 0.024102,
+        "state": 0.093091
+      },
+      "every_second_faction_hidden": {
+        "hidden_fields": 0.07692,
+        "hidden_fields_if_seen": 0.025971,
+        "state": 0.066987
+      },
+      "nothing_hidden": {
+        "state": 0.044683
+      }
+    },
+    "turn_11_step_5": {
+      "all_conflicts_hidden": {
+        "hidden_fields": 0.416907,
+        "hidden_fields_if_seen": 0.111876,
+        "state": 0.035205
+      },
+      "all_factions_hidden": {
+        "hidden_fields": 0.074389,
+        "hidden_fields_if_seen": 0.014479,
+        "state": 0.07632
+      },
+      "every_second_faction_hidden": {
+        "hidden_fields": 0.075187,
+        "hidden_fields_if_seen": 0.015553,
+        "state": 0.045601
+      },
+      "nothing_hidden": {
+        "state": 0.019495
+      }
+    },
+    "turn_1_step_1": {
+      "all_conflicts_hidden": {
+        "hidden_fields": 0.025097,
+        "hidden_fields_if_seen": 0.006092,
+        "state": 0.004674
+      },
+      "all_factions_hidden": {
+        "hidden_fields": 0.075149,
+        "hidden_fields_if_seen": 0.003565,
+        "state": 0.071592
+      },
+      "every_second_faction_hidden": {
+        "hidden_fields": 0.075587,
+        "hidden_fields_if_seen": 0.003748,
+        "state": 0.035144
+      },
+      "nothing_hidden": {
+        "state": 0.003695
+      }
+    },
+    "turn_1_step_10": {
+      "all_conflicts_hidden": {
+        "hidden_fields": 0.137636,
+        "hidden_fields_if_seen": 0.095578,
+        "state": 0.027054
+      },
+      "all_factions_hidden": {
+        "hidden_fields": 0.073861,
+        "hidden_fields_if_seen": 0.021049,
+        "state": 0.074979
+      },
+      "every_second_faction_hidden": {
+        "hidden_fields": 0.073896,
+        "hidden_fields_if_seen": 0.02154,
+        "state": 0.047808
+      },
+      "nothing_hidden": {
+        "state": 0.024888
+      }
+    },
+    "turn_1_step_20": {
+      "all_conflicts_hidden": {
+        "hidden_fields": 0.897731,
+        "hidden_fields_if_seen": 0.806291,
+        "state": 0.080895
+      },
+      "all_factions_hidden": {
+        "hidden_fields": 0.075139,
+        "hidden_fields_if_seen": 0.036542,
+        "state": 0.112795
+      },
+      "every_second_faction_hidden": {
+        "hidden_fields": 0.07692,
+        "hidden_fields_if_seen": 0.038907,
+        "state": 0.092826
+      },
+      "nothing_hidden": {
+        "state": 0.076185
+      }
+    },
+    "turn_1_step_5": {
+      "all_conflicts_hidden": {
+        "hidden_fields": 0.05748,
+        "hidden_fields_if_seen": 0.018034,
+        "state": 0.014327
+      },
+      "all_factions_hidden": {
+        "hidden_fields": 0.074394,
+        "hidden_fields_if_seen": 0.011984,
+        "state": 0.071491
+      },
+      "every_second_faction_hidden": {
+        "hidden_fields": 0.074417,
+        "hidden_fields_if_seen": 0.012247,
+        "state": 0.039512
+      },
+      "nothing_hidden": {
+        "state": 0.012295
+      }
+    },
+    "turn_6_step_1": {
+      "all_conflicts_hidden": {
+        "hidden_fields": 0.068435,
+        "hidden_fields_if_seen": 0.001481,
+        "state": 0.006816
+      },
+      "all_factions_hidden": {
+        "hidden_fields": 0.07396,
+        "hidden_fields_if_seen": 0.00347,
+        "state": 0.070228
+      },
+      "every_second_faction_hidden": {
+        "hidden_fields": 0.073837,
+        "hidden_fields_if_seen": 0.003672,
+        "state": 0.034084
+      },
+      "nothing_hidden": {
+        "state": 0.003368
+      }
+    },
+    "turn_6_step_10": {
+      "all_conflicts_hidden": {
+        "hidden_fields": 0.416907,
+        "hidden_fields_if_seen": 0.293992,
+        "state": 0.04371
+      },
+      "all_factions_hidden": {
+        "hidden_fields": 0.074389,
+        "hidden_fields_if_seen": 0.023446,
+        "state": 0.085699
+      },
+      "every_second_faction_hidden": {
+        "hidden_fields": 0.075187,
+        "hidden_fields_if_seen": 0.024775,
+        "state": 0.059449
+      },
+      "nothing_hidden": {
+        "state": 0.03738
+      }
+    },
+    "turn_6_step_5": {
+      "all_conflicts_hidden": {
+        "hidden_fields": 0.137636,
+        "hidden_fields_if_seen": 0.048319,
+        "state": 0.020295
+      },
+      "all_factions_hidden": {
+        "hidden_fields": 0.073861,
+        "hidden_fields_if_seen": 0.013924,
+        "state": 0.072545
+      },
+      "every_second_faction_hidden": {
+        "hidden_fields": 0.073896,
+        "hidden_fields_if_seen": 0.014567,
+        "state": 0.041668
+      },
+      "nothing_hidden": {
+        "state": 0.015695
+      }
+    }
+  },
+  "training_performed": false,
+  "worlds": 600
+}

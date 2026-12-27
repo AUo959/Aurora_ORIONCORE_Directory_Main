@@ -1,0 +1,112 @@
+{
+  "alpha_sweep": [
+    {
+      "alpha": 0.1,
+      "belief_mae": 0.005932,
+      "episodes": 240,
+      "event_micro_f1": 0.70442,
+      "invalid_transition_rate": 0.0,
+      "probability_mae": 0.333333,
+      "state_categorical_accuracy": 0.896624,
+      "state_mae": 0.018422
+    },
+    {
+      "alpha": 1.0,
+      "belief_mae": 0.004448,
+      "episodes": 240,
+      "event_micro_f1": 0.702628,
+      "invalid_transition_rate": 0.0,
+      "probability_mae": 0.333333,
+      "state_categorical_accuracy": 0.896624,
+      "state_mae": 0.018352
+    },
+    {
+      "alpha": 10.0,
+      "belief_mae": 0.00299,
+      "episodes": 240,
+      "event_micro_f1": 0.705256,
+      "invalid_transition_rate": 0.0,
+      "probability_mae": 0.333333,
+      "state_categorical_accuracy": 0.896624,
+      "state_mae": 0.017815
+    },
+    {
+      "alpha": 100.0,
+      "belief_mae": 0.002304,
+      "episodes": 240,
+      "event_micro_f1": 0.720848,
+      "invalid_transition_rate": 0.0,
+      "probability_mae": 0.333333,
+      "state_categorical_accuracy": 0.896624,
+      "state_mae": 0.015373
+    },
+    {
+      "alpha": 1000.0,
+      "belief_mae": 0.002346,
+      "episodes": 240,
+      "event_micro_f1": 0.756594,
+      "invalid_transition_rate": 0.0,
+      "probability_mae": 0.333333,
+      "state_categorical_accuracy": 0.896624,
+      "state_mae": 0.012266
+    }
+  ],
+  "authority": "simulation",
+  "authorization": {
+    "authorized_at": "2026-12-12T19:53:09Z",
+    "authorized_by": "Travis (GitHub AUo959), project owner",
+    "dataset_id": "asm.dataset.asm-002a",
+    "dataset_version": "0.1.0",
+    "manifest_sha256": "442ce6d18b406f306491a2b0209927b8d0f5c29241405e02996b0b28c21c02a8",
+    "relock": "contract first_slice.model_training_authorized returns to false after this run; later runs need a new owner go.",
+    "ruling_id": "RULING-2026-12-12-ASM-RUN1-GO",
+    "run_id": "asm-run1",
+    "schema": "asm-run-authorization/0.1.0",
+    "scope": "One training run of the run-1 ridge baseline (catalog/asm_run1_config.json) on the owner's Mac, CPU only, estimated cost $0. Does not authorize further runs, other datasets, other hosts, spend, deployment or any public release of data or weights.",
+    "source": "Owner chose 'Go for run 1' on the run-1 go request decision card (project thread 'Get the Aurora LLM ready to train'); recorded on ORIONCORE issue #211. Evidence packet: reports/analysis/aurora_llm/ASM_RUN1_GO_REQUEST__2026-12-12.md.",
+    "status": "authorized"
+  },
+  "checkpoint_sha256": "2fa1ef072b48d486b81c69868c55b0f43b8b8edeb3c80352d5a95d43ab9915e5",
+  "config_sha256": "4ffb8179f53bee3885de245612f7122a247d95d34e0662a377711933e4b7ea0d",
+  "dataset_id": "asm.dataset.asm-002a",
+  "evaluation_report_sha256": "15961cedd2a3aa8f49ccd4502013c6e4a013db46934947b8d7ae6a937942e8c3",
+  "host": {
+    "machine": "arm64",
+    "python": "3.12.13",
+    "system": "Darwin"
+  },
+  "manifest_sha256": "442ce6d18b406f306491a2b0209927b8d0f5c29241405e02996b0b28c21c02a8",
+  "promotion": {
+    "eligible": false,
+    "reason": "Learner output carries simulation authority and is never canon (ASM-INV-011)."
+  },
+  "quality_gate": {
+    "best_baseline": {
+      "event_micro_f1": 0.798808,
+      "event_micro_f1_from": "empirical_frequency",
+      "state_mae": 0.007806,
+      "state_mae_from": "persistence"
+    },
+    "checks": {
+      "beats_best_baseline_event_micro_f1": false,
+      "beats_best_baseline_state_mae": false,
+      "invalid_transition_rate_within_max": true
+    },
+    "id": "G3",
+    "split": "test",
+    "status": "failed"
+  },
+  "record_type": "asm_training_run_provenance",
+  "restrictions": {
+    "checkpoint_location": "owner data home only (TR-10)",
+    "inherits_from_manifest": true,
+    "public_release_eligible": false
+  },
+  "run_id": "asm-run1",
+  "schema_version": 1,
+  "selected_alpha": 1000.0,
+  "serialization_sha256": "f6ba1cde0e8f701953516b164d57217bdf5814552bd95ac28587d18ce655ed9b",
+  "serializer_version": "asm-run1-serializer/0.1.0",
+  "trainer_version": "asm-run1-ridge/0.1.0",
+  "wall_clock_seconds": 2.839
+}

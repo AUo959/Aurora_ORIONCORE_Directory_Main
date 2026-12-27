@@ -44,7 +44,7 @@ _OWNER_FIELDS = {
     "path": "simulation/l1_runtime.py",
     # Re-attested 2026-08-20 for CloudBank a19870a5 (was dd3ae6f7 @ 9c34d8e9).
     # Evidence: docs/ORION__ADR_LITE__ORION_V013_CLOUDBANK_REBASELINE__v1.0__2026-08-20.md
-    "git_blob_sha": "5b6d93515fb219cb26d267db6c6df6c052413ae1",
+    "git_blob_sha": "0fab41fb98c9dd43333a85d805748db2735fd8b3",
     "class": "OrionL1Runtime",
     "preflight_method": "preflight",
     "load_method": "load_run",

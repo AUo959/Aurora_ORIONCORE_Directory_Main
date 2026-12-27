@@ -1,0 +1,120 @@
+{
+  "dataset_id": "asm.dataset.asm-002d",
+  "episode_shard_sha256": "978ab7b2d48d77c8e49300f1a47f0ff76a1582648cd9d3b9a63101cea1852d04",
+  "g3_thresholds": {
+    "event_brier_skill_min": 0.03,
+    "event_micro_f1_non_inferiority_margin": 0.0,
+    "invalid_transition_rate_max": 0.01,
+    "state_mae_relative_improvement_min": 0.05
+  },
+  "harness_version": "asm-eval-harness/0.2.0",
+  "metric_definitions": {
+    "belief_mae": "mean absolute error over belief_delta_summary keys of the target; a missing key predicts 0",
+    "event_brier": "mean over valid episodes and event vocabulary labels of (p - y)^2, where y is 1 when the teacher emitted the label; p is the prediction's event_probabilities value, else 1 when the label is in its event_labels and 0 otherwise. The vocabulary is fixed per split: the train-split labels plus every label that occurs anywhere in the scored split, so each label is scored on its negative episodes too",
+    "event_brier_skill": "1 - candidate event_brier / best baseline event_brier on the same split",
+    "event_micro_f1": "micro-averaged F1 of predicted event_labels against the teacher's labels",
+    "invalid_transition_rate": "share of episodes whose prediction is missing, whose state_delta cannot be applied to world_state_before, or whose next state removes a numeric leaf of world_state_before or makes a numeric leaf non-numeric",
+    "probability_mae": "mean absolute error over probability_targets matched by tier rank; scored when present",
+    "state_categorical_accuracy": "share of non-numeric leaves of the true next state that the prediction matches",
+    "state_mae": "mean over episodes of the mean absolute error over numeric leaves of the true next state; the predicted next state is world_state_before with the predicted state_delta applied"
+  },
+  "metric_version": "asm-eval-metrics/0.2.0",
+  "model_release_id": null,
+  "quality_gate": {
+    "id": "G3",
+    "reason": "no candidate predictions were scored",
+    "status": "not_run"
+  },
+  "record_type": "asm_evaluation_report",
+  "scores": {
+    "test": {
+      "baselines": {
+        "empirical_frequency": {
+          "belief_mae": 0.003197,
+          "episodes": 1000,
+          "event_brier": 0.10217,
+          "event_micro_f1": 0.795171,
+          "invalid_transition_rate": 0.0,
+          "probability_mae": 0.0,
+          "state_categorical_accuracy": 0.903361,
+          "state_mae": 0.011153
+        },
+        "no_change": {
+          "belief_mae": 0.014249,
+          "episodes": 1000,
+          "event_brier": 0.367091,
+          "event_micro_f1": 0.0,
+          "invalid_transition_rate": 0.0,
+          "probability_mae": 0.333333,
+          "state_categorical_accuracy": 0.903361,
+          "state_mae": 0.015222
+        },
+        "persistence": {
+          "belief_mae": 0.000926,
+          "episodes": 1000,
+          "event_brier": 0.195682,
+          "event_micro_f1": 0.726441,
+          "invalid_transition_rate": 0.0,
+          "probability_mae": 0.016667,
+          "state_categorical_accuracy": 0.903361,
+          "state_mae": 0.007709
+        }
+      }
+    },
+    "validation": {
+      "baselines": {
+        "empirical_frequency": {
+          "belief_mae": 0.00333,
+          "episodes": 1000,
+          "event_brier": 0.096329,
+          "event_micro_f1": 0.807515,
+          "invalid_transition_rate": 0.0,
+          "probability_mae": 0.0,
+          "state_categorical_accuracy": 0.913311,
+          "state_mae": 0.011042
+        },
+        "no_change": {
+          "belief_mae": 0.014673,
+          "episodes": 1000,
+          "event_brier": 0.364045,
+          "event_micro_f1": 0.0,
+          "invalid_transition_rate": 0.0,
+          "probability_mae": 0.333333,
+          "state_categorical_accuracy": 0.913311,
+          "state_mae": 0.014644
+        },
+        "persistence": {
+          "belief_mae": 0.000926,
+          "episodes": 1000,
+          "event_brier": 0.187864,
+          "event_micro_f1": 0.734945,
+          "invalid_transition_rate": 0.0,
+          "probability_mae": 0.016667,
+          "state_categorical_accuracy": 0.913311,
+          "state_mae": 0.007559
+        }
+      }
+    }
+  },
+  "split_families": {
+    "gumas_canonical_v1": "train",
+    "l2.scn-0003.siege-of-access": "train",
+    "l2.scn-0004.equalizer-emerges": "validation",
+    "l2.scn-0005.summit-that-must-hold": "train",
+    "l2.scn-0006.infiltration-test": "train",
+    "l2.scn-0009.disaster-with-a-human-cause": "train",
+    "l2.scn-0010.oath-vs-outcome": "test",
+    "l2.scn-0011.rival-specialists": "train",
+    "l2.scn-0012.gate-not-physical": "train",
+    "l2.scn-0013.clandestine-murder": "train",
+    "l2.scn-0307.synthetic-personhood": "train",
+    "l2.scn-0805.ship-must-survive": "train",
+    "l2.scn-0903.war-nobody-names": "train"
+  },
+  "split_sizes": {
+    "test": 1000,
+    "train": 11000,
+    "validation": 1000
+  },
+  "training_authorized": false
+}

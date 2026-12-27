@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "artifact_type": "confidence_audit_batch",
+  "generated_at": "2026-11-30T00:54:32Z",
+  "tool": "aurora_confidence_audit",
+  "run_mode": "audit_scoring_only",
+  "live_runtime_execution": false,
+  "nested_repo_mutation": false,
+  "default_threshold": 0.7,
+  "schema_ref": "catalog/schemas/aurora_confidence_record.schema.json",
+  "contract_ref": "catalog/contracts/aurora_confidence_audit_contract_v1.json",
+  "summary": {
+    "record_count": 1,
+    "user_alert_count": 0,
+    "below_threshold_count": 0,
+    "claim_type_counts": {
+      "conclusion": 1
+    },
+    "minimum_score": 0.91,
+    "maximum_score": 0.91,
+    "thresholds": [
+      0.7
+    ],
+    "verdict": "pass"
+  },
+  "records": [
+    {
+      "schema_version": "1.0.0",
+      "record_type": "confidence_assessment",
+      "assessment_id": "aurora.confidence.756795d01a13b39b",
+      "created_at": "2026-11-30T00:54:32Z",
+      "tool": "aurora_confidence_audit",
+      "authority_refs": [
+        "catalog/schemas/aurora_confidence_record.schema.json",
+        "catalog/contracts/aurora_confidence_audit_contract_v1.json"
+      ],
+      "claim": {
+        "claim_id": "gumas-independent-review-20261129",
+        "claim_type": "conclusion",
+        "text": "At the pinned revisions, carrier projection feeds commander observation/policy scoring and endurance feeds initial material capacities; eight exploratory runs validate, baseline replay and accepted control identities match, and friendly salvos continue against pending friendly boarding objectives.",
+        "producer": "codex",
+        "visibility": "internal",
+        "source_ref": null,
+        "subject_refs": [],
+        "authority_refs": [
+          "AGENTS.md"
+        ],
+        "evidence_refs": [
+          "reports/analysis/peer_reviews/pr-20261129-gumas-class-kit-audit.json",
+          "reports/analysis/simulation_rebaseline_20261129/audit_probes.json",
+          "reports/analysis/simulation_rebaseline_20261129/results/campaign_summary.json"
+        ],
+        "receipt_refs": [],
+        "assumptions": [],
+        "uncertainty_factors": [
+          "No P1 implementation or inaccessible full external design was reviewed; numerical balance and population-level causal effects are not established."
+        ],
+        "contradiction_refs": [],
+        "resolution_policy_ref": null
+      },
+      "confidence": {
+        "score": 0.91,
+        "threshold": 0.7,
+        "band": "high",
+        "evidence_level": "deterministic_check",
+        "score_source": "rubric_default",
+        "scoring_method": "aurora_confidence_audit_v1",
+        "calibration_profile": "bootstrap_default_v1",
+        "calibration_adjustment": 0.0,
+        "adjustments": [
+          {
+            "code": "evidence_refs",
+            "delta": 0.09,
+            "reason": "linked evidence references strengthen audit confidence"
+          },
+          {
+            "code": "authority_refs",
+            "delta": 0.02,
+            "reason": "authority references make the basis easier to inspect"
+          },
+          {
+            "code": "uncertainty_factor_1",
+            "delta": -0.04,
+            "reason": "explicit uncertainty factor lowers confidence"
+          }
+        ]
+      },
+      "audit": {
+        "requires_user_alert": false,
+        "alert_level": "none",
+        "alert_reason": "meets_threshold",
+        "user_facing_message": null,
+        "recommended_next_action": "Keep confidence metadata in the audit trail; no user-facing alert is required by the current threshold.",
+        "run_mode": "audit_scoring_only",
+        "live_runtime_execution": false,
+        "nested_repo_mutation": false
+      }
+    }
+  ]
+}

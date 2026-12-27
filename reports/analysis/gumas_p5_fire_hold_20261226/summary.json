@@ -1,0 +1,197 @@
+{
+  "arms": {
+    "always_hold": {
+      "battles": 48,
+      "battles_with_a_hold": 35,
+      "failed": 0,
+      "losses": {
+        "loyalist": {
+          "mean_out": 15.020833333333334,
+          "mean_out_by_tier": {
+            "UNSTATED": 15.020833333333334
+          }
+        },
+        "rebel": {
+          "mean_out": 15.75,
+          "mean_out_by_tier": {
+            "UNSTATED": 15.75
+          }
+        }
+      },
+      "mean_counts": {
+        "armor_repairs": 0.0,
+        "command_seized": 0.25,
+        "effect_milliunits": 1807689.0833333333,
+        "fired": 433.2708333333333,
+        "hit": 218.85416666666666,
+        "legacy_launches": 0.0,
+        "legacy_resolutions": 0.0,
+        "mission_end_PREPARE_ABORT_RECOVER": 0.020833333333333332,
+        "mission_end_PREPARE_SUPPRESS_ABORT_RECOVER": 1.1458333333333333,
+        "mission_end_PREPARE_SUPPRESS_INSERT_ABORT_RECOVER": 0.3541666666666667,
+        "mission_end_PREPARE_SUPPRESS_INSERT_SECURE_RECOVER": 0.20833333333333334,
+        "mission_refusals": 0.0,
+        "missions_committed": 2.2708333333333335,
+        "resupply_transfers": 0.0
+      },
+      "peak_on_target_median": 4.0,
+      "steps_mean": 319.9791666666667,
+      "steps_median": 302.0,
+      "steps_range": [
+        254,
+        706
+      ],
+      "termination_modes": {
+        "combat_incapacity": 5,
+        "contact_broken": 1,
+        "rout": 41,
+        "standoff_stalemate": 1
+      },
+      "victors": {
+        "None": 2,
+        "loyalist": 25,
+        "rebel": 21
+      }
+    },
+    "new_rule": {
+      "battles": 48,
+      "battles_with_a_hold": 6,
+      "failed": 0,
+      "losses": {
+        "loyalist": {
+          "mean_out": 14.895833333333334,
+          "mean_out_by_tier": {
+            "UNSTATED": 14.895833333333334
+          }
+        },
+        "rebel": {
+          "mean_out": 16.104166666666668,
+          "mean_out_by_tier": {
+            "UNSTATED": 16.104166666666668
+          }
+        }
+      },
+      "mean_counts": {
+        "armor_repairs": 0.0,
+        "command_seized": 0.020833333333333332,
+        "effect_milliunits": 1836537.0,
+        "fired": 438.875,
+        "hit": 222.75,
+        "legacy_launches": 0.0,
+        "legacy_resolutions": 0.0,
+        "mission_end_PREPARE_SUPPRESS_ABORT_RECOVER": 1.0833333333333333,
+        "mission_end_PREPARE_SUPPRESS_INSERT_ABORT_RECOVER": 0.625,
+        "mission_end_PREPARE_SUPPRESS_INSERT_SECURE_RECOVER": 0.020833333333333332,
+        "mission_refusals": 0.0,
+        "missions_committed": 2.0208333333333335,
+        "resupply_transfers": 0.0
+      },
+      "peak_on_target_median": 4.0,
+      "steps_mean": 314.375,
+      "steps_median": 300.5,
+      "steps_range": [
+        254,
+        702
+      ],
+      "termination_modes": {
+        "combat_incapacity": 13,
+        "rout": 34,
+        "standoff_stalemate": 1
+      },
+      "victors": {
+        "None": 1,
+        "loyalist": 37,
+        "rebel": 10
+      }
+    },
+    "no_boarding": {
+      "battles": 48,
+      "battles_with_a_hold": 0,
+      "failed": 0,
+      "losses": {
+        "loyalist": {
+          "mean_out": 14.833333333333334,
+          "mean_out_by_tier": {
+            "UNSTATED": 14.833333333333334
+          }
+        },
+        "rebel": {
+          "mean_out": 16.104166666666668,
+          "mean_out_by_tier": {
+            "UNSTATED": 16.104166666666668
+          }
+        }
+      },
+      "mean_counts": {
+        "armor_repairs": 0.0,
+        "command_seized": 0.0,
+        "effect_milliunits": 1836653.2916666667,
+        "fired": 438.3333333333333,
+        "hit": 222.70833333333334,
+        "legacy_launches": 3.1041666666666665,
+        "legacy_resolutions": 1.2083333333333333,
+        "mission_refusals": 0.0,
+        "missions_committed": 0.0,
+        "resupply_transfers": 0.0
+      },
+      "peak_on_target_median": 4.0,
+      "steps_mean": 313.5833333333333,
+      "steps_median": 300.5,
+      "steps_range": [
+        254,
+        702
+      ],
+      "termination_modes": {
+        "combat_incapacity": 13,
+        "rout": 34,
+        "standoff_stalemate": 1
+      },
+      "victors": {
+        "None": 1,
+        "loyalist": 38,
+        "rebel": 9
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "arm": "new_rule",
+      "ci95": [
+        0.10416666666666667,
+        0.3958333333333333
+      ],
+      "gained": 14,
+      "lost": 2,
+      "mcnemar_p": 0.004180908203125,
+      "mean_difference": 0.25,
+      "pairs": 48,
+      "reference": "always_hold"
+    },
+    {
+      "arm": "new_rule",
+      "ci95": [
+        -0.0625,
+        0.0
+      ],
+      "gained": 0,
+      "lost": 1,
+      "mcnemar_p": 1.0,
+      "mean_difference": -0.020833333333333332,
+      "pairs": 48,
+      "reference": "no_boarding"
+    },
+    {
+      "arm": "always_hold",
+      "ci95": [
+        -0.4166666666666667,
+        -0.125
+      ],
+      "gained": 2,
+      "lost": 15,
+      "mcnemar_p": 0.002349853515625,
+      "mean_difference": -0.2708333333333333,
+      "pairs": 48,
+      "reference": "no_boarding"
+    }
+  ]
+}

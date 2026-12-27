@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "review_id": "pr-20261221-continuity-workbench-protocol",
+  "reviewed_debt_ids": [],
+  "target": {
+    "repository": "AUo959/Aurora_ORIONCORE_Directory_Main",
+    "commits": [
+      "e4e6844a08f0cfc5a44635a4f66a0cf39097f70c",
+      "67371be556c21586489784d88c523bce16e87071",
+      "0ccac435f6f44c2cb620a30350ef72243966e7a1",
+      "f744d9ced898651f63dbcd7eedb9665c5b6a8e8c",
+      "2bd4c1220735fa871753fe1ded3df027ee64d9bc",
+      "58db00f3c08b06a9446d8bc68b0152d8b140fde4",
+      "3b8a87867777c78dd7f139aabd852ae5eca71fdc",
+      "38c8a0cd0d37f1d86b086120ec5fd5463a720eba"
+    ],
+    "diff_base": "f1b06f73454a4dada992913b4a5ec9f3416ceb26",
+    "pull_request": 321,
+    "tracking_issue": 323,
+    "files": [
+      ".github/ISSUE_TEMPLATE/aurora-scoped-design-work.md",
+      ".github/pull_request_template.md",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "catalog/contracts/AURORA__CONTRACT__CONTINUITY_WORKBENCH__v1.0__2026-12-19.json",
+      "docs/AURORA__PROTOCOL__CONTINUITY_WORKBENCH__v1.0__2026-12-19.md",
+      "tests/test_aurora_workbench_receipt.py",
+      "tools/aurora_workbench_receipt.py"
+    ],
+    "change_class": "agent-protocol",
+    "domain": "continuity-workbench"
+  },
+  "author_platform": "codex",
+  "reviewer_platform": "claude-code",
+  "reviewed_at": "2026-12-21T14:00:00Z",
+  "warrant_level": "artifact",
+  "verdict": "changes-requested",
+  "summary": "The protocol's authority posture is sound: the Workbench is coordination evidence only, the root queue and canon owner surfaces stay authoritative, layer isolation is enforced by the checker, and protected statuses need Pilot confirmation. Two must-fix items block landing: the bootstrap wording makes an inaccessible Workbench read a precondition for all Claude Code layer work, and the Codacy gate fails with 11 new issues. Four notes are recorded.",
+  "reverified_gates": [
+    {
+      "gate": "receipt checker tests",
+      "command": "python3 -m unittest discover -s tests -p test_aurora_workbench_receipt.py (worktree at 38c8a0c)",
+      "result": "pass",
+      "evidence": "Ran 10 tests, OK; pytest 10 passed"
+    },
+    {
+      "gate": "root CI",
+      "command": "GET commits/38c8a0c/check-runs",
+      "result": "pass",
+      "evidence": "Tests & Workspace Verification py3.9 and py3.12, Lint & Schema Validation, Detect secrets, GitGuardian all success"
+    },
+    {
+      "gate": "Codacy",
+      "command": "GET check-runs/155842751809 and its annotations",
+      "result": "fail",
+      "evidence": "11 new issues (0 max): validate CCN 55 and 83 NLOC, E305 in the test, 3 type() checks, 4 prose rules in AGENTS.md and CLAUDE.md"
+    },
+    {
+      "gate": "complexity",
+      "command": "lizard -C 8 tools/aurora_workbench_receipt.py",
+      "result": "fail",
+      "evidence": "validate: 83 NLOC, CCN 55 (root limits CCN 8, 50 NLOC)"
+    },
+    {
+      "gate": "base drift",
+      "command": "GET compare/main...38c8a0c",
+      "result": "pass",
+      "evidence": "51 behind, 8 ahead; main changed none of AGENTS.md, CLAUDE.md, pull_request_template.md since f1b06f7, so no textual conflict expected"
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "blocking",
+      "evidence": "CLAUDE.md session-start step 6 and AGENTS.md step 8 in the diff; protocol 'Session entry' step 4; tools/aurora_workbench_receipt.py returns 'blocked' (exit 2) whenever access is 'unavailable'",
+      "description": "Claude Code has no authorized Workbench connector (the protocol itself says external agents need a separately authorized one, and none exists). Every Claude layer session would therefore record access=unavailable, get exit 2, and under step 4 could not 'start conflicting mutation or claim preflight pass'. The text does not say whether non-conflicting mutation under the existing queue, claim and peer-review gates may proceed. Read strictly, this halts the Claude lane for all L1/L2/L3 work, which is a change to platform routing, not a supplement. Fix: state that an unavailable Workbench yields a pending-sync receipt and does not by itself bar mutation that passes the existing gates, or scope the bootstrap steps to platforms with an authorized connector until one exists for Claude.",
+      "disposition": "must-fix"
+    },
+    {
+      "id": "f2",
+      "severity": "blocking",
+      "evidence": "Codacy check-run 155842751809: 11 new issues, gate allows 0",
+      "description": "Split validate() into per-concern helpers (fields, records, scope rules, handoff) to meet CCN <= 8 and <= 50 NLOC; add the missing blank line (E305); add one-line docstrings to the test class and methods. The type(...) is int checks are deliberate (they exclude bool); either keep them and answer the Codacy finding, or use isinstance(x, int) and not isinstance(x, bool). Break the two long AGENTS.md/CLAUDE.md sentences into short instructions.",
+      "disposition": "must-fix"
+    },
+    {
+      "id": "f3",
+      "severity": "note",
+      "evidence": "catalog/contracts/AURORA__CONTRACT__CONTINUITY_WORKBENCH__v1.0__2026-12-19.json vs constants in tools/aurora_workbench_receipt.py",
+      "description": "The contract lists stages, scopes, access values, statuses and required fields, but the checker hard-codes its own copies and never reads the contract. Add a parity test so the two cannot drift.",
+      "disposition": "accepted-with-note"
+    },
+    {
+      "id": "f4",
+      "severity": "note",
+      "evidence": "tools/aurora_workbench_receipt.py: handoff evidence and record-linkage checks run only when access == 'retrieved'",
+      "description": "A handoff with access=unavailable skips the evidence_refs requirement. It still exits 'blocked', so this is safe, but the pending-sync receipt the protocol asks agents to keep carries no evidence requirement. Consider requiring evidence_refs on every handoff.",
+      "disposition": "accepted-with-note"
+    },
+    {
+      "id": "f5",
+      "severity": "note",
+      "evidence": "AGENTS.md and contract 'service.url'",
+      "description": "The private Workbench URL is published in a public repository. It is not a credential and access is authenticated, so this is acceptable if intended; recorded so it is a deliberate choice.",
+      "disposition": "accepted-with-note"
+    },
+    {
+      "id": "f6",
+      "severity": "note",
+      "evidence": "compare main...38c8a0c: behind_by 51",
+      "description": "Update the branch from main and re-run CI before landing; issue #323 rollout must wait for the merge, as it already states.",
+      "disposition": "accepted-with-note"
+    }
+  ]
+}

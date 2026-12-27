@@ -1,6 +1,6 @@
 # Gamma Intent Sweep — Tool Model v0.1
 
-Status: DRAFT design. No code ships with this document.
+Status: DRAFT design. Slice S1 (G1-G3) implemented in `tools/aurora_intent_salvage_sweep.py` (2026-12-12); later slices are design only.
 Operating label: Olivia Nguyen (QA & Continuity Auditor), non-canon.
 First run: `reports/analysis/lost_intent_inventory__2026-12-12.md`.
 

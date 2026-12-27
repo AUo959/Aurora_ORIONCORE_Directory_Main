@@ -14,9 +14,11 @@ from typing import Any
 
 from _workspace_common import (
     TRACKED_FILE_SIZE_LIMIT_BYTES,
+    commits_behind,
     discover_nested_repos,
     git,
     is_canonical_workspace_context,
+    is_shallow,
     load_yaml_like,
     manifest_enforced_current_paths,
     now_iso_utc,
@@ -241,16 +243,23 @@ def verify_privacy_redaction(root: Path) -> list[Finding]:
     return findings
 
 
+def branch_matches_registry(branch: str, head_sha: str, expected_branch: str, expected_head_sha: str) -> bool:
+    """Accept the registered branch, or a detached checkout exactly at the pinned commit."""
+    return branch == expected_branch or (branch == "HEAD" and head_sha == expected_head_sha)
+
+
 def verify_repo_registry(root: Path) -> list[Finding]:
     repo_entries, findings = load_manifest_entries(root, "repo_registry.yaml", "repos")
     if findings:
         return findings
 
     actual_repos = set(discover_nested_repos(root))
+    # "." is the root's self-registration (the control plane is a constellation
+    # node too); the root is not a nested repo, so it is never "discovered".
     configured_paths = {
         str(repo["path"])
         for repo in repo_entries
-        if isinstance(repo.get("path"), str)
+        if isinstance(repo.get("path"), str) and repo["path"] != "."
     }
     invalid_entries = [
         repo
@@ -288,7 +297,7 @@ def verify_repo_registry(root: Path) -> list[Finding]:
     env = clean_env()
     for repo in repo_entries:
         repo_rel = repo.get("path")
-        if not isinstance(repo_rel, str) or repo_rel in missing_from_context:
+        if not isinstance(repo_rel, str) or repo_rel == "." or repo_rel in missing_from_context:
             continue
 
         repo_path = root / repo_rel
@@ -321,7 +330,7 @@ def verify_repo_registry(root: Path) -> list[Finding]:
         head_sha = head_result.stdout.strip()
         expected_branch = str(repo.get("branch", "")).strip()
         expected_head_sha = str(repo.get("head_sha", "")).strip()
-        if branch != expected_branch:
+        if not branch_matches_registry(branch, head_sha, expected_branch, expected_head_sha):
             findings.append(
                 error(
                     "repo_branch_match",
@@ -820,61 +829,56 @@ def verify_relocation_rehearsal(root: Path) -> list[Finding]:
     return findings
 
 
-def verify_session_state(root: Path) -> list[Finding]:
-    """Non-blocking: warn when session_state.json is stale vs HEAD.
+SESSION_STATE_FIX = "Run `python3 tools/session_stop_hook.py --refresh-only` and commit catalog/session_state.json."
 
-    Stale state means the last session didn't update the handoff file, so
-    the other platform (Codex) may be operating on outdated information.
-    Allowed to be 1 commit behind (the auto-commit itself may not have fired
-    yet). Two or more commits behind is surfaced as a warning.
-    """
-    import subprocess as _sp
-    state_path = root / "catalog" / "session_state.json"
-    if not state_path.exists():
-        return []
+
+def recorded_main_sha(root: Path) -> str:
+    """Return known_state.main_sha, or an empty string when none is readable."""
     try:
-        import json as _json
-        state = _json.loads(state_path.read_text())
-    except Exception:
-        return []
+        state = json.loads((root / "catalog" / "session_state.json").read_text(encoding="utf-8"))
+        return str(state.get("known_state", {}).get("main_sha", "")).strip()
+    except (OSError, ValueError, AttributeError):
+        return ""
 
-    known_sha = state.get("known_state", {}).get("main_sha", "")
+
+def _unknown_anchor_finding(root: Path, known_sha: str) -> Finding:
+    """Report an anchor that is not in history, which makes freshness unmeasurable."""
+    details = (
+        f"catalog/session_state.json records main_sha {known_sha}, which is not in HEAD's history, "
+        "so its freshness cannot be measured."
+    )
+    # A shallow clone can lack a perfectly good commit, so it only warns.
+    if is_shallow(root):
+        return warning("session_state_freshness", details, "Fetch full history (`git fetch --unshallow`) and retry.")
+    return error("session_state_freshness", details, SESSION_STATE_FIX)
+
+
+def verify_session_state(root: Path) -> list[Finding]:
+    """Check how far session_state.json lags main, and block when it is stale or unmeasurable."""
+    # Stale state means the last session didn't update the handoff file, so the
+    # other platform may be working from outdated information. One commit behind
+    # is allowed, because the refresh itself lands with the next commit.
+    known_sha = recorded_main_sha(root)
     if not known_sha:
         return []
 
-    try:
-        # Count commits between known_sha and HEAD
-        result = _sp.run(
-            ["git", "rev-list", "--count", f"{known_sha}..HEAD"],
-            capture_output=True, text=True, cwd=root, check=False,
-        )
-        if result.returncode != 0:
-            return []  # known_sha may not be in history (cross-branch)
-        ahead = int(result.stdout.strip() or 0)
-    except Exception:
+    ahead = commits_behind(root, known_sha)
+    if ahead is None:
+        return [_unknown_anchor_finding(root, known_sha)]
+    if ahead <= 1:
         return []
 
-    if ahead <= 1:
-        return []  # 0 = current; 1 = auto-commit pending, acceptable
-
     details = (
-        f"catalog/session_state.json is {ahead} commit(s) behind HEAD "
+        f"catalog/session_state.json is {ahead} commit(s) behind main "
         f"(last recorded: {known_sha}). The other platform may be operating "
         "on stale workspace context."
     )
-    fix = (
-        "Run `python3 tools/session_stop_hook.py` to auto-update, or update "
-        "catalog/session_state.json manually and commit."
-    )
-
     # Past the threshold this stops being advisory: a cross-platform handoff
     # reading state this far behind is reading fiction. The pre-commit wrapper
     # treats this check as regenerable and heals it automatically, so the block
     # normally resolves itself on the same commit that triggered it.
-    if ahead >= SESSION_STATE_BLOCKING_COMMITS:
-        return [error("session_state_freshness", details, fix)]
-
-    return [warning("session_state_freshness", details, fix)]
+    severity = error if ahead >= SESSION_STATE_BLOCKING_COMMITS else warning
+    return [severity("session_state_freshness", details, SESSION_STATE_FIX)]
 
 
 def verify_session_queue_lifecycle(root: Path) -> list[Finding]:

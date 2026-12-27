@@ -1,0 +1,137 @@
+{
+  "artifacts": [
+    {
+      "media_type": "application/x-ndjson",
+      "path": "asm-002f/0.1.0/episodes.jsonl",
+      "record_count": 1000,
+      "sha256": "69d6053a4804530d433243ae15a0fe1c4e1d7ff659eb44db03b1391b908427d9"
+    },
+    {
+      "media_type": "application/x-ndjson",
+      "path": "asm-002f/0.1.0/traces.jsonl",
+      "record_count": 1000,
+      "sha256": "3346ad13344df2d408e2f48a57e7429d26570e1c0ee52d47e4cc9123a1653977"
+    },
+    {
+      "media_type": "application/json",
+      "path": "asm-002f/0.1.0/splits.json",
+      "record_count": 1,
+      "sha256": "2ff375d2de8065c20aac3ecd5db0a582a330285c1e23726a73160a93d1eb80d4"
+    }
+  ],
+  "authority": "simulation",
+  "authority_counts": {
+    "simulation": 1000
+  },
+  "created_at": "2026-12-23T00:00:00Z",
+  "dataset_id": "asm.dataset.asm-002f",
+  "episode_count": 1000,
+  "generators": [
+    {
+      "component": "asm-001-generator",
+      "config_hash": "sha256:5c22bfd5afdb91a41da614124dae273b9060b9d1934fe05b6226787ef0f763da",
+      "version": "0.1.0"
+    }
+  ],
+  "governance": {
+    "classification": "restricted_simulation",
+    "licenses_resolved": true,
+    "public_release_eligible": false,
+    "review_refs": [
+      "reports/analysis/aurora_llm/ASM_TRAINING_READINESS_GATES__2026-12-12.md",
+      "reports/analysis/aurora_llm/ASM_002F_DISCLOSURE_REVIEW__2026-12-23.md"
+    ],
+    "telemetry_role": "observation_only",
+    "training_mode": "offline_frozen_manifest"
+  },
+  "known_limitations": [
+    "Non-canonical scenario families are ASM-002A generator choices (knob positions and coefficients), not canon.",
+    "Episode count is per turn record (streams x 20 turns).",
+    "Traces are restricted_simulation, so the manifest takes that classification.",
+    "Shards and splits.json live outside Git at the owner-chosen data home; only hashes are committed.",
+    "One intervention family (mediation offer); counterfactual pairs are world-only and recorded in the receipt.",
+    "traces.jsonl sha256 is platform-scoped (see generation_receipt host); another platform's traces may differ in the network hash and float last places only. Check with tools/asm_trace_compare.py."
+  ],
+  "promotion": {
+    "eligible": false,
+    "reason": "Frozen internal dataset; simulation authority, never canon."
+  },
+  "quality_gates": [
+    {
+      "evidence_refs": [
+        "tests/test_aurora_state_model_contract.py"
+      ],
+      "id": "G0",
+      "status": "passed"
+    },
+    {
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_002f/generation_receipt.json"
+      ],
+      "id": "G1",
+      "status": "passed"
+    },
+    {
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_002f/teacher_sufficiency_report.json"
+      ],
+      "id": "G1.5",
+      "status": "passed"
+    },
+    {
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_002f/generation_receipt.json",
+        "reports/analysis/aurora_llm/ASM_002F_DISCLOSURE_REVIEW__2026-12-23.md"
+      ],
+      "id": "G2",
+      "status": "passed"
+    }
+  ],
+  "record_type": "aurora_dataset_manifest",
+  "scenario_families": [
+    "l2.scn-0708.one-vs-many-selves"
+  ],
+  "schema_version": 2,
+  "schemas": {
+    "episode": "catalog/schemas/aurora_state_episode_v2.schema.json",
+    "epistemic_trace": "catalog/schemas/aurora_epistemic_trace_v2.schema.json"
+  },
+  "seed_policy": {
+    "derivation": "Explicit grid seeds per scope; fresh GUMAS and QSFE engines per stream; no shared RNG.",
+    "isolated_per_episode": true,
+    "records_post_initialization_rng_state_fingerprint": true,
+    "records_realized_seeds": true,
+    "scopes": [
+      "world",
+      "epistemic",
+      "intervention",
+      "serialization"
+    ]
+  },
+  "source_repositories": [
+    {
+      "github_head_revision": "8f44e089eb5add90676688ee016e41ecdb180e82",
+      "inspected_revision": "8f44e089eb5add90676688ee016e41ecdb180e82",
+      "relation": "github_unverified",
+      "repo": "Aurora_ORIONCORE_Directory_Main"
+    },
+    {
+      "github_head_revision": "33b781029be0aa300065d9befb6940d83b4606b5",
+      "inspected_revision": "33b781029be0aa300065d9befb6940d83b4606b5",
+      "relation": "github_unverified",
+      "repo": "aurora-cloudbank-symbolic-main"
+    }
+  ],
+  "split_policy": {
+    "group_keys": [
+      "scenario_family",
+      "generator_version",
+      "intervention_lineage",
+      "near_duplicate_content_hash"
+    ],
+    "leakage_check": "passed",
+    "strategy": "grouped_by_scenario_family"
+  },
+  "status": "frozen",
+  "version": "0.1.0"
+}

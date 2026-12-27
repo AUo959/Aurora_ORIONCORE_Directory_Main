@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "aurora_delegated_execution_contract",
+  "issue": "https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/95",
+  "principle": "Delegated model work is an ephemeral execution tree, not an authority tree. It returns findings and candidate deltas; only the owning surface's existing contract commits state.",
+  "authority_classes": {
+    "findings_only": {
+      "rank": 0,
+      "allows_deltas": false,
+      "description": "Findings, plans and evidence only. No state change is proposed."
+    },
+    "staging_request": {
+      "rank": 1,
+      "allows_deltas": true,
+      "surfaces": ["canon_ops.staging.L1", "canon_ops.staging.L2"],
+      "operations": ["create_staging_claim", "revise_staging_claim", "attach_outcome"],
+      "commit_path": "A candidate delta becomes a Canon Operations bridge request and goes through its six gates. The delegated tree never submits it.",
+      "description": "Proposes a staging change on CanonRec's L1 or L2 staging surface."
+    },
+    "runtime_transition": {
+      "rank": 2,
+      "allows_deltas": true,
+      "surfaces_require_transition_contract": true,
+      "description": "Proposes a change to governed runtime state that already has a registered transition contract."
+    }
+  },
+  "transition_contracts": {
+    "cloudbank.runtime.session_state": "CloudBank state transitions validated by modules/state_engine (CloudBank #1625 prototype)",
+    "auroraos.agent.working_memory": "AuroraOS agent working memory written through its tool layer (AuroraOS #13 spike)"
+  },
+  "forbidden": {
+    "operations": ["promote_to_canon", "canon_promote", "write_canon", "delete_canon", "rewrite_invariant"],
+    "surface_prefixes": ["canonrec.canon.", "canon.", "l1.deterministic."],
+    "authority_bases": ["model_confidence", "subagent_consensus", "self_reported"],
+    "private_reasoning_keys": ["reasoning", "reasoning_content", "reasoning_summary", "chain_of_thought", "encrypted_content", "thinking"]
+  },
+  "model_roles": {
+    "recorded": "2026-10-04 in issue 95 and issue 90 from OpenAI's model and guide pages; re-verify before any implementation or paid use",
+    "worker": {"model": "gpt-6-luna", "use": "cheap, bounded, high-volume work"},
+    "coordinator": {"model": "gpt-6.1-sol", "use": "delegated agentic work, including the Responses Multi-agent root"},
+    "frontier_escalation": {"model": "gpt-6-astra", "use": "tasks where the quality gain justifies the cost; not assumed to be a Multi-agent coordinator"},
+    "default_model_switch_authorized": false
+  },
+  "lifecycles": {
+    "single_agent": {
+      "reasoning_efforts": {"gpt-6.1-sol": ["low", "medium", "high", "xhigh", "max"]},
+      "allows": ["responses_compact", "reasoning_summary", "max_tool_calls", "configuration_update", "parallel_tool_calls", "async_tools"],
+      "incompatible_pairs": [["configuration_update", "automatic_compaction"], ["configuration_update", "automatic_truncation"]]
+    },
+    "multi_agent": {
+      "status": "beta",
+      "coordinator_models": ["gpt-6.1-sol", "gpt-5.6"],
+      "subagents_share_model_and_tools": true,
+      "max_concurrent_subagents_default": 3,
+      "implicit_server_compaction": true,
+      "unsupported": ["responses_compact", "reasoning_summary", "max_tool_calls", "configuration_update"],
+      "incompatible_pairs": [["async_tools", "parallel_tool_calls"]]
+    }
+  },
+  "children": [
+    "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1625",
+    "https://github.com/AUo959/AuroraOS/issues/13"
+  ],
+  "canonrec_ticket": "none: CanonRec stays an authority dependency and no canon-policy change is proposed",
+  "envelope_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["version", "task", "input_state", "execution", "agents", "tool_calls", "findings", "candidate_deltas", "authority_requested"],
+    "properties": {
+      "version": {"const": "1.0"},
+      "task": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["task_id", "root_task_id"],
+        "properties": {
+          "task_id": {"type": "string", "minLength": 1},
+          "root_task_id": {"type": "string", "minLength": 1},
+          "description": {"type": "string"}
+        }
+      },
+      "input_state": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["surface", "revision"],
+          "properties": {"surface": {"type": "string"}, "revision": {"type": "string", "minLength": 1}}
+        }
+      },
+      "execution": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["mode", "model", "reasoning_effort", "features"],
+        "properties": {
+          "mode": {"enum": ["single_agent", "multi_agent"]},
+          "model": {"type": "string"},
+          "reasoning_effort": {"type": "string"},
+          "max_concurrent_subagents": {"type": "integer", "minimum": 1},
+          "features": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+        }
+      },
+      "agents": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["agent_id", "parent_id", "role"],
+          "properties": {
+            "agent_id": {"type": "string", "minLength": 1},
+            "parent_id": {"type": ["string", "null"]},
+            "role": {"enum": ["coordinator", "subagent", "worker"]}
+          }
+        }
+      },
+      "tool_calls": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["call_id", "agent_id", "tool", "owner", "output_sha256"],
+          "properties": {
+            "call_id": {"type": "string", "minLength": 1},
+            "agent_id": {"type": "string"},
+            "tool": {"type": "string"},
+            "owner": {"const": "aurora"},
+            "output_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+          }
+        }
+      },
+      "findings": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["finding_id", "agent_id", "summary", "evidence"],
+          "properties": {
+            "finding_id": {"type": "string", "minLength": 1},
+            "agent_id": {"type": "string"},
+            "summary": {"type": "string"},
+            "evidence": {"type": "array", "items": {"type": "string"}}
+          }
+        }
+      },
+      "candidate_deltas": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["delta_id", "agent_id", "authority_class", "surface", "base_revision", "operation", "payload_sha256", "tool_call_ids"],
+          "properties": {
+            "delta_id": {"type": "string", "minLength": 1},
+            "agent_id": {"type": "string"},
+            "authority_class": {"type": "string"},
+            "surface": {"type": "string"},
+            "base_revision": {"type": "string"},
+            "operation": {"type": "string"},
+            "payload_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "tool_call_ids": {"type": "array", "items": {"type": "string"}},
+            "authority_basis": {"type": "string"},
+            "confidence": {"type": "number"}
+          }
+        }
+      },
+      "authority_requested": {"type": "string"},
+      "validation": {"type": "object"},
+      "commit": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["accepted_delta_ids", "rejected_delta_ids", "final_revisions"],
+        "properties": {
+          "accepted_delta_ids": {"type": "array", "items": {"type": "string"}},
+          "rejected_delta_ids": {"type": "array", "items": {"type": "string"}},
+          "final_revisions": {"type": "object", "additionalProperties": {"type": "string"}}
+        }
+      },
+      "telemetry": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "input_tokens": {"type": "integer", "minimum": 0},
+          "cached_input_tokens": {"type": "integer", "minimum": 0},
+          "cache_write_tokens": {"type": "integer", "minimum": 0},
+          "output_tokens": {"type": "integer", "minimum": 0},
+          "latency_ms": {"type": "integer", "minimum": 0},
+          "cost_usd": {"type": "number", "minimum": 0}
+        }
+      }
+    }
+  }
+}

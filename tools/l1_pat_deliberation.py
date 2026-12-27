@@ -259,6 +259,10 @@ class Watch:
             self.inbox[msg["to"]][msg["id"]] = msg
             self.ledger.append({"event": "delivered", "tick": tick, "id": msg["id"], "to": msg["to"]})
 
+    def delivery_tick(self, kind, tick):
+        """Schedule a validated PAT on the broker's simulated clock."""
+        return tick + 1 + (self.challenge_delay if kind == "challenge" else 0)
+
     def send(self, action, role, tick, visible):
         """Record a validated message and schedule its delivery."""
         kind = validate_route(action, role)
@@ -266,13 +270,12 @@ class Watch:
         validate_reply(action.get("reply_to"), kind, self.inbox[role], role)
         if any(msg["kind"] == kind for msg in self.outbox[role]):
             raise ValueError(f"duplicate PAT action from {role}")
-        extra_delay = self.challenge_delay if kind == "challenge" else 0
         message = {
             "id": f"pat-{role}-{len(self.outbox[role]) + 1}",
             "from": role, "to": action["to"], "kind": kind,
             "claim": action["claim"], "evidence": sorted(REQUIRED_EVIDENCE[kind]),
             "reply_to": action.get("reply_to"), "sent_at": tick,
-            "deliver_at": tick + 1 + extra_delay,
+            "deliver_at": self.delivery_tick(kind, tick),
         }
         self.outbox[role].append(message)
         self.pending.append(message)
