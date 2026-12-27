@@ -273,6 +273,14 @@ class TestMutations(unittest.TestCase):
         self.path.write_text(sio.dumps_canonical(state))
         self.assertEqual(review(assigned_to="codex"), 1)
 
+    def test_review_item_stores_offset_dates_as_utc(self):
+        self.path.write_text(sio.dumps_canonical(_valid_state()))
+        for given in ("2999-01-01T00:00:00+00:00", "2998-12-31T19:00:00-05:00"):
+            args = self._ns(item_id="task-2", review_at=given, note="n", next_action=None, assigned_to=None)
+            self.assertEqual(sio.op_review_item(args), 0)
+            item = json.loads(self.path.read_text())["task_queue"][0]
+            self.assertEqual(item["review_at"], "2999-01-01T00:00:00Z")
+
     def test_wait_active_owner_gate_requires_decision_packet(self):
         rc = sio.op_wait_active(
             self._ns(

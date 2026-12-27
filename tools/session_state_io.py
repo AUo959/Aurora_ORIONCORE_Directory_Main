@@ -392,12 +392,15 @@ def op_ready_item(args: argparse.Namespace) -> int:
     return 0
 
 
-def _is_future(timestamp: str) -> bool:
-    """Tell whether an ISO timestamp with an offset lies ahead."""
+def _future_utc(timestamp: str) -> str | None:
+    """Return a future ISO timestamp in the queue's UTC form, or None if it is unusable."""
     try:
-        return datetime.fromisoformat(timestamp.replace("Z", "+00:00")) > datetime.now(timezone.utc)
-    except (TypeError, ValueError):
-        return False
+        parsed = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+        if parsed <= datetime.now(timezone.utc):
+            return None
+        return parsed.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except (TypeError, ValueError, OverflowError):
+        return None
 
 
 def op_review_item(args: argparse.Namespace) -> int:
@@ -407,14 +410,15 @@ def op_review_item(args: argparse.Namespace) -> int:
     if match is None:
         print(f"session-state-io: no queue item with id '{args.item_id}'", file=sys.stderr)
         return 1
-    if not _is_future(args.review_at):
+    review_at = _future_utc(args.review_at)
+    if review_at is None:
         print("session-state-io: --review-at must be a future ISO timestamp with an offset", file=sys.stderr)
         return 1
     if args.assigned_to and match.get("approval_required") is True:
         print("session-state-io: an owner gate can't be reassigned by a review", file=sys.stderr)
         return 1
     now = _now()
-    match["review_at"], match["updated_at"] = args.review_at, now
+    match["review_at"], match["updated_at"] = review_at, now
     entry = f"{now[:10]} review: {args.note}"
     match["progress_note"] = "\n".join(filter(None, [match.get("progress_note"), entry]))
     match.update({k: v for k, v in (("next_action", args.next_action), ("assigned_to", args.assigned_to)) if v})
@@ -422,7 +426,7 @@ def op_review_item(args: argparse.Namespace) -> int:
     findings = save(state)
     if findings:
         return _refuse(findings)
-    print(f"session-state-io: reviewed '{args.item_id}', next on {args.review_at[:10]}")
+    print(f"session-state-io: reviewed '{args.item_id}', next on {review_at[:10]}")
     return 0
 
 
