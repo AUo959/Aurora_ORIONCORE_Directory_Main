@@ -1,6 +1,6 @@
 # Observatory Exercise — 240-Turn Complacency-Cycle Test Case
 
-**Run:** 2026-12-27T10:59:02Z | **Horizon:** 240 turns | **Seeds:** 42, 7, 99 | **Pipeline:** committed mechanic stack via `gumas_memory_run`
+**Run:** 2026-12-27T11:02:29Z | **Horizon:** 240 turns | **Seeds:** 42, 7, 99 | **Pipeline:** committed mechanic stack via `gumas_memory_run`
 
 > Senior staff convened in the Observatory to run the living-galaxy dynamic under standing conditions for a full 240-turn horizon — twice the canonical sim window — and certify it from instruments, not memory.
 
