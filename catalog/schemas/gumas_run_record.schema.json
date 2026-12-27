@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aurora.local/schemas/gumas_run_record.schema.json",
+  "title": "GUMAS run record",
+  "description": "The short account a finished GUMAS (L2) run leaves for Aurora's awareness loop. Mirrors simulation/runtime/gumas_run_record.py in aurora-cloudbank-symbolic, which owns the contract. Never canon.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "run_id",
+    "kind",
+    "layer",
+    "canon_status",
+    "canon_promotion",
+    "finished_on",
+    "title",
+    "grade",
+    "what_happened",
+    "what_decided_it",
+    "replay",
+    "evidence",
+    "checks_passed",
+    "limits"
+  ],
+  "properties": {
+    "schema": {
+      "const": "aurora.gumas_run_record.v1"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{2,119}$"
+    },
+    "kind": {
+      "enum": [
+        "battle",
+        "study"
+      ]
+    },
+    "layer": {
+      "const": "L2"
+    },
+    "canon_status": {
+      "const": "non_canon_simulation_instance"
+    },
+    "canon_promotion": {
+      "const": false
+    },
+    "finished_on": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    },
+    "grade": {
+      "enum": [
+        "evidence",
+        "exploratory"
+      ]
+    },
+    "what_happened": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "measured"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "measured": {
+          "type": "object",
+          "maxProperties": 24,
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ],
+            "maxLength": 600
+          }
+        }
+      }
+    },
+    "what_decided_it": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basis",
+        "summary",
+        "measured"
+      ],
+      "properties": {
+        "basis": {
+          "enum": [
+            "engine_rule",
+            "paired_comparison",
+            "not_established"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "measured": {
+          "type": "object",
+          "maxProperties": 24,
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ],
+            "maxLength": 600
+          }
+        }
+      }
+    },
+    "replay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "commit",
+        "clean",
+        "command",
+        "inputs",
+        "expect"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^([0-9a-f]{40}|SAME_AS_RECORD)$"
+        },
+        "clean": {
+          "type": "boolean"
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "inputs": {
+          "type": "object",
+          "maxProperties": 24,
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ],
+            "maxLength": 600
+          }
+        },
+        "expect": {
+          "type": "object",
+          "maxProperties": 24,
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ],
+            "maxLength": 600
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "repository",
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "checks_passed": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "limits": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 600
+      }
+    }
+  }
+}
