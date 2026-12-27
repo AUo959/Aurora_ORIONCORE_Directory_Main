@@ -14,6 +14,7 @@ def leave_record(engine, before, workspace: Path, output_path: Path, publish: bo
     """Write the run's short record beside its output and, when asked, where Aurora looks."""
     sys.path.insert(0, str(workspace / "tools"))
     try:
+        import gumas_run_expectation as expectations
         import gumas_run_record as records
         code = records.code_state(workspace)
     except (ImportError, OSError, subprocess.CalledProcessError) as exc:
@@ -29,7 +30,9 @@ def leave_record(engine, before, workspace: Path, output_path: Path, publish: bo
     record = records.galaxy_record(engine, before, code, replayed)
     paths = {"run_record": str(records.save(record, output_path.parent))}
     if publish:
-        paths["published_record"] = str(records.publish(record, workspace))
+        published = records.publish(record, workspace)
+        paths["published_record"] = str(published)
+        paths["published_expectation"] = str(expectations.publish(published))
     return paths
 
 
