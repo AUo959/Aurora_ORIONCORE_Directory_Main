@@ -134,7 +134,9 @@ Evidence (Library) → Forecasts (Spine) → Outcomes (Library) → Calibration 
 
 CENTCOM · EUCOM · INDOPACOM · SOCOM · CYBERCOM
 
-**Operational stats:** 551 personnel · 4 divisions · $2.847B annual · 500TB daily intake · 84.7% 12-month accuracy · 127-day avg warning lead time
+**Simulated institution profile:** 551 personnel · 4 divisions · $2.847B annual · 500TB daily intake
+
+**Forecast accuracy:** not established; see the [Forecast Record](https://github.com/AUo959/qgia-knowledge-spine#forecast-record)
 
 ---
 
