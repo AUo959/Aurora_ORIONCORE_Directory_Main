@@ -94,6 +94,29 @@ class CheckTests(unittest.TestCase):
             self.assertEqual(csn.find_violations(canon=canon), [])
             self.assertEqual([a["entity_id"] for a in csn.find_annotations(canon=canon)], ["char_z"])
 
+    def test_former_tenure_does_not_excuse_other_fields(self):
+        """The exemption covers the documented office, not the record's name or another title."""
+        office = "Director of the Galactic Security Bureau"
+        with tempfile.TemporaryDirectory() as tmp:
+            canon = _canon(tmp, {
+                "entity_kind": "character", "entity_id": "char_w", "role": office,
+                "name": "Galactic Security Bureau", "title": "Chief, Galactic Security Bureau",
+                "office_tenure": {"office": office, "tenure": "former"},
+            })
+            fields = [v["field"] for v in csn.find_violations(canon=canon)]
+        self.assertEqual(fields, ["name", "title"])
+
+    def test_resolved_note_does_not_excuse_an_asserted_name(self):
+        """A settled conflict means the record should have changed, not that it may stay."""
+        with tempfile.TemporaryDirectory() as tmp:
+            canon = _canon(tmp, {
+                "entity_kind": "organization", "entity_id": "org_v", "name": "Galactic Security Bureau",
+                "agency_name_conflict": {"question": "Galactic Security Bureau or UIB?",
+                                         "status": "RESOLVED 2026-11-30: UIB"},
+            })
+            fields = [v["field"] for v in csn.find_violations(canon=canon)]
+        self.assertEqual(fields, ["name"])
+
     def test_violations_carry_their_authority(self):
         """A finding cites the ruling, or it cannot be acted on."""
         with tempfile.TemporaryDirectory() as tmp:

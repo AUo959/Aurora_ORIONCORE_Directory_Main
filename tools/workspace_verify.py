@@ -243,6 +243,11 @@ def verify_privacy_redaction(root: Path) -> list[Finding]:
     return findings
 
 
+def branch_matches_registry(branch: str, head_sha: str, expected_branch: str, expected_head_sha: str) -> bool:
+    """Accept the registered branch, or a detached checkout exactly at the pinned commit."""
+    return branch == expected_branch or (branch == "HEAD" and head_sha == expected_head_sha)
+
+
 def verify_repo_registry(root: Path) -> list[Finding]:
     repo_entries, findings = load_manifest_entries(root, "repo_registry.yaml", "repos")
     if findings:
@@ -325,7 +330,7 @@ def verify_repo_registry(root: Path) -> list[Finding]:
         head_sha = head_result.stdout.strip()
         expected_branch = str(repo.get("branch", "")).strip()
         expected_head_sha = str(repo.get("head_sha", "")).strip()
-        if branch != expected_branch:
+        if not branch_matches_registry(branch, head_sha, expected_branch, expected_head_sha):
             findings.append(
                 error(
                     "repo_branch_match",

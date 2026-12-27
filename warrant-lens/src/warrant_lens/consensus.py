@@ -8,7 +8,8 @@
 # Each entry under `settled_claim_markers.<domain>.settled_claims` names a
 # question the owning field treats as settled and the artifact class that
 # settles it. An entry matches a claim when every `match_all` group has at
-# least one term in the claim text (case-insensitive substring match).
+# least one term in the claim text (case-insensitive substring match) and no
+# `exclude_any` term appears. Exclusions name neighbouring, unsettled questions.
 #
 # Matching identifies the settled QUESTION, not which answer is argued: a
 # claim and its negation match the same entry. That keeps the verdict
@@ -39,10 +40,13 @@ class SettledClaim:
     claim_id: str
     match_all: tuple[tuple[str, ...], ...]
     consensus_basis: str
+    exclude_any: tuple[str, ...] = ()
 
     def matches(self, text: str) -> bool:
-        """Return True when every match group has a term in the text."""
+        """Return True when every match group has a term in the text and no excluded term is."""
         low = text.lower()
+        if any(term in low for term in self.exclude_any):
+            return False
         return bool(self.match_all) and all(
             any(term in low for term in group) for group in self.match_all
         )
@@ -74,7 +78,9 @@ def _parse_entry(entry: Any, domain: str) -> SettledClaim:
     if not isinstance(groups, list) or not groups:
         raise SettledClaimConfigError(f"{domain}.settled_claims[{claim_id}] needs match_all groups")
     parsed = tuple(_parse_group(g, claim_id) for g in groups)
-    return SettledClaim(claim_id=claim_id, match_all=parsed, consensus_basis=basis)
+    raw_exclude = entry.get("exclude_any")
+    exclude = _parse_group(raw_exclude, claim_id) if raw_exclude is not None else ()
+    return SettledClaim(claim_id=claim_id, match_all=parsed, consensus_basis=basis, exclude_any=exclude)
 
 
 def _parse_group(group: Any, claim_id: str) -> tuple[str, ...]:

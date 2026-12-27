@@ -185,6 +185,28 @@ def test_no_admissible_class_is_unresolved(workspace: Path) -> None:
     _expect(result["unresolved"][0]["reason"] == "no active CANON ship class is bound to velar_imperium", "reason")
 
 
+def test_a_class_the_record_already_names_is_kept(workspace: Path) -> None:
+    """An existing class_entity_id fixes the class; one outside the admissible set is reported."""
+    canonrec = workspace / core.CANONREC_REL
+    for named in ("cls_alpha", "cls_beta"):
+        _write(canonrec / OPEN_REL, _vessel("vessel_open", None, class_entity_id=named))
+        record = json.loads((canonrec / OPEN_REL).read_text(encoding="utf-8"))
+        for seed in range(8):
+            rows = producer.resolve_vessel_class(canonrec, record, producer.DrawKey(seed, "s", OPEN_REL, "class_id"))
+            _expect([r["value"] for r in rows] == [f"CLASS-{named.upper()}-01"], f"{named} seed {seed}: {rows}")
+    record["class_entity_id"] = "cls_raider"
+    outcome = producer.resolve_vessel_class(canonrec, record, producer.DrawKey(1, "s", OPEN_REL, "class_id"))
+    _expect(isinstance(outcome, str) and "cls_raider" in outcome, str(outcome))
+
+
+@pytest.mark.parametrize("rel", [SET_REL, "canon/L2/entities/ship_classes/cls_new.json"])
+def test_uncommitted_draw_inputs_are_refused(workspace: Path, rel: str) -> None:
+    """The draw reads every class and vessel, so an edit or a new file there blocks the run."""
+    _write(workspace / core.CANONREC_REL / rel, _ship_class("cls_new", ["galactic_union"]))
+    with pytest.raises(ACEError, match="uncommitted"):
+        _produce(workspace)
+
+
 def test_uncommitted_targets_and_repeat_artifacts_are_refused(workspace: Path) -> None:
     """The run decides only against committed canon and never overwrites an artifact."""
     _produce(workspace)

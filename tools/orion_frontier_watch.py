@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROLES = {"engineering", "records", "command"}
-DRIVES = {"ready", "waiting", "in_progress", "blocked"}
+DRIVES = {"ready", "waiting", "in_progress", "blocked", "active", "suspended"}
 PLATFORMS = {"codex", "claude-code", "operator"}
 FIELDS = {
     "observe": {"case", "kind", "id", "at", "by", "platform", "ref", "revision", "note"},
@@ -75,12 +75,14 @@ def check_queue_item(item, items):
 
 
 def queue_cases(queue):
-    """Index the root queue's cases by id after validating each row."""
+    """Index the active task and the root queue's cases by id after validating each row."""
     items = {}
     rows = queue.get("task_queue") if isinstance(queue, dict) else None
     if not isinstance(rows, list):
         raise ValueError("expected root session state with task_queue")
-    for item in rows:
+    # Starting an item moves it out of task_queue, so the active task is a case too.
+    active = queue.get("active_task")
+    for item in ([] if active is None else [active]) + rows:
         items[check_queue_item(item, items)] = item
     return items
 

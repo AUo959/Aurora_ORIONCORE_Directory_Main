@@ -105,6 +105,10 @@ def test_cloudbank_and_auroraos_read_models_agree(built):
     cloudbank = vs.cloudbank_snapshot(slice_, built["runs"], built["atoms"])
     aurora = vs.auroraos_view(slice_)
     CHECK.assertTrue(vs.read_models_agree(cloudbank, aurora))
+    for key in ("repository", "commit", "path"):
+        moved = copy.deepcopy(aurora)
+        moved[0]["entries"][0]["source"][key] = "elsewhere"
+        CHECK.assertFalse(vs.read_models_agree(cloudbank, moved), key)
     CHECK.assertTrue(cloudbank["synthetic"])
     CHECK.assertEqual([b["replay"] for b in cloudbank["branches"]], ["MATCHED", "MATCHED"])
     labels = {r["classification"] for r in cloudbank["records"]}

@@ -54,6 +54,9 @@ def _relative_artifact(artifact_ref: Any) -> Path:
 def _artifact_path(root: Path, artifact_ref: str) -> tuple[Path, str]:
     """Resolve a run artifact, refusing anything outside reports/simulation."""
     rel = _relative_artifact(artifact_ref)
+    # Git records a symlink's target text, not the bytes it points at, so a linked artifact has no commit of its own.
+    if any((root / part).is_symlink() for part in [rel, *rel.parents][:-1]):
+        raise ACEError(f"simulation artifact is reached through a symlink: {rel.as_posix()}", code=_INVALID)
     path = (root / rel).resolve()
     if root.resolve() not in path.parents or not path.is_file():
         raise ACEError(f"simulation artifact does not exist: {rel.as_posix()}", code="target_unavailable")

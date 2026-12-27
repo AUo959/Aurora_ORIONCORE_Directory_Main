@@ -61,7 +61,7 @@ calibrate-demo: ## Generate a trace, then label it from a sample CSV
 	@echo "claim_id,worth_attention,notes"           >  $(TRACE_DIR)/labels.csv
 	@echo "c_00073_00109,yes,real evidentiary gap"   >> $(TRACE_DIR)/labels.csv
 	$(PY) -m warrant_lens calibrate \
-		$(TRACE_DIR)/WARRANTLENS__TRACE__smoke__v1.0__*.jsonl \
+		"$$(ls -t $(TRACE_DIR)/WARRANTLENS__TRACE__smoke__v*__????-??-??.jsonl | head -n 1)" \
 		--labels $(TRACE_DIR)/labels.csv \
 		--out-dir $(TRACE_DIR)
 

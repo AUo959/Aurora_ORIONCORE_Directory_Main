@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
@@ -46,6 +47,16 @@ def _agents_by_id(agents: list[dict]) -> dict:
     return by_id
 
 
+def _reaches_root(agent_id: str, agents: dict) -> bool:
+    """Return True when the agent's parent chain ends at the root."""
+    seen: set[str] = set()
+    current: str | None = agent_id
+    while current is not None and current not in seen:
+        seen.add(current)
+        current = agents[current]["parent_id"]
+    return current is None
+
+
 def _check_tree(envelope: dict) -> None:
     agents = _agents_by_id(envelope["agents"])
     roots = [a["role"] for a in agents.values() if a["parent_id"] is None]
@@ -55,6 +66,9 @@ def _check_tree(envelope: dict) -> None:
     orphans = [a["agent_id"] for a in agents.values() if a["parent_id"] not in parents]
     if orphans:
         raise EnvelopeError(f"/agents/{orphans[0]}: parent is not in the tree")
+    looped = [agent_id for agent_id in agents if not _reaches_root(agent_id, agents)]
+    if looped:
+        raise EnvelopeError(f"/agents/{looped[0]}: parent chain loops and never reaches the coordinator")
     _check_owners(envelope, set(agents))
 
 
@@ -134,27 +148,28 @@ def _class_finding(delta: dict, contract: dict, requested: str) -> str | None:
     return None
 
 
-def _evidence_finding(delta: dict, calls: set[str], revisions: dict) -> str | None:
-    missing = [c for c in delta["tool_call_ids"] if c not in calls]
+def _evidence_finding(delta: dict, context: dict) -> str | None:
+    missing = [c for c in delta["tool_call_ids"] if c not in context["calls"]]
     if missing:
         return f"tool call {missing[0]} is not in the envelope"
-    current = revisions.get(delta["surface"])
+    current = context["revisions"].get(delta["surface"])
     if current is None:
         return f"surface {delta['surface']} was not in the bounded input state"
     if delta["base_revision"] != current:
         return "base revision is stale"
+    if delta["base_revision"] != context["snapshot"][delta["surface"]]:
+        return "base revision is not the one the input snapshot recorded"
     return None
 
 
 def _judge(delta: dict, context: dict) -> dict:
     contract = context["contract"]
     finding = None
-    if delta["delta_id"] in context["seen"]:
+    if context["delta_ids"][delta["delta_id"]] > 1:
         finding = "duplicate delta_id"
     finding = finding or _forbidden(delta, contract)
     finding = finding or _class_finding(delta, contract, context["requested"])
-    finding = finding or _evidence_finding(delta, context["calls"], context["revisions"])
-    context["seen"].add(delta["delta_id"])
+    finding = finding or _evidence_finding(delta, context)
     if finding:
         return {"delta_id": delta["delta_id"], "decision": "rejected", "finding": finding, "commit_path": None}
     return {"delta_id": delta["delta_id"], "decision": "accepted", "finding": None,
@@ -164,11 +179,15 @@ def _judge(delta: dict, context: dict) -> dict:
 def decide(envelope: dict, contract: dict, current_revisions: dict[str, str]) -> dict:
     """Decide each candidate delta. Return the validation block and the commit plan."""
     # ``current_revisions`` is what each surface reports now, so a delta built
-    # on an older snapshot is rejected as stale.
+    # on an older snapshot is rejected as stale. It must also name the revision
+    # its own input snapshot recorded. A delta_id used twice is ambiguous, so
+    # every use of it is rejected.
     validate_envelope(envelope, contract)
     context = {
-        "contract": contract, "requested": envelope["authority_requested"], "seen": set(),
+        "contract": contract, "requested": envelope["authority_requested"],
+        "delta_ids": Counter(d["delta_id"] for d in envelope["candidate_deltas"]),
         "calls": {c["call_id"] for c in envelope["tool_calls"]},
+        "snapshot": {s["surface"]: s["revision"] for s in envelope["input_state"]},
         "revisions": {s["surface"]: current_revisions.get(s["surface"]) for s in envelope["input_state"]},
     }
     results = [_judge(delta, context) for delta in envelope["candidate_deltas"]]

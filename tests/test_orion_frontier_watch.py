@@ -40,6 +40,14 @@ class TestFrontierWatch(unittest.TestCase):
     def view(self, role, cutoff=None, case=CASE):
         return project(self.queue, self.log, role, cutoff, [case])["cases"][0]
 
+    def test_started_case_stays_visible_as_the_active_task(self):
+        for status in ("active", "suspended"):
+            queue = {"active_task": dict(item(CASE, True), status=status), "task_queue": [item(OTHER)]}
+            cases = {view["case"]: view for view in project(queue, self.log, "records")["cases"]}
+            self.assertEqual(cases[CASE]["queue"]["status"], status)
+            self.assertTrue(cases[CASE]["observations"])
+            self.assertEqual({v["case"] for v in project(queue, [], "command")["cases"]}, {CASE, OTHER})
+
     def test_filing_is_not_delivery_and_delivery_is_not_retroactive(self):
         self.assertEqual(self.view("command", EARLY)["observations"], [])
         self.assertEqual(len(self.view("engineering", EARLY)["observations"]), 1)

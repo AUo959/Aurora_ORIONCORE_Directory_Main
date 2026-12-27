@@ -431,14 +431,19 @@ def auroraos_view(slice_: Slice) -> list[dict]:
     return view
 
 
+def _source_identity(source: dict) -> tuple:
+    """Return the fields that say which committed file a source is."""
+    return tuple(source[key] for key in ("repository", "commit", "path", "sha256"))
+
+
 def read_models_agree(cloudbank: dict, aurora: list[dict]) -> bool:
     """Check that CloudBank and AuroraOS show the same layer, source and receipt for each entry."""
     left = {
-        (r["layer"], r["source"]["sha256"], r["receipt_sha256"])
+        (r["layer"], _source_identity(r["source"]), r["receipt_sha256"])
         for r in cloudbank["records"] if r["kind"] != "chronicle"
     }
     right = {
-        (view["target"]["layer"], e["source"]["sha256"], e["receipt_sha256"])
+        (view["target"]["layer"], _source_identity(e["source"]), e["receipt_sha256"])
         for view in aurora for e in view["entries"]
     }
     return left == right

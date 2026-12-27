@@ -33,7 +33,7 @@ import asm_world_adapter as adapter
 BATTERY_VERSION = "asm-nightly-battery/0.1.0"
 BATTERY_EPOCH = dt.date(2026, 12, 22)
 FIRST_BATTERY_SEED = 100_000
-SEEDS_PER_NIGHT = 10
+SEEDS_PER_NIGHT = 10  # also the fixed block size: a run may use fewer seeds, never more
 REPO_ROOT = Path(__file__).resolve().parents[2]
 EVALUATION_FAMILIES = frozenset(
     families.ASM_002D_VALIDATION + families.ASM_002D_TEST + families.ASM_002E_EVALUATION
@@ -50,7 +50,9 @@ def night_index(night: dt.date) -> int:
 
 def night_seeds(night: dt.date, per_night: int = SEEDS_PER_NIGHT) -> Tuple[int, ...]:
     """Return the night's world seeds: a block no other night and no sealed grid uses."""
-    start = FIRST_BATTERY_SEED + night_index(night) * per_night
+    if not 1 <= per_night <= SEEDS_PER_NIGHT:
+        raise ValueError(f"seeds per night must be 1 to {SEEDS_PER_NIGHT}, the size of one night's block")
+    start = FIRST_BATTERY_SEED + night_index(night) * SEEDS_PER_NIGHT
     return tuple(range(start, start + per_night))
 
 

@@ -42,7 +42,8 @@ PLACEHOLDER = re.compile(r"^~.*~")
 # to point a clone at an arbitrary URL or transport.
 ALLOWED_REMOTE = re.compile(r"^https://github\.com/AUo959/[A-Za-z0-9._-]+$")
 NEEDS_WORK = ("missing", "wrong_commit")
-LABELS = {"skipped": "skipped ", "in_sync": "ok      ", "failed": "FAILED  "}
+FAILURES = ("failed", "unreadable")
+LABELS = {"skipped": "skipped ", "in_sync": "ok      ", "failed": "FAILED  ", "unreadable": "FAILED  "}
 
 
 def _git(cwd: Path, *args: str):
@@ -113,12 +114,11 @@ def _line(record: dict[str, Any], check: bool) -> str:
         return f"  [{LABELS[state]}] {name}: {record['reason']}"
     if state == "in_sync":
         return f"  [{LABELS[state]}] {name} @ {record['head_sha'][:12]}"
-    if state == "failed":
-        return f"  [{LABELS[state]}] {name}: {record.get('result')}"
+    if state in FAILURES:
+        return f"  [{LABELS[state]}] {name}: {record.get('result') or record.get('detail') or state}"
     verb = "would materialise" if check else record.get("result", "materialised")
-    detail = record.get("detail") or f"{state} -> {verb}"
     label = "drift   " if check else "fixed   "
-    return f"  [{label}] {name} ({record.get('path')}): {detail}"
+    return f"  [{label}] {name} ({record.get('path')}): {state} -> {verb}"
 
 
 def _print_report(records: list[dict[str, Any]], check: bool) -> None:
@@ -144,12 +144,12 @@ def _load_entries() -> list[dict[str, Any]] | None:
 
 
 def _exit_code(records: list[dict[str, Any]], needs_work: list[dict[str, Any]], check: bool) -> int:
-    """Return 1 for drift in --check mode, 2 for a failed materialisation, else 0."""
-    if check and needs_work:
-        print("\nWorkspace does not match the registry. Run `make registry-bootstrap`.")
-        return 1
-    if any(r["state"] == "failed" for r in records):
+    """Return 2 for a failed or unreadable checkout, 1 for drift in --check mode, else 0."""
+    if any(r["state"] in FAILURES for r in records):
         return 2
+    if check and needs_work:
+        print("\nWorkspace does not match the registry. Run `make registry-bootstrap`.", file=sys.stderr)
+        return 1
     return 0
 
 

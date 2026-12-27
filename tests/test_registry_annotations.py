@@ -1,9 +1,13 @@
 """Registry annotations survive a rescan, and bootstrap clones only real pins."""
 
+import contextlib
+import io
+import json
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
@@ -90,6 +94,35 @@ class BootstrapActionableTests(unittest.TestCase):
         for url in ("https://example.com/AUo959/x", "file:///etc", "ext::sh -c id", ""):
             entry = {"path": "nested", "head_sha": "abc", "remote_url": url}
             self.assertIsNone(registry_bootstrap.actionable(entry))
+
+
+class BootstrapReportTests(unittest.TestCase):
+    """What registry_bootstrap reports when a checkout is off-pin or unreadable."""
+
+    def _run(self, state: str, *argv: str) -> tuple[int, str, str]:
+        """Run the tool against one entry in the given state."""
+        record = {"name": "nested", "path": "nested", "state": state, "detail": "fatal: bad object", "head_sha": "a"}
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(registry_bootstrap, "_load_entries", return_value=[{}]), \
+                mock.patch.object(registry_bootstrap, "inspect", return_value=record), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = registry_bootstrap.main(list(argv))
+        return code, out.getvalue(), err.getvalue()
+
+    def test_an_unreadable_checkout_is_a_failure(self):
+        """It exits 2 and is never called fixed."""
+        for argv in ((), ("--check",)):
+            code, out, _err = self._run("unreadable", *argv)
+            self.assertEqual(code, 2)
+            self.assertIn("FAILED", out)
+            self.assertNotIn("fixed", out)
+
+    def test_json_output_stays_parseable_on_drift(self):
+        """The advice line goes to stderr."""
+        code, out, err = self._run("missing", "--check", "--json")
+        self.assertEqual(code, 1)
+        self.assertEqual(json.loads(out)["records"][0]["state"], "missing")
+        self.assertIn("registry-bootstrap", err)
 
 
 if __name__ == "__main__":

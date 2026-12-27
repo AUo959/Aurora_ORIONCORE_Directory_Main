@@ -150,6 +150,22 @@ def _class_basis(allegiance: str, options: list[tuple[dict[str, Any], int]], key
     )
 
 
+def _class_options(
+    canonrec: Path, record: Mapping[str, Any], allegiance: str
+) -> list[tuple[dict[str, Any], int]] | str:
+    """Return the weighted classes the vessel may take, or say why there are none."""
+    classes = _admissible_classes(canonrec, allegiance)
+    if not classes:
+        return f"no active CANON ship class is bound to {allegiance}"
+    named = record.get("class_entity_id")
+    if named is not None:
+        classes = [row for row in classes if row["entity_id"] == named]
+    if not classes:
+        return f"the vessel already names {named}, which is not an active CANON ship class bound to {allegiance}"
+    census = _census(canonrec, allegiance)
+    return [(row, 1 + census.get(row["entity_id"], 0)) for row in classes]
+
+
 def resolve_vessel_class(canonrec: Path, record: Mapping[str, Any], key: DrawKey) -> list[dict[str, Any]] | str:
     """Settle an open vessel class from the admissible classes, or say why not."""
     if not _is_open(record, "class_id"):
@@ -157,12 +173,14 @@ def resolve_vessel_class(canonrec: Path, record: Mapping[str, Any], key: DrawKey
     allegiance = record.get("allegiance")
     if not isinstance(allegiance, str):
         return "the vessel has no allegiance to bind a class to"
-    census = _census(canonrec, allegiance)
-    options = [(row, 1 + census.get(row["entity_id"], 0)) for row in _admissible_classes(canonrec, allegiance)]
-    if not options:
-        return f"no active CANON ship class is bound to {allegiance}"
+    options = _class_options(canonrec, record, allegiance)
+    if isinstance(options, str):
+        return options
     chosen = _weighted_pick(options, key.fraction())
-    basis = _class_basis(allegiance, options, key, chosen["entity_id"])
+    if _is_open(record, "class_entity_id"):
+        basis = _class_basis(allegiance, options, key, chosen["entity_id"])
+    else:
+        basis = f"The record already names {chosen['entity_id']}, an active CANON ship class bound to {allegiance}."
     class_row = {"field": "class_id", "value": chosen["class_id"], "basis": basis}
     undetermined = _class_undetermined(record)
     if undetermined:
@@ -202,11 +220,12 @@ def _target_record(canonrec: Path, target_ref: str) -> dict[str, Any] | None:
 
 
 def _require_clean(canonrec: Path, assignment: Mapping[str, Any]) -> None:
-    """Refuse targets with uncommitted CanonRec edits, so the run decides against committed state."""
-    refs = sorted({row["target_ref"] for row in assignment["fields"]})
+    """Refuse uncommitted CanonRec edits to the targets or to the classes and vessels the draw reads."""
+    inputs = {SHIP_CLASS_ROOT.as_posix(), VESSEL_ROOT.as_posix()}
+    refs = sorted({row["target_ref"] for row in assignment["fields"]} | inputs)
     dirty = _git(canonrec, "status", "--porcelain", "--", *refs, check=False)
     if dirty:
-        raise ACEError(f"CanonRec targets have uncommitted changes: {dirty}", code=_INVALID)
+        raise ACEError(f"CanonRec targets or draw inputs have uncommitted changes: {dirty}", code=_INVALID)
 
 
 def _settle(

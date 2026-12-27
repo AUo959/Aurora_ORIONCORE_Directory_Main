@@ -101,11 +101,23 @@ def test_surface_outside_the_bounded_snapshot_is_rejected(envelope, contract):
 def test_duplicate_delta_id_is_rejected(envelope, contract):
     envelope["candidate_deltas"].append(copy.deepcopy(envelope["candidate_deltas"][0]))
     _, result = _decision(envelope, contract)
-    CHECK.assertEqual(result["commit"]["rejected_delta_ids"], ["d-staging"])
+    CHECK.assertEqual(result["commit"]["rejected_delta_ids"], ["d-staging", "d-staging"])
+    CHECK.assertEqual(result["commit"]["accepted_delta_ids"], ["d-runtime"])
+
+
+def test_base_revision_must_match_the_recorded_snapshot(envelope, contract):
+    snapshot = next(s for s in envelope["input_state"] if s["surface"] == "canon_ops.staging.L2")
+    snapshot["revision"] = "staging-rev-6"
+    results, _ = _decision(envelope, contract)
+    CHECK.assertEqual(results["d-staging"]["decision"], "rejected")
+    CHECK.assertIn("input snapshot recorded", results["d-staging"]["finding"])
 
 
 @pytest.mark.parametrize("edit, finding", [
     (lambda e: e["agents"].append({"agent_id": "orphan", "parent_id": "nobody", "role": "subagent"}), "parent is not"),
+    (lambda e: e["agents"].append({"agent_id": "own", "parent_id": "own", "role": "subagent"}), "never reaches"),
+    (lambda e: e["agents"].extend([{"agent_id": "a", "parent_id": "b", "role": "subagent"},
+                                   {"agent_id": "b", "parent_id": "a", "role": "subagent"}]), "never reaches"),
     (lambda e: e["agents"][1].update(parent_id=None), "exactly one root"),
     (lambda e: e["agents"][0].update(role="subagent"), "exactly one root"),
     (lambda e: e["findings"][0].update(agent_id="ghost"), "not in the agent tree"),
