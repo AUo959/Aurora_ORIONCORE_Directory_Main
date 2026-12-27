@@ -20,6 +20,7 @@ from typing import Any, Dict, Iterator, List, Optional, Sequence
 
 import asm_001_generator as generator
 import asm_world_adapter as adapter
+import gumas_versions as versions
 
 ODDS_VERSION = "asm-event-odds/0.1.0"
 DEFAULT_REPLICATES = 32
@@ -39,7 +40,7 @@ def _rollout_odds(engine: Any, world_seed: int, turn: int, replicates: int) -> D
     counts: Dict[str, int] = {}
     for replicate in range(replicates):
         twin = copy.deepcopy(engine)
-        twin._rng.seed(replicate_seed(world_seed, turn, replicate))  # noqa: SLF001 - copy only
+        versions.reseed(twin, replicate_seed(world_seed, turn, replicate))
         for label in _labels(twin.step()):
             counts[label] = counts.get(label, 0) + 1
     return {label: round(count / replicates, 6) for label, count in sorted(counts.items())}

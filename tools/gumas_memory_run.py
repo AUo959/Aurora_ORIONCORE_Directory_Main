@@ -673,65 +673,79 @@ def _writeback(mech: FactionDecisionModel, state) -> int:
     return updated
 
 
+class MechanicsLayer:
+    """The June 2026 mechanic stack, applied to an engine after each of its turns."""
+
+    def __init__(self, seed: int) -> None:
+        """Start every mechanic with an empty history."""
+        self.mech = FactionDecisionModel(seed=seed)
+        self.soc = PopulationGrievanceModel(seed=seed)
+        self.dsi = DiplomaticStabilityModel()
+        self.weary = WarWearinessModel()
+        self.cons = ConsequenceLayer()
+        self.recov = PostWarRecoveryModel()
+        self.compl = ComplacencyModel()
+        self.resolver = InsurgencyResolutionModel(seed=seed)
+        self.med = MediationModel()
+        self.treaty = TreatyEnforcementModel(seed=seed)
+        self.culture = CultureModel()
+        self.succ = SuccessionModel(seed=seed)
+        self.power = PowerDynamicsModel()
+        self.terr = TerritorialConsequenceModel()
+        self.eco = WarEconomyModel()
+        self.assim = AssimilationModel()
+        self.homeostat = GalacticHomeostatModel()
+        self.prev_breach: dict = {}
+        self.seen_conflicts: set = set()
+        self.seen_treaties: set = set()
+
+    def reseed(self, seed: int) -> None:
+        """Give the mechanics that roll dice new dice; their histories stay."""
+        for dice in (self.mech.rng, self.soc.rng, self.resolver._rng, self.treaty._rng, self.succ._rng):  # noqa: SLF001
+            dice.seed(seed)
+
+    def after_turn(self, state, v3, intelligence_ops: int) -> dict:
+        """Read the turn's events into memory and write every mechanic back; return what was remembered."""
+        self.mech.tick(1)
+        self.soc.tick(1)
+        harvested = _harvest(self.mech, state, self.prev_breach, self.seen_conflicts, self.seen_treaties)
+        harvested.update(_harvest_grievance(self.soc, v3))
+        _writeback(self.mech, state)
+        _writeback_grievance(self.soc, v3)
+        _writeback_dsi(self.dsi, self.soc, state)
+        _writeback_weariness(self.weary, v3)
+        _writeback_consequences(self.cons, state, v3, min(1.0, intelligence_ops / 15.0))
+        _writeback_recovery(self.recov, state, v3)
+        _writeback_complacency(self.compl, state, v3)
+        _writeback_mediation(self.med, state, v3)
+        _writeback_resolution(self.resolver, state, v3, self.treaty, self.culture, self.homeostat)
+        _writeback_treaties(self.treaty, state, v3)
+        _writeback_succession(self.succ, state, v3)
+        _writeback_territory(self.terr, state, v3)
+        _writeback_assimilation(self.assim, self.terr, state, v3)
+        _writeback_economy(self.eco, state, v3)
+        _writeback_power(self.power, state)
+        return harvested
+
+
 def run(seed: int, turns: int, memory_on: bool) -> dict:
+    """Run one arm of the comparison and return its trajectory and final figures."""
     from engine_advanced import GUMASAdvancedEngine
 
     engine = GUMASAdvancedEngine(seed=seed)
     engine.init_scenario()
-    mech = FactionDecisionModel(seed=seed) if memory_on else None
-    soc = PopulationGrievanceModel(seed=seed) if memory_on else None
-    dsi = DiplomaticStabilityModel() if memory_on else None
-    weary = WarWearinessModel() if memory_on else None
-    cons = ConsequenceLayer() if memory_on else None
-    recov = PostWarRecoveryModel() if memory_on else None
-    compl = ComplacencyModel() if memory_on else None
-    resolver = InsurgencyResolutionModel(seed=seed) if memory_on else None
-    med = MediationModel() if memory_on else None
-    treaty = TreatyEnforcementModel(seed=seed) if memory_on else None
-    culture = CultureModel() if memory_on else None
-    succ = SuccessionModel(seed=seed) if memory_on else None
-    power = PowerDynamicsModel() if memory_on else None
-    terr = TerritorialConsequenceModel() if memory_on else None
-    eco = WarEconomyModel() if memory_on else None
-    assim = AssimilationModel() if memory_on else None
-    homeostat = GalacticHomeostatModel() if memory_on else None
-    prev_breach: dict = {}
-    seen_conflicts: set = set()
-    seen_treaties: set = set()
+    layer = MechanicsLayer(seed) if memory_on else None
     traj: list[dict] = []
     harvest_total = {"betrayals": 0, "attacks": 0, "alliances": 0,
                      "hardship": 0, "repression": 0, "relief": 0}
 
-    for t in range(turns):
-        res = engine.step()
-        d = res.to_dict()
+    for _ in range(turns):
+        d = engine.step().to_dict()
         state = engine.get_state()
         v3 = engine.get_v3_state()
-        if memory_on:
-            mech.tick(1)
-            soc.tick(1)
-            c = _harvest(mech, state, prev_breach, seen_conflicts, seen_treaties)
-            cg = _harvest_grievance(soc, v3)
-            for k in c:
-                harvest_total[k] += c[k]
-            for k in cg:
-                harvest_total[k] += cg[k]
-            _writeback(mech, state)
-            _writeback_grievance(soc, v3)
-            _writeback_dsi(dsi, soc, state)
-            _writeback_weariness(weary, v3)
-            intel_pressure = min(1.0, d.get("v3_result", {}).get("intelligence_ops", 0) / 15.0)
-            _writeback_consequences(cons, state, v3, intel_pressure)
-            _writeback_recovery(recov, state, v3)
-            _writeback_complacency(compl, state, v3)
-            _writeback_mediation(med, state, v3)
-            _writeback_resolution(resolver, state, v3, treaty, culture, homeostat)
-            _writeback_treaties(treaty, state, v3)
-            _writeback_succession(succ, state, v3)
-            _writeback_territory(terr, state, v3)
-            _writeback_assimilation(assim, terr, state, v3)
-            _writeback_economy(eco, state, v3)
-            _writeback_power(power, state)
+        if layer is not None:
+            for kind, count in layer.after_turn(state, v3, d.get("v3_result", {}).get("intelligence_ops", 0)).items():
+                harvest_total[kind] += count
         traj.append({
             "turn": d["turn"],
             "stability": d["stability_index"],

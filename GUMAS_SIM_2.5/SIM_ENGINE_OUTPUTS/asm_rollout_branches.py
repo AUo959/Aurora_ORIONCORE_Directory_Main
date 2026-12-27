@@ -22,6 +22,7 @@ from typing import Any, Dict, Iterator, List, Optional, Sequence, Tuple
 import asm_001_generator as generator
 import asm_event_odds as event_odds
 import asm_world_adapter as adapter
+import gumas_versions as versions
 from asm_counterfactual_teacher import factual_stream_id
 
 BRANCH_VERSION = "asm-rollout-branches/0.1.0"
@@ -91,7 +92,7 @@ def _branches(engine: Any, config: adapter.WorldRunConfig, origin: Tuple[int, in
     samples = [_StepSamples() for _ in range(origin[1])]
     for replicate in range(replicates):
         twin = copy.deepcopy(engine)
-        twin._rng.seed(branch_seed(config.world_seed, origin[0], replicate))  # noqa: SLF001 - copy only
+        versions.reseed(twin, branch_seed(config.world_seed, origin[0], replicate))
         for sample in samples:
             sample.add(*_step(twin, by_turn))
     return samples

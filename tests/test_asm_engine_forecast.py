@@ -72,7 +72,7 @@ def test_forecast_cannot_depend_on_hidden_values(stream: check.rollout.Stream, s
 def test_quiet_engine_plays_the_same_turns(config: Any) -> None:
     """Leaving out the audit trail changes neither the states nor the events."""
     true = adapter.start_world(config)
-    quiet = engine._QuietEngine(seed=config.world_seed)  # noqa: SLF001
+    quiet = engine.quiet_engine(config.gumas_version)(seed=config.world_seed)
     quiet.init_scenario(state=config.family.build_state(config.world_seed))
     for turn in adapter.iter_world_turns(true):
         labels = engine._step(quiet, config.interventions)  # noqa: SLF001

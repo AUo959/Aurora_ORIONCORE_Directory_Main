@@ -30,7 +30,7 @@ import asm_origin_rollout as origins  # noqa: E402
 import asm_rollout_harness as rollout  # noqa: E402
 import asm_run7_tables as tables  # noqa: E402
 
-CHECK_VERSION = "asm-engine-forecast-check/0.1.0"
+CHECK_VERSION = "asm-engine-forecast-check/0.2.0"
 ORIGINS = origins.ORIGINS
 REPORT_STEPS = (1, 5, 10, 20)
 EVENT_STEPS = origins.CAPTURE_STEPS
@@ -83,13 +83,13 @@ def _rounded(values: Dict[str, float], wanted: Iterable[str]) -> Dict[str, float
     return {name: round(values[name], 6) for name in wanted if name in values}
 
 
-def forecast_scene(stream: rollout.Stream, scene: str, guesses: int) -> List[Record]:
-    """Return one record per origin and step of a stream under a scene."""
+def forecast_scene(stream: rollout.Stream, scene: str, guesses: int, version: str = "plain") -> List[Record]:
+    """Return one record per origin and step of a stream under a scene, from guesses played with one GUMAS version."""
     import asm_engine_forecaster as engine
 
     mask = scene_mask(stream.initial, scene)
     states = [engine.visible_part(state, *mask) for state in (stream.initial, *stream.states)]
-    forecaster = engine.EngineForecaster(states[0], _schedule(stream), guesses)
+    forecaster = engine.EngineForecaster(states[0], _schedule(stream), guesses, version=version)
     tracked = set(hidden._tracked(tables._numeric(stream.initial)))  # noqa: SLF001
     records, turn = [], 0
     for origin, horizon in ORIGINS:
@@ -97,20 +97,22 @@ def forecast_scene(stream: rollout.Stream, scene: str, guesses: int) -> List[Rec
             forecaster.observe(shown)
         turn = origin - 1
         for step, ahead in enumerate(forecaster.forecast(horizon), 1):
-            records.append({"stream_id": stream.stream_id, "scene": scene, "origin": origin, "step": step,
+            records.append({"stream_id": stream.stream_id, "gumas_version": version, "scene": scene,
+                            "origin": origin, "step": step,
                             "odds": _rounded(ahead.odds, ahead.odds),
                             "medians": _rounded(ahead.medians, tracked if step in REPORT_STEPS else ())})
     return records
 
 
-def _forecast_lines(args: Tuple[rollout.Stream, str, int]) -> List[str]:
+def _forecast_lines(args: Tuple[rollout.Stream, str, int, str]) -> List[str]:
     logging.disable(logging.CRITICAL)
     return [json.dumps(record, sort_keys=True) + "\n" for record in forecast_scene(*args)]
 
 
-def write_forecasts(out: Path, streams: Sequence[rollout.Stream], guesses: int, workers: int) -> None:
+def write_forecasts(out: Path, streams: Sequence[rollout.Stream], guesses: int, workers: int,
+                    version: str = "plain") -> None:
     """Write every stream's forecasts under every scene, in stream order."""
-    jobs = [(stream, scene, guesses) for stream in streams for scene in hidden.SCENES]
+    jobs = [(stream, scene, guesses, version) for stream in streams for scene in hidden.SCENES]
     with ProcessPoolExecutor(max_workers=workers) as pool, out.open("w", encoding="utf-8") as handle:
         for lines in pool.map(_forecast_lines, jobs):
             handle.writelines(lines)
@@ -269,10 +271,10 @@ def _at_least(entry: Record, least: float) -> bool:
     return share is not None and share >= least and (least < 0 or share > 2 * entry["error"])
 
 
-def pass_marks(report: Record) -> Dict[str, bool]:
-    """Return every predeclared condition on the standard test worlds."""
+def pass_marks(report: Record, marks: Dict[str, Dict[str, float]]) -> Dict[str, bool]:
+    """Return every predeclared condition on a report's scenes."""
     checks = {}
-    for scene, bars in PASS_MARKS.items():
+    for scene, bars in marks.items():
         for origin, entry in report[scene].items():
             for step, state in entry["state"].items():
                 checks[f"{scene}/{origin}/{step}/state"] = _at_least(state["all"]["saved_against_table"], bars["state"])
@@ -311,8 +313,8 @@ def _scored_worlds(items: Sequence[Scored], lookup: Lookup) -> Record:
             if chosen}
 
 
-def _gate(scenes: Record) -> Record:
-    checks = pass_marks(scenes)
+def gate(checks: Dict[str, bool]) -> Record:
+    """Return the verdict over a set of conditions, naming the failed ones."""
     return {"passed": all(checks.values()), "checks": len(checks),
             "failed_checks": [name for name, ok in checks.items() if not ok]}
 
@@ -325,11 +327,11 @@ def cmd_score(args: argparse.Namespace) -> int:
     held_out = [stream for stream in streams if families[stream.family] == args.split]
     items = join(held_out, origins.iter_jsonl(args.forecasts), origins.iter_jsonl(args.branches))
     report = {"record_type": "asm_engine_forecast_check", "check_version": CHECK_VERSION, "layer": "L2",
-              "training_performed": False, "dataset_id": sealed["dataset_id"], "split": args.split,
-              "forecasts_sha256": harness.sha256_file(args.forecasts),
+              "training_performed": False, "gumas_version": "plain", "dataset_id": sealed["dataset_id"],
+              "split": args.split, "forecasts_sha256": harness.sha256_file(args.forecasts),
               "branches_sha256": harness.sha256_file(args.branches), "event_blend": BLEND, "pass_marks": PASS_MARKS}
     report.update(_scored_worlds(items, lookup))
-    report["gate"] = _gate(report["standard"]["scenes"])
+    report["gate"] = gate(pass_marks(report["standard"]["scenes"], PASS_MARKS))
     args.out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return 0
 
