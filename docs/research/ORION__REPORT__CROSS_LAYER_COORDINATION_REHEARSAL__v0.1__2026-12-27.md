@@ -4,6 +4,8 @@
 
 ## Result
 
+The original rehearsal below recorded a defect; the dated successor receipt at the end shows the repair and re-verification.
+
 A narrowly scoped offline compatibility exercise joined the actual proposed operational-awareness publisher, reader, attention loop and relay evaluation compiler. This is an integration rehearsal, not evidence of autonomous institutional cognition. An intentionally synthetic Observatory resource-allocation request was carried across two observation rounds five seconds apart. No real crew, live station, private support conversation, experiment or operational decision was used.
 
 Sources: CloudBank [#1927](https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1927) at `57a408afcd6bdb3d4fcd39e38e841a58d816f472`, including parent [#1915](https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1915); [#1926](https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1926) at `98121be51da4930d2dc144d2bb453b488f24e12e`. All seven selected Git blobs were independently compared with GitHub blob IDs before import. ORIONCORE baseline `56de93a5d721e367d4b9f4fb8c8824028d47e3ab`. These are exact draft heads, not production releases.
@@ -69,3 +71,11 @@ A separately authored evaluator, not exposed to participants, should create unse
 4. Run held-out offline exercises with actual adapters and isolated state. Only thereafter consider a separately approved live non-canon run with real authorization and bounded containment; no uncontrolled deployment or automatic activation.
 
 Coordination owner handoff: this proposal changes only the root research report and rehearsal utility. Existing queue item remains open; active COG, station design and runtime security work are not taken over. 
+
+## Successor receipt — 2026-12-27 05:07 UTC
+
+The original negative control above remains reproducible. CloudBank #1915 at `fa31c6f34ef5b9aa650d10b5420da204b12861ef` and stacked #1927 at `f1ade4439ed2c93b6846b27a049cec2e7491ba03` now share one canonical source-content SHA-256 function, and the reader refuses mismatches before returning a reading. Independent fixture tests showed nine failures against the old reader (eight structurally valid changes plus an erroneous L3 concern clearance); all 30 focused reader/publisher tests passed after repair. Publication time stays separately validated and does not refresh the observed time. The digest still is not a signature or a substitute for authorized bindings.
+
+The same pinned rehearsal ran on both versions: old integrity-gap flag true; repaired flag false and altered receipt explicitly invalid. Both runs verified all seven source blobs; the repaired run still advances synthetic L1 sequence 1→2 over five seconds, refuses rollback and stale request digest, preserves prior L3 concern, explicitly reports missing L3 channels and synthetic L2 availability, and compiles 14 matched review requests per round. Model calls and runtime changes: zero. No real refusal execution or live source binding proven.
+
+Run the original command with the original pins to reproduce the negative control, or add `--expect-fixed` and provide the repaired #1927 checkout (relay revision unchanged). Both modes now assert their respective integrity result. Complementary review and hosted checks remain outstanding. The original result and source heads are retained.
