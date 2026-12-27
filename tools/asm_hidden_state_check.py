@@ -293,14 +293,21 @@ def _missed(actual: Dict[str, float], known: Dict[str, float]) -> Dict[str, floa
     return {path: value - known[path] for path, value in actual.items()}
 
 
-def knob_limit(families: Sequence[str], grid: Any) -> Dict[str, float]:
-    """Return, per field, the share of the start spread that knowing the six knobs exactly would explain."""
+def _absolute_error(rows: Sequence[Dict[str, float]]) -> float:
+    """Return the mean absolute distance of the faction fields from their medians."""
+    paths = [path for path in rows[0] if _group(path) == "factions"]
+    centres = {path: statistics.median(row[path] for row in rows) for path in paths}
+    return round(_mean([abs(row[path] - centres[path]) for row in rows for path in paths]), 6)
+
+
+def knob_limit(families: Sequence[str], grid: Any) -> Dict[str, Any]:
+    """Return what knowing the six knobs exactly would explain of the start: spread per field, and faction error."""
     drawn = [world for _, world in grid.worlds() if world.family_id in set(families)]
     actual = [_start_leaves(world) for world in drawn]
-    total = _spread(actual)
-    left = _spread([_missed(row, _start_leaves(type(world)(world.draw_seed, 0.0)))
-                    for row, world in zip(actual, drawn)])
-    return {field: _share(left[field], value) for field, value in sorted(total.items()) if value > FLAT}
+    missed = [_missed(row, _start_leaves(type(world)(world.draw_seed, 0.0))) for row, world in zip(actual, drawn)]
+    total, left = _spread(actual), _spread(missed)
+    return {"share": {field: _share(left[field], value) for field, value in sorted(total.items()) if value > FLAT},
+            "faction_error_without_knobs": _absolute_error(actual), "faction_error_with_knobs": _absolute_error(missed)}
 
 
 def _start_leaves(world: Any) -> Dict[str, float]:
@@ -378,7 +385,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     report = {"dataset_id": sealed["dataset_id"], "odds_sha256": harness.sha256_file(args.odds),
               **build_report(worlds, args.copies),
-              "start_share_if_knobs_known": knob_limit([world.family for world in worlds], grid)}
+              "start_if_knobs_known": knob_limit([world.family for world in worlds], grid)}
     args.out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return 0
 

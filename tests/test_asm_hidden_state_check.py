@@ -91,5 +91,7 @@ def test_event_odds_leave_out_worlds_injected_on_that_turn() -> None:
 
 def test_knob_limit_is_a_share_of_the_real_start_worlds() -> None:
     """Knobs explain part of the faction levels and all of the conflict levels."""
-    shares = check.knob_limit([world.family_id for _, world in grid.worlds()[:60]], grid)
+    limit = check.knob_limit([world.family_id for _, world in grid.worlds()[:60]], grid)
+    _expect(0.0 < limit["faction_error_with_knobs"] < limit["faction_error_without_knobs"], limit)
+    shares = limit["share"]
     _expect(0.2 < shares["economic_strength"] < 0.8 and shares["stalemate_index"] > 0.95, shares)
