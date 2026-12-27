@@ -10,11 +10,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
 import subprocess  # nosec B404 - fixed git commands, no shell
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Mapping, Optional, Tuple
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "AUo959/Aurora_ORIONCORE_Directory_Main"
@@ -51,12 +52,12 @@ def code_state(root: Path = ROOT) -> Tuple[str, bool]:
     return head, not changes
 
 
-def evidence(paths: List[Path]) -> List[Dict[str, str]]:
+def evidence(paths: Sequence[Path], root: Path = ROOT) -> List[Dict[str, str]]:
     """List committed result files with their hashes."""
     return [
         {
             "repository": REPOSITORY,
-            "path": path.resolve().relative_to(ROOT).as_posix(),
+            "path": path.resolve().relative_to(root.resolve()).as_posix(),
             "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         }
         for path in paths
@@ -233,9 +234,15 @@ def save(record: Mapping[str, Any], folder: Path) -> Path:
     return target
 
 
-def publish(record: Mapping[str, Any], root: Path = ROOT) -> Path:
-    """Put a record where Aurora looks; it reaches them once it is on main."""
+def publish(record: Mapping[str, Any], root: Path = ROOT, files: Sequence[Path] = ()) -> Path:
+    """Put a record and its own copy of its result files where Aurora looks once they are on main."""
     if not record["replay"]["clean"]:
         raise ValueError("Commit the engine and tool changes first: a published run must be replayable")
+    folder = root / "reports" / "analysis" / str(record["run_id"]).lower().replace(".", "_")
+    folder.mkdir(parents=True, exist_ok=True)
+    # Another run can overwrite the originals, so the record vouches only for copies in its own folder.
+    copies = [Path(shutil.copyfile(path, folder / path.name)) for path in files]
     kept = {**record, "replay": {**record["replay"], "commit": SAME_COMMIT}}
-    return save(kept, root / "reports" / "analysis" / str(record["run_id"]).lower().replace(".", "_"))
+    if copies:
+        kept["evidence"] = evidence(copies, root)
+    return save(kept, folder)

@@ -145,6 +145,22 @@ class StrategicRunRecordTests(unittest.TestCase):
             replay = json.loads(published[0].read_text(encoding="utf-8"))["replay"]
             self.assertEqual(replay["commit"], gumas_run_record.SAME_COMMIT)  # a squash merge drops the run's commit
 
+    def test_a_later_run_cannot_change_published_evidence(self):
+        """Keep the published copy when the next run reuses the output folder."""
+        with tempfile.TemporaryDirectory() as folder:
+            table = Path(folder) / "per_turn.csv"
+            table.write_bytes(b"first\n")
+            record = gumas_run_record.memory_record(
+                *[gumas_memory_run.run(7, 2, memory_on=on) for on in (False, True)], ("a" * 40, True)
+            )
+            published = json.loads(gumas_run_record.publish(record, Path(folder), [table]).read_text(encoding="utf-8"))
+            table.write_bytes(b"second\n")
+            self.assert_valid(published)
+            [item] = published["evidence"]
+            content = (Path(folder) / item["path"]).read_bytes()
+            self.assertEqual(content, b"first\n")
+            self.assertEqual(hashlib.sha256(content).hexdigest(), item["sha256"])
+
 
 if __name__ == "__main__":
     unittest.main()

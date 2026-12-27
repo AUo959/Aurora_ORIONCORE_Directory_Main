@@ -651,7 +651,7 @@ def _leave_record(metrics: dict, out_dir: Path, checked: bool | None, publish: b
     record = gumas_run_record.observatory_record(metrics, files, gumas_run_record.code_state(), checked)
     gumas_run_record.save(record, out_dir)
     if publish:
-        gumas_run_record.publish(record)
+        gumas_run_record.publish(record, files=files)
 
 
 def main() -> int:
