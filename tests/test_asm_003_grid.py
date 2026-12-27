@@ -68,8 +68,15 @@ def test_interventions_are_valid_and_cover_half_the_streams() -> None:
         state = world.build_state(world.draw_seed)
         _expect(item.target_faction in state.factions and item.source_faction != item.target_faction, item)
         _expect(grid.FIRST_TURN <= item.turn <= grid.LAST_TURN and 0.3 <= item.severity <= 0.9, item)
-        if "conflict_id" in item.parameters:
-            _expect(item.source_faction not in state.conflicts[item.parameters["conflict_id"]].parties, item)
+
+
+def test_mediators_are_outside_the_conflict_they_mediate() -> None:
+    """A mediation offer names a real conflict and comes from a faction that is not a party to it."""
+    offers = [(world, item) for _, world in grid.worlds() for item in grid.interventions(world) if item.parameters]
+    _expect(len(offers) > 20, len(offers))
+    for world, item in offers:
+        conflict = world.build_state(world.draw_seed).conflicts[item.parameters["conflict_id"]]
+        _expect(item.source_faction not in conflict.parties and item.target_faction in conflict.parties, item)
 
 
 def test_mismatched_drawn_grid_is_refused() -> None:
