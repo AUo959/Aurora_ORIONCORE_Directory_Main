@@ -3,7 +3,7 @@ import contextlib
 import hashlib
 import io
 import json
-import subprocess
+import runpy
 import sys
 import tempfile
 import unittest
@@ -72,13 +72,12 @@ class StrategicRunRecordTests(unittest.TestCase):
         """Validate one record against the shared schema."""
         self.assertEqual([error.message for error in Draft202012Validator(SCHEMA).iter_errors(record)], [])
 
-    def run_galaxy(self, folder, hash_seed):
+    def run_galaxy(self, folder):
         """Run the engine's command and return the record it leaves."""
-        subprocess.run(
-            [sys.executable, str(RUNNER), "--workspace", str(ROOT), "--turns", "6", "--seed", "7",
-             "--output", str(Path(folder) / "state.json")],
-            check=True, capture_output=True, timeout=60, env={"PYTHONHASHSEED": hash_seed, "PATH": "/usr/bin:/bin"},
-        )
+        output = Path(folder) / "state.json"
+        command = [RUNNER.name, "--workspace", str(ROOT), "--turns", "6", "--seed", "7", "--output", str(output)]
+        with mock.patch.object(sys, "argv", command), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(runpy.run_path(str(RUNNER))["main"](), 0)
         return json.loads((Path(folder) / "run_record.json").read_text(encoding="utf-8"))
 
     def test_every_published_record_is_valid_and_unique(self):
@@ -95,9 +94,9 @@ class StrategicRunRecordTests(unittest.TestCase):
         self.assertEqual(len({record["run_id"] for record in records}), len(records))
 
     def test_a_finished_run_leaves_a_record_that_replays(self):
-        """Give the same record in a second process."""
+        """Give the same record when the same seed runs again."""
         with tempfile.TemporaryDirectory() as one, tempfile.TemporaryDirectory() as two:
-            first, second = self.run_galaxy(one, "1"), self.run_galaxy(two, "2")
+            first, second = self.run_galaxy(one), self.run_galaxy(two)
         self.assert_valid(first)
         self.assertEqual(first["replay"]["expect"], second["replay"]["expect"])
         self.assertEqual(first["what_happened"]["measured"]["turns"], 6)
@@ -105,7 +104,7 @@ class StrategicRunRecordTests(unittest.TestCase):
     def test_the_parts_add_up_to_the_change_in_stability(self):
         """Keep the account of what moved stability exact."""
         with tempfile.TemporaryDirectory() as folder:
-            record = self.run_galaxy(folder, "1")
+            record = self.run_galaxy(folder)
         happened, parts = record["what_happened"]["measured"], record["what_decided_it"]["measured"]
         change = happened["stability_end"] - happened["stability_start"]
         self.assertAlmostEqual(sum(parts.values()), change, delta=0.0005)

@@ -1,11 +1,10 @@
-"""Write the short record a finished strategic GUMAS run leaves for Aurora.
+"""Write the short record a finished strategic GUMAS run leaves for Aurora."""
 
-A record says what happened, what decided it and how to replay it. The contract is
-catalog/schemas/gumas_run_record.schema.json; battles use the same one in CloudBank.
-Aurora reads reports/analysis/gumas_*/run_record.json from main, so a run reaches them
-only when someone publishes its record and commits it. Bulk training runs never publish.
-Records are L2 results: never canon.
-"""
+# A record says what happened, what decided it and how to replay it. The contract is
+# catalog/schemas/gumas_run_record.schema.json; battles use the same one in CloudBank.
+# Aurora reads reports/analysis/gumas_*/run_record.json from main, so a run reaches them
+# only when someone publishes its record and commits it. Bulk training runs never publish.
+# Records are L2 results: never canon.
 
 from __future__ import annotations
 

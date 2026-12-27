@@ -646,6 +646,8 @@ def render_md(analyses, det_ok, when, turns, seeds) -> str:
 def _leave_record(metrics: dict, out_dir: Path, checked: bool | None, publish: bool) -> None:
     """Write the short record of this exercise beside its artifacts and, when asked, where Aurora looks."""
     files = [out_dir / "metrics.json", out_dir / "per_turn.csv"]
+    # Git stores LF, and the record holds the table's hash.
+    files[1].write_bytes(files[1].read_bytes().replace(b"\r\n", b"\n"))
     record = gumas_run_record.observatory_record(metrics, files, gumas_run_record.code_state(), checked)
     gumas_run_record.save(record, out_dir)
     if publish:
@@ -689,7 +691,7 @@ def main() -> int:
     # raw downlink: every turn x every metric, tagged by seed
     field_order = list(results[0]["rows"][0].keys())
     with (out_dir / "per_turn.csv").open("w", newline="") as fh:
-        w = csv.writer(fh, lineterminator="\n")  # Git stores LF, and the run record holds this file's hash
+        w = csv.writer(fh)
         w.writerow(["seed"] + field_order)
         for r in results:
             for row in r["rows"]:
