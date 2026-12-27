@@ -2,7 +2,7 @@
 
 # Queue item aurora-llm-gumas-engine-forecast. Nothing is trained. The forecaster runs N engines ("guesses"). Each
 # starts from a world drawn from the asm-drawn-worlds prior with a seed of its own, takes over every value the evidence
-# shows, and is stepped alongside the observed turns; after each turn the shown values are taken over again, so only what
+# shows and is stepped alongside the observed turns; after each turn the shown values are taken over again, so only what
 # nobody can see (leaders, war costs, technology, spy networks, unrest, and any hidden factions or conflicts) stays a
 # guess. A forecast copies the guesses, runs them ahead and reports event odds and medians.
 # It may read: the visible part of the world slice at each turn boundary so far, and the event schedule, which is an
