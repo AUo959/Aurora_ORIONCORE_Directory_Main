@@ -68,6 +68,9 @@ RETITLE = re.compile(
 #: Fields where a name is ASSERTED as this record's identity.
 IDENTITY_FIELDS = ("name", "canonical_name", "role", "title")
 
+#: The identity fields that can hold an office, so a past tenure can explain them.
+OFFICE_FIELDS = ("role", "title")
+
 #: Fields where a superseded name is legitimately recorded rather than claimed:
 #: aliases preserve searchability, and conflict/history blocks are canon
 #: documenting its own drift. Substring, so `agency_name_conflict`,
@@ -106,20 +109,22 @@ def load_rulings(canon: Path = CANON_L2) -> list[dict]:
     return rulings
 
 
-# A record may keep a superseded name in an identity field when it says the
-# name is history: char_sarina_vael's GSB directorship is canon as her tenure
-# under the agency's earlier name (owner ruling, 2026-11-30), recorded in an
-# office_tenure block marked ``former`` and a conflict block ``RESOLVED``.
-def documents_as_historical(data: dict, needle: str) -> bool:
-    """True when a non-identity field records the name as former or resolved."""
-    for field, value in data.items():
-        if field in IDENTITY_FIELDS or not isinstance(value, dict):
+# A record may keep a superseded name in ``role`` or ``title`` when an
+# office_tenure style block marks that same office ``former``:
+# char_sarina_vael's GSB directorship is canon as her tenure under the agency's
+# earlier name (owner ruling, 2026-11-30). The exemption covers only the field
+# holding that office. A RESOLVED conflict block exempts nothing, because a
+# settled conflict is a reason for the record to have been updated.
+def documents_as_historical(data: dict, field: str, needle: str) -> bool:
+    """True when a former-tenure block records the office this field holds."""
+    if field not in OFFICE_FIELDS:
+        return False
+    held = " ".join(data[field].lower().split())
+    for block in data.values():
+        if not isinstance(block, dict) or str(block.get("tenure", "")).lower() != "former":
             continue
-        if needle not in json.dumps(value, ensure_ascii=False).lower():
-            continue
-        if str(value.get("tenure", "")).lower() == "former":
-            return True
-        if str(value.get("status", "")).upper().startswith("RESOLVED"):
+        office = " ".join(str(block.get("office", "")).lower().split())
+        if needle in office and office == held:
             return True
     return False
 
@@ -138,11 +143,10 @@ def _records(canon: Path):
 
 def asserted_fields(data: dict, needle: str) -> list[str]:
     """Identity fields that assert ``needle`` and are not documented as history."""
-    if documents_as_historical(data, needle):
-        return []
     return [
         field for field in IDENTITY_FIELDS
         if isinstance(data.get(field), str) and needle in data[field].lower()
+        and not documents_as_historical(data, field, needle)
     ]
 
 

@@ -104,6 +104,34 @@ def test_dependency_bumps_are_filtered_and_counted() -> None:
     _expect(report["filtered"]["dependency_bumps"] == 1, f"filtered {report['filtered']}")
 
 
+@pytest.mark.parametrize("title, is_bump", [
+    ("Bump numpy from 1.26.4 to 2.0.0", True),
+    ("build: bump actions/checkout from v4 to v5", True),
+    ("chore(deps): bump the minor group with 3 updates", True),
+    ("Bump maps to the new coordinate system", False),
+    ("Bump crew capacity from draft to canon", False),
+])
+def test_bump_title_needs_a_dependency_shape(title: str, is_bump: bool) -> None:
+    """Keep a person's own "Bump ..." feature in the sweep."""
+    _expect(sweep_tool.is_dependency_bump({"title": title}) is is_bump, title)
+
+
+@pytest.mark.parametrize("body, home, resolves", [
+    ("Fixes #41", "o/r", True),
+    ("Closes: https://github.com/o/r/issues/41", "o/other", True),
+    ("resolves o/r#41", "o/other", True),
+    ("Fixes #41", "o/other", False),
+    ("Related to #41", "o/r", False),
+    ("Fixes #410", "o/r", False),
+])
+def test_only_a_resolving_pr_counts_as_delivery(body: str, home: str, resolves: bool) -> None:
+    """Treat a merged PR that only mentions the issue as no delivery."""
+    pull = {"title": "x", "body": body, "repository_url": f"https://api.github.com/repos/{home}"}
+    got = sweep_tool.pr_resolves(pull, "o/r", 41)
+    _expect(got is resolves, body)
+    _expect(sweep_tool.is_delivered({"xrefs": [{"merged": True, "resolves": got}]}) is resolves, body)
+
+
 def test_exclusions_skip_verified_delivered_items(tmp_path: Path) -> None:
     """Skip items listed in the exclusions file and count them."""
     path = tmp_path / "exclusions.json"

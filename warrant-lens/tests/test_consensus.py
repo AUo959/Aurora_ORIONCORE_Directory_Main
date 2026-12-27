@@ -106,6 +106,21 @@ def test_settled_claim_is_still_flagged_not_silenced(cfg):
     _expect(rec.attention_flag.reason_code != "FRONTIER_HANDOFF", rec.attention_flag)
 
 
+@pytest.mark.parametrize("text, settled", [
+    ("Smoking causes lung cancer.", True),
+    ("Smoking does not cause lung cancer.", True),
+    ("Smoking is the leading cause of lung cancer.", True),
+    ("Lung cancer is not caused by smoking.", True),
+    ("Lung cancer patients who smoke respond worse to drug X.", False),
+    ("Cannabis smoking causes lung cancer.", False),
+    ("A new blood test finds lung cancer in people who smoke.", False),
+])
+def test_smoking_entry_covers_only_the_causal_question(text, settled):
+    entries = load_fit_table().settled_claims("general_empirical")
+    found = find_settled_claim(text, "causal_mechanism", entries)
+    _expect((found is not None) is settled, text)
+
+
 def test_every_group_must_match():
     entry = SettledClaim("s", (("smok",), ("lung cancer",)), "basis")
     _expect(entry.matches("Smoking causes lung cancer."))

@@ -86,4 +86,11 @@ settled_claim_markers:
         consensus_basis: "synthesis_report: US Surgeon General reports on smoking and health"
         match_all:
           - [smok]
-          - [lung cancer]
+          - - cause lung cancer
+            - causes lung cancer
+            - caused lung cancer
+            - cause of lung cancer
+            - lung cancer is caused by
+            - lung cancer is not caused by
+            - lung cancer isn't caused by
+        exclude_any: [cannabis, marijuana, vap, e-cig, electronic cig, cessation, quitting]

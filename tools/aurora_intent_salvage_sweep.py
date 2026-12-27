@@ -54,7 +54,13 @@ RANK_WEIGHTS = {"harm": 0.30, "intent": 0.25, "gap": 0.20, "repetition": 0.10, "
 RAW_FIELDS = {"state": "state", "state_reason": "state_reason", "title": "title", "created": "created_at",
               "closed": "closed_at"}
 DEPENDENCY_BOTS = {"dependabot[bot]", "renovate[bot]"}
-BUMP_TITLE = re.compile(r"^(?:(?:chore\()?deps[^:]*:\s*)?bump\s", re.IGNORECASE)
+# A person can also title a real feature "Bump ...", so without a dependency
+# bot the title must carry a deps prefix or name both versions.
+BUMP_TITLE = re.compile(
+    r"^(?:(?:\w+\()?deps[^:]*:\s*bump\s|(?:\w+(?:\([^)]*\))?:\s*)?bump\s.+\sfrom\s+\S*\d\S*\s+to\s+\S*\d)",
+    re.IGNORECASE,
+)
+RESOLVES = r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):?\s+(?:{full}|https://github\.com/{repo}/issues/){number}\b"
 EXCLUSIONS_PATH = Path("catalog/gamma_sweep_exclusions.json")
 HARM_WORDS = ("security", "sandbox", "secret", "auth", "vulnerab", "data loss", "integrity")
 
@@ -148,10 +154,12 @@ def folded_into_delivered(item: dict[str, Any], index: dict[str, dict[str, Any]]
 
 
 def is_delivered(item: dict[str, Any]) -> bool:
-    """Return True when an item is merged, or closed by a commit or merged cross-referenced PR."""
+    """Return True when an item is merged, closed by a commit, or resolved by a merged PR (a mention is not enough)."""
     if item.get("pr"):
         return bool(item.get("merged"))
-    return bool(item.get("closed_by_commit")) or any(x.get("merged") for x in item.get("xrefs") or [])
+    return bool(item.get("closed_by_commit")) or any(
+        x.get("merged") and x.get("resolves") for x in item.get("xrefs") or []
+    )
 
 
 def _classify(signals: list[dict[str, Any]], item: dict[str, Any]) -> str:
@@ -345,12 +353,23 @@ def _gh_pages(path: str) -> Iterable[Any]:
         page += 1
 
 
+def pr_resolves(pull: dict[str, Any], full: str, number: int) -> bool:
+    """Return True when the PR's title or body says it closes the issue, in GitHub's own keywords."""
+    repo = re.escape(full)
+    same_repo = str(pull.get("repository_url") or "").lower().endswith(f"/repos/{full}".lower())
+    prefix = f"(?:{repo})?#" if same_repo else f"{repo}#"
+    text = f"{pull.get('title') or ''}\n{pull.get('body') or ''}"
+    return bool(re.search(RESOLVES.format(full=prefix, repo=repo, number=number), text, re.IGNORECASE))
+
+
 def _xrefs(full: str, number: int) -> list[dict[str, Any]]:
     out = []
     for event in _gh_pages(f"repos/{full}/issues/{number}/timeline"):
         source = (event.get("source") or {}).get("issue") or {}
         if event.get("event") == "cross-referenced" and source.get("pull_request"):
-            out.append({"n": source.get("number"), "pr": True, "merged": bool(source["pull_request"].get("merged_at"))})
+            merged = bool(source["pull_request"].get("merged_at"))
+            resolves = pr_resolves(source, full, number)
+            out.append({"n": source.get("number"), "pr": True, "merged": merged, "resolves": resolves})
     return out
 
 
