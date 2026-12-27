@@ -33,6 +33,8 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
+from _workspace_common import commits_behind, is_ancestor, is_shallow, mainline_head
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 STATE_PATH = REPO_ROOT / "catalog" / "session_state.json"
 CLAIMS_DIR = REPO_ROOT / "catalog" / "session_claims"
@@ -66,16 +68,22 @@ def _git_short_sha() -> str:
     return _git("rev-parse", "--short", "HEAD")
 
 
+def _git_mainline_sha() -> str:
+    """Return the short sha of the newest commit this checkout shares with main."""
+    # HEAD of a feature branch is not recordable: a squash merge drops it.
+    return _git("rev-parse", "--short", mainline_head(REPO_ROOT))
+
+
 def _git_branch() -> str:
     return _git("branch", "--show-current")
 
 
-def _git_log_since(since_sha: str) -> list[dict]:
-    """Return commits from since_sha+1 to HEAD as [{sha, summary}]."""
+def _git_log_since(since_sha: str, head: str = "HEAD") -> list[dict]:
+    """Return commits from since_sha+1 to head as [{sha, summary}]."""
     if not since_sha:
-        raw = _git("log", "--oneline", f"-{MAX_RECENT_COMMITS}")
+        raw = _git("log", "--oneline", f"-{MAX_RECENT_COMMITS}", head)
     else:
-        raw = _git("log", "--oneline", f"{since_sha}..HEAD")
+        raw = _git("log", "--oneline", f"{since_sha}..{head}")
     commits = []
     for line in raw.splitlines():
         if not line.strip():
@@ -115,10 +123,16 @@ def _git_uncommitted_tracked() -> list[str]:
 
 # ── State update ──────────────────────────────────────────────────────────
 
+def _usable_anchor(state: dict) -> str:
+    """Return the recorded main sha, or an empty string when it is not in this history."""
+    known_sha = state.get("known_state", {}).get("main_sha", "")
+    return known_sha if known_sha and is_ancestor(REPO_ROOT, known_sha, "HEAD") else ""
+
+
 def _update_state(state: dict, head: str) -> tuple[dict, list[dict]]:
     """Update mechanical fields. Returns (updated_state, new_commits)."""
-    known_sha = state.get("known_state", {}).get("main_sha", "")
-    new_commits = _git_log_since(known_sha)
+    known_sha = _usable_anchor(state)
+    new_commits = _git_log_since(known_sha, head)
 
     # Record new commits with provenance read from each commit (its UTC
     # committer date and attribution trailer), not from this hook's run.
@@ -126,8 +140,8 @@ def _update_state(state: dict, head: str) -> tuple[dict, list[dict]]:
     try:
         import session_state_io
 
-        rev = f"{known_sha}..HEAD" if known_sha else f"-{MAX_RECENT_COMMITS}"
-        records = session_state_io.commit_records(REPO_ROOT, rev)
+        rev = [f"{known_sha}..{head}"] if known_sha else [f"-{MAX_RECENT_COMMITS}", head]
+        records = session_state_io.commit_records(REPO_ROOT, *rev)
         state["recent_commits"], _ = session_state_io.merge_recent_commits(
             existing, records, MAX_RECENT_COMMITS)
     except ImportError:
@@ -451,7 +465,7 @@ def main() -> int:
     if not STATE_PATH.exists():
         return 0
 
-    head = _git_short_sha()
+    head = _git_mainline_sha()
     if not head:
         return 0
 
@@ -483,15 +497,13 @@ def main() -> int:
 
     known_sha = state.get("known_state", {}).get("main_sha", "")
 
-    # How many commits has HEAD advanced past what state last recorded?
-    ahead = 0
-    if known_sha:
-        out = subprocess.run(
-            ["git", "rev-list", "--count", f"{known_sha}..HEAD"],
-            capture_output=True, text=True, cwd=REPO_ROOT, check=False,
-        )
-        if out.returncode == 0:
-            ahead = int(out.stdout.strip() or 0)
+    # How many commits has main advanced past what state last recorded? None means
+    # the recorded sha is not in this history, which only a refresh can repair.
+    # A shallow clone may simply not hold it, so it never overwrites the record.
+    ahead = commits_behind(REPO_ROOT, known_sha) if known_sha else 0
+    if ahead is None and is_shallow(REPO_ROOT):
+        print("[stop-hook] recorded main_sha is outside this shallow clone — state left unchanged")
+        return 0
 
     # Nothing new landed → nothing to do (no churn).
     if ahead == 0:
@@ -523,8 +535,9 @@ def main() -> int:
     print("╔══════════════════════════════════════════════════════════╗")
     print("║  SESSION HANDOFF — state updated on disk (advisory)      ║")
     print("╠══════════════════════════════════════════════════════════╣")
-    print(f"║  HEAD:   {head:<47}║")
-    print(f"║  Ahead:  {str(ahead) + ' commit(s) since last recorded':<47}║")
+    print(f"║  Main:   {head:<47}║")
+    lag = "recorded main_sha was not in history" if ahead is None else f"{ahead} commit(s) since last recorded"
+    print(f"║  Ahead:  {lag:<47}║")
     print("║  Action: include catalog/session_state.json in your next ║")
     print("║          commit. The hook does NOT auto-commit or push.  ║")
     if marker is not None:

@@ -729,21 +729,6 @@
       ]
     },
     {
-      "id": "gumas-class-kit-fidelity-packets",
-      "status": "ready",
-      "priority": "high",
-      "assigned_to": "codex",
-      "kind": "work",
-      "repo": "root",
-      "description": "GUMAS class/kit fidelity packets P1-P6 (vessel-aware resolver, size tier, point defence, mounts, boarding missions, support/screen) per catalog/handoffs/CODEX__GUMAS_CLASS_KIT_AUDIT_REPLY__2026-11-30.md; Claude implements in CloudBank, Codex measures and reviews.",
-      "created_at": "2026-11-30T00:28:58Z",
-      "updated_at": "2026-12-26T14:33:03Z",
-      "review_at": "2027-01-02T00:00:00Z",
-      "next_action": "Items (a) to (e) are implemented in CloudBank PR #1919 (Phase-6 v1.8.0): (a) the side holds fire during INSERT only when waiting for the craft is expected to beat the guns; (b) a mission whose carrier is out of action before INSERT aborts; (c) a missed point-defence draw is recorded; (d) one weapon text can name several kinds; (e) air-screen adjustments must be -150 to 0. Run 0 evidence is regenerated there. Measured on 48 fresh seeds (reports/analysis/gumas_p5_fire_hold_20261226/README.md): boarding-side wins 37 of 48, against 25 under the old hold and 38 without boarding. Next: Codex reviews #1919. The bot was at its usage limit on 2026-12-26, so request the review again, resolve any findings, then merge.",
-      "definition_of_done": "Items (a) to (e) are fixed or declined with a recorded reason, with Codex review and regenerated Run 0 evidence where Phase 6 changes.",
-      "approval_required": false
-    },
-    {
       "id": "lost-intent-tier-b-revival",
       "status": "ready",
       "priority": "medium",
@@ -782,24 +767,6 @@
       ],
       "waiting_on": "owner",
       "trigger": "Owner says to install (or not to install) the nightly battery LaunchAgent on the Mac."
-    },
-    {
-      "id": "orion-design-stack-landing",
-      "status": "ready",
-      "priority": "high",
-      "assigned_to": "codex",
-      "kind": "work",
-      "repo": "Aurora_ORIONCORE_Directory_Main",
-      "description": "Orion Station design stack (ORIONCORE #200-#322, 108 stacked codex/orion-* drafts, plus CanonRec #31) has an INTERIM Claude peer review, written mid-stream while the design work continues: reports/analysis/peer_reviews/pr-20261219-orion-design-stack-interim.md. Anyone extending the stack (Codex or Claude) reads it first and carries its findings into new phases.",
-      "created_at": "2026-12-19T17:40:44Z",
-      "updated_at": "2026-12-19T17:40:44Z",
-      "review_at": "2026-12-26T14:00:00Z",
-      "next_action": "Before adding the next Orion phase, read the interim review and fix f2 (read pinned CloudBank sources via git show <sha>:<path>; the weekly station refresh breaks 16 tests), f3 (declare scipy/numpy) and f4 (vendor or land the #198 LIORA_PORT fixture). Reply to findings on #322.",
-      "definition_of_done": "f1-f4 and f6 resolved, CanonRec #31 landed with its Pilot authorization recorded as a RULING (f7), stack landed on main as phase PRs with a final peer-review receipt.",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/peer_reviews/pr-20261219-orion-design-stack-interim.json"
-      ]
     },
     {
       "id": "codex-review-cloudbank-1823-size-tiers",
@@ -940,6 +907,58 @@
         "Build the richer dataset first",
         "Hold"
       ]
+    },
+    {
+      "id": "orion-design-10q-from-main",
+      "status": "ready",
+      "priority": "high",
+      "assigned_to": "codex",
+      "kind": "work",
+      "repo": "Aurora_ORIONCORE_Directory_Main",
+      "description": "Orion Station design continues from main after the 2026-12-26 checkpoint (#438). Start at docs/ORION__CHECKPOINT__STATION_DESIGN__v1.0__2026-12-26.md. The next study is 10Q, briefed at the end of the 10P report.",
+      "created_at": "2026-12-26T20:20:16Z",
+      "updated_at": "2026-12-26T20:20:16Z",
+      "review_at": "2027-01-02T14:00:00Z",
+      "next_action": "Branch 10Q from main and open its PR against main. If a branch already sits on top of #430, run git merge origin/main in it once and point its PR at main. Add new dated files and leave the landed ones unedited.",
+      "definition_of_done": "10Q is on main through its own PR with the Orion design tests job green.",
+      "approval_required": false,
+      "evidence_refs": [
+        "docs/ORION__CHECKPOINT__STATION_DESIGN__v1.0__2026-12-26.md",
+        "reports/analysis/peer_reviews/pr-20261226-orion-design-checkpoint.md"
+      ]
+    },
+    {
+      "id": "orion-residential-canon-31",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "codex",
+      "kind": "work",
+      "repo": "CanonRec",
+      "description": "CanonRec draft #31 (112 private cabins) is the one canon input the landed Orion design depends on. RULING-RESIDENTIAL-EXPANSION authorizes the expansion but sets no cabin count, and the draft now conflicts with CanonRec main.",
+      "created_at": "2026-12-26T20:20:16Z",
+      "updated_at": "2026-12-26T20:20:16Z",
+      "review_at": "2027-01-02T14:00:00Z",
+      "next_action": "Resolve the conflict, take the count through ACE with a receipt, and mark the 11 m trial dimensions as provisional or superseded by 9R and 9X.",
+      "definition_of_done": "#31 is merged or closed with a receipt, and catalog/orion_design_pins.json is updated if the pinned commit changes.",
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/peer_reviews/pr-20261226-orion-design-checkpoint.md"
+      ]
+    },
+    {
+      "id": "crew-agent-upgrade-2025-reconcile",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "either",
+      "kind": "work",
+      "repo": "root",
+      "description": "Reconcile the recovered Nov 2025 crew agent upgrade (archives/recovered_prototypes/crew_agent_upgrade_2025-11/README.md) with the current L1 judgment work: ORIONCORE #413, #420 and CloudBank #1920, #1921, #1926. Take the authority and escalation table and the four collaboration patterns as candidate requirements and test cases. Do not port the 2025 code: it does not run, its ethics check fails open and its tool calls are not authorized. Done when each of the five phases is marked adopted, covered or rejected with a pointer.",
+      "created_at": "2026-12-27T00:14:41Z",
+      "updated_at": "2026-12-27T00:14:41Z",
+      "review_at": "2026-12-27T00:14:41Z",
+      "next_action": "Reconcile the recovered Nov 2025 crew agent upgrade (archives/recovered_prototypes/crew_agent_upgrade_2025-11/README.md) with the current L1 judgment work: ORIONCORE #413, #420 and CloudBank #1920, #1921, #1926. Take the authority and escalation table and the four collaboration patterns as candidate requirements and test cases. Do not port the 2025 code: it does not run, its ethics check fails open and its tool calls are not authorized. Done when each of the five phases is marked adopted, covered or rejected with a pointer.",
+      "definition_of_done": "The described work is completed and validated.",
+      "approval_required": false
     }
   ],
   "completed_tasks": [
@@ -1980,6 +1999,13 @@
       ]
     },
     {
+      "id": "gumas-class-kit-fidelity-packets",
+      "status": "completed",
+      "completed_at": "2026-12-26T20:07:39Z",
+      "platform": "claude-code",
+      "detail": "P1 to P6 merged and measured. Review items (a) to (e) fixed in CloudBank #1919 (merged as 74ca0d6f, Phase-6 v1.8.0), with a clean Codex review and regenerated Run 0 evidence. Fresh-seed result: reports/analysis/gumas_p5_fire_hold_20261226/README.md. Boarding no longer costs wins but gives no advantage."
+    },
+    {
       "id": "0.1-aws-key",
       "status": "completed",
       "completed_at": "2026-12-26T19:52:43Z",
@@ -2011,9 +2037,19 @@
       "completed_at": "2026-12-26T20:10:41Z",
       "platform": "claude-code",
       "detail": "Prepared: family SCN-0107, bars unchanged, disclosure review written. The license and the one evaluation wait on aurora-llm-asm-run7-confirmation-go."
+    },
+    {
+      "id": "orion-design-stack-landing",
+      "status": "completed",
+      "completed_at": "2026-12-26T20:20:16Z",
+      "platform": "claude-code",
+      "detail": "Landed on main in #438 as one checkpoint, P0 to 10P (126 drafts, #200 to #430). Review: reports/analysis/peer_reviews/pr-20261226-orion-design-checkpoint.md. Draft index: catalog/backlog_archive/orion-design-stack.md. CanonRec #31 continues as orion-residential-canon-31.",
+      "evidence_refs": [
+        "reports/analysis/peer_reviews/pr-20261219-orion-design-stack-interim.json"
+      ]
     }
   ],
-  "last_updated": "2026-12-26T20:10:41Z",
+  "last_updated": "2026-12-27T00:14:41Z",
   "last_platform": "claude-code",
   "last_session_summary": "ASM run 7: one training run of event odds on the Mac, scored once on fresh asm-002h (SCN-0108). G4 metric 0.5.0 passed 22 of 22 and G3 passed; training relocked. A second fresh family must confirm before serving work.",
   "tool_versions": {
@@ -2039,64 +2075,64 @@
   },
   "recent_commits": [
     {
-      "sha": "6cbc1da6",
-      "date": "2026-12-08",
+      "sha": "e0d4112",
+      "date": "2026-12-26",
+      "platform": "claude-code",
+      "summary": "chore(queue): close the AWS key item as GitHub's own signing ID (#433)"
+    },
+    {
+      "sha": "6e0e349",
+      "date": "2026-12-26",
+      "platform": "claude-code",
+      "summary": "Design ASM run 7: train only event odds, propose metric 0.5.0 (#431)"
+    },
+    {
+      "sha": "236305c",
+      "date": "2026-12-26",
       "platform": "codex",
-      "summary": "Merge remote-tracking branch 'origin/main' into claude/project-thread-hbge8v"
+      "summary": "COG-001 | Individual judgment, delayed evidence and watch handoff (#420)"
     },
     {
-      "sha": "84d126c5",
-      "date": "2026-12-08",
-      "platform": "claude-code",
-      "summary": "fix(asm): unique episode keys, reject duplicate-turn interventions, fixed scenario family"
-    },
-    {
-      "sha": "2643bdee",
-      "date": "2026-12-08",
-      "platform": "claude-code",
-      "summary": "fix(asm): inject intervention values at the recorded 6 dp precision"
-    },
-    {
-      "sha": "6b1a268b",
-      "date": "2026-12-08",
-      "platform": "claude-code",
-      "summary": "archive: local-only sweep batch 2 (QGIA, ORD workbench, 2025 sim architecture, DuelSim lineage, capsule, GUMAS 2.5 reports) (#172)"
-    },
-    {
-      "sha": "cbe22770",
-      "date": "2026-12-08",
-      "platform": "claude-code",
-      "summary": "feat(asm): ASM-002 GUMAS world-state adapter against contract v0.2"
-    },
-    {
-      "sha": "0c576069",
-      "date": "2026-12-08",
-      "platform": "claude-code",
-      "summary": "docs(portfolio): refresh stale constellation and platform records (#171)"
-    },
-    {
-      "sha": "5c663fc4",
-      "date": "2026-12-08",
-      "platform": "claude-code",
-      "summary": "feat(asm): contract v0.2 with review must-fixes and round-scoped confidence (#170)"
-    },
-    {
-      "sha": "2148f5ab",
-      "date": "2026-12-08",
-      "platform": "claude-code",
-      "summary": "archive: GUMAS 2.5 design docs, seed-99 run and exhibit site (local-only sweep #2) (#169)"
-    },
-    {
-      "sha": "27e36673",
-      "date": "2026-12-08",
+      "sha": "bd5f431",
+      "date": "2026-12-26",
       "platform": "codex",
-      "summary": "feat(verify): report superseded L2 identities as warnings (#166)"
+      "summary": "OCP-009 | Monitor published entry routes and registry freshness (#419)"
     },
     {
-      "sha": "0551cc8e",
-      "date": "2026-12-08",
+      "sha": "9f586dd",
+      "date": "2026-12-26",
       "platform": "claude-code",
-      "summary": "docs(asm): adapter discovery for ASM-002/ASM-003 and D1-D3 decisions (#167)"
+      "summary": "Measure the new GUMAS boarding fire hold on 48 fresh seeds (#427)"
+    },
+    {
+      "sha": "7ba51d8",
+      "date": "2026-12-26",
+      "platform": "claude-code",
+      "summary": "ASM run 6: G3 passes on fresh SCN-0301, G4 fails 1 of 15 checks (no training) (#426)"
+    },
+    {
+      "sha": "d45cc1d",
+      "date": "2026-12-26",
+      "platform": "claude-code",
+      "summary": "chore(registry): repin CanonRec to d0651a6 (#425)"
+    },
+    {
+      "sha": "a1e96ac",
+      "date": "2026-12-26",
+      "platform": "claude-code",
+      "summary": "chore(queue): record the Codex findings on GUMAS P4 to P6 (#424)"
+    },
+    {
+      "sha": "7f74300",
+      "date": "2026-12-26",
+      "platform": "claude-code",
+      "summary": "GUMAS | Multi-seed measurement of fidelity packets P3 to P6 (#423)"
+    },
+    {
+      "sha": "82ba741",
+      "date": "2026-12-26",
+      "platform": "claude-code",
+      "summary": "feat(asm): design run 6 and propose G4 metric 0.4.0 (no training) (#421)"
     }
   ],
   "security_events": [
@@ -2113,7 +2149,7 @@
   ],
   "pending_for_next_session": [],
   "known_state": {
-    "main_sha": "6cbc1da601ef8184b77c7e921ec5d7947dd1b399",
+    "main_sha": "e0d4112",
     "local_branches": [
       "codex/charforge-capsule-implementation-2026-06-14",
       "codex/root-control-plane-local-2026-03-25",

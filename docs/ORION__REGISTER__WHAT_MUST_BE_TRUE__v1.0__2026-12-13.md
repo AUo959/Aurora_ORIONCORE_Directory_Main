@@ -1,0 +1,65 @@
+# Orion Station | What must be true
+
+Living register • 6D-12 • opened 2026-12-13 • research only
+
+**Start here.** Orion's physical operations must sustain both people and computation. The ordinary cargo route is documented. How much industrial work happens outside that route remains unresolved. A consistent explanation could involve low replacement demand, repair, other deliveries or some combination. No single supplier network follows from the evidence.
+
+Preserve identifiers across versions. Add rows when a new necessity emerges. For every change record the phase, evidence, prior wording and reason. If evidence conflicts, keep the question visible until the Pilot and relevant record owner resolve it. Preserve superseded IDs. Never promote a successful simulation to an installed capability. Local links refer to the reviewed research stack. External links pin the authority.
+
+## Established premises
+
+| ID | What the record establishes | Evidence and limit |
+|---|---|---|
+| OR-001 | Orion is the inhabited L1 physical host for GUMAS in L2. The Observatory and Core belong to that operational setting. | [Station purpose](https://github.com/AUo959/CanonRec/blob/8e850e0f7a1ce10f1837a3fce97dbcdb14cfce36/canon/L1/station/STATION_PURPOSE_DEFINITION.md#L17-L40) |
+| OR-002 | Orion operates at a Lagrange point. | [Owner ruling](https://github.com/AUo959/CanonRec/blob/8e850e0f7a1ce10f1837a3fce97dbcdb14cfce36/canon/L1/station/STATION_PURPOSE_DEFINITION.md#L17-L25). Primary pair and point remain open. |
+| OR-003 | Orion occupies Node 7 in a nine-position chain. | [Network evidence](ORION__REPORT__CONSTELLATION_ARCHAEOLOGY__v1.0__2026-12-12.md). No count of crewed physical sites follows. |
+| OR-004 | Running the engine consumes real L1 watch resources. Ground operations have bounded authority. | [Powered watch](https://github.com/AUo959/CanonRec/blob/8e850e0f7a1ce10f1837a3fce97dbcdb14cfce36/canon/L1/station/POWERED_WATCH_AND_GROUND_SEGMENT.md). Preserve independent clocks and layer authority. |
+| OR-005 | Human life aboard includes bodily needs and ordinary time away from assigned tasks. | [Crew-life doctrine](https://github.com/AUo959/CanonRec/blob/8e850e0f7a1ce10f1837a3fce97dbcdb14cfce36/canon/L1/station/CREW_LIFE_FIDELITY.md). A watch roster alone cannot represent residence. |
+
+## Documented operating references
+
+These are source statements with a narrower scope than owner rulings. Verify the applicable epoch before treating them as current inventory.
+
+| ID | Reference | Evidence and limit |
+|---|---|---|
+| OR-006 | Major Earth resupply approximately every 180 days, typically 45 t, journey 45–70 days. | [Life infrastructure](https://github.com/AUo959/CanonRec/blob/8e850e0f7a1ce10f1837a3fce97dbcdb14cfce36/canon/L1/station/reference_sources/orion_station_life_infrastructure.md#L181-L197). Typical load and frequency do not set absolute limits. |
+| OR-007 | Earth launch, usually automated cargo vessel, OPPY approach management, Logistics Alpha interception and transfer, multiple ferry runs, Pioneer final distribution. | [Cargo chain](https://github.com/AUo959/CanonRec/blob/8e850e0f7a1ce10f1837a3fce97dbcdb14cfce36/canon/L1/station/reference_sources/orion_station_life_infrastructure.md#L198-L204). No passenger certification follows. |
+| OR-008 | Imported critical spares, medical supplies, food, personal items, upgrades, seeds and coffee coexist with onboard printing, hydroponics and recycling. | [Manifest and local production](https://github.com/AUo959/CanonRec/blob/8e850e0f7a1ce10f1837a3fce97dbcdb14cfce36/canon/L1/station/reference_sources/orion_station_life_infrastructure.md#L188-L209). No item-level bill of materials. |
+| OR-009 | The record claims 87% self-sufficiency and 180-day emergency reserves. | [Source](https://github.com/AUo959/CanonRec/blob/8e850e0f7a1ce10f1837a3fce97dbcdb14cfce36/canon/L1/station/reference_sources/orion_station_life_infrastructure.md#L204-L209). Denominator, availability and usable inventory require audit. Never apply 87% as a blanket mass discount. |
+| OR-010 | OMC-7 at L5 is associated with historical Gamma production. External supplier relationships are documented. | [Industrial history](ORION__REPORT__INDUSTRIAL_HISTORY__v1.0__2026-12-12.md). Current capacity, point primaries and relationship to Node 7 remain open. |
+
+## Necessary conditions for sustained operation
+
+These are consequences of the premises. Each row specifies an obligation and the evidence that could establish compliance. The listed roles are proposed reviewers.
+
+| ID | What must hold | Review evidence |
+|---|---|---|
+| OR-011 | Every indispensable consumable or part must be available before its usable stock runs out. | Logistics and medical leads reconcile dated receipts, expiry and demand by item. [Stock model](ORION__REPORT__MATERIAL_ECONOMY__v1.0__2026-12-12.md) |
+| OR-012 | Resupply must cover the interval to a usable receipt, including delays through unloading, inspection and storage. | Logistics checks the longest credible gap. [Timing trial](ORION__REPORT__INDUSTRIAL_ECOSYSTEM__v1.0__2026-12-13.md) |
+| OR-013 | Each cargo handoff needs compatible mass, volume, handling time and a receiving location. | Fleet maintainer reconciles actual manifests. [Transfer limits](ORION__REPORT__HISTORICAL_RECONSTRUCTION__v1.0__2026-12-12.md) |
+| OR-014 | Recovered material can return to service only after collection, processing and acceptance. Losses require makeup. | Engineering records usable yield, rejection, inventory and independent release. [Industrial ledger](ORION__REPORT__INDUSTRIAL_ECOSYSTEM__v1.0__2026-12-13.md) |
+| OR-015 | Oxygen, water, food, waste removal and occupied volume must support the peak population, including relief overlap. | Life support verifies daily loads and stores. [Residence](ORION__REPORT__MATERIAL_ECONOMY__v1.0__2026-12-12.md) |
+| OR-016 | Power, heat rejection and skilled labor must support simultaneous life support, station work and authorized computing. | Engineering reconciles concurrent loads and degraded operation. [Watch doctrine](https://github.com/AUo959/CanonRec/blob/8e850e0f7a1ce10f1837a3fce97dbcdb14cfce36/canon/L1/station/POWERED_WATCH_AND_GROUND_SEGMENT.md) |
+| OR-017 | A crew rotation requires an operator, compatible seats, transfer and recovery provisions in both directions. | Flight operations verifies through bookings, endurance and receiving berths. [Crew passage](ORION__REPORT__CREW_PASSAGE__v1.0__2026-12-12.md) |
+| OR-018 | Leave requires continuous duty coverage and an actual handback before resumption. | Operations verifies relief and missed returns. [Service study](ORION__REPORT__PASSENGER_SERVICE__v1.0__2026-12-12.md) |
+| OR-019 | A rescue plan must reach people within surviving refuge endurance with capacity for everyone assigned to it. | Flight operations tests simultaneous faults and unavailable rescuers. [Rescue study](ORION__REPORT__WAYFARER_RESCUE__v1.0__2026-12-12.md) |
+| OR-020 | A defensible residence decision needs exposure assessment across normal activity, maintenance, transit and failures. | Flight medicine and engineering require qualified dosimetry. [Transport study](ORION__REPORT__HABITATION_TRANSPORT__v1.0__2026-12-13.md) |
+| OR-021 | Medical follow-up and private conversations must stay outside general station memory, participation assessment and Command reporting. | Pilot privacy direction and [medical boundary](ORION__REPORT__RADIATION_RESILIENCE__v1.0__2026-12-12.md). Privacy owner must approve integration. |
+| OR-022 | Any sustained supply arrangement needs responsibility for funding, quality, maintenance and reordering. | Operations and finance identify contracts and replacement obligations. [Institutional review](ORION__REPORT__INSTITUTIONAL_REVIEW__v1.0__2026-12-12.md) |
+| OR-023 | The chosen physical site must support navigation, station keeping, communications and feasible transfers. | Flight dynamics requires primary bodies, ephemerides and measured timing. [Site study](ORION__REPORT__ORBITAL_GEOGRAPHY__v1.0__2026-12-12.md) |
+
+## Conditional findings and open decisions
+
+| ID | If this premise holds | Consequence or unresolved decision |
+|---|---|---|
+| OR-024 | If the 6B full-mass spares assumptions hold and two typical lots are the only Earth service | At least 379.5144 t per 360 days must be avoided or supplied elsewhere before unpriced loads. [6D-12](ORION__REPORT__INDUSTRIAL_ECOSYSTEM__v1.0__2026-12-13.md) |
+| OR-025 | If local production carries that deficit | Qualified output, freight and assembly each need at least 31.6262 t/month on average. A single 12 t/month line cannot suffice. [6D-12](ORION__REPORT__INDUSTRIAL_ECOSYSTEM__v1.0__2026-12-13.md) |
+| OR-026 | If all spares come through the two typical lots and no other cargo competes | The annual station replacement rate is capped near 0.0482% under the reference fleet assumption. [6D-12](ORION__REPORT__INDUSTRIAL_ECOSYSTEM__v1.0__2026-12-13.md) |
+| OR-027 | If lunar industry is used | Account for extraction, feed, propellant, transport hardware and workforce separately. [Construction study](ORION__REPORT__INDUSTRIAL_CAPACITY__v1.0__2026-12-12.md). Lunar industry, fusion and another inhabited station remain optional. |
+| OR-028 | If 2023 fleet service, the 2024 expansion and 2038 Reflex lineage share one history | Pilot and CanonRec need a compatible institutional chronology. [Temporal alternatives](ORION__REPORT__TEMPORAL_RECONSTRUCTION__v1.0__2026-12-12.md). No absolute current year adopted. |
+| OR-029 | If study days are mapped to station watches | Resolve 22.1 versus 24 hours and the engine clock before dating a receipt. [Accounting basis](ORION__REPORT__MATERIAL_ECONOMY__v1.0__2026-12-12.md) |
+| OR-030 | If a research proposal becomes an operational asset | Require explicit installation, acceptance, permissions and operating capacity. [Equipment example](ORION__REPORT__CREW_PROTECTIVE_EQUIPMENT__v1.0__2026-12-13.md). No automatic credit for Wayfarer, Keel, new displays or material lines. |
+
+### Change history
+
+6D-12 opened OR-001 through OR-030. First evidence request goes to logistics and engineering for one reconciled service interval with separate tonnage for delivered, repaired, locally fabricated, discarded and deferred items. It directly tests OR-024 through OR-026.

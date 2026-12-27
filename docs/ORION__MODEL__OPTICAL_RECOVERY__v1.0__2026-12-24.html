@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Orion • Optical recovery</title>
+<style>body{background:#091b27;color:#eef7fc;font:17px/1.5 system-ui;max-width:680px;margin:6vh auto;padding:20px}small,b,output{color:#70e4d3}input{width:100%;accent-color:#70e4d3}div{height:25px;background:#243f50;margin:6px 0 20px}i{display:block;height:100%;background:#ffb573}section{background:#102c3c;padding:20px;border-radius:12px}h1{line-height:1.1}</style>
+<small>ORION / OBSERVATORY • 10K / PROPOSAL</small>
+<h1>How much light survives a failure?</h1>
+<p>One fully affected eye, 90 Hz, fault at frame start. Bars show light retained in the first frame. This calculator illustrates the timing bound, independent of human perception.</p>
+<section>
+<label>Detection and startup <output id=time></output><input id=delay type=range min=0 max=30 step=.1 value=3></label>
+Dark standby · <b id=one></b><div><i id=bar></i></div>
+Equal sharing · <b id=two></b><div><i id=half></i></div>
+<label>Extra continuous surface load <output id=load></output><input id=watts type=range min=0 max=15 step=.1 value=1></label>
+<output id=power></output>
+</section>
+<p>Power uses the 6,000-view case and the full sphere plus disk. Adjust overhead independently. Neither architecture has a measured electrical cost.</p>
+<script>
+const el=id=>document.getElementById(id);
+function show(){
+ const loss=Math.min(1,Number(el('delay').value)*.09),w=Number(el('watts').value);
+ el('time').value=el('delay').value+' ms';
+ for(const [label,bar,n] of [['one','bar',1],['two','half',.5]]){
+ const value=((1-n*loss)*100).toFixed(2)+'%';
+ el(label).textContent=value;el(bar).style.width=value}
+ el('load').value=w+' W/m²';
+ const margin=64.41226749-46.75946506*w;
+ el('power').value=Math.abs(margin).toFixed(1)+' kW '+(margin>=0?'remaining in':'over')+' the 18 MW allocation';
+}
+document.oninput=show;show()
+</script>

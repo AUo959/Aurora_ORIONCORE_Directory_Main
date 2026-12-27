@@ -14,6 +14,8 @@ Run `python3 tools/orion.py orient --offline` for local guidance. See [shared cl
 
 Before changing crew behavior, scientific workflows, simulation continuity or evaluation, read [How Orion Station can learn](docs/research/ORION__WHITE_PAPER__INDIVIDUAL_COGNITION_AND_INSTITUTIONAL_DISCOVERY__v1.0__2026-12-25.md) and the [research operations and development protocol](docs/research/ORION__PROTOCOL__RESEARCH_OPERATIONS_AND_DEVELOPMENT__v1.0__2026-12-25.md). Use protocol §§7–8 to check existing work, map changes to work IDs and record evidence. These documents guide development. They confer no operational authority or canon status.
 
+Orion Station physical design continues from `main`. Start at the [design checkpoint](docs/ORION__CHECKPOINT__STATION_DESIGN__v1.0__2026-12-26.md) and open each new phase as a PR against `main`, not on top of another draft.
+
 This file is the fast operational reference for agents working in the root
 workspace repo.
 
@@ -396,7 +398,11 @@ apart differed only in `generated_at`. A file that is always dirty is a file
 everyone learns to ignore, which is how eight surfaces sat uncommitted for
 three days and two resolved P1s went unrecorded for seventeen.
 
-**`session_state_freshness` now blocks at 10 commits behind HEAD.**
+**`session_state_freshness` now blocks at 10 commits behind main.**
+It also blocks when `known_state.main_sha` is not in history at all, which
+used to pass silently (2026-12-26). The tools record the newest commit shared
+with `origin/main`. A feature branch's own latest commit is unsuitable, because
+a squash merge drops it.
 Below that it stays a warning. It is in `REGENERABLE_CHECKS`, so the
 pre-commit wrapper heals it for you — it runs `tools/session_stop_hook.py`
 and stages `catalog/session_state.json` — and the block clears on the same

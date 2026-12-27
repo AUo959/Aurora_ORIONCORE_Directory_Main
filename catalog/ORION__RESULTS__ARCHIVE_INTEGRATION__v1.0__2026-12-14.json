@@ -1,0 +1,312 @@
+{
+  "shell_m2": 388,
+  "watch": {
+    "A": {
+      "held": 0,
+      "accepted": 240,
+      "peak_missing": 60,
+      "synchronized": true
+    },
+    "B": {
+      "held": 0,
+      "accepted": 240,
+      "peak_missing": 60,
+      "synchronized": true
+    },
+    "trunk": {
+      "held": 60,
+      "accepted": 180,
+      "peak_missing": 0,
+      "synchronized": true
+    }
+  },
+  "sites": {
+    "A": {
+      "x": -23,
+      "sign": 1,
+      "routes": {
+        "bus": [
+          [
+            -45,
+            3.5,
+            2.3
+          ],
+          [
+            -23,
+            3.5,
+            2.3
+          ],
+          [
+            -23,
+            9,
+            2.3
+          ]
+        ],
+        "loop": [
+          [
+            -45,
+            3.5,
+            2.55
+          ],
+          [
+            -23,
+            3.5,
+            2.55
+          ],
+          [
+            -23,
+            9,
+            2.55
+          ]
+        ],
+        "fiber": [
+          [
+            12.5,
+            3.5,
+            2.8
+          ],
+          [
+            -23,
+            3.5,
+            2.8
+          ],
+          [
+            -23,
+            9,
+            2.8
+          ]
+        ]
+      }
+    },
+    "B": {
+      "x": -13.5,
+      "sign": -1,
+      "routes": {
+        "bus": [
+          [
+            -45,
+            -3.5,
+            2.3
+          ],
+          [
+            -13.5,
+            -3.5,
+            2.3
+          ],
+          [
+            -13.5,
+            -9,
+            2.3
+          ]
+        ],
+        "loop": [
+          [
+            -45,
+            -3.5,
+            2.55
+          ],
+          [
+            -13.5,
+            -3.5,
+            2.55
+          ],
+          [
+            -13.5,
+            -9,
+            2.55
+          ]
+        ],
+        "fiber": [
+          [
+            12.5,
+            -3.5,
+            2.8
+          ],
+          [
+            -13.5,
+            -3.5,
+            2.8
+          ],
+          [
+            -13.5,
+            -9,
+            2.8
+          ]
+        ]
+      }
+    }
+  },
+  "normal": {
+    "live": [
+      "A",
+      "B"
+    ],
+    "kw": 4090,
+    "heat_kw": 17990,
+    "bank_margin_kw": 912.1,
+    "ingest_gbps": 7.9688,
+    "rebuild_days": 25.6,
+    "observation_screen": true
+  },
+  "failures": {
+    "A": {
+      "live": [
+        "B"
+      ],
+      "kw": 3890,
+      "heat_kw": 17790,
+      "bank_margin_kw": 1112.1,
+      "ingest_gbps": 7.9688,
+      "rebuild_days": 25.6,
+      "observation_screen": true
+    },
+    "B": {
+      "live": [
+        "A"
+      ],
+      "kw": 3890,
+      "heat_kw": 17790,
+      "bank_margin_kw": 1112.1,
+      "ingest_gbps": 7.9688,
+      "rebuild_days": 25.6,
+      "observation_screen": true
+    },
+    "busA": {
+      "live": [
+        "B"
+      ],
+      "kw": 3890,
+      "heat_kw": 17790,
+      "bank_margin_kw": 1112.1,
+      "ingest_gbps": 7.9688,
+      "rebuild_days": 25.6,
+      "observation_screen": true
+    },
+    "loopA": {
+      "live": [
+        "B"
+      ],
+      "kw": 3890,
+      "heat_kw": 17790,
+      "bank_margin_kw": 1112.1,
+      "ingest_gbps": 7.9688,
+      "rebuild_days": 25.6,
+      "observation_screen": true
+    },
+    "fiberA": {
+      "live": [
+        "B"
+      ],
+      "kw": 3890,
+      "heat_kw": 17790,
+      "bank_margin_kw": 1112.1,
+      "ingest_gbps": 7.9688,
+      "rebuild_days": 25.6,
+      "observation_screen": true
+    },
+    "busB": {
+      "live": [
+        "A"
+      ],
+      "kw": 3890,
+      "heat_kw": 17790,
+      "bank_margin_kw": 1112.1,
+      "ingest_gbps": 7.9688,
+      "rebuild_days": 25.6,
+      "observation_screen": true
+    },
+    "loopB": {
+      "live": [
+        "A"
+      ],
+      "kw": 3890,
+      "heat_kw": 17790,
+      "bank_margin_kw": 1112.1,
+      "ingest_gbps": 7.9688,
+      "rebuild_days": 25.6,
+      "observation_screen": true
+    },
+    "fiberB": {
+      "live": [
+        "A"
+      ],
+      "kw": 3890,
+      "heat_kw": 17790,
+      "bank_margin_kw": 1112.1,
+      "ingest_gbps": 7.9688,
+      "rebuild_days": 25.6,
+      "observation_screen": true
+    },
+    "trunk": {
+      "live": [],
+      "kw": 3690,
+      "heat_kw": 17590,
+      "bank_margin_kw": 1312.1,
+      "ingest_gbps": 7.9688,
+      "rebuild_days": 25.6,
+      "observation_screen": false
+    },
+    "gallery": {
+      "live": [
+        "A",
+        "B"
+      ],
+      "kw": 4090,
+      "heat_kw": 17990,
+      "bank_margin_kw": 912.1,
+      "ingest_gbps": 7.9688,
+      "rebuild_days": 25.6,
+      "observation_screen": false
+    },
+    "core": {
+      "live": [
+        "A",
+        "B"
+      ],
+      "kw": 4090,
+      "heat_kw": 17990,
+      "bank_margin_kw": 912.1,
+      "ingest_gbps": 7.9688,
+      "rebuild_days": 25.6,
+      "observation_screen": false
+    }
+  },
+  "original_dispatch": {
+    "live": [
+      "A",
+      "B"
+    ],
+    "kw": 4340,
+    "heat_kw": 18240,
+    "bank_margin_kw": 662.1,
+    "ingest_gbps": 7.9688,
+    "rebuild_days": 25.6,
+    "observation_screen": false
+  },
+  "slow_link": {
+    "live": [
+      "A",
+      "B"
+    ],
+    "kw": 4090,
+    "heat_kw": 17990,
+    "bank_margin_kw": 912.1,
+    "ingest_gbps": 7.9688,
+    "rebuild_days": 706.188,
+    "observation_screen": true
+  },
+  "short_banks": {
+    "live": [
+      "A",
+      "B"
+    ],
+    "kw": 4090,
+    "heat_kw": 17990,
+    "bank_margin_kw": -1788.2,
+    "ingest_gbps": 7.9688,
+    "rebuild_days": 25.6,
+    "observation_screen": false
+  },
+  "additional_t": 8.4,
+  "additional_m3": 260.0
+}

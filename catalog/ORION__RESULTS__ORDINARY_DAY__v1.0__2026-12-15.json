@@ -1,0 +1,423 @@
+{
+  "cloudbank": "2b0a7a2dfac44d4bcb33328d814efdaea6488e08",
+  "hourly": {
+    "actions": 0,
+    "canon": "1fc35f08a2937b10a2a3c15abe4b7ed39245b64e",
+    "complement": null,
+    "counts": {
+      "maintenance_queue_progress": 6,
+      "no_material_event": 8,
+      "research_queue_progress": 4,
+      "routine_shift_handoff": 6
+    },
+    "cycle_end": 114,
+    "fleet_transitions": 67
+  },
+  "jobs": {
+    "H10": "Hydroponics nutrient cycle adjustment",
+    "H2": "Habitat ring spin check (2 RPM / 0.3g verification)",
+    "H4": "Life-support scrubber rotation, habitat ring",
+    "H9": "Ring stress telemetry review"
+  },
+  "pending": [],
+  "profiles": 35,
+  "projection": [
+    {
+      "activities": {
+        "asleep": 20,
+        "hygiene": 9,
+        "on_shift": 6
+      },
+      "boundary": false,
+      "completed": [],
+      "games": {},
+      "hour": 0,
+      "overlap": 6,
+      "portions": 0.0,
+      "runtime": "maintenance_queue_progress",
+      "turns": 1
+    },
+    {
+      "activities": {
+        "asleep": 15,
+        "hygiene": 5,
+        "on_shift": 6,
+        "personal": 9
+      },
+      "boundary": false,
+      "completed": [],
+      "games": {},
+      "hour": 1,
+      "overlap": 6,
+      "portions": 0.0,
+      "runtime": "no_material_event",
+      "turns": 1
+    },
+    {
+      "activities": {
+        "asleep": 15,
+        "hygiene": 6,
+        "on_shift": 5,
+        "personal": 9
+      },
+      "boundary": true,
+      "completed": [],
+      "games": {},
+      "hour": 2,
+      "overlap": 0,
+      "portions": 0.0,
+      "runtime": "routine_shift_handoff",
+      "turns": 1
+    },
+    {
+      "activities": {
+        "asleep": 15,
+        "on_shift": 5,
+        "personal": 15
+      },
+      "boundary": false,
+      "completed": [],
+      "games": {},
+      "hour": 3,
+      "overlap": 5,
+      "portions": 0.0,
+      "runtime": "routine_shift_handoff",
+      "turns": 1
+    },
+    {
+      "activities": {
+        "asleep": 15,
+        "on_shift": 5,
+        "personal": 15
+      },
+      "boundary": false,
+      "completed": [],
+      "games": {},
+      "hour": 4,
+      "overlap": 5,
+      "portions": 0.0,
+      "runtime": "routine_shift_handoff",
+      "turns": 1
+    },
+    {
+      "activities": {
+        "asleep": 9,
+        "hygiene": 15,
+        "on_shift": 5,
+        "personal": 6
+      },
+      "boundary": false,
+      "completed": [],
+      "games": {},
+      "hour": 5,
+      "overlap": 5,
+      "portions": 0.0,
+      "runtime": "research_queue_progress",
+      "turns": 1
+    },
+    {
+      "activities": {
+        "asleep": 9,
+        "meal": 11,
+        "on_shift": 15
+      },
+      "boundary": true,
+      "completed": [
+        "H2"
+      ],
+      "games": {},
+      "hour": 6,
+      "overlap": 0,
+      "portions": 26.0,
+      "runtime": "routine_shift_handoff",
+      "turns": 2
+    },
+    {
+      "activities": {
+        "asleep": 9,
+        "on_shift": 15,
+        "personal": 11
+      },
+      "boundary": false,
+      "completed": [],
+      "games": {},
+      "hour": 7,
+      "overlap": 15,
+      "portions": 0.0,
+      "runtime": "routine_shift_handoff",
+      "turns": 1
+    },
+    {
+      "activities": {
+        "asleep": 9,
+        "on_shift": 15,
+        "personal": 11
+      },
+      "boundary": false,
+      "completed": [],
+      "games": {},
+      "hour": 8,
+      "overlap": 15,
+      "portions": 0.0,
+      "runtime": "no_material_event",
+      "turns": 1
+    },
+    {
+      "activities": {
+        "asleep": 9,
+        "on_shift": 15,
+        "personal": 11
+      },
+      "boundary": false,
+      "completed": [
+        "H4",
+        "H9"
+      ],
+      "games": {},
+      "hour": 9,
+      "overlap": 15,
+      "portions": 0.0,
+      "runtime": "research_queue_progress",
+      "turns": 2
+    },
+    {
+      "activities": {
+        "asleep": 9,
+        "on_shift": 15,
+        "personal": 11
+      },
+      "boundary": false,
+      "completed": [
+        "H10"
+      ],
+      "games": {},
+      "hour": 10,
+      "overlap": 15,
+      "portions": 0.0,
+      "runtime": "maintenance_queue_progress",
+      "turns": 1
+    },
+    {
+      "activities": {
+        "asleep": 9,
+        "on_shift": 15,
+        "personal": 11
+      },
+      "boundary": false,
+      "completed": [],
+      "games": {},
+      "hour": 11,
+      "overlap": 15,
+      "portions": 0.0,
+      "runtime": "no_material_event",
+      "turns": 1
+    },
+    {
+      "activities": {
+        "meal": 20,
+        "on_shift": 15
+      },
+      "boundary": false,
+      "completed": [],
+      "games": {},
+      "hour": 12,
+      "overlap": 15,
+      "portions": 35.0,
+      "runtime": "no_material_event",
+      "turns": 1
+    },
+    {
+      "activities": {
+        "on_shift": 15,
+        "personal": 20
+      },
+      "boundary": false,
+      "completed": [],
+      "games": {},
+      "hour": 13,
+      "overlap": 15,
+      "portions": 0.0,
+      "runtime": "routine_shift_handoff",
+      "turns": 1
+    },
+    {
+      "activities": {
+        "asleep": 6,
+        "on_shift": 9,
+        "personal": 20
+      },
+      "boundary": true,
+      "completed": [],
+      "games": {},
+      "hour": 14,
+      "overlap": 0,
+      "portions": 0.0,
+      "runtime": "maintenance_queue_progress",
+      "turns": 1
+    },
+    {
+      "activities": {
+        "asleep": 6,
+        "on_shift": 9,
+        "personal": 20
+      },
+      "boundary": false,
+      "completed": [],
+      "games": {},
+      "hour": 15,
+      "overlap": 9,
+      "portions": 0.0,
+      "runtime": "no_material_event",
+      "turns": 1
+    },
+    {
+      "activities": {
+        "asleep": 6,
+        "on_shift": 9,
+        "personal": 20
+      },
+      "boundary": false,
+      "completed": [],
+      "games": {},
+      "hour": 16,
+      "overlap": 9,
+      "portions": 0.0,
+      "runtime": "no_material_event",
+      "turns": 1
+    },
+    {
+      "activities": {
+        "asleep": 6,
+        "on_shift": 9,
+        "personal": 20
+      },
+      "boundary": false,
+      "completed": [],
+      "games": {},
+      "hour": 17,
+      "overlap": 9,
+      "portions": 0.0,
+      "runtime": "maintenance_queue_progress",
+      "turns": 1
+    },
+    {
+      "activities": {
+        "asleep": 11,
+        "meal": 15,
+        "on_shift": 9
+      },
+      "boundary": false,
+      "completed": [],
+      "games": {},
+      "hour": 18,
+      "overlap": 9,
+      "portions": 24.0,
+      "runtime": "no_material_event",
+      "turns": 1
+    },
+    {
+      "activities": {
+        "asleep": 11,
+        "on_shift": 9,
+        "personal": 15
+      },
+      "boundary": false,
+      "completed": [],
+      "games": {},
+      "hour": 19,
+      "overlap": 9,
+      "portions": 0.0,
+      "runtime": "no_material_event",
+      "turns": 1
+    },
+    {
+      "activities": {
+        "asleep": 11,
+        "on_shift": 9,
+        "recreation": 15
+      },
+      "boundary": false,
+      "completed": [],
+      "games": {
+        "chess": "started",
+        "go": "started"
+      },
+      "hour": 20,
+      "overlap": 9,
+      "portions": 0.0,
+      "runtime": "maintenance_queue_progress",
+      "turns": 1
+    },
+    {
+      "activities": {
+        "asleep": 5,
+        "on_shift": 9,
+        "recreation": 21
+      },
+      "boundary": false,
+      "completed": [],
+      "games": {
+        "chess": "started",
+        "go": "continued"
+      },
+      "hour": 21,
+      "overlap": 9,
+      "portions": 0.0,
+      "runtime": "research_queue_progress",
+      "turns": 1
+    },
+    {
+      "activities": {
+        "asleep": 20,
+        "on_shift": 6,
+        "recreation": 9
+      },
+      "boundary": true,
+      "completed": [],
+      "games": {
+        "chess": "started"
+      },
+      "hour": 22,
+      "overlap": 0,
+      "portions": 0.0,
+      "runtime": "research_queue_progress",
+      "turns": 1
+    },
+    {
+      "activities": {
+        "asleep": 20,
+        "on_shift": 6,
+        "personal": 9
+      },
+      "boundary": false,
+      "completed": [],
+      "games": {},
+      "hour": 23,
+      "overlap": 6,
+      "portions": 0.0,
+      "runtime": "maintenance_queue_progress",
+      "turns": 1
+    }
+  ],
+  "quarter_hour": {
+    "actions": 0,
+    "canon": "1fc35f08a2937b10a2a3c15abe4b7ed39245b64e",
+    "complement": null,
+    "counts": {
+      "maintenance_queue_progress": 18,
+      "no_material_event": 32,
+      "research_queue_progress": 20,
+      "routine_shift_handoff": 26
+    },
+    "cycle_end": 114,
+    "fleet_transitions": 248
+  },
+  "reserved_MWh": 430.454,
+  "routes": {
+    "max_short_arc_m": 210.71,
+    "minutes_with_ten_minute_relief": 14,
+    "seconds_at_one_mps": 211,
+    "verified_bridge_arrivals": null
+  },
+  "seed": 808
+}
