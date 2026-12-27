@@ -56,6 +56,23 @@ def source_errors(pins: dict, env: dict) -> list[str]:
     return errors
 
 
+def archive_env(pins: dict, root: Path = ROOT) -> dict:
+    """Return the variables that point at the archives stored in this repository."""
+    return {name: str(root / pin["path"]) for name, pin in pins.get("archives", {}).items()}
+
+
+def archive_errors(pins: dict, env: dict) -> list[str]:
+    """Report every stored archive that is missing or changed."""
+    errors = []
+    for name, pin in pins.get("archives", {}).items():
+        path = Path(env[name])
+        if not path.is_file():
+            errors.append(f"{name} is not an existing file")
+        elif hashlib.sha256(path.read_bytes()).hexdigest() != pin["sha256"]:
+            errors.append(f"{name} does not match its pinned digest")
+    return errors
+
+
 def run_one(script: Path, env: dict) -> tuple[str, int, str]:
     """Run one test script and return its name, exit code and output."""
     try:
@@ -75,8 +92,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     pins = load_pins()
-    env = dict(os.environ, PYTHONHASHSEED=pins["python_hash_seed"])
-    errors = source_errors(pins, env)
+    env = {**archive_env(pins), **os.environ, "PYTHONHASHSEED": pins["python_hash_seed"]}
+    errors = source_errors(pins, env) + archive_errors(pins, env)
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 2
