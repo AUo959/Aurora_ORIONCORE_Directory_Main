@@ -1,0 +1,53 @@
+{
+  "canon_promotion": false,
+  "canon_status": "non_canon_simulation_instance",
+  "checks_passed": null,
+  "evidence": [],
+  "finished_on": "2026-12-27",
+  "grade": "exploratory",
+  "kind": "study",
+  "layer": "L2",
+  "limits": [
+    "One seed. The size and even the direction of the difference may not hold on others."
+  ],
+  "replay": {
+    "clean": true,
+    "command": "python tools/gumas_memory_run.py --turns 50 --seed 42 --out-json <folder>/result.json",
+    "commit": "SAME_AS_RECORD",
+    "expect": {
+      "off_sha256": "3ba8b707ba9d18f57c5f86dddfc7e35e477c76944ee1e5dc17b005f12696dba5",
+      "on_sha256": "1e6ba2304216c75aed3aa3318f7b28aed390fea053be4fd85d1cbd57f7965070",
+      "where": "replay.expect in the run_record.json the command writes"
+    },
+    "inputs": {
+      "seed": 42,
+      "turns": 50
+    },
+    "repository": "AUo959/Aurora_ORIONCORE_Directory_Main"
+  },
+  "run_id": "GUMAS.MEMORY_AB.T50.S42.291060db25ac",
+  "schema": "aurora.gumas_run_record.v1",
+  "title": "What does the memory and consequence stack change? 50 turns, seed 42, off and on",
+  "what_decided_it": {
+    "basis": "paired_comparison",
+    "measured": {
+      "civil_wars_change": -3,
+      "risk_change": -0.1784,
+      "stability_change": 0.1255
+    },
+    "summary": "The seed, scenario and turns were the same, so the whole stack accounts for the difference on this seed. Its rules were switched together, so no single rule is singled out."
+  },
+  "what_happened": {
+    "measured": {
+      "civil_wars_off": 4,
+      "civil_wars_on": 1,
+      "mean_risk_off": 0.4762,
+      "mean_risk_on": 0.3749,
+      "risk_off": 0.5915,
+      "risk_on": 0.4131,
+      "stability_off": 0.451,
+      "stability_on": 0.5765
+    },
+    "summary": "With the stack on, stability ended at 0.577 against 0.451 without it, risk at 0.413 against 0.592, and civil wars still running at 1 against 4."
+  }
+}

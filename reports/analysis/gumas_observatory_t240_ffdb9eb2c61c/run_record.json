@@ -1,0 +1,56 @@
+{
+  "canon_promotion": false,
+  "canon_status": "non_canon_simulation_instance",
+  "checks_passed": true,
+  "evidence": [
+    {
+      "path": "reports/simulation/observatory_240_cycle__2026-12-27/metrics.json",
+      "repository": "AUo959/Aurora_ORIONCORE_Directory_Main",
+      "sha256": "66ec7b8df0be7030da97a112236c0d3a118f3356692545328341c11bd2b7ec19"
+    },
+    {
+      "path": "reports/simulation/observatory_240_cycle__2026-12-27/per_turn.csv",
+      "repository": "AUo959/Aurora_ORIONCORE_Directory_Main",
+      "sha256": "e23c28a265dd630e4dfc2bca3942b903427fdeaf95c4cd7fcb4e1af219ed9b6d"
+    }
+  ],
+  "finished_on": "2026-12-27",
+  "grade": "exploratory",
+  "kind": "study",
+  "layer": "L2",
+  "limits": [
+    "3 chosen seeds, not a sample that supports a rate."
+  ],
+  "replay": {
+    "clean": true,
+    "command": "python tools/observatory_240_cycle.py --turns 240 --seeds 42,7,99",
+    "commit": "SAME_AS_RECORD",
+    "expect": {
+      "per_seed_sha256": "ffdb9eb2c61cd8d0755d3e15686e2db2158fa5947227097516e9e29ef4bb4301",
+      "where": "replay.expect in the run_record.json the command writes"
+    },
+    "inputs": {
+      "seeds": "42,7,99",
+      "turns": 240
+    },
+    "repository": "AUo959/Aurora_ORIONCORE_Directory_Main"
+  },
+  "run_id": "GUMAS.OBSERVATORY.T240.ffdb9eb2c61c",
+  "schema": "aurora.gumas_run_record.v1",
+  "title": "Does conflict keep returning without collapse? 240 turns on 3 seeds",
+  "what_decided_it": {
+    "basis": "not_established",
+    "measured": {},
+    "summary": "Every seed ran with the whole mechanic stack on, so this shows that the pattern holds, not which rule causes it."
+  },
+  "what_happened": {
+    "measured": {
+      "late_civil_wars_seed_42": 1.25,
+      "late_civil_wars_seed_7": 1.52,
+      "late_civil_wars_seed_99": 1.79,
+      "living_galaxies": 3,
+      "seeds": 3
+    },
+    "summary": "3 of 3 galaxies stayed alive for 240 turns: conflict came back, peace was never permanent, and civil war never took over for good."
+  }
+}
