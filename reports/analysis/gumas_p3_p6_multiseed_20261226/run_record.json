@@ -1,0 +1,70 @@
+{
+  "canon_promotion": false,
+  "canon_status": "non_canon_simulation_instance",
+  "checks_passed": true,
+  "evidence": [
+    {
+      "path": "reports/analysis/gumas_p3_p6_multiseed_20261226/summary.json",
+      "repository": "AUo959/Aurora_ORIONCORE_Directory_Main",
+      "sha256": "d4680c8fc7c1d8232b1ae8e890f8cda2c4dbc222db1c809000ecc6d9811dcb15"
+    },
+    {
+      "path": "reports/analysis/gumas_p3_p6_multiseed_20261226/battles.jsonl",
+      "repository": "AUo959/Aurora_ORIONCORE_Directory_Main",
+      "sha256": "5a51629a562bbb2bb6310a160ed1b9ab31393e21ee50032fe21e6834f2f460b8"
+    },
+    {
+      "path": "reports/analysis/gumas_p3_p6_multiseed_20261226/probe_fire_hold.jsonl",
+      "repository": "AUo959/Aurora_ORIONCORE_Directory_Main",
+      "sha256": "0f2b0fe3a95f77307535832a079b2da56f8bd0c9ea7c44b0fb5d5a1948953c65"
+    }
+  ],
+  "finished_on": "2026-12-26",
+  "grade": "exploratory",
+  "kind": "study",
+  "layer": "L2",
+  "limits": [
+    "One fleet pairing on one geometry, with Judicator Prime always on the loyalist side.",
+    "A win-rate shift below about 25 to 30 points can be missed, so no effect shown does not mean no effect.",
+    "The 25 km/s insertion speed is an assumption, not canon.",
+    "Three battles had a known boarding bug; the result holds without them."
+  ],
+  "replay": {
+    "clean": true,
+    "command": "python reports/analysis/gumas_p3_p6_multiseed_20261226/run_multiseed.py --out battles.jsonl",
+    "commit": "SAME_AS_RECORD",
+    "expect": {
+      "per_battle": "final_state_sha256 and ledger_chain_sha256 in battles.jsonl"
+    },
+    "inputs": {
+      "canonrec_commit": "dc629a566b2f42fa1c652140b9eef72a4fb0d58a",
+      "cloudbank_commit": "2e7b18fb6ce4177bc937c5dadca23d470b4de4a4",
+      "environment": "GUMAS_CLOUDBANK_ROOT, GUMAS_CANONREC_ROOT, PYTHONHASHSEED=0; see METHODS.md"
+    },
+    "repository": "AUo959/Aurora_ORIONCORE_Directory_Main"
+  },
+  "run_id": "GUMAS.STUDY.P3_P6_MULTISEED.2026-12-26",
+  "schema": "aurora.gumas_run_record.v1",
+  "title": "Do fidelity packets P3 to P6 change who wins? 336 battles over 48 shared seeds",
+  "what_decided_it": {
+    "basis": "paired_comparison",
+    "measured": {
+      "battles_with_an_insertion": 35,
+      "median_flagship_delay_steps": 9,
+      "winners_restored_by_lifting_the_hold": 10
+    },
+    "summary": "The boarding side stopped firing on the enemy flagship while its craft were in flight, so the flagship lasted longer. Lifting only that hold returned all 35 affected battles to their earlier winner. This follow-up was not planned in advance."
+  },
+  "what_happened": {
+    "measured": {
+      "battles": 336,
+      "holm_adjusted_p": 0.018,
+      "loyalist_wins_fast_boarding": 25,
+      "loyalist_wins_without_boarding": 36,
+      "seeds": 48,
+      "tests_declared": 18,
+      "tests_shown": 1
+    },
+    "summary": "Of 18 declared tests, only fast boarding (an assumed 25 km/s) showed an effect, and it hurt the side that boards: loyalist wins fell from 36 to 25 of 48. No shift was shown for point defence, weapon mounts, default boarding or logistics."
+  }
+}

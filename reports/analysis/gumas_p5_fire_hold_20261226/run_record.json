@@ -1,0 +1,69 @@
+{
+  "canon_promotion": false,
+  "canon_status": "non_canon_simulation_instance",
+  "checks_passed": true,
+  "evidence": [
+    {
+      "path": "reports/analysis/gumas_p5_fire_hold_20261226/summary.json",
+      "repository": "AUo959/Aurora_ORIONCORE_Directory_Main",
+      "sha256": "c650720d07f12b5aad322102a40f16d5d368b696879f3301723451c5da510872"
+    },
+    {
+      "path": "reports/analysis/gumas_p5_fire_hold_20261226/battles.jsonl",
+      "repository": "AUo959/Aurora_ORIONCORE_Directory_Main",
+      "sha256": "1d334e26034b5dfa3a0d72c768be2ae252c39c2d197eddb02600243801f1789a"
+    },
+    {
+      "path": "reports/analysis/gumas_p5_fire_hold_20261226/battles_after_review.jsonl",
+      "repository": "AUo959/Aurora_ORIONCORE_Directory_Main",
+      "sha256": "c06e832bc4791f4a817f317d2394dcabbfa0a285dda310a5c8a172551574608c"
+    }
+  ],
+  "finished_on": "2026-12-26",
+  "grade": "exploratory",
+  "kind": "study",
+  "layer": "L2",
+  "limits": [
+    "48 seeds cannot show that the new rule equals no boarding. No loss is shown.",
+    "A later fix to the rule changed 3 of the 48 new-rule battles on rerun, giving 38 wins. The numbers here are the planned run.",
+    "The 25 km/s insertion speed is an assumption, not canon."
+  ],
+  "replay": {
+    "clean": true,
+    "command": "python reports/analysis/gumas_p5_fire_hold_20261226/run_hold.py --out battles.jsonl",
+    "commit": "SAME_AS_RECORD",
+    "expect": {
+      "per_battle": "final_state_sha256 and ledger_chain_sha256 in battles.jsonl"
+    },
+    "inputs": {
+      "canonrec_commit": "dc629a566b2f42fa1c652140b9eef72a4fb0d58a",
+      "cloudbank_commit": "e7712ace68601810d52068a143142e9e3876e51a",
+      "environment": "GUMAS_CLOUDBANK_ROOT, GUMAS_CANONREC_ROOT, PYTHONHASHSEED=0; see METHODS.md"
+    },
+    "repository": "AUo959/Aurora_ORIONCORE_Directory_Main"
+  },
+  "run_id": "GUMAS.STUDY.P5_FIRE_HOLD.2026-12-26",
+  "schema": "aurora.gumas_run_record.v1",
+  "title": "Does the new fire-hold rule undo the fast-boarding loss? 144 battles over 48 fresh seeds",
+  "what_decided_it": {
+    "basis": "paired_comparison",
+    "measured": {
+      "battles_gained": 14,
+      "battles_lost": 2,
+      "battles_with_a_hold_new_rule": 6,
+      "battles_with_a_hold_old_rule": 35
+    },
+    "summary": "Only the fire-hold rule differed. The new rule holds fire only when the craft would beat the guns, which happened in 6 battles against 35 under the old rule, so the guns kept working on the enemy flagship."
+  },
+  "what_happened": {
+    "measured": {
+      "battles": 144,
+      "mcnemar_p": 0.004,
+      "seeds": 48,
+      "wins_new_rule": 37,
+      "wins_old_rule": 25,
+      "wins_without_boarding": 38
+    },
+    "summary": "Yes. The boarding side won 37 of 48 battles under the new rule and 25 of 48 under the old one. Without boarding it won 38, so boarding still gives no advantage."
+  }
+}
