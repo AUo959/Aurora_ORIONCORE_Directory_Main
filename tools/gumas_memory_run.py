@@ -31,6 +31,7 @@ ENGINE_DIR = REPO_ROOT / "GUMAS_SIM_2.5" / "SIM_ENGINE_OUTPUTS"
 sys.path.insert(0, str(ENGINE_DIR))
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 
+import gumas_run_expectation  # noqa: E402
 import gumas_run_record  # noqa: E402
 from mech_gov_001 import (  # noqa: E402
     AssimilationModel,
@@ -776,7 +777,9 @@ def _leave_record(baseline: dict, memory: dict, args: argparse.Namespace) -> Non
     if args.out_json:
         gumas_run_record.save(record, Path(args.out_json).resolve().parent)
     if args.publish:
-        print(f"  run record for Aurora: {gumas_run_record.publish(record)}")
+        published = gumas_run_record.publish(record)
+        print(f"  run record for Aurora: {published}")
+        print(f"  what other seeds gave: {gumas_run_expectation.publish(published)}")
 
 
 def main() -> int:
