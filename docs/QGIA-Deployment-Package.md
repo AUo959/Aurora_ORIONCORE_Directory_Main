@@ -4,6 +4,11 @@
 **Date:** March 14, 2026, 01:31 EDT  
 **Classification:** PROPRIETARY
 
+> **Performance figures (corrected 2026-12-27):** QGIA is a simulated institution. The accuracy, calibration,
+> lead-time and mission figures in this document describe that simulation. None is a measured result, and no record of
+> the predictions they cite has been found in the Aurora repositories. For forecasts actually scored, see the
+> [Forecast Record](https://github.com/AUo959/qgia-knowledge-spine#forecast-record).
+
 ---
 
 ## PACKAGE CONTENTS
@@ -69,7 +74,7 @@ Every query triggers:
 - **Volume:** 500TB daily processing
 - **Sources:** SIGINT, HUMINT, GEOINT, OSINT (with reliability weights)
 - **Latency:** <50ms OSIQP query response
-- **Accuracy:** 94.7% sentiment analysis, 84.7% 12-month forecast
+- **Accuracy:** Not established
 
 ### Quantum-Inspired Frameworks
 All 5 systems operational:
@@ -295,7 +300,7 @@ Every assessment draws from:
 
 ---
 
-## PERFORMANCE METRICS (Validation)
+## SIMULATED PERFORMANCE METRICS (not measured results)
 
 ### Forecast Accuracy (Jan 2023 - Mar 2026)
 - **12-month:** 84.7% (721 predictions, 611 correct)
@@ -524,7 +529,7 @@ All components integrated and active:
 - ✅ Structured Analytic Techniques (SATs)
 - ✅ Inter-agency coordination protocols
 - ✅ Crisis response playbook
-- ✅ Performance validation (84.7% 12-month accuracy)
+- ⬜ Performance validation (no accuracy figure established)
 
 **Current WATCHCON:** Level 4 (Increased Vigilance)
 

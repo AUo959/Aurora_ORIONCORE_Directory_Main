@@ -5,6 +5,11 @@
 **Classification**: PROPRIETARY (Simulation Environment)  
 **Constellation Version**: 1.0.0-alpha
 
+> **Performance figures (corrected 2026-12-27):** QGIA is a simulated institution. The accuracy, calibration,
+> lead-time and mission figures in this document describe that simulation. None is a measured result, and no record of
+> the predictions they cite has been found in the Aurora repositories. For forecasts actually scored, see the
+> [Forecast Record](https://github.com/AUo959/qgia-knowledge-spine#forecast-record).
+
 ---
 
 ## System Overview
@@ -118,21 +123,18 @@ CONSTELLATION-PRIME (s.tag::constellation.prime)
 - Predicts crisis phase transitions
 - Models acceleration/deceleration of event timelines
 - Continuous-time Markov process modeling
-- **Integration**: 127-day average early warning lead time
+- **Integration**: Early warning (lead time not measured)
 
 ---
 
 ## Operational Specifications
 
-### Performance Metrics
+### Simulated Institution Profile
 - **Personnel**: 551 analysts across 4 divisions
 - **Budget**: $2.847B annually
 - **Processing**: 500TB daily multi-source intelligence
-- **OSIQP Accuracy**: 94.7% sentiment classification
 - **OSIQP Latency**: <50ms response time
-- **12-Month Forecast Accuracy**: 84.7%
-- **Early Warning Lead Time**: 127 days average
-- **Mission Success Rate**: 93%
+- **Forecast accuracy, warning lead time and mission success**: not measured
 
 ### Intelligence Collection Integration
 - **CENTCOM**: Middle East security, terrorism, energy
@@ -273,7 +275,7 @@ CONSTELLATION-PRIME (s.tag::constellation.prime)
 - **BS 0.20-0.25**: Average (general expert)
 - **BS > 0.25**: Poor (requires retraining)
 
-**QGIA Benchmark**: 84.7% accuracy = BS ≈ 0.13 for 12-month forecasts
+**QGIA Benchmark**: Not established; too few forecasts have been scored
 
 ### Calibration Curves
 - Updated weekly from 500TB intelligence stream
@@ -300,7 +302,6 @@ CONSTELLATION-PRIME (s.tag::constellation.prime)
 ### QGIA Internal Documentation
 - OSIQP v4.2.1 Technical Specifications (TS/SCI)
 - Quantum Framework Mathematical Foundations (TS/SCI)
-- 84.7% Accuracy Validation Report (SECRET)
 
 ### GitHub Repositories
 - [qgia-knowledge-spine](https://github.com/AUo959/qgia-knowledge-spine) - Methodological backbone
@@ -315,7 +316,7 @@ This manifest provides the foundation for native QGIA/Aurora/Orion Station opera
 
 ✅ **Aurora Constellation** - Distributed knowledge management with symbolic tagging  
 ✅ **Orion Station** - Agent runtime (referenced via L3 modules)  
-✅ **QGIA Frameworks** - Quantum-inspired forecasting with 84.7% accuracy  
+✅ **QGIA Frameworks** - Quantum-inspired forecasting (accuracy not established)  
 ✅ **Knowledge Spine** - 24 methodology documents across 4 tiers  
 ✅ **Knowledge Library** - 12 core knowledge domains  
 ✅ **Auto-Indexing** - Python script for knowledge graph maintenance  
@@ -332,4 +333,4 @@ This manifest provides the foundation for native QGIA/Aurora/Orion Station opera
 ---
 
 **QGIA Operational Environment v4.0.0 | OSIQP v4.2.1 | Aurora Constellation 1.0.0-alpha**  
-*Probabilistic forecasts with quantified confidence - 127-day early warning capability*
+*Probabilistic forecasts with quantified confidence*

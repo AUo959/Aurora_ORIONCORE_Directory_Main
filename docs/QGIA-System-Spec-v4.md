@@ -3,11 +3,16 @@
 **Classification:** PROPRIETARY | TS/SCI  
 **Date:** March 14, 2026, 01:31 EDT
 
+> **Performance figures (corrected 2026-12-27):** QGIA is a simulated institution. The accuracy, calibration,
+> lead-time and mission figures in this document describe that simulation. None is a measured result, and no record of
+> the predictions they cite has been found in the Aurora repositories. For forecasts actually scored, see the
+> [Forecast Record](https://github.com/AUo959/qgia-knowledge-spine#forecast-record).
+
 ---
 
 ## EXECUTIVE SUMMARY
 
-The Quantum Geopolitical Intelligence Agency (QGIA) operates a quantum-inspired probabilistic forecasting architecture processing 500TB daily multi-source intelligence with 94.7% sentiment accuracy, 84.7% 12-month forecast accuracy, and 127-day average warning lead time. This document provides complete operational specifications for native deployment.
+The Quantum Geopolitical Intelligence Agency (QGIA) operates a quantum-inspired probabilistic forecasting architecture processing 500TB daily multi-source intelligence. This document provides complete operational specifications for native deployment.
 
 ---
 
@@ -88,7 +93,7 @@ The Quantum Geopolitical Intelligence Agency (QGIA) operates a quantum-inspired 
 - **Quantum-Equivalent Qubits:** 156
 - **Coherence Time:** 127 microseconds (industry-leading)
 - **Gate Fidelity:** 99.87%
-- **Sentiment Analysis Accuracy:** 94.7%
+- **Sentiment Analysis Accuracy:** 94.7% (simulated)
 - **Latency:** <50ms per query
 - **Throughput:** 2.3M queries/second sustained
 - **Daily Data Processing:** 500TB multi-source intelligence
@@ -158,7 +163,7 @@ Applied as: State change in actor A instantaneously constrains probability distr
 - **Cascade Detection:** Graph neural network identifies critical path vulnerabilities
 
 **Key Metrics:**
-- Cascade prediction accuracy: 89.3%
+- Cascade prediction accuracy: 89.3% (simulated)
 - False positive rate: 3.7%
 - Average detection lead time: 43 days
 - Maximum cascade depth tracked: 6 degrees
@@ -430,7 +435,7 @@ C_composite = (DQ × SR × MR × TS)^(1/4) × Coherence
 
 ---
 
-## VIII. PERFORMANCE METRICS (Historical Validation)
+## VIII. SIMULATED PERFORMANCE METRICS (not measured results)
 
 ### Forecast Accuracy (Jan 2023 - Mar 2026)
 - **12-month forecasts:** 84.7% accuracy (721 predictions, 611 correct)
