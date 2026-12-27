@@ -57,8 +57,9 @@ python tools/orion_design_tests.py
 
 The runner refuses sources that are not at their pins and fixes the Python
 hash seed at 0, because the 9A result depends on it. GitHub runs the same
-command in the "Orion design tests" job. Browser, Geant4 and shielding-archive
-checks stay optional and are skipped there.
+command in the "Orion design tests" job. The runner supplies the shielding
+archive from `archives/recovered_records/orion_fusion_shielding_2026-12-12/`.
+Browser and Geant4 checks stay optional and are skipped there.
 
 ## Still open
 

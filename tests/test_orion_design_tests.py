@@ -44,6 +44,23 @@ def test_changed_fixture_is_reported(tmp_path) -> None:
     _expect(len(runner.source_errors(pins, {"PORT": str(fixture)})) == 1, "changed fixture accepted")
 
 
+def test_stored_archive_matches_its_pin() -> None:
+    """The shielding archive in the repository is the pinned file."""
+    pins = runner.load_pins()
+    env = runner.archive_env(pins)
+    _expect("ORION_SHIELD_ARCHIVE" in env, "shielding archive is not pinned")
+    _expect(runner.archive_errors(pins, env) == [], "stored archive does not match its pin")
+
+
+def test_changed_archive_is_reported(tmp_path) -> None:
+    """A changed or missing archive is refused."""
+    pins = {"archives": {"BOX": {"path": "box.zip", "sha256": "0" * 64}}}
+    env = runner.archive_env(pins, tmp_path)
+    _expect(len(runner.archive_errors(pins, env)) == 1, "missing archive accepted")
+    (tmp_path / "box.zip").write_bytes(b"changed")
+    _expect(len(runner.archive_errors(pins, env)) == 1, "changed archive accepted")
+
+
 def test_failing_script_is_reported(tmp_path) -> None:
     """A failing script keeps its exit code and output."""
     script = tmp_path / "bad.py"
