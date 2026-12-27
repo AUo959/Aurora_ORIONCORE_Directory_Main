@@ -290,6 +290,8 @@ AVATARS = ("Liora the comet", "Liora the starling")
 
 @dataclass(frozen=True, eq=False)
 class Appearance:
+    """One proposed Liora appearance on one display endpoint."""
+
     endpoint: str
     mode: str
     avatar: str
@@ -299,11 +301,10 @@ class Appearance:
 
 @dataclass
 class Display:
-    """Proposed port. The station adapter owns grants, state changes and render ACKs.
+    """Proposed port. The station adapter owns grants, state changes and render ACKs."""
 
-    A light field is a fixed optical panel bank. Bounds are local viewing
-    coordinates, not avatar travel limits. No audio or tracking by default.
-    """
+    # A light field is a fixed optical panel bank. Bounds are local viewing
+    # coordinates, not avatar travel limits. No audio or tracking by default.
     name: str
     room: str
     modes: frozenset[str]
@@ -316,44 +317,62 @@ class Display:
     _pending: Appearance | None = field(default=None, init=False, repr=False)
     _active: Appearance | None = field(default=None, init=False, repr=False)
 
+    def _ready_for(self, request: Appearance) -> bool:
+        """The named endpoint is installed, powered, available and for this audience."""
+        live = self.installed and self.powered and self.available
+        return bool(self.name) and self.name == request.endpoint and live and request.audience is self.audience
+
+    def _activity_allowed(self, request: Appearance) -> bool:
+        """A granted activity and avatar: talk in private, a social activity in a social room."""
+        if request.activity not in self.grants or request.avatar not in AVATARS:
+            return False
+        if self.audience is not None:
+            return request.activity == "talk"
+        return self.room in SOCIAL_ROOMS and request.activity in SOCIAL_ACTIVITIES
+
+    def _valid_light_field(self) -> bool:
+        """A public light field needs three ordered viewing bounds."""
+        return (self.audience is None and len(self.bounds) == 3
+                and all(low < high for low, high in self.bounds))
+
+    def _mode_allowed(self, request: Appearance) -> bool:
+        """A supported mode: any screen, or a light field that passes its own checks."""
+        if request.mode not in self.modes:
+            return False
+        return request.mode == "screen" or (request.mode == "light-field" and self._valid_light_field())
+
     def supports(self, request: Appearance) -> bool:
-        private = self.audience is not None
-        return (
-            bool(self.name) and self.name == request.endpoint
-            and self.installed and self.powered and self.available
-            and request.audience is self.audience
-            and request.activity in self.grants
-            and request.avatar in AVATARS
-            and (request.activity == "talk" if private else
-                 self.room in SOCIAL_ROOMS and request.activity in SOCIAL_ACTIVITIES)
-            and request.mode in self.modes
-            and (request.mode == "screen" or (
-                not private and request.mode == "light-field" and len(self.bounds) == 3
-                and all(low < high for low, high in self.bounds)))
-        )
+        """True only when this display may show exactly this appearance now."""
+        return (self._ready_for(request) and self._activity_allowed(request)
+                and self._mode_allowed(request))
 
     def request(self, proposal: Appearance) -> bool:
+        """Hold one supported proposal until the adapter acknowledges a render."""
         if self._active or self._pending or not self.supports(proposal):
             return False
         self._pending = proposal
         return True
 
     def acknowledge(self, proposal: Appearance, showing: bool) -> None:
+        """Activate the pending proposal only on a matching render acknowledgement."""
         if self._pending is proposal:
             self._pending = None
             if showing and self.supports(proposal):
                 self._active = proposal
 
     def update(self, *, powered: bool, available: bool) -> None:
+        """Record power and availability; losing either ends any appearance."""
         self.powered, self.available = powered, available
         if not powered or not available:
             self.end()
 
     def end(self) -> None:
+        """Clear any pending or active appearance."""
         self._active = self._pending = None
 
     @property
     def occupied(self) -> bool:
+        """True while an appearance is active and still supported."""
         if self._active and not self.supports(self._active):
             self.end()
         return self._active is not None
@@ -366,12 +385,15 @@ class Display:
             return self._active if session is self.audience else None
         if room != self.room:
             return None
-        if self._active.mode == "light-field" and (
-            len(position) != 3 or not all(lo <= x <= hi for (lo, hi), x in zip(self.bounds, position, strict=True))
-        ):
+        if self._active.mode == "light-field" and not self._within_bounds(position):
             return None
         return self._active
 
+    def _within_bounds(self, position) -> bool:
+        """The viewer stands inside all three viewing bounds."""
+        if len(position) != len(self.bounds) or len(position) != 3:
+            return False
+        return all(lo <= x <= hi for (lo, hi), x in zip(self.bounds, position))  # noqa: B905 (lengths checked; py3.9)
 
     def private_check_in(self, session, respond) -> None:
         """Session owns all dialogue and response handling. Consume the offer once."""
@@ -382,43 +404,53 @@ class Display:
         respond(invitation)
 
 
+def _offer_options(display, session):
+    """Every appearance this display supports for this audience, in a fixed order."""
+    activities = ("talk",) if session is not None else SOCIAL_ACTIVITIES
+    candidates = (Appearance(display.name, mode, avatar, activity, session)
+                  for activity in activities for avatar in AVATARS
+                  for mode in ("screen", "light-field"))
+    return tuple(proposal for proposal in candidates if display.supports(proposal))
+
+
+def _in_watch(watch, step):
+    """The step falls inside the watch."""
+    return 0 <= step < watch["hours"]
+
+
 def liora_offer(watch, step, display, choose, *, session=None):
     """Liora's chooser may pass. Only public watch time, never crew assessments."""
     if session is not display.audience or display.occupied:
         return None
-    activities = ("talk",) if session is not None else SOCIAL_ACTIVITIES
-    options = tuple(
-        proposal for activity in activities for avatar in AVATARS
-        for mode in ("screen", "light-field")
-        if display.supports(proposal := Appearance(display.name, mode, avatar, activity, session))
-    )
-    if not options or not 0 <= step < watch["hours"]:
+    options = _offer_options(display, session)
+    if not options or not _in_watch(watch, step):
         return None
     proposal = choose((watch["start_hour"] + step) % 24, options)
     return proposal if proposal in options and display.request(proposal) else None
 
 
-def shared_activity(watch, step, occurred_at, room, activity, actors):
-    """Collect concurrent, voluntary actions from station-bound crew sessions.
-
-    An invitation is neither necessary nor sufficient. Sessions attest actual
-    participation here and now, including crew-initiated follow-ons. No RSVP
-    ledger, observer list, assessment or private channel reaches the chronicle.
-    """
-    if room not in SOCIAL_ROOMS or activity not in SOCIAL_ACTIVITIES or not 0 <= step < watch["hours"]:
-        return None
+def _joined(watch, step, room, activity, actors):
+    """Entity ids of off-duty crew whose own session attests being present."""
     joined = set()
     seen_sessions = set()
     for name, actor in actors.items():
         if name not in watch["state"] or id(actor) in seen_sessions:
             continue
         seen_sessions.add(id(actor))
-        hour = watch["state"][name]["hours"][step]
-        if hour["activity"] in ("personal", "recreation") and actor.present_for(
-            step, room, activity
-        ) is True:
+        off_duty = watch["state"][name]["hours"][step]["activity"] in ("personal", "recreation")
+        if off_duty and actor.present_for(step, room, activity) is True:
             joined.add(watch["by_name"][name]["entity_id"])
-    if len(joined) < 2:
+    return joined
+
+
+def shared_activity(watch, step, occurred_at, room, activity, actors):
+    """Collect concurrent, voluntary actions from station-bound crew sessions."""
+    # An invitation is neither necessary nor sufficient. Sessions attest actual
+    # participation here and now, including crew-initiated follow-ons. No RSVP
+    # ledger, observer list, assessment or private channel reaches the chronicle.
+    if room not in SOCIAL_ROOMS or activity not in SOCIAL_ACTIVITIES or not _in_watch(watch, step):
+        return None
+    if len(_joined(watch, step, room, activity, actors)) < 2:
         return None
     from station_chronicle import atom
 

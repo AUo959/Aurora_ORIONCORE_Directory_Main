@@ -4,7 +4,6 @@ import io
 import json
 import os
 import random
-import subprocess
 import sys
 import unittest
 from contextlib import redirect_stdout, redirect_stderr
@@ -35,7 +34,8 @@ class Session:
     """Local preferences and independent draws. No shared outcome or reply script."""
 
     def __init__(self, seed, interest):
-        self.rng = random.Random(seed)
+        """Seeded synthetic preferences; not used for anything security-related."""
+        self.rng = random.Random(seed)  # nosec B311
         self.interest = interest
         self.action = None
         self.enjoyment = 0
@@ -177,9 +177,9 @@ class Watch(unittest.TestCase):
     def test_closed_scope(self):
         answers = []
         for q in ("Who is Liora?", "Summarize everything", "Origin?", "Cite sources"):
-            answers.append(json.loads(subprocess.check_output(
-                [sys.executable, str(TOOLS / "aurora_l1_resolve.py"), "--liora", q,
-                 "--canonrec", "/no-such-source"], text=True)))
+            with redirect_stdout(io.StringIO()) as out:
+                reader.main(["--liora", q, "--canonrec", "/no-such-source"])
+            answers.append(json.loads(out.getvalue()))
         self.assertTrue(all(a == answers[0] for a in answers))
         self.assertEqual(set(answers[0]), {"subject", "scope", "citation", "facts"})
         with patch.object(reader, "resolve_l1", side_effect=AssertionError), redirect_stdout(io.StringIO()) as out:
