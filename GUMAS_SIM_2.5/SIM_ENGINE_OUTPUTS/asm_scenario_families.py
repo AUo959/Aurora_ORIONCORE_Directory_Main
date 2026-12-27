@@ -388,6 +388,21 @@ FAMILY_TABLE: Dict[str, Dict[str, Any]] = {
             "Norm enforcement": 0.85,
         },
     },
+    # ASM-002I evaluation-only family (run 7 confirmation; RULING-2026-12-26-ASM-002I-LICENSE). Chosen by the same rule
+    # (asm_run7/ASM_RUN7_CONFIRMATION_DESIGN__2026-12-26.md section 3): SCN-0107 is in the Dune-derived expansion block
+    # (setting-neutral abstraction; only the family id reaches records). Additive, so earlier config hashes are
+    # unchanged. Same reading of the knob text as above.
+    "l2.scn-0107.foreknowledge-trap": {
+        "card": "SCN-0107",
+        "positions": {
+            "Scarcity": 0.6,
+            "Institution strength": 0.5,
+            "Power distribution": 0.15,
+            "Transparency": 0.5,
+            "Mobility": 0.8,
+            "Norm enforcement": 0.75,
+        },
+    },
 }
 
 ASM_002A_FAMILIES = (
@@ -413,6 +428,7 @@ ASM_002E_EVALUATION = (
 ASM_002F_EVALUATION = ("l2.scn-0708.one-vs-many-selves",)
 ASM_002G_EVALUATION = ("l2.scn-0301.occupation-and-insurgency",)
 ASM_002H_EVALUATION = ("l2.scn-0108.human-specialist-guilds",)
+ASM_002I_EVALUATION = ("l2.scn-0107.foreknowledge-trap",)
 ASM_002E_EXCLUDED = {"SCN-0001": "all knobs full-range spans: compiles to the identity, equal to gumas_canonical_v1"}
 
 

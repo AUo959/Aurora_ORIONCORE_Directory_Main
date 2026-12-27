@@ -1,0 +1,44 @@
+{
+  "best_g3_baseline": {
+    "event_brier": 0.101387,
+    "event_brier_from": "empirical_frequency",
+    "event_micro_f1": 0.799414,
+    "event_micro_f1_from": "empirical_frequency",
+    "state_mae": 0.007642,
+    "state_mae_from": "persistence"
+  },
+  "candidate": {
+    "belief_mae": 0.014339,
+    "episodes": 1000,
+    "event_brier": 0.090008,
+    "event_brier_skill": 0.112233,
+    "event_micro_f1": 0.818489,
+    "g3_checks": {
+      "beats_best_baseline_event_brier_skill": true,
+      "beats_best_baseline_state_mae": true,
+      "event_micro_f1_not_below_best_baseline": true,
+      "invalid_transition_rate_within_max": true
+    },
+    "invalid_transition_rate": 0.0,
+    "probability_mae": 0.333333,
+    "state_categorical_accuracy": 0.898802,
+    "state_mae": 0.003349
+  },
+  "clock": {
+    "belief_mae": 0.014339,
+    "episodes": 1000,
+    "event_brier": 0.09139,
+    "event_brier_skill": 0.098602,
+    "event_micro_f1": 0.814125,
+    "g3_checks": {
+      "beats_best_baseline_event_brier_skill": true,
+      "beats_best_baseline_state_mae": true,
+      "event_micro_f1_not_below_best_baseline": true,
+      "invalid_transition_rate_within_max": true
+    },
+    "invalid_transition_rate": 0.0,
+    "probability_mae": 0.333333,
+    "state_categorical_accuracy": 0.898802,
+    "state_mae": 0.00696
+  }
+}

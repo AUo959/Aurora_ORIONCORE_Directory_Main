@@ -1,6 +1,6 @@
 # ASM run 7 confirmation: one no-training test on a second fresh family (2026-12-26)
 
-Status: DESIGN, predeclared (queue item `aurora-llm-asm-run7-confirmation`). Nothing is licensed, generated or scored.
+Status: DESIGN, predeclared (queue item `aurora-llm-asm-run7-confirmation`). APPROVED by the owner on 2026-12-26 (RULING-2026-12-26-ASM-RUN7-CONFIRM-GO, RULING-2026-12-26-ASM-002I-LICENSE).
 Canon status: non-canonical; simulation authority only (ASM-INV-011). Layer: L2 only.
 
 ## 1. Why
