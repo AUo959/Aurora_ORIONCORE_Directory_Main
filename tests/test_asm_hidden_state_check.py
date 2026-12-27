@@ -48,24 +48,36 @@ def _halves(count: int = 200) -> List[List[Any]]:
 def test_seen_fields_cost_nothing_and_hidden_fields_cost_their_spread() -> None:
     """The table is exact when every change is the same, and only hidden levels add error."""
     entry = check.table_cost(_halves())["turn_1_step_10"]
-    _expect(entry["nothing_hidden"] < 1e-6, entry)
-    _expect(0.08 < entry["factions_fields"]["hidden"] < 0.12, entry)
-    _expect(entry["factions_hidden"] == pytest.approx(entry["factions_fields"]["hidden"] / 2, abs=1e-5), entry)
+    _expect(entry["nothing_hidden"]["state"] < 1e-6, entry)
+    cost = entry["all_factions_hidden"]
+    _expect(cost["hidden_fields_if_seen"] < 1e-6 and 0.08 < cost["hidden_fields"] < 0.12, cost)
+    _expect(cost["state"] == pytest.approx(cost["hidden_fields"] / 2, abs=1e-5), cost)
 
 
 def test_one_clue_finds_a_visible_copy_and_nothing_else() -> None:
     """A hidden field that a visible one mirrors is fully explained; an independent one is not."""
-    shares = check.hidden_field_clues(_halves(), 5, "factions")
+    shares = check.hidden_field_clues(_halves(), 5, "all_factions_hidden")
     _expect(shares["economic_strength"] == 1.0 and abs(shares["population_stability"]) < 0.1, shares)
 
 
-def test_a_hidden_group_is_never_a_clue() -> None:
-    """No clue names a field or phase of the hidden group."""
+def test_hidden_fields_are_never_clues() -> None:
+    """No clue or average reads a hidden field, and hidden conflicts keep their phases to themselves."""
     worlds = [_world(seed) for seed in range(8)]
-    for group, banned in (("factions", "/factions/"), ("conflicts", "/conflicts/")):
-        names = check.clue_columns(worlds, 5, group)
-        _expect(names and not [name for name in names if banned in name], (group, sorted(names)))
-    _expect(not [name for name in check.clue_columns(worlds, 5, "conflicts") if name.startswith("phase/")], "phase")
+    _expect(set(check.clue_columns(worlds, 5, "all_factions_hidden")) == {
+        "now/average/stalemate_index", "now/average/casualty_index", f"now{INDEX}", f"now{CASUALTIES}",
+        "start/average/stalemate_index", "start/average/casualty_index", f"start{INDEX}", f"start{CASUALTIES}",
+        "phase/c/tension", "events/x"}, "factions hidden")
+    _expect(set(check.clue_columns(worlds, 5, "all_conflicts_hidden")) == {
+        "now/average/economic_strength", "now/average/population_stability", f"now{ECONOMY}", f"now{STABILITY}",
+        "start/average/economic_strength", "start/average/population_stability", f"start{ECONOMY}",
+        f"start{STABILITY}", "events/x"}, "conflicts hidden")
+
+
+def test_every_second_member_is_hidden() -> None:
+    """The partial scene hides members two, four and so on, and leaves the other group alone."""
+    paths = [f"/factions/{name}/reputation" for name in "abcde"] + [INDEX]
+    _expect(check.hidden_paths(paths, "every_second_faction_hidden") == {paths[1], paths[3]}, paths)
+    _expect(not check.hidden_paths(paths, "nothing_hidden"), "nothing")
 
 
 def test_event_odds_leave_out_worlds_injected_on_that_turn() -> None:

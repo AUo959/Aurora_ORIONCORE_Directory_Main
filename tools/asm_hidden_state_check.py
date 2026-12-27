@@ -3,11 +3,13 @@
 
 # Queue item aurora-llm-asm-003-generate-and-measure, design section 6. Train split of asm-003 only: nothing here is
 # trained, and no validation or test stream is read. The start worlds are cut into two halves; everything is measured
-# on one half with statistics of the other, both ways, and averaged. Factions or conflicts are hidden in turn.
+# on one half with statistics of the other, both ways, and averaged. Three scenes
+# hide all factions, every second faction or all conflicts; the first and last match the contract's evidence masks.
 #     table cost:  a table adds the median change (by turn and horizon) to a field it can see. For a hidden field it
 #                  can only say the median value at the target turn.
 #     clue share:  the share of the spread between worlds that one visible clue explains, with the clue and its line
-#                  picked on the other half. One clue is the least a trained model should reach, not the most.
+#                  picked on the other half. Averages of a field over the visible factions or conflicts are clues
+#                  too. One clue is the least a trained model should reach, not the most.
 #     knob limit:  the share a reader who knew all six drawn knobs exactly could explain before turn 1. The rest is
 #                  per-faction jitter, which no visible field carries at the start.
 #     event odds:  the same clue share for the one-step event odds, net of the noise of 32 copies.
@@ -22,7 +24,7 @@ from collections import Counter
 from dataclasses import dataclass
 from operator import mul
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, FrozenSet, Iterable, List, Optional, Sequence, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SIM_ROOT = REPO_ROOT / "GUMAS_SIM_2.5"
@@ -34,9 +36,11 @@ import asm_run7_tables as tables  # noqa: E402
 
 CHECK_VERSION = "asm-hidden-state-check/0.1.0"
 GROUPS = ("factions", "conflicts")
+# scene -> (group with hidden members, hide every nth member)
+SCENES = {"nothing_hidden": ("", 1), "all_factions_hidden": ("factions", 1),
+          "every_second_faction_hidden": ("factions", 2), "all_conflicts_hidden": ("conflicts", 1)}
 WINDOWS = ((0, 1), (0, 5), (0, 10), (0, 20), (5, 1), (5, 5), (5, 10), (10, 1), (10, 5), (10, 10))
 ORIGINS = (0, 5, 10)
-SCENES = {"nothing_hidden": None, "factions_hidden": "factions", "conflicts_hidden": "conflicts"}
 FLAT = 1e-9
 
 Vector = List[float]
@@ -60,6 +64,14 @@ def _group(path: str) -> str:
 
 def _field(path: str) -> str:
     return tables._field(path)  # noqa: SLF001
+
+
+def hidden_paths(paths: Iterable[str], scene: str) -> FrozenSet[str]:
+    """Return the paths a scene hides."""
+    group, every = SCENES[scene]
+    names = sorted({path.split("/")[2] for path in paths if _group(path) == group})
+    chosen = set(names[every - 1::every])
+    return frozenset(path for path in paths if _group(path) == group and path.split("/")[2] in chosen)
 
 
 def _mean(values: Sequence[float]) -> float:
@@ -91,63 +103,69 @@ def _clamped(path: str, value: float) -> float:
 
 
 def _window_errors(worlds: Sequence[World], fitted: tables.Tables, levels: Dict[str, float],
-                   window: Tuple[int, int]) -> Dict[str, Dict[str, float]]:
-    """Return group -> mean absolute error over its fields, when the group is seen and when it is hidden."""
-    totals = {group: {"seen": 0.0, "hidden": 0.0, "terms": 0} for group in GROUPS}
+                   window: Tuple[int, int]) -> Dict[str, List[float]]:
+    """Return path -> its mean absolute error when it is seen and when it is hidden."""
+    totals = {path: [0.0, 0.0] for path in levels}
     for world in worlds:
         before, after = world.snaps[window[0]], world.snaps[sum(window)]
         phases = {"conflicts": {name: {"phase": phase} for name, phase in before.phases.items()}}
         changes = tables._changes(phases, window, fitted, "phase")  # noqa: SLF001
         for path, truth in after.leaves.items():
-            total = totals[_group(path)]
-            total["seen"] += abs(_clamped(path, before.leaves[path] + changes.get(path, 0.0)) - truth)
-            total["hidden"] += abs(levels[path] - truth)
-            total["terms"] += 1
-    return {group: {kind: total[kind] / total["terms"] for kind in ("seen", "hidden")} | {"fields": total["terms"]}
-            for group, total in totals.items()}
+            guess = _clamped(path, before.leaves[path] + changes.get(path, 0.0))
+            totals[path][0] += abs(guess - truth) / len(worlds)
+            totals[path][1] += abs(levels[path] - truth) / len(worlds)
+    return totals
 
 
-def _whole_state(errors: Dict[str, Dict[str, float]], hidden: Optional[str]) -> float:
-    """Return the state error over every field when one group is hidden."""
-    parts = [(item["hidden" if group == hidden else "seen"], item["fields"]) for group, item in errors.items()]
-    return sum(error * fields for error, fields in parts) / sum(fields for _, fields in parts)
-
-
-def _window_cost(sides: Sequence[Dict[str, Dict[str, float]]]) -> Dict[str, Any]:
-    """Return one window's errors averaged over the two halves."""
-    entry: Dict[str, Any] = {"nothing_hidden": round(_mean([_whole_state(side, None) for side in sides]), 6)}
-    for group in GROUPS:
-        entry[f"{group}_hidden"] = round(_mean([_whole_state(side, group) for side in sides]), 6)
-        entry[f"{group}_fields"] = {kind: round(_mean([side[group][kind] for side in sides]), 6)
-                                    for kind in ("seen", "hidden")}
-    return entry
+def _scene_cost(sides: Sequence[Dict[str, List[float]]], scene: str) -> Dict[str, float]:
+    """Return a scene's error over the whole state, and over its hidden fields if they were seen and as hidden."""
+    hidden = hidden_paths(sides[0], scene)
+    cost = {"state": _mean([errors[path in hidden] for side in sides for path, errors in side.items()])}
+    if hidden:
+        for kind, name in enumerate(("hidden_fields_if_seen", "hidden_fields")):
+            cost[name] = _mean([side[path][kind] for side in sides for path in hidden])
+    return {name: round(value, 6) for name, value in cost.items()}
 
 
 def table_cost(halves: Sequence[Sequence[World]]) -> Dict[str, Any]:
-    """Return the table's state error per window with nothing, factions or conflicts hidden."""
+    """Return the table's state error per window and scene."""
     fits = [_fit(half) for half in halves]
     report = {}
     for window in WINDOWS:
         sides = [_window_errors(halves[1 - side], fits[side], _median_levels(halves[side], sum(window)), window)
                  for side in (0, 1)]
-        report[f"turn_{window[0] + 1}_step_{window[1]}"] = _window_cost(sides)
+        report[f"turn_{window[0] + 1}_step_{window[1]}"] = {scene: _scene_cost(sides, scene) for scene in SCENES}
     return report
 
 
 # --------------------------------------------------------------------------- clues
 
 
-def clue_columns(worlds: Sequence[World], turn: int, hidden: Optional[str]) -> Columns:
-    """Return every clue visible before a turn: fields now and at the start, conflict phases, and events so far."""
+def clue_columns(worlds: Sequence[World], turn: int, scene: str) -> Columns:
+    """Return every clue visible before a turn: fields and their averages, conflict phases, and events so far."""
+    paths = list(worlds[0].snaps[0].leaves)
+    seen = sorted(set(paths) - hidden_paths(paths, scene))
     columns: Columns = {}
-    for path in worlds[0].snaps[0].leaves:
-        if _group(path) != hidden:
-            columns[f"now{path}"] = [world.snaps[turn].leaves[path] for world in worlds]
-            columns[f"start{path}"] = [world.snaps[0].leaves[path] for world in worlds]
-    if hidden != "conflicts":
+    for name, at in (("now", turn), ("start", 0)):
+        fields = _levels(worlds, at, seen)
+        for clues in (fields, _averages(fields)):
+            columns.update({f"{name}{path}": column for path, column in clues.items()})
+    if SCENES[scene][0] != "conflicts":
         columns.update(_phase_columns(worlds, turn))
     columns.update(_event_columns(worlds, turn))
     return columns
+
+
+def _levels(worlds: Sequence[World], turn: int, paths: Iterable[str]) -> Columns:
+    return {path: [world.snaps[turn].leaves[path] for world in worlds] for path in paths}
+
+
+def _averages(fields: Columns) -> Columns:
+    """Return, per field name, its average over the visible factions or conflicts."""
+    found: Dict[str, List[Vector]] = {}
+    for path, column in fields.items():
+        found.setdefault(_field(path), []).append(column)
+    return {f"/average/{field}": [_mean(row) for row in zip(*columns)] for field, columns in found.items()}
 
 
 def _event_columns(worlds: Sequence[World], turn: int) -> Columns:
@@ -204,13 +222,13 @@ def _usable(columns: Columns, cut: int) -> Dict[str, Standard]:
     return {name: clue for name, clue in clues.items() if clue.norm > FLAT}
 
 
-def _clue_shares(halves: Sequence[Sequence[World]], turn: int, hidden: Optional[str],
+def _clue_shares(halves: Sequence[Sequence[World]], turn: int, scene: str,
                  targets: Callable[[Sequence[World]], Columns], scale: Callable[[str], str]) -> Dict[str, Any]:
     """Return, per kind of target, the summed squared errors with and without one clue, both ways round."""
     sums: Dict[str, List[float]] = {}
     for side in (0, 1):
         worlds, cut = [*halves[side], *halves[1 - side]], len(halves[side])
-        clues = _usable(clue_columns(worlds, turn, hidden), cut)
+        clues = _usable(clue_columns(worlds, turn, scene), cut)
         for name, column in targets(worlds).items():
             left, total, _ = explained(column, clues, cut)
             row = sums.setdefault(scale(name), [0.0, 0.0])
@@ -223,13 +241,12 @@ def _share(left: float, total: float) -> float:
     return round(1 - left / total, 3)
 
 
-def hidden_field_clues(halves: Sequence[Sequence[World]], turn: int, hidden: str) -> Dict[str, float]:
+def hidden_field_clues(halves: Sequence[Sequence[World]], turn: int, scene: str) -> Dict[str, float]:
     """Return, per hidden field, the share of its spread between worlds that one visible clue explains."""
     def targets(worlds: Sequence[World]) -> Columns:
-        return {path: [world.snaps[turn].leaves[path] for world in worlds]
-                for path in worlds[0].snaps[turn].leaves if _group(path) == hidden}
+        return _levels(worlds, turn, sorted(hidden_paths(worlds[0].snaps[0].leaves, scene)))
 
-    sums = _clue_shares(halves, turn, hidden, targets, _field)
+    sums = _clue_shares(halves, turn, scene, targets, _field)
     return {field: _share(left, total) for field, (left, total) in sorted(sums.items()) if total > FLAT}
 
 
@@ -254,9 +271,9 @@ def event_clues(halves: Sequence[Sequence[World]], turn: int, copies: int) -> Di
         return {label: [world.odds[turn].get(label, 0.0) for world in chosen] for label in labels}
 
     entry: Dict[str, Any] = {"worlds": len(worlds)}
-    for name, hidden in SCENES.items():
-        left, total = _clue_shares(halves, turn, hidden, targets, lambda _: "all")["all"]
-        entry[name] = round((total - left) / (total - noise), 3)
+    for scene in SCENES:
+        left, total = _clue_shares(halves, turn, scene, targets, lambda _: "all")["all"]
+        entry[scene] = round((total - left) / (total - noise), 3)
         entry["true_variance_per_world"] = round((total - noise) / len(worlds), 6)
     return entry
 
@@ -311,7 +328,8 @@ def _start_fields_only(snaps: Sequence[tables.Snapshot]) -> List[tables.Snapshot
 def _world(stream: Any, odds: Dict[str, Dict[str, float]]) -> World:
     injected = [turn for turn, item in zip(stream.turns, stream.interventions)
                 if item.get("intervention_type") != "gumas.none"]
-    return World(stream.family, _start_fields_only(tables.snapshots(stream)), [sorted(set(labels)) for labels in stream.labels],
+    snaps = _start_fields_only(tables.snapshots(stream))
+    return World(stream.family, snaps, [sorted(set(labels)) for labels in stream.labels],
                  [odds[f"{stream.stream_id}.t{turn:02d}"] for turn in stream.turns], tuple(injected))
 
 
@@ -332,6 +350,10 @@ def split_halves(worlds: Sequence[World]) -> List[List[World]]:
     return [[world for index, world in enumerate(worlds) if index // 2 % 2 == side] for side in (0, 1)]
 
 
+def _hidden_shares(halves: Sequence[Sequence[World]], turn: int) -> Dict[str, Dict[str, float]]:
+    return {scene: hidden_field_clues(halves, turn, scene) for scene, (group, _) in SCENES.items() if group}
+
+
 def build_report(worlds: Sequence[World], copies: int) -> Dict[str, Any]:
     """Return every measurement on the train worlds."""
     halves = split_halves(worlds)
@@ -339,8 +361,7 @@ def build_report(worlds: Sequence[World], copies: int) -> Dict[str, Any]:
         "record_type": "asm_hidden_state_check", "check_version": CHECK_VERSION, "training_performed": False,
         "split": "train", "layer": "L2", "worlds": len(worlds),
         "table_state_error": table_cost(halves),
-        "hidden_field_share_one_clue": {f"before_turn_{turn + 1}": {
-            f"{group}_hidden": hidden_field_clues(halves, turn, group) for group in GROUPS} for turn in ORIGINS},
+        "hidden_field_share_one_clue": {f"before_turn_{turn + 1}": _hidden_shares(halves, turn) for turn in ORIGINS},
         "event_odds_share_one_clue": {f"turn_{turn + 1}": event_clues(halves, turn, copies) for turn in ORIGINS},
     }
 
