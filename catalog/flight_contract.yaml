@@ -53,8 +53,10 @@ flights:
     import sys
     sys.path.insert(0, ".")
     from fastapi.testclient import TestClient
+    from src.security.oauth2 import OAuth2Handler
     from api.aurora_api import app
-    c = TestClient(app)
+    login = OAuth2Handler.create_access_token({"sub": "flight", "role": "observer"})
+    c = TestClient(app, headers={"Authorization": f"Bearer {login}"})
     for path in ("/api/drift/health", "/api/drift/summary"):
         r = c.get(path)
         assert r.status_code == 200, f"{path}: {r.status_code}"
@@ -195,8 +197,10 @@ flights:
     import sys
     sys.path.insert(0, ".")
     from fastapi.testclient import TestClient
+    from src.security.oauth2 import OAuth2Handler
     from api.aurora_api import app
-    c = TestClient(app)
+    login = OAuth2Handler.create_access_token({"sub": "flight", "role": "observer"})
+    c = TestClient(app, headers={"Authorization": f"Bearer {login}"})
     # Read the schema: newer FastAPI versions nest included routers in app.routes.
     sensor_routes = {p: m for p, m in app.openapi()["paths"].items() if p.startswith("/api/sensors")}
     assert sensor_routes, "sensor array not mounted"
