@@ -48,6 +48,8 @@ import json, sys, time, tempfile, shutil, urllib.parse
 sys.path.insert(0, ".")
 from pathlib import Path
 from fastapi.testclient import TestClient
+from src.middleware.fastapi_security import generate_csrf_token
+from src.security.oauth2 import OAuth2Handler
 from src.servers.l2_integration_server import create_app
 
 requests = json.loads(sys.argv[1])
@@ -65,7 +67,10 @@ for mp in (station / "config" / "mesh" / "agents").glob("*.json"):
     for k in keys:
         manifests[k] = m
 
-client = TestClient(create_app(station))
+# The mesh answers only to a login. Speak from the Pilot's terminal.
+pilot_token = OAuth2Handler.create_access_token({"sub": "station-query", "role": "admin"})
+pilot_login = {"Authorization": f"Bearer {pilot_token}", "X-CSRF-Token": generate_csrf_token("station-query")}
+client = TestClient(create_app(station), headers=pilot_login)
 results = []
 for req in requests:
     m = manifests.get(req["agent"].lower())
@@ -75,7 +80,6 @@ for req in requests:
     channel = m.get("default_channel") or f"direct:{m['id']}"
     r = client.post("/api/mesh/messages", json={
         "to": m["id"], "channel": channel, "content": req["message"],
-        "sender_id": "pilot", "sender_name": "Pilot",
     })
     if r.status_code != 200:
         results.append({"agent": m["display_name"], "ok": False, "reply": r.text[:160]})

@@ -24,3 +24,5 @@ These probes do not cover every historical save, external dependency or private 
 
 - **Operational saves:** the four saved Orion runs on the owner's machine were checked read-only against 33b78102, f5ea15bc and e7d607c3. Two load and two are refused, with the same result on all three revisions.
 - **Pin moved to CloudBank 0b015a6e5f0a73e3fcb0584a61cd7182f792f692.** `simulation/l1_runtime.py` is the same blob as at f5ea15bc (0fab41fb), so the owner and helper blobs above still apply.
+- **Pin moved to CloudBank e53537997cbd0cc3921b90259b94b89aff8b4d56** (#1937, #1938, #1939). The runtime blob is still 0fab41fb.
+- **Pin moved to CloudBank cf978f32790bbcfe042a9264d54eeff53d88f470** (#1936). The runtime blob is still 0fab41fb.
