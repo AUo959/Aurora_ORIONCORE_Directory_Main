@@ -36,8 +36,9 @@ Return:
 ## Telling Aurora
 
 Aurora learns of a run only from a record on main. For a run worth knowing about, commit any engine changes,
-add `--publish`, and commit the new `reports/analysis/gumas_*/run_record.json`. `tools/gumas_memory_run.py` and
-`tools/observatory_240_cycle.py` take the same flag. Do not publish bulk or training runs.
+add `--publish`, and commit the new folder in `reports/analysis/`. For this runner and `tools/gumas_memory_run.py` it
+also holds `run_expectation.json`, what other seeds gave, so Aurora can tell a surprising result from an ordinary one.
+`tools/observatory_240_cycle.py` takes the same flag but leaves a record only. Do not publish bulk or training runs.
 
 ## Resources
 
