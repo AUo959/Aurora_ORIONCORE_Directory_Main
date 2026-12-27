@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import random
 import sys
 from pathlib import Path
 
@@ -46,8 +45,9 @@ def test_only_the_sham_arm_has_its_own_dice_and_halves_never_share() -> None:
 
 def test_noise_free_size_and_table_share() -> None:
     """Independent noise adds nothing to a size, and a constant effect is fully explained by the training mean."""
-    rng = random.Random(0)
-    noise = [[[rng.gauss(0, 1) for _ in range(3)] for _ in range(4000)] for _ in range(2)]
+    draws = drawn.Draws(0)
+    noise = [[[draws.between(f"{half}/{row}/{column}", -1.7, 1.7) for column in range(3)] for row in range(4000)]
+             for half in range(2)]
     _expect(abs(study._size(*noise)) < 0.15, study._size(*noise))
     constant = [[[2.0] * 3] * 5] * 2
     _expect(study._shares(constant, constant) == {"size": 12.0, "after_table": 0.0}, "constant effect")
@@ -74,13 +74,13 @@ def test_effects_report_shocks_and_skips_the_echoed_label() -> None:
 
 def test_table_noise_does_not_enter_the_residual() -> None:
     """With no signal, noise shared by training and held-out worlds within a half leaves a residual near zero."""
-    rng = random.Random(1)
-    draws = []
-    for _ in range(4000):
-        halves = [[[rng.choice((-1.0, 1.0))]] for _ in range(2)]
-        noise = [[[rng.choice((-1.0, 1.0))]] for _ in range(2)]
-        draws.append((study._shares(halves, halves)["after_table"], study._shares(halves, noise)["after_table"]))
-    shared, separate = (sum(column) / len(draws) for column in zip(*draws))
+    signs = drawn.Draws(1)
+    residuals = []
+    for row in range(4000):
+        halves, noise = ([[[signs.choice(f"{name}/{row}/{half}", (-1.0, 1.0))]] for half in range(2)]
+                         for name in ("held_out", "training"))
+        residuals.append((study._shares(halves, halves)["after_table"], study._shares(halves, noise)["after_table"]))
+    shared, separate = (sum(column) / len(residuals) for column in zip(*residuals))
     _expect(abs(shared) < 0.1 and abs(separate) < 0.1, (shared, separate))
 
 
