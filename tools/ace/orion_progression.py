@@ -20,7 +20,7 @@ _OWNER_HELPER_REL = Path("tools/ace/orion_runtime_owner.py")
 # Tamper-evidence over the helper itself: any edit to orion_runtime_owner.py,
 # comments included, must be acknowledged here. Re-recorded 2026-08-20 for the
 # CloudBank a19870a5 re-baseline (was 6e0f8970).
-_OWNER_HELPER_BLOB = "061a5aa3355f48d4e897615cfc318e43d9d8872c"
+_OWNER_HELPER_BLOB = "42663afff4aee58abfcd96b8637aa14e701fac6d"
 _STATE_HELPER_REL = Path("tools/ace/orion_progression_state.py")
 _STATE_HELPER_BLOB = "4d090dbe55b56be8211da10498ddabea029bc521"
 

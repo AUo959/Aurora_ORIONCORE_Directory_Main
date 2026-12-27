@@ -84,6 +84,15 @@ python3 tools/session_state_io.py park-active \
   --reason "..." --review-at 2026-08-15T12:00:00Z
 ```
 
+When an item reaches its review date and stays open, record what the review found
+instead of leaving it overdue. Status and owner gates do not change:
+
+```bash
+python3 tools/session_state_io.py review-item <id> \
+  --note "Still open: no canon record yet." --next-action "..." \
+  --review-at 2027-01-15T12:00:00Z
+```
+
 Complete a true owner decision only with its approval receipt:
 
 ```bash
