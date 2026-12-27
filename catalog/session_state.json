@@ -927,24 +927,6 @@
       "progress_note": "2026-12-27 review: Queued 2026-12-27; not started."
     },
     {
-      "id": "aurora-llm-asm-003-generate-and-measure",
-      "status": "ready",
-      "priority": "high",
-      "assigned_to": "claude-code",
-      "kind": "work",
-      "repo": "root",
-      "description": "Build the asm-003 generator additions, generate and seal the data for internal use, and measure how much hidden information costs the untrained tables. No training.",
-      "created_at": "2026-12-27T05:23:16Z",
-      "updated_at": "2026-12-27T05:23:16Z",
-      "review_at": "2027-01-02T12:00:00Z",
-      "next_action": "Add drawn worlds and per-stream interventions to the generator without moving earlier grid hashes.",
-      "definition_of_done": "Sealed receipts and the hidden-information measurement merged, with a recommendation on training.",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/asm_003/ASM_003_VARIED_WORLDS_DESIGN__2026-12-27.md"
-      ]
-    },
-    {
       "id": "mesh-pat-followups-2026-12",
       "status": "ready",
       "priority": "medium",
@@ -2159,11 +2141,21 @@
       "completed_at": "2026-12-27T04:37:37Z",
       "platform": "claude-code",
       "detail": "Every scope listed has shipped: character retrieval (addendum v0.4), character materialization (v0.5), capability discovery (tools/ace, tests/test_aurora_ace_capability_discovery.py), MCP exposure (v0.7 to v0.9) and generic native entities (v0.11). New ACE scope needs its own item."
+    },
+    {
+      "id": "aurora-llm-asm-003-generate-and-measure",
+      "status": "completed",
+      "completed_at": "2026-12-27T10:29:35Z",
+      "platform": "claude-code",
+      "detail": "asm-003 0.1.0 sealed (900 streams, all gates passed), copied to the owner's Mac and measured. Hidden state costs the tables a lot but little looks recoverable; training on it is not recommended. PR #450.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_003/ASM_003_VARIED_WORLDS_DESIGN__2026-12-27.md"
+      ]
     }
   ],
-  "last_updated": "2026-12-27T06:29:45Z",
+  "last_updated": "2026-12-27T10:29:35Z",
   "last_platform": "claude-code",
-  "last_session_summary": "Run 7 confirmed on a second family (#439). Designed asm-003: interventions are table-predictable, varied start worlds matter more; owner decision queued.",
+  "last_session_summary": "asm-003 (900 drawn start worlds) is sealed for internal use. Hiding state costs the untrained tables a lot, but little of the loss looks recoverable, so no training is recommended. Waiting on the owner: aurora-llm-asm-after-003-direction.",
   "tool_versions": {
     "gitleaks": "8.30.1",
     "codacy-analysis-cli": "installed (bundled Agentlinter 0.3.3)",
