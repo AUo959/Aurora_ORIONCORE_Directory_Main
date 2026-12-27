@@ -179,22 +179,6 @@
       "progress_note": "2026-12-27 review: CloudBank now has 50 workflow files after #1934 removes Project Board CI Sync, not the 37 this item describes."
     },
     {
-      "id": "p7-external-latency-divergence",
-      "status": "ready",
-      "assigned_to": "either",
-      "priority": "low",
-      "kind": "work",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "Decide canonical latency model for pneumatic engine: external prototype fails committed targets under default config (~202ms, eff 0.0) while pdp_v2_mvp fallback passes; see archives/recovered_prototypes/biological_pneumatic_engine/BEHAVIOR_INVENTORY__2026-07-10.md item 7. Retune constants or fix flow term before any CloudBank routing.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-12-27T04:37:38Z",
-      "review_at": "2027-02-05T12:00:00Z",
-      "next_action": "Compare both latency models with the committed targets and record which one is canonical. The external prototype fails its own targets; pdp_v2_mvp passes.",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false,
-      "progress_note": "2026-12-27 review: Still open, and nothing routes to the engine, so waiting costs nothing."
-    },
-    {
       "id": "cloudbank-review-r1r10-residual-hardening",
       "status": "ready",
       "assigned_to": "codex",
@@ -238,12 +222,12 @@
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "Systematic CONTENT-based triage of the 450 archive files whose content is not present in the live repos (reports/recovery/data/archive_content_not_live__2026-07-10.tsv). Prior filename-based sweep undercounted (found 5). Start with the 21 distinct Python modules (runtime loader, gumas memory core, loom git-bridge, anchor validator, ZipWiz optimizer/bridge, etc.); assess each for supersession against current CloudBank/CanonRec by symbol/behavior not name. 450 is an upper bound (reformatted landings + superseded early-gen designs included).",
       "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-12-27T04:37:38Z",
+      "updated_at": "2026-12-27T16:30:00Z",
       "review_at": "2027-02-05T12:00:00Z",
-      "next_action": "Two parts remain: a behavioural read of the 6 PARTIAL Python modules, and reconciling the unreviewed claims in reports/recovery/data/prose_claim_ledger__2026-08-09.json.",
+      "next_action": "Both remaining parts wait on inputs outside the repositories: the six PARTIAL modules exist only in the local archive copy under archives/unzipped/, and the 1,044 ledger claims need a canon reconciliation run.",
       "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
       "approval_required": false,
-      "progress_note": "2026-12-27 review: Mostly done: reports/analysis/archive_content_triage__2026-08-09.md covers the Python, Markdown and JSON tiers, and the claim ledger holds 1,044 claims."
+      "progress_note": "2026-12-27 review: Mostly done: reports/analysis/archive_content_triage__2026-08-09.md covers the Python, Markdown and JSON tiers, and the claim ledger holds 1,044 claims.\n2026-12-27 wave 8: status recorded in reports/analysis/LOST_INTENT_B7_B9_AND_TRIAGE_450_STATUS__2026-12-27.md."
     },
     {
       "id": "kharon-sablewake-class-assignment",
@@ -493,15 +477,15 @@
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "[GitHub aurora-cloudbank-symbolic#1459] OPAL2: ship SHERLOCK / WATSON as a neutral evidence-to-understanding product. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1459 on 2026-11-27 (issue closed with pointer). Full body, 2 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1459.md. Branch(es) named in the issue but not on the remote, may exist only in a local clone/worktree: agent/opal2-sherlock-watson-product.",
       "created_at": "2026-11-27T17:15:17Z",
-      "updated_at": "2026-12-27T04:37:39Z",
+      "updated_at": "2026-12-27T16:30:00Z",
       "review_at": "2027-01-15T12:00:00Z",
-      "next_action": "Check the 12-point list in catalog/backlog_archive/cloudbank-1459.md against main and queue only what is missing, starting with the provider interfaces.",
+      "next_action": "Define the provider interfaces (points 3 and 4) with the privacy rules (point 11) beside them, then one provider pair with fixtures and citations.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1459.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
         "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1459"
       ],
-      "progress_note": "2026-12-27 review: The protocol core exists: modules/opal2/tools/sherlock_watson.py with tests, and OPAL2 packaging and isolation have shipped (#1903, #1904, #1908)."
+      "progress_note": "2026-12-27 review: The protocol core exists: modules/opal2/tools/sherlock_watson.py with tests, and OPAL2 packaging and isolation have shipped (#1903, #1904, #1908).\n2026-12-27 wave 8: 10 of 12 points missing, 2 partly (reports/analysis/CLOUDBANK_1459_SHERLOCK_WATSON_STATUS__2026-12-27.md)."
     },
     {
       "id": "gh-cloudbank-1477",
@@ -552,9 +536,9 @@
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "[GitHub aurora-cloudbank-symbolic#1526] feat(salvage): build provenance-aware corpus archaeology and intent recovery engine. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1526 on 2026-11-27 (issue closed with pointer). Full body, 11 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1526.md. Phase 1 archaeology (#1533) and the in-memory custody-release adapter (#1536) are merged. Historical link #1506 closed unmerged and is not an archaeology dependency.",
       "created_at": "2026-11-27T17:15:18Z",
-      "updated_at": "2026-12-27T04:37:39Z",
+      "updated_at": "2026-12-27T16:30:00Z",
       "review_at": "2027-01-22T12:00:00Z",
-      "next_action": "Reconcile the archived acceptance criteria with merged #1533 and #1536; identify remaining work as separately scoped candidates. Do not rebuild either landed slice or treat custody release as authorship, authority, or implementation evidence.",
+      "next_action": "Pick up the three scoped candidates in reports/analysis/CLOUDBANK_1526_PHASE1_RECONCILIATION__2026-12-27.md, smallest first: the dormant-intent fixture and field, then duplication classes, then the Aurora/THREADCORE profile adapter.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1526.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
@@ -563,7 +547,7 @@
         "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1536",
         "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1506"
       ],
-      "progress_note": "2026-12-27 review: Still open; the next step recorded here is still right."
+      "progress_note": "2026-12-27 review: Still open; the next step recorded here is still right.\n2026-12-27 wave 8: 11 of 15 criteria met by #1533 and #1536; 2 not met, 2 partly."
     },
     {
       "id": "gh-cloudbank-1527",
@@ -574,15 +558,15 @@
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "[GitHub aurora-cloudbank-symbolic#1527] feat(memory): restore Thermax divergent-truth arbitration and memory-governance contract. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1527 on 2026-11-27 (issue closed with pointer). Full body, 0 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1527.md.",
       "created_at": "2026-11-27T17:15:18Z",
-      "updated_at": "2026-12-27T04:37:39Z",
+      "updated_at": "2026-12-27T16:30:00Z",
       "review_at": "2027-02-05T12:00:00Z",
-      "next_action": "Design a memory-dispute record on top of the interpretive memory from #1371 (merged in CloudBank #1824), using the acceptance list in the archive file.",
+      "next_action": "Map ThermaxContinuityEvaluator and Nexus divergent_truths into disputes, and record the provenance of the Thermax source doctrine.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1527.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
         "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1527"
       ],
-      "progress_note": "2026-12-27 review: Still open: no memory-dispute contract on main; only the Thermax evaluator exists."
+      "progress_note": "2026-12-27 review: Still open: no memory-dispute contract on main; only the Thermax evaluator exists.\n2026-12-27 wave 8: Phase 1 dispute and append-only arbitration record in CloudBank #1953 (src/collab/continuity/memory_dispute.py)."
     },
     {
       "id": "gh-cloudbank-1529",
@@ -593,15 +577,16 @@
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "[GitHub aurora-cloudbank-symbolic#1529] feat(operations): restore role-based workplace problem-solving runtime. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1529 on 2026-11-27 (issue closed with pointer). Full body, 0 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1529.md.",
       "created_at": "2026-11-27T17:15:18Z",
-      "updated_at": "2026-12-27T04:37:39Z",
+      "updated_at": "2026-12-27T16:30:00Z",
       "review_at": "2027-02-05T12:00:00Z",
-      "next_action": "Decide together with crew-agent-upgrade-2025-reconcile whether the L1 judgment work covers this. If it does, complete this item with a pointer.",
+      "next_action": "Start after the ORIONCORE #413 judgment interface lands: problem intake, decomposition, team plan, cross-role questions, synthesis, decision gates and a receipt, calling that interface for each role.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1529.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
-        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1529"
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1529",
+        "reports/analysis/CLOUDBANK_1529_JUDGMENT_COVERAGE__2026-12-27.md"
       ],
-      "progress_note": "2026-12-27 review: Still open: no role-based problem workflow on main. It overlaps the L1 judgment work in ORIONCORE #413 and CloudBank #1926."
+      "progress_note": "2026-12-27 review: Still open: no role-based problem workflow on main. It overlaps the L1 judgment work in ORIONCORE #413 and CloudBank #1926.\n2026-12-27 wave 8: Not covered by the L1 judgment work (reports/analysis/CLOUDBANK_1529_JUDGMENT_COVERAGE__2026-12-27.md); it is the orchestration layer above it."
     },
     {
       "id": "gh-cloudbank-1531",
@@ -612,15 +597,15 @@
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "[GitHub aurora-cloudbank-symbolic#1531] feat(edusim): recover governed participatory Game experience over GUMAS. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1531 on 2026-11-27 (issue closed with pointer). Full body, 0 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1531.md.",
       "created_at": "2026-11-27T17:15:18Z",
-      "updated_at": "2026-12-27T04:37:39Z",
+      "updated_at": "2026-12-27T16:30:00Z",
       "review_at": "2027-02-19T12:00:00Z",
-      "next_action": "Write the compatibility report for the two legacy GameMode and EduSim configs, the smallest item on the acceptance list.",
+      "next_action": "Phase 1, the deterministic thin vertical slice in catalog/backlog_archive/cloudbank-1531.md, built on the successors that the Phase 0 report names.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1531.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
         "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1531"
       ],
-      "progress_note": "2026-12-27 review: Still open: no participatory adapter on main, only the two legacy configs."
+      "progress_note": "2026-12-27 review: Still open: no participatory adapter on main, only the two legacy configs.\n2026-12-27 wave 8: Phase 0 lineage and reuse report in CloudBank #1951 (tools/salvage/legacy_experience_compat.py, docs/salvage/LEGACY_EXPERIENCE_CONFIG_COMPATIBILITY.md). The four legacy loaders are orphaned and not recreated."
     },
     {
       "id": "gh-cloudbank-1532",
@@ -631,15 +616,15 @@
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "[GitHub aurora-cloudbank-symbolic#1532] feat(l3): complete executable contracts for Glyphon, Sentari, Velatrix, and Harmion. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1532 on 2026-11-27 (issue closed with pointer). Full body, 0 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1532.md.",
       "created_at": "2026-11-27T17:15:18Z",
-      "updated_at": "2026-12-27T04:37:39Z",
+      "updated_at": "2026-12-27T16:30:00Z",
       "review_at": "2027-02-05T12:00:00Z",
-      "next_action": "Build the Phase 1 read-only Glyphon check from the archive file, wired beside the Axiomera and Caelion checks.",
+      "next_action": "Build the Sentari, Velatrix and Harmion Phase 1 evaluations on the same FrameworkEvaluation contract, for explicit invocation only. Wiring into Triplex stays a later policy decision.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1532.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
         "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1532"
       ],
-      "progress_note": "2026-12-27 review: Still open: no Glyphon, Sentari, Velatrix or Harmion implementation on main."
+      "progress_note": "2026-12-27 review: Still open: no Glyphon, Sentari, Velatrix or Harmion implementation on main.\n2026-12-27 wave 8: Glyphon Phase 1 and the shared L3 evaluation contract in CloudBank #1952 (src/entities/glyphon.py, src/entities/framework_evaluation.py, docs/specs/L3_FRAMEWORK_EVALUATION_CONTRACT.md)."
     },
     {
       "id": "gh-orioncore-47",
@@ -700,25 +685,6 @@
       "evidence_refs": [
         "reports/analysis/simulation_state_freshness_investigation.md"
       ]
-    },
-    {
-      "id": "lost-intent-tier-b-revival",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "aurora-cloudbank-symbolic",
-      "description": "Revive or reject-with-evidence the Tier B lost capabilities in the 2026-12-12 inventory (B1 #1369 children, B3 ARC chain, B4 Probabilistic Query Nexus, B5 GPT-6 adoption, B6 OPAL2 roadmap, B7 unwired modules, B8 OrganizationalIntelligence, B9 #1622).",
-      "created_at": "2026-12-12T02:23:13Z",
-      "updated_at": "2026-12-27T04:37:39Z",
-      "review_at": "2027-01-15T12:00:00Z",
-      "next_action": "Check B7 to B9 (unwired modules, OrganizationalIntelligence, #1622) against main and mark each revived or rejected with evidence. C3 follows gh-orioncore-90.",
-      "definition_of_done": "Each Tier B item has a backlog archive record and a queue item or an evidence-backed rejection",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/lost_intent_inventory__2026-12-12.md"
-      ],
-      "progress_note": "2026-12-19: all B1 #1369 children now have phase 1 merged in CloudBank: #1370 entity/anchor reconciliation (#1819), #1380 policy + #1371 interpretive memory (#1824), #1378 replay/inheritance (#1825), #1379 relay + offline transfer planning (#1826), #1373 typed command contracts (#1827), #1372 presentation profile (#1828). Earlier: #1368 and #1374 DONE (2026-12-13).\n2026-12-20: owner-call list retired per Travis (decide through processes): crew nature human, L3 frameworks software, Aurora layer ALL, HALO/relays L1 from canon (CloudBank #1838); #46 adopted via Claude review of Codex #119 (ORIONCORE #338); B6 ordered by the #196 plan.\n2026-12-27 review: C8 (OPAL2) and C4 (L1 population) are complete. C3 waits on gh-orioncore-90."
     },
     {
       "id": "aurora-llm-asm-nightly-battery",
@@ -903,12 +869,12 @@
       "repo": "root",
       "description": "Reconcile the recovered Nov 2025 crew agent upgrade (archives/recovered_prototypes/crew_agent_upgrade_2025-11/README.md) with the current L1 judgment work: ORIONCORE #413, #420 and CloudBank #1920, #1921, #1926. Take the authority and escalation table and the four collaboration patterns as candidate requirements and test cases. Do not port the 2025 code: it does not run, its ethics check fails open and its tool calls are not authorized. Done when each of the five phases is marked adopted, covered or rejected with a pointer.",
       "created_at": "2026-12-27T00:14:41Z",
-      "updated_at": "2026-12-27T04:37:39Z",
+      "updated_at": "2026-12-27T16:30:00Z",
       "review_at": "2027-01-08T12:00:00Z",
       "next_action": "Reconcile the recovered Nov 2025 crew agent upgrade (archives/recovered_prototypes/crew_agent_upgrade_2025-11/README.md) with the current L1 judgment work: ORIONCORE #413, #420 and CloudBank #1920, #1921, #1926. Take the authority and escalation table and the four collaboration patterns as candidate requirements and test cases. Do not port the 2025 code: it does not run, its ethics check fails open and its tool calls are not authorized. Done when each of the five phases is marked adopted, covered or rejected with a pointer.",
       "definition_of_done": "The described work is completed and validated.",
       "approval_required": false,
-      "progress_note": "2026-12-27 review: Queued 2026-12-27; not started."
+      "progress_note": "2026-12-27 review: Queued 2026-12-27; not started.\n2026-12-27 wave 8: phase 3 (coordination patterns) and the authority and escalation table go to gh-cloudbank-1529 as candidate test cases."
     },
     {
       "id": "orion-fusion-shielding-handoff-check",
@@ -2185,6 +2151,26 @@
       "detail": "Passed all 52 predeclared marks on the asm-003 test worlds, scored once; no training. Result: reports/analysis/aurora_llm/engine_forecast/ENGINE_FORECAST_RESULT__2026-12-27.md",
       "evidence_refs": [
         "reports/analysis/aurora_llm/engine_forecast/ENGINE_FORECAST_DESIGN__2026-12-27.md"
+      ]
+    },
+    {
+      "id": "p7-external-latency-divergence",
+      "status": "completed",
+      "completed_at": "2026-12-27T16:30:00Z",
+      "platform": "claude-code",
+      "detail": "Canonical model: pressure-differential with a dimensionless flow term; the external prototype and the attention-driven fallback both fail the committed targets.",
+      "evidence_refs": [
+        "reports/analysis/P7_PNEUMATIC_LATENCY_MODEL_DECISION__2026-12-27.md"
+      ]
+    },
+    {
+      "id": "lost-intent-tier-b-revival",
+      "status": "completed",
+      "completed_at": "2026-12-27T16:30:00Z",
+      "platform": "claude-code",
+      "detail": "Every tier B item has a record. B7 rejected with evidence (CloudBank #1798), B8 revived (CloudBank #1939), B9 superseded (#1776).",
+      "evidence_refs": [
+        "reports/analysis/LOST_INTENT_B7_B9_AND_TRIAGE_450_STATUS__2026-12-27.md"
       ]
     }
   ],
