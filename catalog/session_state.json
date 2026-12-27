@@ -958,31 +958,6 @@
       "approval_required": false
     },
     {
-      "id": "aurora-llm-asm-after-003-direction",
-      "status": "waiting",
-      "priority": "high",
-      "assigned_to": "owner",
-      "kind": "decision",
-      "repo": "root",
-      "description": "Choose what follows the asm-003 measurement: forecast with the GUMAS engine and pause ASM training, or design one hidden-state training run.",
-      "created_at": "2026-12-27T06:29:45Z",
-      "updated_at": "2026-12-27T06:29:45Z",
-      "review_at": "2027-01-03T12:00:00Z",
-      "next_action": "Owner answers the decision card; no training starts before that.",
-      "definition_of_done": "The choice is recorded as a ruling and the next work item is queued.",
-      "approval_required": true,
-      "waiting_on": "owner",
-      "trigger": "Owner answers the decision card.",
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/asm_003/ASM_003_HIDDEN_STATE_RESULT__2026-12-27.md"
-      ],
-      "gate_scope": "authority_selection",
-      "decision_options": [
-        "Forecast with the engine",
-        "Design a hidden-state training run"
-      ]
-    },
-    {
       "id": "orion-hr-seed-people",
       "status": "ready",
       "priority": "low",
@@ -996,6 +971,24 @@
       "next_action": "Check each name's 2025 source for conflicts with canon, then admit or decline it under RULING-DISCOVERY-ADMISSIBILITY.",
       "definition_of_done": "Each of the six names has a sourced CanonRec record or a recorded reason for having none.",
       "approval_required": false
+    },
+    {
+      "id": "aurora-llm-gumas-engine-forecast",
+      "status": "ready",
+      "priority": "high",
+      "assigned_to": "claude-code",
+      "kind": "work",
+      "repo": "root",
+      "description": "Forecast GUMAS with its own engine from the shown state only, and score it once on the asm-003 test worlds against the untrained tables.",
+      "created_at": "2026-12-27T13:29:40Z",
+      "updated_at": "2026-12-27T13:29:40Z",
+      "review_at": "2027-01-03T12:00:00Z",
+      "next_action": "Check the validation split, then forecast and score the test split once.",
+      "definition_of_done": "Result against the predeclared pass marks is merged and reported; no training.",
+      "approval_required": false,
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/engine_forecast/ENGINE_FORECAST_DESIGN__2026-12-27.md"
+      ]
     }
   ],
   "completed_tasks": [
@@ -2166,9 +2159,26 @@
       "evidence_refs": [
         "reports/analysis/aurora_llm/asm_003/ASM_003_VARIED_WORLDS_DESIGN__2026-12-27.md"
       ]
+    },
+    {
+      "id": "aurora-llm-asm-after-003-direction",
+      "status": "completed",
+      "completed_at": "2026-12-27T13:29:40Z",
+      "platform": "claude-code",
+      "detail": "Owner picked 'Forecast with the engine'; state-model training is paused. Recorded in the engine forecast design; next item aurora-llm-gumas-engine-forecast.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/asm_003/ASM_003_HIDDEN_STATE_RESULT__2026-12-27.md"
+      ],
+      "gate_scope": "authority_selection",
+      "decision_options": [
+        "Forecast with the engine",
+        "Design a hidden-state training run"
+      ],
+      "trigger": "Owner answers the decision card.",
+      "approval_evidence": "Owner picked 'Forecast with the engine' on the card 'Forecast GUMAS with its own engine instead of training another model?', 2026-12-27T13:09:21Z (cmsg_019wdetTPJoLN9B7pn3GP1BW4BDGuqeTapcGvaXbmzPAHq)"
     }
   ],
-  "last_updated": "2026-12-27T10:29:35Z",
+  "last_updated": "2026-12-27T13:29:40Z",
   "last_platform": "claude-code",
   "last_session_summary": "asm-003 (900 drawn start worlds) is sealed for internal use. Hiding state costs the untrained tables a lot, but little of the loss looks recoverable, so no training is recommended. Waiting on the owner: aurora-llm-asm-after-003-direction.",
   "tool_versions": {
