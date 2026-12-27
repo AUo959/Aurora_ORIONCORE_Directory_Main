@@ -3,9 +3,9 @@
 **Classification:** PROPRIETARY | TS/SCI  
 **Date:** March 14, 2026, 01:31 EDT
 
-> **Performance figures (corrected 2026-12-27):** QGIA is a simulated institution. The accuracy, calibration,
-> lead-time and mission figures in this document describe that simulation. None is a measured result, and no record of
-> the predictions they cite has been found in the Aurora repositories. For forecasts actually scored, see the
+> **Performance figures (corrected 2026-12-27):** The accuracy, calibration, lead-time and mission figures in
+> this document have no known source. No record of the predictions they cite, and no simulation run that produced them,
+> has been found in the Aurora repositories. Treat them as unverified. For forecasts actually scored, see the
 > [Forecast Record](https://github.com/AUo959/qgia-knowledge-spine#forecast-record).
 
 ---
@@ -93,7 +93,7 @@ The Quantum Geopolitical Intelligence Agency (QGIA) operates a quantum-inspired 
 - **Quantum-Equivalent Qubits:** 156
 - **Coherence Time:** 127 microseconds (industry-leading)
 - **Gate Fidelity:** 99.87%
-- **Sentiment Analysis Accuracy:** 94.7% (simulated)
+- **Sentiment Analysis Accuracy:** 94.7% (source unknown)
 - **Latency:** <50ms per query
 - **Throughput:** 2.3M queries/second sustained
 - **Daily Data Processing:** 500TB multi-source intelligence
@@ -163,7 +163,7 @@ Applied as: State change in actor A instantaneously constrains probability distr
 - **Cascade Detection:** Graph neural network identifies critical path vulnerabilities
 
 **Key Metrics:**
-- Cascade prediction accuracy: 89.3% (simulated)
+- Cascade prediction accuracy: 89.3% (source unknown)
 - False positive rate: 3.7%
 - Average detection lead time: 43 days
 - Maximum cascade depth tracked: 6 degrees
@@ -435,7 +435,7 @@ C_composite = (DQ × SR × MR × TS)^(1/4) × Coherence
 
 ---
 
-## VIII. SIMULATED PERFORMANCE METRICS (not measured results)
+## VIII. PERFORMANCE METRICS (source unknown, unverified)
 
 ### Forecast Accuracy (Jan 2023 - Mar 2026)
 - **12-month forecasts:** 84.7% accuracy (721 predictions, 611 correct)

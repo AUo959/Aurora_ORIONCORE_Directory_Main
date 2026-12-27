@@ -5,9 +5,9 @@
 **Classification**: PROPRIETARY (Simulation Environment)  
 **Constellation Version**: 1.0.0-alpha
 
-> **Performance figures (corrected 2026-12-27):** QGIA is a simulated institution. The accuracy, calibration,
-> lead-time and mission figures in this document describe that simulation. None is a measured result, and no record of
-> the predictions they cite has been found in the Aurora repositories. For forecasts actually scored, see the
+> **Performance figures (corrected 2026-12-27):** The accuracy, calibration, lead-time and mission figures in
+> this document have no known source. No record of the predictions they cite, and no simulation run that produced them,
+> has been found in the Aurora repositories. Treat them as unverified. For forecasts actually scored, see the
 > [Forecast Record](https://github.com/AUo959/qgia-knowledge-spine#forecast-record).
 
 ---
