@@ -37,6 +37,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 import hour_aboard  # noqa: E402
 import crew_life  # noqa: E402
+import watch_findings  # noqa: E402
 
 LIVE_DRIVER = r"""
 import json, sys, time, tempfile, shutil, urllib.parse, re
@@ -404,6 +405,8 @@ def main() -> int:
         print(
             f"   🚨 Aurora advisory (hour {inj['hour']}, risk {inj['trigger_risk']:.3f}) → risk-response cell"
         )
+
+    watch_findings.record(sim, scenario, hour_aboard.STATE_PATH, out_dir)
 
     print("⚖️  L3 narrative audit ...")
     audit = hour_aboard._run_in_clone(hour_aboard.L3_AUDIT_DRIVER, scenario["l3_audit"])

@@ -36,6 +36,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 import hour_aboard  # noqa: E402  (artifact builders + clone runner)
+import watch_findings  # noqa: E402
 
 POWERED_DRIVER = r"""
 import json, sys
@@ -242,6 +243,8 @@ def main() -> int:
     if eng["injected_tasks"]:
         for t in eng["injected_tasks"]:
             print(f"   ↩ engine→chassis: {t['name']}")
+
+    watch_findings.record(sim, scenario, hour_aboard.STATE_PATH, out_dir)
 
     canon_souls = hour_aboard.load_canon_souls()
     hour_records = hour_aboard.build_hour_records(sim, scenario, canon_souls)
