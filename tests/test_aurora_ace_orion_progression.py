@@ -36,7 +36,7 @@ RUN_ID = "11111111-1111-4111-8111-111111111111"
 # ASM-003 export re-baseline 2026-12-09 (b68c4717 -> 33b78102): owner blob and
 # owner import closure unchanged; tools/ace_owner_contract_diff.py CONTRACT UNCHANGED.
 # 2026-12-26 background identification review: see docs/research/ORION__ASSESSMENT__ACE_OWNER_COMPATIBILITY__v1.0__2026-12-26.md
-CLOUDBANK_SHA = "e53537997cbd0cc3921b90259b94b89aff8b4d56"
+CLOUDBANK_SHA = "cf978f32790bbcfe042a9264d54eeff53d88f470"
 CANONREC_SHA = "dc629a566b2f42fa1c652140b9eef72a4fb0d58a"
 OWNER_BLOB = "0fab41fb98c9dd43333a85d805748db2735fd8b3"
 AUTHORITY_REF = "owner:orion-l1:test-authorization"
