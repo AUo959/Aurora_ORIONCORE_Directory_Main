@@ -20,6 +20,8 @@ from typing import Any, Dict, List, Mapping, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "AUo959/Aurora_ORIONCORE_Directory_Main"
 FILE_NAME = "run_record.json"
+# A squash merge drops the branch commit a run was made at, so a published record names the commit that holds it.
+SAME_COMMIT = "SAME_AS_RECORD"
 MAX_BYTES = 16_384
 Indices = Tuple[float, float, Dict[str, Any]]
 # The four weighted parts whose sum is the engine's stability index.
@@ -236,4 +238,5 @@ def publish(record: Mapping[str, Any], root: Path = ROOT) -> Path:
     """Put a record where Aurora looks; it reaches them once it is on main."""
     if not record["replay"]["clean"]:
         raise ValueError("Commit the engine and tool changes first: a published run must be replayable")
-    return save(record, root / "reports" / "analysis" / str(record["run_id"]).lower().replace(".", "_"))
+    kept = {**record, "replay": {**record["replay"], "commit": SAME_COMMIT}}
+    return save(kept, root / "reports" / "analysis" / str(record["run_id"]).lower().replace(".", "_"))

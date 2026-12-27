@@ -141,7 +141,10 @@ class StrategicRunRecordTests(unittest.TestCase):
                 record["replay"]["clean"] = clean
                 with contextlib.nullcontext() if clean else self.assertRaises(ValueError):
                     gumas_run_record.publish(record, Path(folder))
-            self.assertEqual(len(list(Path(folder).glob("reports/analysis/gumas_*/run_record.json"))), 1)
+            published = list(Path(folder).glob("reports/analysis/gumas_*/run_record.json"))
+            self.assertEqual(len(published), 1)
+            replay = json.loads(published[0].read_text(encoding="utf-8"))["replay"]
+            self.assertEqual(replay["commit"], gumas_run_record.SAME_COMMIT)  # a squash merge drops the run's commit
 
 
 if __name__ == "__main__":
