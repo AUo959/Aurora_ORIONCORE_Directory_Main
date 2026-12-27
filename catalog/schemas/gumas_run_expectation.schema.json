@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aurora.local/schemas/gumas_run_expectation.schema.json",
+  "title": "GUMAS run expectation",
+  "description": "What the same GUMAS (L2) setup gave on other seeds, so Aurora can tell whether a recorded run was surprising. Mirrors simulation/runtime/gumas_run_expectation.py in aurora-cloudbank-symbolic, which owns the contract. Never canon.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "run_id",
+    "result_sha256",
+    "layer",
+    "canon_status",
+    "basis",
+    "made_on",
+    "made_by",
+    "seeds",
+    "results"
+  ],
+  "properties": {
+    "schema": {
+      "const": "aurora.gumas_run_expectation.v1"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{2,119}$"
+    },
+    "result_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of the record's what_happened.measured as compact JSON with sorted keys."
+    },
+    "layer": {
+      "const": "L2"
+    },
+    "canon_status": {
+      "const": "non_canon_simulation_instance"
+    },
+    "basis": {
+      "const": "other_seeds"
+    },
+    "made_on": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "made_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "commit",
+        "clean",
+        "command"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^([0-9a-f]{40}|SAME_AS_RECORD)$"
+        },
+        "clean": {
+          "type": "boolean"
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        }
+      }
+    },
+    "seeds": {
+      "type": "array",
+      "minItems": 19,
+      "maxItems": 500,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]+$"
+      }
+    },
+    "results": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 24,
+      "description": "For each measure of the record, one value per seed, in the order of seeds.",
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 19,
+        "maxItems": 500,
+        "items": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ],
+          "maxLength": 600
+        }
+      }
+    }
+  }
+}

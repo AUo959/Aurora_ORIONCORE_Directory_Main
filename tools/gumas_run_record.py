@@ -31,6 +31,7 @@ STABILITY_PARTS = {
     "stability_contrib_trust": "trust between factions",
     "stability_contrib_conflict_relief": "fewer active conflicts",
 }
+MEMORY_ENDS = {"stability": "final_stability", "risk": "final_risk", "civil_wars": "final_insurgencies"}
 ONE_GALAXY = "One galaxy with one seed. It shows how this run ended, not what would change the result."
 
 
@@ -98,13 +99,13 @@ def outcome(engine: Any) -> Dict[str, str]:
     return {"final_state_sha256": digest(state), "event_ledger_sha256": digest(ledger)}
 
 
-def _galaxy_happened(engine: Any, before: Indices, after: Indices) -> Dict[str, Any]:
+def galaxy_measured(engine: Any, before: Indices, after: Indices) -> Dict[str, Any]:
     """Count what the run produced and where it ended."""
     ledger = engine._event_ledger_records  # pylint: disable=protected-access
     events = Counter(str(item["event_type"]) for item in ledger)
-    turns, parts = engine.get_state().turn, after[2]
-    measured = {
-        "turns": turns,
+    parts = after[2]
+    return {
+        "turns": engine.get_state().turn,
         "stability_start": round(before[0], 4), "stability_end": round(after[0], 4),
         "risk_start": round(before[1], 4), "risk_end": round(after[1], 4),
         "active_conflicts_end": parts["active_conflict_count"],
@@ -114,11 +115,16 @@ def _galaxy_happened(engine: Any, before: Indices, after: Indices) -> Dict[str, 
         "state_fragmentations": events["STATE_FRAGMENTATION"],
         "diplomatic_agreements": events["DIPLOMATIC_AGREEMENT"],
     }
+
+
+def _galaxy_happened(engine: Any, before: Indices, after: Indices) -> Dict[str, Any]:
+    """Tell what the run produced and where it ended."""
+    measured = galaxy_measured(engine, before, after)
     return {
-        "summary": f"After {turns} turns stability went from {before[0]:.3f} to {after[0]:.3f} and risk from "
-        f"{before[1]:.3f} to {after[1]:.3f}. Civil war broke out {events['CIVIL_WAR_ONSET']} times and "
-        f"{events['DIPLOMATIC_AGREEMENT']} diplomatic agreements were reached. At the end "
-        f"{parts['active_insurgency_count']} insurgencies and {parts['active_conflict_count']} conflicts "
+        "summary": f"After {measured['turns']} turns stability went from {before[0]:.3f} to {after[0]:.3f} and risk "
+        f"from {before[1]:.3f} to {after[1]:.3f}. Civil war broke out {measured['civil_war_onsets']} times and "
+        f"{measured['diplomatic_agreements']} diplomatic agreements were reached. At the end "
+        f"{measured['active_insurgencies_end']} insurgencies and {measured['active_conflicts_end']} conflicts "
         "between factions were active.",
         "measured": measured,
     }
@@ -159,12 +165,17 @@ def galaxy_record(
     )
 
 
+def memory_measured(baseline: Mapping[str, Any], memory: Mapping[str, Any]) -> Dict[str, Any]:
+    """Take the measures of both arms of the memory comparison."""
+    arms = {"off": baseline, "on": memory}
+    ends = {f"{name}_{arm}": run[key] for name, key in MEMORY_ENDS.items() for arm, run in arms.items()}
+    return {**ends, "mean_risk_off": baseline["mean_risk"], "mean_risk_on": memory["mean_risk"]}
+
+
 def memory_record(baseline: Mapping[str, Any], memory: Mapping[str, Any], code: Tuple[str, bool]) -> Dict[str, Any]:
     """Record the comparison of one seed with the memory rules off and on."""
     seed, turns = memory["seed"], memory["turns"]
-    names = {"stability": "final_stability", "risk": "final_risk", "civil_wars": "final_insurgencies"}
-    arms = {"off": baseline, "on": memory}
-    ends = {f"{name}_{arm}": run[key] for name, key in names.items() for arm, run in arms.items()}
+    ends = memory_measured(baseline, memory)
     expect = {"off_sha256": digest(baseline), "on_sha256": digest(memory)}
     return _record(
         run_id=f"GUMAS.MEMORY_AB.T{turns}.S{seed}.{digest(expect)[:12]}",
@@ -173,13 +184,13 @@ def memory_record(baseline: Mapping[str, Any], memory: Mapping[str, Any], code: 
             "summary": f"With the stack on, stability ended at {ends['stability_on']:.3f} against "
             f"{ends['stability_off']:.3f} without it, risk at {ends['risk_on']:.3f} against {ends['risk_off']:.3f}, "
             f"and civil wars still running at {ends['civil_wars_on']} against {ends['civil_wars_off']}.",
-            "measured": {**ends, "mean_risk_off": baseline["mean_risk"], "mean_risk_on": memory["mean_risk"]},
+            "measured": ends,
         },
         what_decided_it={
             "basis": "paired_comparison",
             "summary": "The seed, scenario and turns were the same, so the whole stack accounts for the difference on "
             "this seed. Its rules were switched together, so no single rule is singled out.",
-            "measured": {f"{name}_change": round(ends[f"{name}_on"] - ends[f"{name}_off"], 4) for name in names},
+            "measured": {f"{name}_change": round(ends[f"{name}_on"] - ends[f"{name}_off"], 4) for name in MEMORY_ENDS},
         },
         replay=_replay(
             code, f"python tools/gumas_memory_run.py --turns {turns} --seed {seed} --out-json <folder>/result.json",
