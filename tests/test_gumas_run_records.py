@@ -88,6 +88,10 @@ class StrategicRunRecordTests(unittest.TestCase):
             with self.subTest(run=record["run_id"]):
                 self.assert_valid(record)
                 self.assertTrue(record["replay"]["clean"])
+                for item in record["evidence"]:
+                    if item["repository"] == REPOSITORY:
+                        content = (ROOT / item["path"]).read_bytes()
+                        self.assertEqual(hashlib.sha256(content).hexdigest(), item["sha256"], item["path"])
         self.assertEqual(len({record["run_id"] for record in records}), len(records))
 
     def test_a_finished_run_leaves_a_record_that_replays(self):

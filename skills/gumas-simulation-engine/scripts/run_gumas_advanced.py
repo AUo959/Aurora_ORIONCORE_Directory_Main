@@ -90,13 +90,18 @@ def last_turn(results, state) -> dict:
     }
 
 
+def check_paths(parser: argparse.ArgumentParser, args: argparse.Namespace, workspace: Path) -> None:
+    """Refuse replay artifacts inside the workspace."""
+    if args.replay_artifacts and (not args.output or Path(args.output).resolve().is_relative_to(workspace)):
+        parser.error("--replay-artifacts requires --output outside the workspace")
+
+
 def main() -> int:
     """Run the engine, export its state, and leave a run record."""
     parser = build_parser()
     args = parser.parse_args()
     workspace, turns = Path(args.workspace).resolve(), max(0, args.turns)
-    if args.replay_artifacts and (not args.output or Path(args.output).resolve().is_relative_to(workspace)):
-        parser.error("--replay-artifacts requires --output outside the workspace")
+    check_paths(parser, args, workspace)
     engine_dir = workspace / "GUMAS_SIM_2.5" / "SIM_ENGINE_OUTPUTS"
     engine = load_engine(engine_dir, args.seed)
     state, advanced = engine.get_state(), hasattr(engine, "export_advanced_state")
