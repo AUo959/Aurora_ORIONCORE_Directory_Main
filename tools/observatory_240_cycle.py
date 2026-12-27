@@ -689,7 +689,7 @@ def main() -> int:
     # raw downlink: every turn x every metric, tagged by seed
     field_order = list(results[0]["rows"][0].keys())
     with (out_dir / "per_turn.csv").open("w", newline="") as fh:
-        w = csv.writer(fh)
+        w = csv.writer(fh, lineterminator="\n")  # Git stores LF, and the run record holds this file's hash
         w.writerow(["seed"] + field_order)
         for r in results:
             for row in r["rows"]:
