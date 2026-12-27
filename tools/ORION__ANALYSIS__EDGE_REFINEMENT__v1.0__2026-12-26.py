@@ -53,6 +53,8 @@ def table(case,k,step,adaptive,swept=False):
             risk = np.minimum(risk,abs(np.hypot(a,b)-r)*2000/z)
         # Keep every second uniform sample. Prefer rim candidates within
         # one uniform pitch, then the omitted uniform samples.
+        # Quantize sub-nanometre ranking noise before the stable coordinate tie-break.
+        risk = np.round(risk,6)
         risk = np.where(risk<=step,risk,step+1.)
         risk[::step//10] = np.minimum(risk[::step//10],step+.5)
         risk[::2*step//10] = -1

@@ -14,7 +14,7 @@ Run python tools/ORION__ANALYSIS__EDGE_REFINEMENT__v1.0__2026-12-26.py and pytho
 
 A 36 × 20 patch spans 1.8 × 1 m at z = 0. Each exit serves the fixed viewing strip at z = −2 m, horizontal ±800 mm and vertical ±40 mm. Every trial uses three fixed height rows. Uniform spacing of 80 or 40 mm across each row gives 21 or 41 horizontal addresses per row. The comparison holds physical address count constant at each exit. It does not equalize compute or optical steering cost.
 
-For each exit, project the 10 mm horizontal candidates to a disk plane at depth z. Rank by absolute radial distance to the rim scaled back into viewing-plane millimetres by 2/z. Keep every second uniform direction and both endpoints. Fill remaining slots first from candidates within one uniform pitch of any rim, then from omitted uniform directions. Break ties in ascending coordinate order. Occluded rims can consume addresses. The allocator receives scene geometry only. Nearest-direction lookup models an ideal discrete field. No continuous interpolation, wave propagation or optical spill is assumed.
+For each exit, project the 10 mm horizontal candidates to a disk plane at depth z. Rank by absolute radial distance to the rim scaled back into viewing-plane millimetres by 2/z. Keep every second uniform direction and both endpoints. Fill remaining slots first from candidates within one uniform pitch of any rim, then from omitted uniform directions. Round rim distances to six decimal places in millimetres for reproducible ranking. Break ties in ascending coordinate order. Occluded rims can consume addresses. The allocator receives scene geometry only. Nearest-direction lookup models an ideal discrete field. No continuous interpolation, wave propagation or optical spill is assumed.
 
 ## 4–6 · What two walkers see
 
@@ -46,9 +46,9 @@ Count one write if direction or quantized RGB changes in a slot, once if both do
 | Crossing policy, 45,360 slots | Wrong surfaces | Missed reveals | Retargets | Writes after fill | Mean station MW |
 |---|---:|---:|---:|---:|---:|
 | Uniform | 2,041 | 244 | 0 | 19,654 | 17.9892 |
-| Refined, sorted | 909 | 121 | 667,118 | 684,313 | 18.1850 |
-| Refined, retain slots | 909 | 121 | 161,635 | 284,550 | 18.0672 |
-| Fixed across sampled path | 2,289 | 249 | 0 | 25,393 | 17.9909 |
+| Refined, sorted | 909 | 121 | 667,179 | 684,374 | 18.1851 |
+| Refined, retain slots | 909 | 121 | 161,668 | 284,570 | 18.0672 |
+| Fixed across sampled path | 2,290 | 246 | 0 | 25,390 | 17.9909 |
 
 Retention removes 58.4% of sorted writes. It still requires about 14.5 times the uniform writes. The 10P proxy applies (initial addresses + writes)/(91 × addresses) to its near channel. It assumes 10 pJ/write, unchanged bridge and shell loads, and a trial 18 MW allocation. The retained case uses 7.99% versus a 2.4654% allowance. At this address count the allowance permits at most 56,407 post-fill writes. Extra steering cost would reduce that ceiling.
 
