@@ -2151,7 +2151,7 @@
       "detail": "Every scope listed has shipped: character retrieval (addendum v0.4), character materialization (v0.5), capability discovery (tools/ace, tests/test_aurora_ace_capability_discovery.py), MCP exposure (v0.7 to v0.9) and generic native entities (v0.11). New ACE scope needs its own item."
     }
   ],
-  "last_updated": "2026-12-27T06:24:15Z",
+  "last_updated": "2026-12-27T10:20:16Z",
   "last_platform": "claude-code",
   "last_session_summary": "Recovered Orion Station's HR department: canon record and four staff in CanonRec #46, source archive in ORIONCORE #452, working module in CloudBank #1939. Moved the CanonRec and CloudBank pins to match.",
   "tool_versions": {
@@ -2177,6 +2177,42 @@
   },
   "recent_commits": [
     {
+      "sha": "5b1a9d62",
+      "date": "2026-12-27",
+      "platform": "claude-code",
+      "summary": "chore(registry): repin CanonRec to 366d9a4 and CloudBank to e535379 (#453)"
+    },
+    {
+      "sha": "a77c50cb",
+      "date": "2026-12-27",
+      "platform": "claude-code",
+      "summary": "docs(analysis): consolidated record of the mesh and Personal Access Terminals (#451)"
+    },
+    {
+      "sha": "457e6f2c",
+      "date": "2026-12-27",
+      "platform": "claude-code",
+      "summary": "docs(archive): recover the HR department home node and Culture Charter (#452)"
+    },
+    {
+      "sha": "2e2b47d4",
+      "date": "2026-12-27",
+      "platform": "claude-code",
+      "summary": "chore(registry): repin CloudBank to 0b015a6 (#449)"
+    },
+    {
+      "sha": "b82f3881",
+      "date": "2026-12-27",
+      "platform": "claude-code",
+      "summary": "Design asm-003: varied start worlds first, interventions as coverage (#445)"
+    },
+    {
+      "sha": "b4b52990",
+      "date": "2026-12-27",
+      "platform": "claude-code",
+      "summary": "feat(queue): record reviews of queued items, and triage all overdue ones (#446)"
+    },
+    {
       "sha": "0d6dcecb",
       "date": "2026-12-27",
       "platform": "codex",
@@ -2199,42 +2235,6 @@
       "date": "2026-12-27",
       "platform": "claude-code",
       "summary": "Recover the November 2025 crew agent upgrade as design source (#441)"
-    },
-    {
-      "sha": "39ef58c5",
-      "date": "2026-12-27",
-      "platform": "claude-code",
-      "summary": "Hand Orion design back to Codex from main and index the landed drafts (#440)"
-    },
-    {
-      "sha": "878752f8",
-      "date": "2026-12-26",
-      "platform": "claude-code",
-      "summary": "docs(gumas): close the class/kit packet item and add the post-review rerun (#436)"
-    },
-    {
-      "sha": "3c09e313",
-      "date": "2026-12-26",
-      "platform": "claude-code",
-      "summary": "Land the Orion Station design checkpoint, P0 through 10P (#438)"
-    },
-    {
-      "sha": "17fe3e5f",
-      "date": "2026-12-26",
-      "platform": "claude-code",
-      "summary": "fix(state): block when session state names a commit main never had (#434)"
-    },
-    {
-      "sha": "57d540c7",
-      "date": "2026-12-26",
-      "platform": "claude-code",
-      "summary": "docs(asm): predeclare the run 7 confirmation on SCN-0107 (no training) (#437)"
-    },
-    {
-      "sha": "22f7d5a1",
-      "date": "2026-12-26",
-      "platform": "claude-code",
-      "summary": "ASM run 7: G4 metric 0.5.0 and G3 pass on fresh SCN-0108 (one training run, relocked) (#432)"
     }
   ],
   "security_events": [
@@ -2251,7 +2251,7 @@
   ],
   "pending_for_next_session": [],
   "known_state": {
-    "main_sha": "0d6dcecb",
+    "main_sha": "5b1a9d62",
     "local_branches": [
       "codex/charforge-capsule-implementation-2026-06-14",
       "codex/root-control-plane-local-2026-03-25",
@@ -2468,6 +2468,5 @@
     "checked_at": "2026-12-24T06:39:17Z",
     "entries": [],
     "rule": "Clear by publishing (push + PR) or deliberately retiring; the next session reads this FIRST."
-  },
-  "_summary_set_manually": true
+  }
 }
