@@ -31,6 +31,7 @@ ENGINE_DIR = REPO_ROOT / "GUMAS_SIM_2.5" / "SIM_ENGINE_OUTPUTS"
 sys.path.insert(0, str(ENGINE_DIR))
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 
+import gumas_run_record  # noqa: E402
 from mech_gov_001 import (  # noqa: E402
     AssimilationModel,
     ComplacencyModel,
@@ -753,11 +754,23 @@ def run(seed: int, turns: int, memory_on: bool) -> dict:
     }
 
 
+def _leave_record(baseline: dict, memory: dict, args: argparse.Namespace) -> None:
+    """Write the short record of this comparison beside its output and, when asked, where Aurora looks."""
+    if not (args.out_json or args.publish):
+        return
+    record = gumas_run_record.memory_record(baseline, memory, gumas_run_record.code_state())
+    if args.out_json:
+        gumas_run_record.save(record, Path(args.out_json).resolve().parent)
+    if args.publish:
+        print(f"  run record for Aurora: {gumas_run_record.publish(record)}")
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--turns", type=int, default=50)
     p.add_argument("--seed", type=int, default=42)
-    p.add_argument("--out-json", default=None)
+    p.add_argument("--out-json", default=None, help="also writes run_record.json beside it")
+    p.add_argument("--publish", action="store_true", help="put the run record where Aurora looks once it is on main")
     args = p.parse_args()
 
     print(f"GUMAS x MECH-GOV-001 — seed {args.seed}, {args.turns} turns (A/B)")
@@ -787,6 +800,7 @@ def main() -> int:
         Path(args.out_json).write_text(json.dumps(
             {"baseline": baseline, "memory": memory}, indent=2) + "\n")
         print(f"\n  wrote {args.out_json}")
+    _leave_record(baseline, memory, args)
     return 0
 
 
