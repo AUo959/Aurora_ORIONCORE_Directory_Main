@@ -165,6 +165,20 @@ def test_uncommitted_or_edited_runs_are_refused(workspace: Path) -> None:
     _raises("input_validation_failed", workspace)
 
 
+def test_symlinked_artifacts_are_refused(workspace: Path) -> None:
+    """Git tracks a link's target text, so a linked file or folder is not a committed artifact."""
+    _commit_run(workspace)
+    run = workspace / RUN_REL
+    linked_dir = run.parent.with_name("linked_run")
+    linked_dir.symlink_to(run.parent, target_is_directory=True)
+    linked_file = run.with_name("linked.json")
+    linked_file.symlink_to(run.name)
+    _git(workspace, "add", ".")
+    _git(workspace, *COMMIT, "links")
+    for path in (linked_dir / run.name, linked_file):
+        _raises("input_validation_failed", workspace, artifact=path.relative_to(workspace).as_posix())
+
+
 def test_artifacts_outside_reports_simulation_are_refused(workspace: Path) -> None:
     """A run artifact must live under reports/simulation."""
     _raises("input_validation_failed", workspace, artifact="catalog/session_state.json")

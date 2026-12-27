@@ -40,3 +40,7 @@ One go card, two parts, both his:
 ## 5. Reproduce the evidence
 
 `python3 tools/asm_run5_design_checks.py <episodes.jsonl>` on the SCN-0004 validation streams. The shard here was regenerated in the cloud with ORIONCORE main and CloudBank `33b78102` (50 streams, 1,000 turns, sha256 `0c4be4bf…`); the checks read only engine world states, deltas and labels.
+
+## Correction (2026-12-27)
+
+The text above is the frozen predeclaration and is left as merged. Two statements in it overstate their evidence: section 1 says dropping previous labels "costs at most about 2 points of one-step skill", and section 3 says section 1 "bounds the loss near 2 points". The 2.35% figure comes from a restricted proxy (per-label rates conditioned on the true previous labels, SCN-0004 only), so it is an estimate of the loss, not an upper bound. The model that uses state and turn as well could lose more or less. No gate or bar used the figure.

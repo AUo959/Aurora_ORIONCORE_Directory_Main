@@ -30,6 +30,15 @@ def test_nights_get_disjoint_seed_blocks_above_every_sealed_grid():
     CHECK.assertTrue(min(first) > max(sealed))
 
 
+def test_changing_the_seed_count_never_reuses_another_nights_seeds():
+    full = battery.night_seeds(EPOCH)
+    small = battery.night_seeds(EPOCH + dt.timedelta(days=1), per_night=4)
+    CHECK.assertFalse(set(full) & set(small))
+    for count in (0, battery.SEEDS_PER_NIGHT + 1):
+        with CHECK.assertRaises(ValueError):
+            battery.night_seeds(EPOCH, per_night=count)
+
+
 def test_a_night_before_the_epoch_is_refused():
     with CHECK.assertRaises(ValueError):
         battery.night_seeds(EPOCH - dt.timedelta(days=1))
