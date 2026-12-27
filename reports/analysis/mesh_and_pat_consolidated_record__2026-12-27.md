@@ -6,7 +6,7 @@ This record gathers what the project has said about the mesh communication syste
 and Personal Access Terminals (PATs), what was built, and what is still missing.
 It extends the [June 2026 salvage scan](pat_terminal_salvage_scan__2026-06-14.md),
 which did not have the July 2025 specification. The implementation is
-[CloudBank PR 1937](https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1937).
+[CloudBank PR 1937](https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1937), merged 2026-12-27.
 
 Chat history is private, so its content is paraphrased here. Mac paths are relative
 to this repository's ignored `archives/` folder.
