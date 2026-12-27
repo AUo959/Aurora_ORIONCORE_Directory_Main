@@ -21,6 +21,7 @@ import json
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, Iterator, List, Optional, Protocol, Sequence, Tuple
 
+import gumas_versions as versions
 from engine_advanced import AdvancedTickResult, GUMASAdvancedEngine
 from models import EventType, GUMASState, SimulationEvent
 
@@ -317,6 +318,8 @@ class WorldRunConfig:
     interventions: Tuple[InterventionSpec, ...] = ()
     # ASM-002A: None keeps the canonical scenario and the ASM-001 config hashes unchanged.
     family: Optional[ScenarioFamily] = None
+    # The plain engine, which made every sealed asm dataset, keeps its config hashes unchanged.
+    gumas_version: str = versions.PLAIN
 
     @property
     def scenario_family(self) -> str:
@@ -345,6 +348,8 @@ class WorldRunConfig:
         }
         if self.family is not None:
             body["scenario_family"] = self.family.record()
+        if self.gumas_version != versions.PLAIN:
+            body["gumas_version"] = self.gumas_version
         return sha256_ref(body)
 
     def __post_init__(self) -> None:
@@ -396,17 +401,17 @@ class WorldStream:
 
 def start_world(config: WorldRunConfig) -> WorldStream:
     """Initialize the advanced engine for a config and record seeds and RNG state."""
-    engine = GUMASAdvancedEngine(seed=config.world_seed)
+    engine = versions.engine_class(config.gumas_version)(seed=config.world_seed)
     initial = None if config.family is None else config.family.build_state(config.world_seed)
     state = engine.init_scenario(state=initial, scenario_id=config.scenario_id)
     seed, consistency, detail = realized_world_seed(engine, config.world_seed)
-    versions = {
+    recorded = {
         "gumas_state": state.version,
         "gumas_anchor": state.anchor,
-        "gumas_engine": "GUMAS_SIM_2.5/SIM_ENGINE_OUTPUTS/engine_advanced.GUMASAdvancedEngine",
+        "gumas_engine": versions.ENGINE_NAMES[config.gumas_version],
         "asm_world_adapter": ADAPTER_VERSION,
     }
-    return WorldStream(config, engine, state, seed, consistency, detail, gumas_rng_state(engine), versions)
+    return WorldStream(config, engine, state, seed, consistency, detail, gumas_rng_state(engine), recorded)
 
 
 def iter_world_turns(stream: WorldStream) -> Iterator[WorldTurn]:

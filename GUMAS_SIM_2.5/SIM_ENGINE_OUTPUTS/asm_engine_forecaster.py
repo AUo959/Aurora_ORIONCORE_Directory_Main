@@ -16,10 +16,11 @@ import copy
 import functools
 import statistics
 from dataclasses import dataclass
-from typing import Any, Dict, FrozenSet, Iterable, List, Sequence, Set, Tuple
+from typing import Any, Dict, FrozenSet, Iterable, List, Sequence, Set, Tuple, Type
 
 import asm_drawn_worlds as drawn
 import asm_world_adapter as adapter
+import gumas_versions as versions
 from engine_advanced import GUMASAdvancedEngine
 from models import ConflictPhase, ConflictState, GUMASState, TreatyPhase, TreatyState
 
@@ -134,14 +135,20 @@ def fitting_seeds(shown: Slice, guesses: int, jitter: float) -> List[int]:
     return sorted(seeds, key=lambda seed: (round(_misfit(seed, numbers, jitter), 9), seed))[:guesses]
 
 
-class _QuietEngine(GUMASAdvancedEngine):
-    """The GUMAS engine without its audit trail, which no rule reads: about a third faster, same turns."""
+class _Quiet:
+    """Leaves out an engine's audit trail, which no rule reads: about a third faster, same turns."""
 
     def _stable_payload_hash(self, payload: Dict[str, Any]) -> str:
         return ""
 
     def _build_event_atom(self, **_: Any) -> Dict[str, Any]:
         return {}
+
+
+@functools.lru_cache(maxsize=None)
+def quiet_engine(version: str) -> Type[GUMASAdvancedEngine]:
+    """Return a GUMAS version's engine without its audit trail."""
+    return type("QuietEngine", (_Quiet, versions.engine_class(version)), {})
 
 
 def _forget_records(engine: GUMASAdvancedEngine) -> None:
@@ -151,10 +158,10 @@ def _forget_records(engine: GUMASAdvancedEngine) -> None:
     engine._event_ledger_records.clear()  # noqa: SLF001
 
 
-def _start_guess(seed: int, shown: Slice, jitter: float) -> GUMASAdvancedEngine:
+def _start_guess(seed: int, shown: Slice, jitter: float, version: str) -> GUMASAdvancedEngine:
     state = drawn.DrawnWorld(seed, jitter).build_state(seed)
     take_over(state, shown)
-    engine = _QuietEngine(seed=seed)
+    engine = quiet_engine(version)(seed=seed)
     engine.init_scenario(state=state)
     engine.get_v3_state().l2_state = None  # a file listing that no rule reads
     return engine
@@ -217,14 +224,15 @@ class EngineForecaster:
     """Guesses that follow the evidence turn by turn and can be run ahead at any point."""
 
     def __init__(self, first: Slice, schedule: Schedule, guesses: int = DEFAULT_GUESSES,
-                 jitter: float = drawn.JITTER) -> None:
-        """Start the guesses from what the evidence shows before turn 1."""
+                 jitter: float = drawn.JITTER, version: str = versions.PLAIN) -> None:
+        """Start the guesses, played with one GUMAS version, from what the evidence shows before turn 1."""
         self._schedule = tuple(schedule)
-        self._engines = [_start_guess(seed, first, jitter) for seed in fitting_seeds(first, guesses, jitter)]
+        self._engines = [_start_guess(seed, first, jitter, version)
+                         for seed in fitting_seeds(first, guesses, jitter)]
         self._turn = 0
 
     def _roll(self, engine: GUMASAdvancedEngine, index: int, ahead: int) -> None:
-        engine._rng.seed(DICE_SEED_BASE + self._turn * 1_000_000 + ahead * 100_000 + index)  # noqa: SLF001
+        versions.reseed(engine, DICE_SEED_BASE + self._turn * 1_000_000 + ahead * 100_000 + index)
 
     def observe(self, shown: Slice) -> None:
         """Play one turn on every guess, then take over what the evidence shows after it."""

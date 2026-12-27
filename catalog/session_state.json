@@ -937,24 +937,6 @@
       "next_action": "Check each name's 2025 source for conflicts with canon, then admit or decline it under RULING-DISCOVERY-ADMISSIBILITY.",
       "definition_of_done": "Each of the six names has a sourced CanonRec record or a recorded reason for having none.",
       "approval_required": false
-    },
-    {
-      "id": "aurora-llm-gumas-forecast-with-mechanics",
-      "status": "ready",
-      "priority": "high",
-      "assigned_to": "claude-code",
-      "kind": "work",
-      "repo": "root",
-      "description": "Let the engine forecaster also run GUMAS with the June 2026 governance mechanics (tools/mech_gov_001.py), beside the plain engine; asm-003 and its scores keep describing the plain engine.",
-      "created_at": "2026-12-27T15:47:48Z",
-      "updated_at": "2026-12-27T15:47:48Z",
-      "review_at": "2027-01-03T12:00:00Z",
-      "next_action": "Build the richer world loop as a second, labelled GUMAS version and test the forecaster on fresh runs of it.",
-      "definition_of_done": "Both versions are selectable and labelled, plain results are unchanged, and the richer version has its own predeclared test; no training.",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/seed42_stability_solution__2026-06-13.md"
-      ]
     }
   ],
   "completed_tasks": [
@@ -2172,9 +2154,19 @@
       "evidence_refs": [
         "reports/analysis/LOST_INTENT_B7_B9_AND_TRIAGE_450_STATUS__2026-12-27.md"
       ]
+    },
+    {
+      "id": "aurora-llm-gumas-forecast-with-mechanics",
+      "status": "completed",
+      "completed_at": "2026-12-27T20:44:56Z",
+      "platform": "claude-code",
+      "detail": "GUMAS with the June 2026 mechanics is a named version (governed) beside the plain engine; the forecaster passed all 92 predeclared marks on it. Plain results unchanged. No training. PR 465.",
+      "evidence_refs": [
+        "reports/analysis/seed42_stability_solution__2026-06-13.md"
+      ]
     }
   ],
-  "last_updated": "2026-12-27T16:25:29Z",
+  "last_updated": "2026-12-27T20:44:56Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS forecast with its own engine beat the untrained tables on all 52 predeclared marks (asm-003, scored once, no training). Next: the same forecaster on GUMAS with the June 2026 mechanics (aurora-llm-gumas-forecast-with-mechanics).",
   "tool_versions": {
