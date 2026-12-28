@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "review_id": "pr-20261228-crew-cognition-studies",
+  "review_scope": "Independent review of CloudBank #1920 and #1921 and CanonRec #45.",
+  "targets": [
+    {
+      "repository": "AUo959/aurora-cloudbank-symbolic",
+      "pr": 1920,
+      "commits": [
+        "8cd832a82fbb83facf933033e23a2e706bc2985e"
+      ],
+      "verdict": "approve"
+    },
+    {
+      "repository": "AUo959/aurora-cloudbank-symbolic",
+      "pr": 1921,
+      "commits": [
+        "99604157f752b2fc6d53e2976fd9a49076f29c61"
+      ],
+      "verdict": "approve-with-notes"
+    },
+    {
+      "repository": "AUo959/CanonRec",
+      "pr": 45,
+      "commits": [
+        "39cbeb41d70c3e27db2d0137bcb25ce3d9065e98"
+      ],
+      "verdict": "approve-with-notes"
+    }
+  ],
+  "target": {
+    "commits": [
+      "8cd832a82fbb83facf933033e23a2e706bc2985e",
+      "99604157f752b2fc6d53e2976fd9a49076f29c61",
+      "39cbeb41d70c3e27db2d0137bcb25ce3d9065e98"
+    ],
+    "diff_base": "merge base with main on 2026-12-28 (ORIONCORE e99ea84, CloudBank 51d8aa5, CanonRec 4b9631c)",
+    "change_class": "significant",
+    "domain": "l1-crew-cognition"
+  },
+  "author_platform": "codex",
+  "reviewer_platform": "claude-code",
+  "reverified_gates": [
+    {
+      "gate": "COG-003/004 test",
+      "command": "`python3 -m unittest discover -s tests -p test_cog_continuity.py`, merged with main",
+      "result": "pass",
+      "evidence": "1 of 1"
+    },
+    {
+      "gate": "COG-005 tests",
+      "command": "`python3 -m unittest discover -s tests -p test_cog005_transfer.py`, merged with main",
+      "result": "pass",
+      "evidence": "6 of 6"
+    },
+    {
+      "gate": "COG-005 published table",
+      "command": "`trial(seed)` for seeds 1 to 12 and 101 to 112",
+      "result": "pass",
+      "evidence": "Every count in the report reproduced exactly, including 463, 185, 544 and 460, 221, 534 of 576; all 24 seeds favour matched practice, follow-up gains 1 to 40"
+    },
+    {
+      "gate": "CanonRec validation",
+      "command": "`make validate`, merged with main",
+      "result": "pass",
+      "evidence": "30 tests, 0 new findings"
+    },
+    {
+      "gate": "#45 profile claims",
+      "command": "Compare with the five profiles at the cited revision d0651a62",
+      "result": "pass",
+      "evidence": "Dates, titles, source keys and founding status match; the five files are unchanged on main"
+    },
+    {
+      "gate": "#45 schedule claims",
+      "command": "Read the crew continuity report at 896bca96",
+      "result": "pass",
+      "evidence": "Rivers and Zhao 40 and 56 shared hours; Sorensen with either 0 and 0"
+    },
+    {
+      "gate": "GitHub checks",
+      "command": "Check runs on the three heads",
+      "result": "pass",
+      "evidence": "#1920 and #45 green. #1921 green except Codacy, see f2"
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "pr": "CloudBank #1921",
+      "severity": "note",
+      "evidence": "#1929 is based on this PR's branch, and #1930, #1931, #1933, #1944 and #1945 are stacked above it.",
+      "description": "Squash-merging and deleting the branch would strand six drafts.",
+      "requested_change": "Keep the branch after merging and retarget #1929 to main.",
+      "disposition": "accepted-with-note"
+    },
+    {
+      "id": "f2",
+      "pr": "CloudBank #1921",
+      "severity": "waived",
+      "evidence": "Codacy check run 160763966945: table spacing, two warnings about non-cryptographic random numbers, and complexity 13 in `practice` against a limit of 8.",
+      "description": "The random numbers are seeded study inputs, so those two warnings do not apply. The complexity comes from checks in a one-off study script. Codacy is not a required check on this repository.",
+      "requested_change": "None required.",
+      "disposition": "waived"
+    },
+    {
+      "id": "f3",
+      "pr": "CloudBank #1921",
+      "severity": "note",
+      "evidence": "`REVISION` in `simulation/cog005_transfer.py` and `BASE_REVISION` in #1920's test are fixed at f5ea15bc.",
+      "description": "Later runs will record that revision in their run manifest whatever code they use. This does not affect the results.",
+      "requested_change": "Read the revision at run time if either script is reused for new evidence.",
+      "disposition": "accepted-with-note"
+    },
+    {
+      "id": "f4",
+      "pr": "CanonRec #45",
+      "severity": "note",
+      "evidence": "Lin's profile at the cited revision says she designed the station's core for the 2020s prototype \"by about 2021 at the latest\", marked INFERRED_FROM_CANON.",
+      "description": "The report says only that the sketch's date is uncertain. The year is UNKNOWN, but the record does bound it.",
+      "requested_change": "Mention the bound. This need not hold the merge.",
+      "disposition": "accepted-with-note"
+    }
+  ],
+  "verdict": "approve-with-notes",
+  "not_run": "The full CloudBank suite was not repeated locally; CI Check is green on both heads.",
+  "warrant_level": "artifact",
+  "reviewed_at": "2026-12-28T13:31:00Z"
+}
