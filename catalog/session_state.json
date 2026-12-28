@@ -577,16 +577,16 @@
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "[GitHub aurora-cloudbank-symbolic#1529] feat(operations): restore role-based workplace problem-solving runtime. Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1529 on 2026-11-27 (issue closed with pointer). Full body, 0 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1529.md.",
       "created_at": "2026-11-27T17:15:18Z",
-      "updated_at": "2026-12-27T16:30:00Z",
+      "updated_at": "2026-12-28T13:32:10Z",
       "review_at": "2027-02-05T12:00:00Z",
-      "next_action": "Start after the ORIONCORE #413 judgment interface lands: problem intake, decomposition, team plan, cross-role questions, synthesis, decision gates and a receipt, calling that interface for each role.",
+      "next_action": "Start once the judgment interface described in ORIONCORE #413 is implemented (landing the #413 document is not enough): problem intake, decomposition, team plan, cross-role questions, synthesis, decision gates and a receipt, calling that interface for each role.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1529.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
         "https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1529",
         "reports/analysis/CLOUDBANK_1529_JUDGMENT_COVERAGE__2026-12-27.md"
       ],
-      "progress_note": "2026-12-27 review: Still open: no role-based problem workflow on main. It overlaps the L1 judgment work in ORIONCORE #413 and CloudBank #1926.\n2026-12-27 wave 8: Not covered by the L1 judgment work (reports/analysis/CLOUDBANK_1529_JUDGMENT_COVERAGE__2026-12-27.md); it is the orchestration layer above it."
+      "progress_note": "2026-12-27 review: Still open: no role-based problem workflow on main. It overlaps the L1 judgment work in ORIONCORE #413 and CloudBank #1926.\n2026-12-27 wave 8: Not covered by the L1 judgment work (reports/analysis/CLOUDBANK_1529_JUDGMENT_COVERAGE__2026-12-27.md); it is the orchestration layer above it.\n2026-12-28 review: 2026-12-28: ORIONCORE #413 is a design document. Landing it does not deliver the interface this item needs."
     },
     {
       "id": "gh-cloudbank-1531",
@@ -938,6 +938,36 @@
       "evidence_refs": [
         "reports/analysis/aurora_llm/T1_EVAL_READINESS__2026-12-28.md"
       ]
+    },
+    {
+      "id": "ori-r02-r03-review-fixes",
+      "status": "ready",
+      "priority": "high",
+      "assigned_to": "codex",
+      "kind": "work",
+      "repo": "root",
+      "description": "Address the Claude review of ORIONCORE #466 and CloudBank #1954 (changes-requested): reports/analysis/peer_reviews/pr-20261228-research-authority-and-records.md. Must-fix f1, f2, f4, f5, f6. Settle f8 and f9 before ORIONCORE #470 moves its records into the L1 ledger.",
+      "created_at": "2026-12-28T13:32:10Z",
+      "updated_at": "2026-12-28T13:32:10Z",
+      "review_at": "2027-01-04T12:00:00Z",
+      "next_action": "Address the Claude review of ORIONCORE #466 and CloudBank #1954 (changes-requested): reports/analysis/peer_reviews/pr-20261228-research-authority-and-records.md. Must-fix f1, f2, f4, f5, f6. Settle f8 and f9 before ORIONCORE #470 moves its records into the L1 ledger.",
+      "definition_of_done": "The described work is completed and validated.",
+      "approval_required": false
+    },
+    {
+      "id": "aurora-containment-design-406-fixes",
+      "status": "ready",
+      "priority": "medium",
+      "assigned_to": "codex",
+      "kind": "work",
+      "repo": "root",
+      "description": "Address the Claude review of ORIONCORE #406 (changes-requested, two text changes): reports/analysis/peer_reviews/pr-20261228-aurora-role-designs.md. Findings f1 (memory changes against Moral Architecture Charter Principle 4) and f2 (sections 5 and 11 against section 14).",
+      "created_at": "2026-12-28T13:32:10Z",
+      "updated_at": "2026-12-28T13:32:10Z",
+      "review_at": "2027-01-04T12:00:00Z",
+      "next_action": "Address the Claude review of ORIONCORE #406 (changes-requested, two text changes): reports/analysis/peer_reviews/pr-20261228-aurora-role-designs.md. Findings f1 (memory changes against Moral Architecture Charter Principle 4) and f2 (sections 5 and 11 against section 14).",
+      "definition_of_done": "The described work is completed and validated.",
+      "approval_required": false
     }
   ],
   "completed_tasks": [
@@ -2177,7 +2207,7 @@
       ]
     }
   ],
-  "last_updated": "2026-12-28T12:50:22Z",
+  "last_updated": "2026-12-28T13:32:10Z",
   "last_platform": "claude-code",
   "last_session_summary": "GUMAS forecast with its own engine beat the untrained tables on all 52 predeclared marks (asm-003, scored once, no training). Next: the same forecaster on GUMAS with the June 2026 mechanics (aurora-llm-gumas-forecast-with-mechanics).",
   "tool_versions": {
