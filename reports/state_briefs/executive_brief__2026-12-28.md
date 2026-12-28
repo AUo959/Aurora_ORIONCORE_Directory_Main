@@ -1,13 +1,13 @@
 # Aurora / ORIONCORE Executive Decision Brief
 
 - **Generated:** 2026-12-28 UTC.
-- **Scope:** ORIONCORE public `main` at `e99ea84`, live GitHub records for the six project repos, and read-only checks in a disposable root checkout. The canonical nested workspace was not available to these checks.
+- **Scope:** ORIONCORE public `main` at `e99ea84`, live GitHub records for the six project repos, and read-only checks in a disposable root checkout. The canonical nested workspace was not available to these checks. The Codex review results come from `34f6d6d`, which landed the same day while this brief was in review.
 - **Gap:** 72 commits since the last committed brief (December 21). [Issue #471](https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/471) raised the alert.
 - **Posture:** Read-only evidence collection. This brief does not change queue or canon state, credentials, or L1 authority.
 
 ## Decision Snapshot
 
-The week closed all four risks in the last brief: the Orion design stack landed, the AWS key item closed as not ours, the overdue queue was triaged, and the state model passed its rollout gate on two fresh families, the second by a thin margin. On December 27 the owner paused its training in favor of forecasting GUMAS with its own engine. The bottleneck has moved from decisions to review: eight Codex-lane PRs are ready and none has a Claude review.
+The week closed all four risks in the last brief: the Orion design stack landed, the AWS key item closed as not ours, the overdue queue was triaged, and the state model passed its rollout gate on two fresh families, the second by a thin margin. On December 27 the owner paused its training in favor of forecasting GUMAS with its own engine. Eight ready Codex-lane PRs were reviewed on December 28 (#474): five can land and three need changes.
 
 | Dimension | State | Read |
 | --- | --- | --- |
@@ -19,14 +19,14 @@ The week closed all four risks in the last brief: the Orion design stack landed,
 | Publication debt | None | `publication_debt.py scan` returned an empty list in this checkout. It cannot see the owner's Mac. |
 | Cross-platform layer | No change | `orion_vpc_registry.json` and `project_focus_announcements.json` match December 20. Focus is still "workable public demos". |
 
-**One-line:** The project is healthy and moving quickly; reviewing the ready Codex work is now what limits it.
+**One-line:** The project is healthy and moving quickly; the next step is to land the five reviewed Codex PRs and fix the other three.
 
 ## Top Risks
 
 | # | Risk | Severity | Evidence and trajectory |
 | --- | --- | --- | --- |
-| 1 | Ready Codex work is waiting on review | Medium | **New.** ORIONCORE #406, #412, #413 and #466, CloudBank #1920, #1921 and #1954, and CanonRec #45 have no Claude review. Several record the Pilot's direction on containment, identity and judgment. |
-| 2 | Two lanes are building station research records | Medium | **New.** Codex #466 and CloudBank #1954 define research authority and records. Claude draft #470 already uses the field names in #1954, so a change there would reach #470. |
+| 1 | Station research custody has holes | Medium | **New.** The review of #466 and CloudBank #1954 requested changes to both. In #466, a blank study identity passes the handoff check, and so does a person who never held the study. The two PRs also do not fit together for reviewed studies. |
+| 2 | Two lanes are building station research records | Medium | **New.** Claude draft #470 already uses the field names in CloudBank #1954, so changes made there after review would reach #470. |
 | 3 | Landed Orion design depends on unlanded canon | Medium | **Open.** CanonRec draft #31 (112 cabins) conflicts with CanonRec main. The expansion is authorized, but no ruling sets the cabin count. |
 | 4 | A red SonarCloud gate can hide a real finding | Low | **Open.** The gate fails on the security rating for new code. A review found 22 warnings behind it and no real fault; marking them needs a SonarCloud admin. |
 
@@ -64,8 +64,8 @@ The week closed all four risks in the last brief: the Orion design stack landed,
 
 | Priority | Action | Owner |
 | --- | --- | --- |
-| 1 | Review the eight ready Codex-lane PRs, starting with #466 and CloudBank #1954. | Claude reviewer |
-| 2 | Settle the record format in CloudBank #1954 before #470 merges. | Codex and Claude Code |
+| 1 | Fix the review findings on #406, #466 and CloudBank #1954. Settle the record format in #1954 before #470 merges. | Codex |
+| 2 | Land the five reviewed PRs: #412, #413, CloudBank #1920 and #1921, and CanonRec #45. Keep the #1921 branch, because six drafts stack on it. | Owner approves; either platform lands |
 | 3 | Decide the merge of #472 and CloudBank #1960. #472 also closes the finished tool-forwarding item. | Owner |
 | 4 | Resolve the CanonRec #31 conflict and take the cabin count through ACE with a receipt. | Codex |
 | 5 | Mark the reviewed SonarCloud warnings as false positives so the gate is meaningful again. | Owner |
@@ -84,4 +84,5 @@ The week closed all four risks in the last brief: the Orion design stack landed,
 | Engine forecasts | [Plain engine](../analysis/aurora_llm/engine_forecast/ENGINE_FORECAST_RESULT__2026-12-27.md); [June 2026 mechanics](../analysis/aurora_llm/governed_forecast/GOVERNED_FORECAST_RESULT__2026-12-27.md) |
 | Orion design landing | [Design checkpoint](../../docs/ORION__CHECKPOINT__STATION_DESIGN__v1.0__2026-12-26.md) |
 | Cross-platform layer unchanged | `git diff fa859b9 e99ea84 -- catalog/orion_vpc_registry.json catalog/project_focus_announcements.json` is empty |
+| Codex PR reviews | [Role designs](../analysis/peer_reviews/pr-20261228-aurora-role-designs.md); [crew studies](../analysis/peer_reviews/pr-20261228-crew-cognition-studies.md); [research authority and records](../analysis/peer_reviews/pr-20261228-research-authority-and-records.md) |
 | PR, review and check states | GitHub REST records for the six repos, read 2026-12-28 |
