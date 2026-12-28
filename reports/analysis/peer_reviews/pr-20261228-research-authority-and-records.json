@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "review_id": "pr-20261228-research-authority-and-records",
+  "review_scope": "Independent review of ORIONCORE #466 and CloudBank #1954, separately and as one contract.",
+  "targets": [
+    {
+      "repository": "AUo959/Aurora_ORIONCORE_Directory_Main",
+      "pr": 466,
+      "commits": [
+        "7bba1bd56643e42c3d0b578dc6b57cb55f38960c"
+      ],
+      "verdict": "changes-requested"
+    },
+    {
+      "repository": "AUo959/aurora-cloudbank-symbolic",
+      "pr": 1954,
+      "commits": [
+        "bdcd688d812d756542fc50c152c62011ab9088dc"
+      ],
+      "verdict": "changes-requested"
+    }
+  ],
+  "target": {
+    "commits": [
+      "7bba1bd56643e42c3d0b578dc6b57cb55f38960c",
+      "bdcd688d812d756542fc50c152c62011ab9088dc"
+    ],
+    "diff_base": "merge base with main on 2026-12-28 (ORIONCORE e99ea84, CloudBank 51d8aa5, CanonRec 4b9631c)",
+    "change_class": "significant",
+    "domain": "station-research-contract"
+  },
+  "author_platform": "codex",
+  "reviewer_platform": "claude-code",
+  "reverified_gates": [
+    {
+      "gate": "ORI-R02 tests",
+      "command": "`python3 -m unittest discover -s tests -p test_orion_research_authority.py`, merged with main",
+      "result": "pass",
+      "evidence": "6 of 6"
+    },
+    {
+      "gate": "ORI-R03 tests",
+      "command": "`python3 -m unittest discover -s tests -p test_l1_research_records.py`, merged with main",
+      "result": "pass",
+      "evidence": "8 of 8"
+    },
+    {
+      "gate": "ORI-R02 negative probes",
+      "command": "Direct calls to `handoff_readiness` and `review_readiness`",
+      "result": "fail",
+      "evidence": "Four incomplete or wrong inputs accepted, see f1 to f3"
+    },
+    {
+      "gate": "ORI-R03 custody probes",
+      "command": "Direct calls to `append_research_record`",
+      "result": "fail",
+      "evidence": "Custody taken by a second actor without a handoff record, see f4"
+    },
+    {
+      "gate": "ORI-R03 against the real runtime",
+      "command": "`OrionL1Runtime`: six events, eight research records, one message to CMD_001, compared with a control run",
+      "result": "fail",
+      "evidence": "Control: CMD_001 reviews 7 event records. With research: 1 event and 1 research record, see f5"
+    },
+    {
+      "gate": "relative links in #466",
+      "command": "Resolve each against the PR tree",
+      "result": "pass",
+      "evidence": "10 of 10 present"
+    },
+    {
+      "gate": "GitHub checks",
+      "command": "Check runs on both heads",
+      "result": "fail",
+      "evidence": "All green except Codacy: 5 issues on #466, 4 on #1954"
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "pr": "ORIONCORE #466",
+      "severity": "blocking",
+      "evidence": "`handoff_readiness(Study(\"\", \"\", \"investigator\"), ...)` with matching blank receipts returns `custody_ready`; a study whose ID, revision and investigator are single spaces returns `ready_for_authorized_process`.",
+      "description": "Blank study identity passes the handoff check. This confirms the open Codex finding on line 90. Whitespace also passes the review check, because it tests truthiness only.",
+      "requested_change": "Use one identity check in both functions that rejects empty and whitespace-only text, and add negative tests.",
+      "disposition": "must-fix"
+    },
+    {
+      "id": "f2",
+      "pr": "ORIONCORE #466",
+      "severity": "blocking",
+      "evidence": "`handoff_readiness(Study(\"Q\", \"r\", \"investigator\"), Transfer(outgoing=\"stranger\", ...))` returns `custody_ready`. The PR's own acceptance test hands over from \"A\" while the study's investigator is \"investigator\".",
+      "description": "Nothing checks that the outgoing person holds the study. Anyone can release custody they never had, which is the failure a handoff contract exists to stop.",
+      "requested_change": "Give the check the current custodian and require `outgoing` to match it. CloudBank #1954 already tracks this value. Correct the test fixture.",
+      "disposition": "must-fix"
+    },
+    {
+      "id": "f3",
+      "pr": "ORIONCORE #466",
+      "severity": "note",
+      "evidence": "`Study(\"Q\", \"r\", \"inv\", \"designer\")` accepts \"designer\" as the independent reviewer.",
+      "description": "A contributor passed as plain text instead of a tuple is split into letters, so the independence check silently stops excluding that person.",
+      "requested_change": "Reject a `contributors` value that is a string.",
+      "disposition": "accepted-with-note"
+    },
+    {
+      "id": "f4",
+      "pr": "CloudBank #1954",
+      "severity": "blocking",
+      "evidence": "After \"fixture-a\" files plan `p` and starts a run, \"stranger\" files `p2` with `supersedes=\"p\"` and themselves as investigator. It is accepted, \"stranger\" becomes custodian of `p2`, and \"fixture-a\" can no longer start runs. After a proper handoff to \"fixture-b\", \"fixture-a\" can take the question back the same way.",
+      "description": "A new plan revision bypasses the handoff. Lines 143 to 150 check only that the actor names themselves investigator, so the release, relief and acknowledgment references can all be avoided.",
+      "requested_change": "Require the actor of a superseding plan to be the current custodian of the plan it replaces. Add the case above as a negative test.",
+      "disposition": "must-fix"
+    },
+    {
+      "id": "f5",
+      "pr": "CloudBank #1954",
+      "severity": "blocking",
+      "evidence": "`simulation/l1_runtime.py:731` gives the commander the last 8 station records, and `_record_character_action_knowledge` (line 773 on) copies each into their knowledge, skipping any subject already known. All research records share the subject `orion.research.v1`.",
+      "description": "Once research records are in a run where the commander acts, two things go wrong. They push watch events out of the commander's view, and exactly one research record is copied into the commander's knowledge while every later one is skipped, including dissent and corrections. In the probe the commander kept `run_started` and never saw the finding or the dissent. This contradicts the PR's statement that there are no implicit personal belief updates. Nothing calls the adapter on main yet, so there is no live effect.",
+      "requested_change": "Give each record its own subject, for example `orion.research.v1:<event_id>`, and keep research records out of the automatic last-8 window so that reading them is an explicit act. Add a test through `OrionL1Runtime`.",
+      "disposition": "must-fix"
+    },
+    {
+      "id": "f6",
+      "pr": "CloudBank #1954",
+      "severity": "blocking",
+      "evidence": "`test_confirmatory_pending_and_plan_revision` adds the review by filing `p2`. ORI-R02 `relevant()` requires `receipt.revision == study.revision`, and #1954 defines the revision as the plan's event ID.",
+      "description": "The two contracts do not fit together for confirmatory studies. A review of plan `p` can only be attached by filing `p2`, and that review is then stale under ORI-R02 because it names `p`. Neither PR states how their fields map.",
+      "requested_change": "Record the review as its own event that names the exact plan ID, and let `run_started` check for it. Add a mapping table to #1954: study is the question ID, revision is the plan event ID, and the release, relief and acknowledgment names on each side.",
+      "disposition": "must-fix"
+    },
+    {
+      "id": "f7",
+      "pr": "CloudBank #1954",
+      "severity": "note",
+      "evidence": "`run_ended` and `handoff` both need the current custodian as actor, and `handoff` needs an ended run.",
+      "description": "If the investigator leaves in the middle of a run, nobody else can close it or take it over. The document says relief can continue in this case.",
+      "requested_change": "Allow a verified relief to close an abandoned run as interrupted, or state that the run stays pending until ORI-R04.",
+      "disposition": "accepted-with-note"
+    },
+    {
+      "id": "f8",
+      "pr": "CloudBank #1954",
+      "severity": "note",
+      "evidence": "`replication_class=\"independently replicated 9x\"` is accepted from an actor with no other role in the study. ORIONCORE #470 writes `none`; the fixtures write `not_replicated`.",
+      "description": "Disposition has a fixed vocabulary but replication class does not, so two producers already differ.",
+      "requested_change": "Define the allowed values in the contract and validate them.",
+      "disposition": "accepted-with-note"
+    },
+    {
+      "id": "f9",
+      "pr": "CloudBank #1954",
+      "severity": "note",
+      "evidence": "The contract refuses `source_layer` other than L1 and says not to relabel raw L2 output as L1. ORIONCORE #470 records L1 crew findings about GUMAS, an L2 source, with `source_layer: L1` and `input_refs: [\"engine_telemetry.json\"]`.",
+      "description": "The contract has no way to say that an L1 finding rests on L2 output. A crew member's account of what they measured is a proper L1 record, but its evidence is L2 and should be labelled as such.",
+      "requested_change": "Keep the record L1 and require layer-qualified references for L2 evidence, for example `L2:gumas:<run>`. #470 should follow once this is settled.",
+      "disposition": "accepted-with-note"
+    },
+    {
+      "id": "f10",
+      "pr": "CloudBank #1954",
+      "severity": "note",
+      "evidence": "Codacy check runs 161269671776 (#466) and 161272535755 (#1954).",
+      "description": "Complexity limits are exceeded in `review_readiness`, `handoff_readiness`, `_validate_fields` and `_apply`.",
+      "requested_change": "Split `_apply` into one method per record kind, which also makes f4 to f7 easier to test.",
+      "disposition": "accepted-with-note"
+    }
+  ],
+  "verdict": "changes-requested",
+  "not_run": "The full CloudBank suite was not repeated locally; CI Check is green on the #1954 head. No live L1 run was opened.",
+  "warrant_level": "artifact",
+  "reviewed_at": "2026-12-28T13:45:00Z"
+}

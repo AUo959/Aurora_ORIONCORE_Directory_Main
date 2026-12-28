@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "review_id": "pr-20261228-aurora-role-designs",
+  "review_scope": "Independent review of three documentation-only designs, against the adopted charters, CanonRec and what has landed since 2026-12-24.",
+  "targets": [
+    {
+      "repository": "AUo959/Aurora_ORIONCORE_Directory_Main",
+      "pr": 406,
+      "commits": [
+        "35e268d3d5945ade1c3839e4a21ac8dd6c5f64a4"
+      ],
+      "verdict": "changes-requested"
+    },
+    {
+      "repository": "AUo959/Aurora_ORIONCORE_Directory_Main",
+      "pr": 412,
+      "commits": [
+        "1725fa7317e767ac8ec85be6e15c852631aba7c6"
+      ],
+      "verdict": "approve-with-notes"
+    },
+    {
+      "repository": "AUo959/Aurora_ORIONCORE_Directory_Main",
+      "pr": 413,
+      "commits": [
+        "87b5190dd1af067c5ede344eed2600df6c4b6fff"
+      ],
+      "verdict": "approve-with-notes"
+    }
+  ],
+  "target": {
+    "commits": [
+      "35e268d3d5945ade1c3839e4a21ac8dd6c5f64a4",
+      "1725fa7317e767ac8ec85be6e15c852631aba7c6",
+      "87b5190dd1af067c5ede344eed2600df6c4b6fff"
+    ],
+    "diff_base": "merge base with main on 2026-12-28 (ORIONCORE e99ea84, CloudBank 51d8aa5, CanonRec 4b9631c)",
+    "change_class": "significant",
+    "domain": "aurora-role-design"
+  },
+  "author_platform": "codex",
+  "reviewer_platform": "claude-code",
+  "reverified_gates": [
+    {
+      "gate": "additive-only diff",
+      "command": "`git diff --stat origin/main...<head>`",
+      "result": "pass",
+      "evidence": "One new document per PR, no code, canon or queue change"
+    },
+    {
+      "gate": "relative links",
+      "command": "Resolve each against main",
+      "result": "pass",
+      "evidence": "All present"
+    },
+    {
+      "gate": "canon references",
+      "command": "Read CanonRec PILOT_ROLE_DEFINITION, AURORA, RELAY_AGENTS and POWERED_WATCH_AND_GROUND_SEGMENT",
+      "result": "pass",
+      "evidence": "Unchanged since the revisions cited; no contradiction with the three designs"
+    },
+    {
+      "gate": "adopted charters",
+      "command": "Read the Moral Architecture Charter and the LLM Program Charter on main",
+      "result": "fail",
+      "evidence": "One conflict for #406, see f1; one outdated status for #413, see f4"
+    },
+    {
+      "gate": "GitHub checks",
+      "command": "Check runs on the three heads",
+      "result": "pass",
+      "evidence": "All green, Codacy included"
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "pr": "ORIONCORE #406",
+      "severity": "blocking",
+      "evidence": "#406 section 9.3 steps 4 and 5 reconcile inhabitants' \"knowledge histories\" and resume them without memory of a change. Moral Architecture Charter Principle 4 covers \"simulated beings\", asks for contested memories to be arbitrated before overwriting, and calls falsification of core memory a serious ethics violation. The research protocol on main says: \"Never rewrite everyone's memory to match the corrected record.\"",
+      "description": "The design cites the charter as its foundation but does not address this conflict. Section 9.2 protects memories from being rewritten to fit a narrative, while 9.3 describes how to rewrite them once approved.",
+      "requested_change": "State when a knowledge history may be changed at all. Suggested rule: branching or leaving the event unchanged is the default; a change to what an inhabitant knows needs the charter's arbitration and kept provenance in L3; the research protocol's correction rule governs ordinary corrections.",
+      "disposition": "must-fix"
+    },
+    {
+      "id": "f2",
+      "pr": "ORIONCORE #406",
+      "severity": "blocking",
+      "evidence": "Sections 11.1, 11.3 and 11.4 describe an all-five clearance and veto. Section 14.2 narrows it to relays whose work the operation needs. Section 5 says no automatic adjudication; section 14.1 lets Aurora coordinate a pre-approved disposition without a new Pilot message.",
+      "description": "The later Pilot direction overrides earlier sections, but the earlier text still reads as the requirement, acceptance tests included. Someone building from section 5 or 11 would build the wrong gate.",
+      "requested_change": "Fold section 14 into sections 5 and 11, or mark each replaced sentence where it stands.",
+      "disposition": "must-fix"
+    },
+    {
+      "id": "f3",
+      "pr": "ORIONCORE #412",
+      "severity": "note",
+      "evidence": "CloudBank `docs/modules/pat.md` on main defines queued, delivered, acknowledged, deferred, responded, expired and failed. #412 section 4 lists the same states without `deferred`.",
+      "description": "Terminals were built after this draft (CloudBank #1937). Section 6 still describes only offline experiments. Queue item `mesh-pat-followups-2026-12` waits on this reconciliation.",
+      "requested_change": "On landing, point section 4 at `pat.md` as the implemented state list and note the terminals in section 6.",
+      "disposition": "accepted-with-note"
+    },
+    {
+      "id": "f4",
+      "pr": "ORIONCORE #413",
+      "severity": "note",
+      "evidence": "The charter on main records G4 passed by run 7 on SCN-0108 and SCN-0107, and that untrained lookup tables also pass several bars.",
+      "description": "Section 2 says G4 is unmet, which was right at the revision it cites. The later result matters for section 5: a score can be passed with no learning at all.",
+      "requested_change": "Update the status, and require the judgment suite to report trivial baselines such as always escalate, always hold and a lookup by case family.",
+      "disposition": "accepted-with-note"
+    },
+    {
+      "id": "f5",
+      "pr": "ORIONCORE #413",
+      "severity": "note",
+      "evidence": "`gh-cloudbank-1529` in `catalog/session_state.json` starts \"after the ORIONCORE #413 judgment interface lands\".",
+      "description": "#413 describes an interface but does not build one, so landing the document must not release that item.",
+      "requested_change": "Reword the queue item to wait for the implemented interface.",
+      "disposition": "accepted-with-note"
+    }
+  ],
+  "verdict": "changes-requested",
+  "not_run": "Documentation only, so there was nothing to execute. The CloudBank and CanonRec claims about runtime coverage in #406 section 4 are marked by their author as still to be audited, and were not audited here.",
+  "warrant_level": "artifact",
+  "reviewed_at": "2026-12-28T13:45:00Z"
+}
