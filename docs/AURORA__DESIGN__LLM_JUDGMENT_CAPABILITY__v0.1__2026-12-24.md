@@ -18,6 +18,8 @@ The [active charter](AURORA_LLM_PROGRAM_CHARTER_v1.md) already defines T1 provid
 
 At the inspected revision (pinned in §7), the charter reports ASM runs 4 and 5 passed G3 one-step utility on separate families, while G4 rollout utility remained unmet. The charter records no L1/L3 learner and unknown teachers. These are recorded results, not independently rerun here; no evidence of new training is claimed. This proposal complements those tracks rather than establishing a parallel learner, repurposing their authorization, or silently moving an existing gate.
 
+**Update 2026-12-30.** G4 has since been passed by run 7 on two fresh families ([result](../reports/analysis/aurora_llm/asm_run7/ASM_RUN7_CONFIRMATION_RESULT__2026-12-27.md)). Untrained lookup tables also pass several of the same bars, so a passed gate does not by itself show learning.
+
 - **T1:** evaluate candidate provider models on role-relevant judgment tasks, not merely fluency; reusable baseline comparisons through existing harness/gates.
 - **T2/T3:** reuse approved L2 teacher records and structured state/belief trajectories where suitable. Preserve every ASM authority invariant; prediction outputs remain noncanonical simulation evidence. Do not mix L1 and L3 into ASM's training slice.
 - **Target Aurora-specific model:** develop layer-specific reasoning competencies with separate datasets, teachers/heads, gates and owner decisions as the charter already requires. A bounded mediation interface combines authorized outputs, not raw indiscriminate context. No choice of architecture, base checkpoint, or parameter count has been made.
@@ -43,7 +45,7 @@ An Aurora orchestration service resolves actual authentication, layer visibility
 
 ## 5. Evaluation suite — meaningful judgment, not an imitation score
 
-Before selecting or training a model, define a representative case suite and baseline. Reuse T1 harness conventions and ASM gates without conflating scores. The steward should predeclare coverage and thresholds before examining results.
+Before selecting or training a model, define a representative case suite and baseline. Reuse T1 harness conventions and ASM gates without conflating scores. The steward should predeclare coverage and thresholds before examining results. Report trivial baselines beside every result: always escalate, always hold, and a lookup by case family.
 
 | Case family | Demonstration |
 | --- | --- |
