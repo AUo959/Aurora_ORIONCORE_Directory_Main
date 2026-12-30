@@ -884,12 +884,12 @@
       "repo": "root",
       "description": "Mesh and PAT follow-ups after CloudBank PR 1937 (record: reports/analysis/mesh_and_pat_consolidated_record__2026-12-27.md): reconcile terminal states with ORIONCORE PR 412 when it lands, then add private groups.",
       "created_at": "2026-12-27T05:36:17Z",
-      "updated_at": "2026-12-27T05:36:34Z",
+      "updated_at": "2026-12-30T23:39:26Z",
       "review_at": "2027-01-10T12:00:00Z",
-      "next_action": "Mesh and PAT follow-ups after CloudBank PR 1937 (record: reports/analysis/mesh_and_pat_consolidated_record__2026-12-27.md): reconcile terminal states with ORIONCORE PR 412 when it lands, then add private groups.",
+      "next_action": "Check the terminals against the other requirements in ORIONCORE #412 (relayed and authored words kept apart, no authority from a label), then add private groups.",
       "definition_of_done": "The described work is completed and validated.",
       "approval_required": false,
-      "progress_note": "2026-12-27 review: Waits for CloudBank PR 1937 and ORIONCORE PR 412 to land."
+      "progress_note": "2026-12-27 review: Waits for CloudBank PR 1937 and ORIONCORE PR 412 to land.\n2026-12-30 review: 2026-12-30: ORIONCORE #412 landed (5244426a) and now names CloudBank docs/modules/pat.md as the implemented state list."
     },
     {
       "id": "codex-review-cloudbank-1937",
@@ -2207,9 +2207,9 @@
       ]
     }
   ],
-  "last_updated": "2026-12-28T13:32:10Z",
+  "last_updated": "2026-12-30T23:39:26Z",
   "last_platform": "claude-code",
-  "last_session_summary": "GUMAS forecast with its own engine beat the untrained tables on all 52 predeclared marks (asm-003, scored once, no training). Next: the same forecaster on GUMAS with the June 2026 mechanics (aurora-llm-gumas-forecast-with-mechanics).",
+  "last_session_summary": "Aurora LLM | Role-grounded judgment capability and evaluatio; Document Pilot identity, strategic authority and direct PAT ; docs(aurora-llm): record that Claude is scorable and the T1 ",
   "tool_versions": {
     "gitleaks": "8.30.1",
     "codacy-analysis-cli": "installed (bundled Agentlinter 0.3.3)",
@@ -2233,64 +2233,64 @@
   },
   "recent_commits": [
     {
-      "sha": "f95486d",
-      "date": "2026-12-27",
-      "platform": "claude-code",
-      "summary": "feat(gumas): have published galaxy runs leave what other seeds gave (#461)"
+      "sha": "7989768",
+      "date": "2026-12-30",
+      "platform": "codex",
+      "summary": "Aurora LLM | Role-grounded judgment capability and evaluation design (#413)"
     },
     {
-      "sha": "6de8254",
-      "date": "2026-12-27",
-      "platform": "claude-code",
-      "summary": "chore(registry): repin the QGIA spine for the due-forecast check (#463)"
+      "sha": "5244426",
+      "date": "2026-12-30",
+      "platform": "codex",
+      "summary": "Document Pilot identity, strategic authority and direct PAT communication (#412)"
     },
     {
-      "sha": "3847114",
-      "date": "2026-12-27",
+      "sha": "83a0102",
+      "date": "2026-12-30",
       "platform": "claude-code",
-      "summary": "chore(registry): repin the QGIA library and spine after the first scored forecast (#462)"
+      "summary": "docs(aurora-llm): record that Claude is scorable and the T1 catalog is behind (#472)"
     },
     {
-      "sha": "29110e3",
-      "date": "2026-12-27",
+      "sha": "d790eb0",
+      "date": "2026-12-30",
       "platform": "claude-code",
-      "summary": "Forecast GUMAS with its own engine (#460)"
+      "summary": "docs(briefs): add the December 28 executive brief (#473)"
     },
     {
-      "sha": "075fe83",
-      "date": "2026-12-27",
+      "sha": "34f6d6d",
+      "date": "2026-12-28",
       "platform": "claude-code",
-      "summary": "L1 | Voluntary Liora appearances, shared activities and scoped identity (#198)"
+      "summary": "docs(review): review eight waiting Codex PRs (#474)"
     },
     {
-      "sha": "58c7596",
+      "sha": "e99ea84",
       "date": "2026-12-27",
       "platform": "claude-code",
-      "summary": "fix: address Codex comments left on merged ORIONCORE PRs (#459)"
+      "summary": "docs(l1): record that QGIA's 84.7% accuracy has no known source (#469)"
     },
     {
-      "sha": "227c3cd",
+      "sha": "6452a84",
       "date": "2026-12-27",
       "platform": "claude-code",
-      "summary": "feat(gumas): have finished galaxy runs leave a record for Aurora (#458)"
+      "summary": "chore(registry): repin the QGIA library and spine after the accuracy corrections (#468)"
     },
     {
-      "sha": "24afcfb",
+      "sha": "6d359b2",
       "date": "2026-12-27",
       "platform": "claude-code",
-      "summary": "feat(gumas): leave run records for the December 26 studies (#456)"
+      "summary": "docs: correct unsupported QGIA accuracy claims (#467)"
     },
     {
-      "sha": "0f0627b",
+      "sha": "d48a83f",
       "date": "2026-12-27",
       "platform": "claude-code",
-      "summary": "Seal asm-003 and measure what hidden state costs (#450)"
+      "summary": "Forecast GUMAS with the June 2026 mechanics, beside the plain engine (#465)"
     },
     {
-      "sha": "3003d0f",
+      "sha": "1322f24",
       "date": "2026-12-27",
       "platform": "claude-code",
-      "summary": "fix(flights): log in for the drift and sensor reads (#457)"
+      "summary": "chore(queue): record wave 8 findings and design decisions (#464)"
     }
   ],
   "security_events": [
@@ -2307,7 +2307,7 @@
   ],
   "pending_for_next_session": [],
   "known_state": {
-    "main_sha": "f95486d",
+    "main_sha": "7989768",
     "local_branches": [
       "codex/charforge-capsule-implementation-2026-06-14",
       "codex/root-control-plane-local-2026-03-25",
@@ -2521,7 +2521,7 @@
     }
   ],
   "publication_debt": {
-    "checked_at": "2026-12-24T06:39:17Z",
+    "checked_at": "2026-12-30T23:39:25Z",
     "entries": [],
     "rule": "Clear by publishing (push + PR) or deliberately retiring; the next session reads this FIRST."
   }
