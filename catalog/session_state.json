@@ -844,38 +844,6 @@
       ]
     },
     {
-      "id": "crew-agent-upgrade-2025-reconcile",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "root",
-      "description": "Reconcile the recovered Nov 2025 crew agent upgrade (archives/recovered_prototypes/crew_agent_upgrade_2025-11/README.md) with the current L1 judgment work: ORIONCORE #413, #420 and CloudBank #1920, #1921, #1926. Take the authority and escalation table and the four collaboration patterns as candidate requirements and test cases. Do not port the 2025 code: it does not run, its ethics check fails open and its tool calls are not authorized. Done when each of the five phases is marked adopted, covered or rejected with a pointer.",
-      "created_at": "2026-12-27T00:14:41Z",
-      "updated_at": "2026-12-27T16:30:00Z",
-      "review_at": "2027-01-08T12:00:00Z",
-      "next_action": "Reconcile the recovered Nov 2025 crew agent upgrade (archives/recovered_prototypes/crew_agent_upgrade_2025-11/README.md) with the current L1 judgment work: ORIONCORE #413, #420 and CloudBank #1920, #1921, #1926. Take the authority and escalation table and the four collaboration patterns as candidate requirements and test cases. Do not port the 2025 code: it does not run, its ethics check fails open and its tool calls are not authorized. Done when each of the five phases is marked adopted, covered or rejected with a pointer.",
-      "definition_of_done": "The described work is completed and validated.",
-      "approval_required": false,
-      "progress_note": "2026-12-27 review: Queued 2026-12-27; not started.\n2026-12-27 wave 8: phase 3 (coordination patterns) and the authority and escalation table go to gh-cloudbank-1529 as candidate test cases."
-    },
-    {
-      "id": "orion-fusion-shielding-handoff-check",
-      "status": "ready",
-      "priority": "low",
-      "assigned_to": "codex",
-      "kind": "work",
-      "repo": "root",
-      "description": "Check steps 3 to 5 of the recovered shielding handoff (archives/recovered_records/orion_fusion_shielding_2026-12-12/extracted/CODEX_HANDOFF.md) against the landed Orion studies: separate plant and yard budgets, a read-only L1 evidence projection, and the record-level acceptance cases in notes/03. Done when each step is marked covered with a file pointer, or open with a next study.",
-      "created_at": "2026-12-27T04:13:44Z",
-      "updated_at": "2026-12-27T04:37:39Z",
-      "review_at": "2027-01-15T12:00:00Z",
-      "next_action": "Check steps 3 to 5 of the recovered shielding handoff (archives/recovered_records/orion_fusion_shielding_2026-12-12/extracted/CODEX_HANDOFF.md) against the landed Orion studies: separate plant and yard budgets, a read-only L1 evidence projection, and the record-level acceptance cases in notes/03. Done when each step is marked covered with a file pointer, or open with a next study.",
-      "definition_of_done": "The described work is completed and validated.",
-      "approval_required": false,
-      "progress_note": "2026-12-27 review: Queued 2026-12-27; not started."
-    },
-    {
       "id": "mesh-pat-followups-2026-12",
       "status": "ready",
       "priority": "medium",
@@ -956,18 +924,21 @@
     },
     {
       "id": "aurora-containment-design-406-fixes",
-      "status": "ready",
+      "status": "waiting",
       "priority": "medium",
       "assigned_to": "codex",
       "kind": "work",
       "repo": "root",
       "description": "Address the Claude review of ORIONCORE #406 (changes-requested, two text changes): reports/analysis/peer_reviews/pr-20261228-aurora-role-designs.md. Findings f1 (memory changes against Moral Architecture Charter Principle 4) and f2 (sections 5 and 11 against section 14).",
       "created_at": "2026-12-28T13:32:10Z",
-      "updated_at": "2026-12-28T13:32:10Z",
-      "review_at": "2027-01-04T12:00:00Z",
+      "updated_at": "2026-12-31T23:02:30Z",
       "next_action": "Address the Claude review of ORIONCORE #406 (changes-requested, two text changes): reports/analysis/peer_reviews/pr-20261228-aurora-role-designs.md. Findings f1 (memory changes against Moral Architecture Charter Principle 4) and f2 (sections 5 and 11 against section 14).",
       "definition_of_done": "The described work is completed and validated.",
-      "approval_required": false
+      "approval_required": false,
+      "started_at": "2026-12-31T23:02:30Z",
+      "review_at": "2027-01-04T16:00:00Z",
+      "waiting_on": "external",
+      "trigger": "PR #406 receives renewed review and checks for the f1/f2 fixes at 64a64227."
     }
   ],
   "completed_tasks": [
@@ -2205,11 +2176,25 @@
       "evidence_refs": [
         "reports/analysis/aurora_llm/T1_EVAL_HARNESS_RECEIPT__2026-12-21.md"
       ]
+    },
+    {
+      "id": "orion-fusion-shielding-handoff-check",
+      "status": "completed",
+      "completed_at": "2026-12-31T23:02:37Z",
+      "platform": "codex",
+      "detail": "Audited steps 3\u20135 and all five record-level acceptance cases. Identified landed evidence, outstanding gaps and next studies in reports/analysis/ORION_FUSION_SHIELDING_HANDOFF_CHECK__2026-12-31.md. Focused replay: 19 passed, 1 optional skip."
+    },
+    {
+      "id": "crew-agent-upgrade-2025-reconcile",
+      "status": "completed",
+      "completed_at": "2026-12-31T23:03:07Z",
+      "platform": "codex",
+      "detail": "Dispositioned all five recovered phases and mapped seven authority and four collaboration cases in reports/analysis/CREW_AGENT_UPGRADE_2025_RECONCILIATION__2026-12-31.md. Verified pinned source evidence and six COG-001 tests."
     }
   ],
-  "last_updated": "2026-12-30T23:39:26Z",
-  "last_platform": "claude-code",
-  "last_session_summary": "Aurora LLM | Role-grounded judgment capability and evaluatio; Document Pilot identity, strategic authority and direct PAT ; docs(aurora-llm): record that Claude is scorable and the T1 ",
+  "last_updated": "2026-12-31T23:03:07Z",
+  "last_platform": "codex",
+  "last_session_summary": "Reviewed ready root queue on 68f9d535. Completed crew-agent reconciliation and Orion shielding handoff audit. Pushed f1/f2 design corrections to root PR #406 at 64a64227 and queued renewed review.",
   "tool_versions": {
     "gitleaks": "8.30.1",
     "codacy-analysis-cli": "installed (bundled Agentlinter 0.3.3)",
@@ -2232,6 +2217,12 @@
     "pip-audit": "2.10.1 (isolated scratch audit helper; application environments unchanged)"
   },
   "recent_commits": [
+    {
+      "sha": "68f9d535",
+      "date": "2026-12-30",
+      "platform": "claude-code",
+      "summary": "chore(registry): repin CanonRec after the reviewed Codex merges (#475)"
+    },
     {
       "sha": "7989768",
       "date": "2026-12-30",
@@ -2285,12 +2276,6 @@
       "date": "2026-12-27",
       "platform": "claude-code",
       "summary": "Forecast GUMAS with the June 2026 mechanics, beside the plain engine (#465)"
-    },
-    {
-      "sha": "1322f24",
-      "date": "2026-12-27",
-      "platform": "claude-code",
-      "summary": "chore(queue): record wave 8 findings and design decisions (#464)"
     }
   ],
   "security_events": [
@@ -2307,7 +2292,7 @@
   ],
   "pending_for_next_session": [],
   "known_state": {
-    "main_sha": "7989768",
+    "main_sha": "68f9d53564e693564f9891aaa39edc93fbe86a29",
     "local_branches": [
       "codex/charforge-capsule-implementation-2026-06-14",
       "codex/root-control-plane-local-2026-03-25",
@@ -2524,5 +2509,6 @@
     "checked_at": "2026-12-30T23:39:25Z",
     "entries": [],
     "rule": "Clear by publishing (push + PR) or deliberately retiring; the next session reads this FIRST."
-  }
+  },
+  "_summary_set_manually": true
 }
