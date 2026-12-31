@@ -16,6 +16,13 @@ class ResearchAuthorityTests(unittest.TestCase):
         self.study = Study("Q1", "rev1", "investigator", ("designer",))
         self.receipts = [receipt("science"), receipt("independent_methods")]
 
+    def test_invalid_review_identity_or_contributors(self):
+        for field in ("study", "revision", "investigator"):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                review_readiness(replace(self.study, **{field: " "}), self.receipts)
+        with self.assertRaisesRegex(ValueError, "contributors must be a tuple"):
+            review_readiness(replace(self.study, contributors="designer"), self.receipts)
+
     def test_routine_confirmatory_review(self):
         result = review_readiness(self.study, self.receipts)
         self.assertEqual(result["status"], "ready_for_authorized_process")
@@ -55,7 +62,15 @@ class ResearchAuthorityTests(unittest.TestCase):
         transfer = Transfer("Q1", "rev1", "A", "B", "checkpoint-1",
                             receipt("research_relief", "B"),
                             "release-A", "ack-B", "B", "checkpoint-1")
-        valid = handoff_readiness(self.study, transfer)
+        valid = handoff_readiness(self.study, transfer, current_custodian="A")
+        self.assertEqual(
+            handoff_readiness(self.study, transfer, current_custodian="investigator")["status"],
+            "pending",
+        )
+        for blank in ("", " "):
+            with self.assertRaisesRegex(ValueError, "missing study identity"):
+                handoff_readiness(replace(self.study, study=blank), transfer,
+                                  current_custodian="A")
         self.assertEqual(valid["status"], "custody_ready")
         self.assertFalse(valid["belief_changed"])
         self.assertFalse(valid["command_changed"])
@@ -67,7 +82,7 @@ class ResearchAuthorityTests(unittest.TestCase):
                         replace(transfer, incoming_receipt=receipt("research_relief", "C")),
                         replace(transfer, incoming_receipt=replace(
                             transfer.incoming_receipt, available=False))):
-            self.assertEqual(handoff_readiness(self.study, invalid)["status"], "pending")
+            self.assertEqual(handoff_readiness(self.study, invalid, current_custodian="A")["status"], "pending")
 
 
 if __name__ == "__main__":
