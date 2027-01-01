@@ -57,7 +57,14 @@ VALID_ENTITY_KINDS = {
 
 VALID_L2_LOCATION_SUBTYPES = {
     "system", "planet", "moon", "region", "route", "facility",
-    "anomaly", "station", "unknown", "system_id"
+    "anomaly", "station", "unknown", "system_id",
+    # Descriptive subtypes used by committed CanonRec location records.
+    "ai_polity_interface_node",
+    "neutral_velari_world",
+    "precursor_vault_site",
+    "secure_union_facility",
+    "shadow_ring",
+    "union_core_military_industrial_world",
 }
 
 VALID_L2_POLITY_SUBTYPES = {
