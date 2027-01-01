@@ -112,6 +112,12 @@ def test_species_subtypes_cover_canon():
                     "VALID_L2_SPECIES_SUBTYPES", kind="species")
 
 
+def test_location_subtypes_cover_canon():
+    from validate_entity import VALID_L2_LOCATION_SUBTYPES
+    _assert_covered("subtype", VALID_L2_LOCATION_SUBTYPES,
+                    "VALID_L2_LOCATION_SUBTYPES", kind="location")
+
+
 # --- fabric_invariants_check.py vocabularies ------------------------------
 
 def test_status_vocabulary_covers_canon_per_kind():
@@ -132,30 +138,4 @@ def test_status_vocabulary_covers_canon_per_kind():
     assert not unknown, (
         "Canon uses status values outside STATUS_VOCAB_BY_KIND:\n"
         + "\n".join(f"  {k}: {sorted(v)}" for k, v in sorted(unknown.items()))
-    )
-
-
-# --- the guard on the guard ----------------------------------------------
-
-def test_location_subtype_drift_is_reported_not_hidden():
-    """Location subtypes are known to drift; the drift must stay visible.
-
-    Unlike the vocabularies above, this one is NOT asserted clean. Canon uses
-    descriptive location subtypes (``orbital_station``, ``ai_polity_interface_node``)
-    while the validator lists structural ones, and a handful still warn. That is
-    a real open question about how locations should be classified — recorded
-    here so it is a known quantity with a number attached, rather than warning
-    noise nobody counts.
-
-    If this count grows, the classification decision is overdue.
-    """
-    from validate_entity import VALID_L2_LOCATION_SUBTYPES
-    drifting = {
-        v for v in _values_in_canon("subtype", kind="location")
-        if v not in VALID_L2_LOCATION_SUBTYPES
-    }
-    assert len(drifting) <= 8, (
-        f"Location subtype drift has grown to {len(drifting)} distinct values: "
-        f"{sorted(drifting)}. Decide the classification scheme rather than "
-        f"raising this ceiling again."
     )
