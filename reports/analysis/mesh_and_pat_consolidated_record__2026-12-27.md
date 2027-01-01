@@ -34,7 +34,7 @@ to this repository's ignored `archives/` folder.
 | 2026-04-08 | CanonRec station environment 2.0 | Terminal-heavy station life | Proposal layer, not settled canon |
 | Current | CanonRec `POWERED_WATCH_AND_GROUND_SEGMENT.md` | About five seconds of one-way light time to the ground | Canon source |
 | Current | CanonRec technical addendum | P1, P2 and P3 priorities | Canon reference source |
-| 2026-12 | [PR 412](https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/pull/412) | The Pilot's role: separate delivery states, no authority from a label, relayed and authored words kept apart | Open proposal |
+| 2026-12 | [ORIONCORE #412](https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/pull/412) | The Pilot's role, separate delivery states, authority independent of labels, and attribution of relayed and authored words | Merged design at `5244426a` |
 | 2026-12 | `tools/l1_pat_deliberation.py`, `tools/l1_pat_filing_watch.py` | Offline experiments in crew deliberation and filing notices | Merged experiments |
 
 ## Design against implementation
@@ -47,7 +47,7 @@ to this repository's ignored `archives/` folder.
 | Sender identity | Any caller could name any sender | Set by the login |
 | Addressing syntax and sticky line | No | Yes |
 | Available, Do not disturb, Invisible | Stored, ignored | Enforced |
-| Delivery states | No | Seven, per recipient |
+| Delivery states | No | Seven per recipient, listed below |
 | Automatic text counted as an answer | Yes | No, it counts as a receipt |
 | Group chat with targeted pings | Broadcast only | Yes |
 | Hail | No | A tone that lapses after 60 seconds |
@@ -57,6 +57,27 @@ to this repository's ignored `archives/` folder.
 | Terminal design by its owner | No | Themes, layouts and tone |
 | Thread preview | No | Yes |
 | Live system health on the terminal | No | Mesh health only |
+
+## Delivery state reconciliation
+
+The [landed Pilot design](../../docs/AURORA__DESIGN__PILOT_ROLE_IDENTITY_AUTHORITY__v0.1__2026-12-24.md#4-proposed-implementation-contract) adopts the seven per-recipient states from the [CloudBank #1937 delivery contract](https://github.com/AUo959/aurora-cloudbank-symbolic/blob/a8d3b3cec3d1bee81f35a2274ea4b2219664ba5f/docs/modules/pat.md#delivery-states).
+
+| State | Recorded fact |
+| --- | --- |
+| `queued` | Accepted and waiting, with the reason recorded |
+| `delivered` | Reached the recipient's terminal |
+| `acknowledged` | The recipient marked it seen or the terminal confirmed receipt when a live answer was unavailable |
+| `deferred` | The recipient intends to answer later |
+| `responded` | The recipient answered, with the answer identified by `reply_id` |
+| `expired` | The delivery window lapsed. A late reply leaves this state intact. |
+| `failed` | The recipient could not answer |
+
+Any institutional decision or action has its own record from the responsible process.
+
+The pinned implementation and tests also establish these boundaries:
+
+- **Author and relay.** A test checks that a relayed Pilot message retains the Pilot’s label and original wording, records `relayed_by` as Aurora, and shows both roles to the recipient. The composer accepts `via_aurora` as a request field. The resulting attribute records a relay label. A separately authenticated Aurora forwarding receipt or a provenance link for a later paraphrase remains unverified. [Relay test](https://github.com/AUo959/aurora-cloudbank-symbolic/blob/a8d3b3cec3d1bee81f35a2274ea4b2219664ba5f/tests/test_pat_service.py#L323-L331) · [Composer fields](https://github.com/AUo959/aurora-cloudbank-symbolic/blob/a8d3b3cec3d1bee81f35a2274ea4b2219664ba5f/src/mesh/pat/api.py#L42-L55)
+- **Sender and authority.** The PAT route derives the sender from the authenticated terminal. A test verifies that a caller-supplied sender is refused by PAT and ignored by the earlier mesh route. PAT message views explicitly carry `grants_authority: false`. The integrated acceptance case for a consequential institutional response still requires evidence from its owning process. [Sender test](https://github.com/AUo959/aurora-cloudbank-symbolic/blob/a8d3b3cec3d1bee81f35a2274ea4b2219664ba5f/tests/test_pat_api.py#L91-L99) · [Message view](https://github.com/AUo959/aurora-cloudbank-symbolic/blob/a8d3b3cec3d1bee81f35a2274ea4b2219664ba5f/src/mesh/pat/service.py#L452)
 
 ## Not built
 
@@ -89,6 +110,5 @@ environment proposal against the technical addendum and the ground segment doctr
 
 ## Next steps
 
-1. Reconcile the terminal states with PR 412 when it lands.
-2. Add private groups, the closest gap to the 2025 intent.
-3. Choose where the mesh server runs before anyone depends on it.
+1. Add private groups, the closest gap to the 2025 intent.
+2. Choose where the mesh server runs before anyone depends on it.
