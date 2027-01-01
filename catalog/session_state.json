@@ -198,22 +198,6 @@
       ]
     },
     {
-      "id": "tobias-qin-draft-reconcile",
-      "status": "ready",
-      "assigned_to": "either",
-      "priority": "low",
-      "kind": "work",
-      "repo": "root",
-      "description": "Reconcile intake/TOBIAS_QIN_CHARACTER_PROFILE.md (546 ln L1 staging draft) against existing canon entity ORION.ENTITY.0039__tobias-qin.md via aurora-canon-reconciler; determine drift/supplementary-detail/duplication; owner decides folding. Likely canon supersedes.",
-      "created_at": "2026-08-27T20:06:05Z",
-      "updated_at": "2026-12-27T04:37:38Z",
-      "review_at": "2027-01-29T12:00:00Z",
-      "next_action": "On the Mac, run the reconciler on intake/TOBIAS_QIN_CHARACTER_PROFILE.md against ORION.ENTITY.0039. Admit sourced details that do not conflict (Travis's ruling of 2026-12-23) and complete this item.",
-      "definition_of_done": "[migrated] Derived from the queued description; confirm the real exit condition when this item is next picked up.",
-      "approval_required": false,
-      "progress_note": "2026-12-27 review: Still open: intake/ is not in Git, so the draft can only be compared on the Mac."
-    },
-    {
       "id": "archive-content-triage-450",
       "status": "ready",
       "assigned_to": "either",
@@ -826,22 +810,6 @@
       "evidence_refs": [
         "reports/analysis/peer_reviews/pr-20261226-orion-design-checkpoint.md"
       ]
-    },
-    {
-      "id": "mesh-pat-followups-2026-12",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "either",
-      "kind": "work",
-      "repo": "root",
-      "description": "Mesh and PAT follow-ups after CloudBank PR 1937 (record: reports/analysis/mesh_and_pat_consolidated_record__2026-12-27.md): reconcile terminal states with ORIONCORE PR 412 when it lands, then add private groups.",
-      "created_at": "2026-12-27T05:36:17Z",
-      "updated_at": "2026-12-30T23:39:26Z",
-      "review_at": "2027-01-10T12:00:00Z",
-      "next_action": "Check the terminals against the other requirements in ORIONCORE #412 (relayed and authored words kept apart, no authority from a label), then add private groups.",
-      "definition_of_done": "The described work is completed and validated.",
-      "approval_required": false,
-      "progress_note": "2026-12-27 review: Waits for CloudBank PR 1937 and ORIONCORE PR 412 to land.\n2026-12-30 review: 2026-12-30: ORIONCORE #412 landed (5244426a) and now names CloudBank docs/modules/pat.md as the implemented state list."
     },
     {
       "id": "codex-review-cloudbank-1937",
@@ -2171,11 +2139,25 @@
       "completed_at": "2027-01-01T00:22:26Z",
       "platform": "codex",
       "detail": "Added six descriptive location subtypes from pinned CanonRec 503a09cc to the root validator and required zero vocabulary drift. Focused tests passed against that pin."
+    },
+    {
+      "id": "tobias-qin-draft-reconcile",
+      "status": "completed",
+      "completed_at": "2027-01-01T07:41:23Z",
+      "platform": "codex",
+      "detail": "Corroborated Narrative Logic Interface biography admitted in CanonRec PR #48 at e8246637, verified on CanonRec main. Root reconciliation receipt landed in ORIONCORE #479."
+    },
+    {
+      "id": "mesh-pat-followups-2026-12",
+      "status": "completed",
+      "completed_at": "2027-01-01T07:41:23Z",
+      "platform": "codex",
+      "detail": "Delivery and attribution evidence reconciled in ORIONCORE #480. Fixed-roster private groups landed in CloudBank PR #1965 at 1ab2a957, verified on CloudBank main after required CI and container build passed. Authenticated relay provenance remains a separate design gap."
     }
   ],
-  "last_updated": "2027-01-01T00:22:26Z",
+  "last_updated": "2027-01-01T07:41:23Z",
   "last_platform": "codex",
-  "last_session_summary": "Implemented location subtype validation against pinned CanonRec. Prepared independent root changes for PAT evidence and Tobias reconciliation.",
+  "last_session_summary": "Verified CanonRec #48 and CloudBank #1965 on their respective main branches and recorded completion of Tobias Qin admission and PAT private groups.",
   "tool_versions": {
     "gitleaks": "8.30.1",
     "codacy-analysis-cli": "installed (bundled Agentlinter 0.3.3)",
@@ -2198,6 +2180,24 @@
     "pip-audit": "2.10.1 (isolated scratch audit helper; application environments unchanged)"
   },
   "recent_commits": [
+    {
+      "sha": "ff7e0d47",
+      "date": "2027-01-01",
+      "platform": "codex",
+      "summary": "docs(pat): reconcile terminal delivery and attribution evidence (#480)"
+    },
+    {
+      "sha": "1bec84bb",
+      "date": "2027-01-01",
+      "platform": "codex",
+      "summary": "docs(canon): record Tobias Qin draft reconciliation (#479)"
+    },
+    {
+      "sha": "cc2e9ef0",
+      "date": "2027-01-01",
+      "platform": "codex",
+      "summary": "fix(canon): align location subtype validation with CanonRec (#478)"
+    },
     {
       "sha": "d8abeaa0",
       "date": "2027-01-01",
@@ -2239,24 +2239,6 @@
       "date": "2026-12-30",
       "platform": "claude-code",
       "summary": "docs(aurora-llm): record that Claude is scorable and the T1 catalog is behind (#472)"
-    },
-    {
-      "sha": "d790eb0",
-      "date": "2026-12-30",
-      "platform": "claude-code",
-      "summary": "docs(briefs): add the December 28 executive brief (#473)"
-    },
-    {
-      "sha": "34f6d6d",
-      "date": "2026-12-28",
-      "platform": "claude-code",
-      "summary": "docs(review): review eight waiting Codex PRs (#474)"
-    },
-    {
-      "sha": "e99ea84",
-      "date": "2026-12-27",
-      "platform": "claude-code",
-      "summary": "docs(l1): record that QGIA's 84.7% accuracy has no known source (#469)"
     }
   ],
   "security_events": [
@@ -2273,7 +2255,7 @@
   ],
   "pending_for_next_session": [],
   "known_state": {
-    "main_sha": "d8abeaa0e8411ad2d17d106c454c1ddd03db9792",
+    "main_sha": "ff7e0d47c59070a562108486ca96966e807beac7",
     "local_branches": [
       "codex/charforge-capsule-implementation-2026-06-14",
       "codex/root-control-plane-local-2026-03-25",
