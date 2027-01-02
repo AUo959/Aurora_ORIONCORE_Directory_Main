@@ -382,9 +382,9 @@
       "repo": "aurora-cloudbank-symbolic-main",
       "description": "[GitHub aurora-cloudbank-symbolic#1233] Ethics documentation follow-ups (consolidated). Migrated from GitHub issue https://github.com/AUo959/aurora-cloudbank-symbolic/issues/1233 on 2026-11-27 (issue closed with pointer). Full body, 2 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/cloudbank-1233.md.",
       "created_at": "2026-11-27T17:15:17Z",
-      "updated_at": "2026-12-22T05:30:00Z",
+      "updated_at": "2027-01-02T16:30:00Z",
       "review_at": "2027-01-05T17:00:00Z",
-      "next_action": "Hash the candidate packages and internal files listed in the custody retrieval worklist (CloudBank #1873) on the machine that holds the workspace; then fill the matching custody fields in recovered_protocol_manifest.json. Gate-001B evidence and scan dispositions remain external.",
+      "next_action": "Find where the four expected internal protocol files from ETHICS_LAYER_v2.5_CHECKSUMS.txt live: every known package was hashed on 2027-01-02 and none holds them (CloudBank #1971). Gate-001B evidence and scan dispositions remain external.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/cloudbank-1233.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
@@ -392,7 +392,8 @@
         "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1873"
       ],
       "waiting_on": "owner",
-      "trigger": "Travis runs the package and internal-file hash checks in CloudBank docs/ethics/recovered_protocols/CUSTODY_RETRIEVAL_WORKLIST.md on the local Aurora workspace and shares the results."
+      "trigger": "Travis runs the package and internal-file hash checks in CloudBank docs/ethics/recovered_protocols/CUSTODY_RETRIEVAL_WORKLIST.md on the local Aurora workspace and shares the results.",
+      "progress_note": "2027-01-02: read-only hashing on the workspace machine. All 8 candidate packages match the worklist; none of the 4 expected internal files matches (small same-named files in the two FINAL_BUNDLE zips, uppercase v1 files elsewhere). No SHADOWFAX-named entry in either SHADOWFAX zip. Results recorded as blockers in CloudBank #1971."
     },
     {
       "id": "gh-cloudbank-1361",
@@ -2155,8 +2156,8 @@
       "detail": "Delivery and attribution evidence reconciled in ORIONCORE #480. Fixed-roster private groups landed in CloudBank PR #1965 at 1ab2a957, verified on CloudBank main after required CI and container build passed. Authenticated relay provenance remains a separate design gap."
     }
   ],
-  "last_updated": "2027-01-01T07:41:23Z",
-  "last_platform": "codex",
+  "last_updated": "2027-01-02T16:02:49Z",
+  "last_platform": "claude-code",
   "last_session_summary": "Verified CanonRec #48 and CloudBank #1965 on their respective main branches and recorded completion of Tobias Qin admission and PAT private groups.",
   "tool_versions": {
     "gitleaks": "8.30.1",
@@ -2180,6 +2181,12 @@
     "pip-audit": "2.10.1 (isolated scratch audit helper; application environments unchanged)"
   },
   "recent_commits": [
+    {
+      "sha": "3facf0c",
+      "date": "2027-01-02",
+      "platform": "codex",
+      "summary": "chore(queue): close Tobias admission and PAT private groups (#481)"
+    },
     {
       "sha": "ff7e0d47",
       "date": "2027-01-01",
@@ -2233,12 +2240,6 @@
       "date": "2026-12-30",
       "platform": "codex",
       "summary": "Document Pilot identity, strategic authority and direct PAT communication (#412)"
-    },
-    {
-      "sha": "83a0102",
-      "date": "2026-12-30",
-      "platform": "claude-code",
-      "summary": "docs(aurora-llm): record that Claude is scorable and the T1 catalog is behind (#472)"
     }
   ],
   "security_events": [
@@ -2255,7 +2256,7 @@
   ],
   "pending_for_next_session": [],
   "known_state": {
-    "main_sha": "ff7e0d47c59070a562108486ca96966e807beac7",
+    "main_sha": "3facf0c",
     "local_branches": [
       "codex/charforge-capsule-implementation-2026-06-14",
       "codex/root-control-plane-local-2026-03-25",
@@ -2472,6 +2473,5 @@
     "checked_at": "2026-12-30T23:39:25Z",
     "entries": [],
     "rule": "Clear by publishing (push + PR) or deliberately retiring; the next session reads this FIRST."
-  },
-  "_summary_set_manually": true
+  }
 }
