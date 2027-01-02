@@ -33,14 +33,18 @@ class Study:
     exceptional: bool = False
 
 
+def _nonblank(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
 def validate_study_identity(study):
-    if not all(isinstance(value, str) and value.strip()
+    if not all(_nonblank(value)
                for value in (study.study, study.revision, study.investigator)):
         raise ValueError("missing study identity")
 
 
 def relevant(receipt, study, role):
-    return (bool(receipt.actor and receipt.reference)
+    return (_nonblank(receipt.actor) and _nonblank(receipt.reference)
             and receipt.role == role and receipt.study == study.study
             and receipt.revision == study.revision and receipt.current
             and receipt.qualified and receipt.available)
@@ -101,7 +105,7 @@ def handoff_readiness(study, transfer, *, current_custodian):
     fields = (transfer.outgoing, transfer.incoming, transfer.checkpoint,
               transfer.outgoing_release_ref, transfer.acknowledgment_ref)
     checks = (
-        all(isinstance(value, str) and value.strip() for value in fields),
+        all(_nonblank(value) for value in fields),
         transfer.outgoing == current_custodian,
         (transfer.study, transfer.revision) == (study.study, study.revision),
         transfer.outgoing != transfer.incoming,

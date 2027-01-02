@@ -54,7 +54,9 @@ class ResearchAuthorityTests(unittest.TestCase):
         for invalid in (replace(self.receipts[1], revision="old"),
                         replace(self.receipts[1], qualified=False),
                         replace(self.receipts[1], current=False),
-                        replace(self.receipts[1], study="other")):
+                        replace(self.receipts[1], study="other"),
+                        replace(self.receipts[1], actor="  "),
+                        replace(self.receipts[1], reference="\t")):
             self.assertEqual(review_readiness(self.study, [self.receipts[0], invalid])
                              ["status"], "pending")
 
@@ -81,7 +83,9 @@ class ResearchAuthorityTests(unittest.TestCase):
                         replace(transfer, acknowledged_checkpoint="old"),
                         replace(transfer, incoming_receipt=receipt("research_relief", "C")),
                         replace(transfer, incoming_receipt=replace(
-                            transfer.incoming_receipt, available=False))):
+                            transfer.incoming_receipt, available=False)),
+                        replace(transfer, incoming_receipt=replace(
+                            transfer.incoming_receipt, reference="  "))):
             self.assertEqual(handoff_readiness(self.study, invalid, current_custodian="A")["status"], "pending")
 
 
