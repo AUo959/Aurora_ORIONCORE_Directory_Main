@@ -1,0 +1,58 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Orion · Observatory section</title>
+<style>body{margin:3vh auto;padding:0 14px;max-width:940px;background:#061521;color:#edf7ff;font:16px/1.45 system-ui}small,output{color:#7ce5cd}h1{line-height:1.1}svg{width:100%;background:#102738;border-radius:14px}text{font:17px system-ui;fill:#e5f5ff}input{width:100%;accent-color:#74dfc8}article{padding:16px;background:#102738;border-radius:12px}button,select{padding:8px;background:#245369;border:none;color:white;margin:4px;font:inherit}b{color:#ffc577}</style>
+<small>ORION / L1 · PROPOSED SECTION · 10V</small>
+<h1>One floor, two sightlines</h1>
+<p>Axial section · aft at left · 120 m optical diameter. Lines show paths from the same floor point. The lower detail magnifies the last metres.</p>
+<svg viewBox="0 0 800 690" aria-label="Section of spherical observatory with elevated dais, floor and two entry walkways">
+<defs><radialGradient id="sky"><stop stop-color="#081620"/><stop offset="1" stop-color="#123948"/></radialGradient></defs>
+<circle cx="400" cy="330" r="311" stroke="#40647a" stroke-dasharray="7 6" fill="none"/>
+<circle cx="400" cy="330" r="300" fill="url(#sky)" stroke="#78dacc" stroke-width="3"/>
+<path d="M15 330H100M185 645L250 590M615 645L550 590" stroke="#ffbc78" stroke-width="3" stroke-dasharray="6 5"/>
+<path d="M100 330H160M250.33 590H295M505 590H549.67" stroke="#80d4ec" stroke-width="5"/>
+<path d="M160 330H220" stroke="#e8f2fd" stroke-width="7"/>
+<path d="M166 327v-6h10v6m9 0v-9h11v9m10 0v-6h7v6" fill="#73c9ea"/>
+<path d="M290 590H510" stroke="#76e4c9" stroke-width="7"/>
+<path d="M300 598H500M320 603H480" stroke="#628299" stroke-width="3"/>
+<path id="ray" d="M219 322L482.877 590" stroke="#ffc577" stroke-width="2"/>
+<circle cx="482.877" cy="590" r="5" fill="white"/>
+<path d="M135 271L188 315M532 542L488 580M530 107L604 107" stroke="#89aebe" fill="none"/>
+<text x="24" y="263">Dais + consoles</text><text x="15" y="359">Upper access</text>
+<text x="490" y="99">Optical shell</text><text x="318" y="206">Open chamber</text>
+<text x="521" y="530">Shared exit</text><text x="305" y="571">44 m walking deck</text>
+<text x="26" y="591">Aft walkway</text><text x="630" y="591">Forward walkway</text>
+<text x="259" y="668">Underfloor service space</text>
+</svg>
+<p>Dashed gold approaches are unresolved. The outer dashed ring indicates local service clearance only. The sphere sits forward of the station trunk. The habitat rotates separately.</p>
+<article><small>FLOOR DETAIL · CENTRELINE</small>
+<svg viewBox="0 0 740 250" aria-label="Magnified floor ray and moving obstruction">
+<path d="M0 214H740" stroke="#77dac7" stroke-width="5"/>
+<path id="far" d="M293 0L504 214" stroke="#ffc577" stroke-width="3"/>
+<path id="near" stroke="#77dac7" stroke-width="3"/>
+<rect id="person" y="34" width="50" height="180" rx="12" fill="#abbad2" opacity=".58"/>
+<circle cx="504" cy="214" r="6" fill="white"/>
+<text x="10" y="22">From dais ↘</text><text x="425" y="242">16.575 m</text>
+</svg>
+<label>Body centre, metres from floor centre <output id="xp"></output><input type="range" id="x" min="14" max="18" step=".001" value="16.575"></label>
+<button id="over">Over exit</button><button id="aside">Offset 0.6 m</button>
+<select id="eye" aria-label="Dais eye height"><option>1.6</option><option>1.2</option></select> m dais eye height
+<p><b id="status"></b></p>
+<p>Opaque 0.5 m wide, 1.8 m tall test envelope. Mint is a direction to the eye only. The envelope tests obstruction of the distant ray. Moving the eye height retargets the same exit.</p></article>
+<h2>Station load</h2>
+<label>Extra floor electronics <output id="cost"></output><input id="w" type="range" min="0" max="10" step=".1" value="5"></label>
+<output id="power"></output>
+<p>Disrupted 10U workload, including the initial fill averaged across 91 frames. This estimate cannot certify peak power or cooling.</p>
+<script>
+const el=id=>document.getElementById(id),p=16.57538461538462;
+function draw(){
+ const x=+el('x').value,h=+el('eye').value,w=+el('w').value,s=(p+36.2)/(52+h),block=x>=p-1.8*s-.25&&x<=p+.25,rail=h-.2/s<1.1;
+ el('xp').value=x.toFixed(3);el('person').setAttribute('x',479+100*(x-p));
+ el('near').setAttribute('d','M504 214L'+(504+100*(x-p))+' 54');
+ el('far').setAttribute('d','M504 214L'+(504-214*s)+' 0');
+ el('ray').setAttribute('d','M219 '+(330-h*5)+'L482.877 590');
+ el('status').textContent=(rail?'Rail blocks ray':'Rail clears ray')+' · '+(block?'body blocks ray':'body clears ray');
+ const mw=17.992246246538+w*Math.PI*484/1e6;
+ el('cost').value=w+' W/m²';el('power').value=mw.toFixed(6)+' MW · '+Math.abs(1000*(18-mw)).toFixed(2)+' kW '+(mw>18?'over':'remaining');
+}
+el('over').onclick=()=>{el('x').value=p;draw()};el('aside').onclick=()=>{el('x').value=p+.6;draw()};document.oninput=draw;draw()
+</script>
