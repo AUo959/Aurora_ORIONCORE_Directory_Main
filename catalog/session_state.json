@@ -623,9 +623,9 @@
       "repo": "root",
       "description": "[GitHub Aurora_ORIONCORE_Directory_Main#90] [Work Order] GPT-6 adoption across Aurora runtime and agent surfaces. Migrated from GitHub issue https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/issues/90 on 2026-11-27 (issue closed with pointer). Full body, 2 comment(s), labels and linked PR head SHAs preserved in catalog/backlog_archive/orioncore-90.md. Open linked PRs: Aurora_ORIONCORE_Directory_Main#101.",
       "created_at": "2026-11-27T17:15:19Z",
-      "updated_at": "2026-12-28T12:50:21Z",
-      "review_at": "2027-01-04T12:00:00Z",
-      "next_action": "Finish cloudbank-t1-current-candidates, then ask the owner for the paid run with a dollar cap and an OpenAI key and an Anthropic key where it executes. Worst case for the four models now in the catalog is $1.57.",
+      "updated_at": "2027-01-02T16:18:24Z",
+      "review_at": "2027-01-09T12:00:00Z",
+      "next_action": "On the owner's yes, run t1-eval-run.yml for the approved models: worst case 1.33 USD for the four current models, 2.89 USD for all eight. Call gpt-6-luna once with a small separate script, since the harness cannot score it.",
       "definition_of_done": "The acceptance criteria recorded in catalog/backlog_archive/orioncore-90.md are met on main, with evidence linked here.",
       "approval_required": false,
       "evidence_refs": [
@@ -635,7 +635,7 @@
       ],
       "waiting_on": "owner",
       "trigger": "The owner says yes to the paid eval run, with a cap, and adds an OpenAI key where the run executes.",
-      "progress_note": "2026-12-27 review: Still waiting on Travis: a spending cap for the paid eval and an OpenAI key.\n2026-12-28 review: 2026-12-28: Claude is scorable once CloudBank #1960 merges. Recommend holding the paid run until cloudbank-t1-current-candidates is merged, because newer versions of all four catalog models are on sale. See reports/analysis/aurora_llm/T1_EVAL_READINESS__2026-12-28.md."
+      "progress_note": "2026-12-27 review: Still waiting on Travis: a spending cap for the paid eval and an OpenAI key.\n2026-12-28 review: 2026-12-28: Claude is scorable once CloudBank #1960 merges. Recommend holding the paid run until cloudbank-t1-current-candidates is merged, because newer versions of all four catalog models are on sale. See reports/analysis/aurora_llm/T1_EVAL_READINESS__2026-12-28.md.\n2027-01-02 review: 2027-01-02: cloudbank-t1-current-candidates is done (CloudBank #1972). The owner has been asked for a spend cap and an OPENAI_API_KEY repo secret; no billed call before the answer."
     },
     {
       "id": "repair-legacy-simulation-authority-surfaces",
@@ -841,24 +841,6 @@
       "next_action": "Check each name's 2025 source for conflicts with canon, then admit or decline it under RULING-DISCOVERY-ADMISSIBILITY.",
       "definition_of_done": "Each of the six names has a sourced CanonRec record or a recorded reason for having none.",
       "approval_required": false
-    },
-    {
-      "id": "cloudbank-t1-current-candidates",
-      "status": "ready",
-      "priority": "medium",
-      "assigned_to": "claude-code",
-      "kind": "work",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "CloudBank's model catalog is a version behind both providers (Claude Opus 5.6 and Sonnet 5.6, GPT-6.2 Sol, GPT-6.3 Astra), so the T1 eval would compare superseded models.",
-      "created_at": "2026-12-28T12:50:21Z",
-      "updated_at": "2026-12-28T12:50:21Z",
-      "review_at": "2027-01-04T12:00:00Z",
-      "next_action": "Add the four current versions to CAPABILITIES with available=True, enabled=False and dated sources; check each one's request rules (GPT-6.2 changed the Responses API; Opus 5.6 can return refusals); let the T1 harness score a catalog model that is not routed; add output prices and lifecycle entries. Do not change FALLBACK_CHAINS or any default.",
-      "definition_of_done": "Merged in CloudBank with tests; t1_eval plan prices all candidates and the baseline; routing is unchanged.",
-      "approval_required": false,
-      "evidence_refs": [
-        "reports/analysis/aurora_llm/T1_EVAL_READINESS__2026-12-28.md"
-      ]
     },
     {
       "id": "ori-r02-r03-review-fixes",
@@ -2154,9 +2136,19 @@
       "completed_at": "2027-01-01T07:41:23Z",
       "platform": "codex",
       "detail": "Delivery and attribution evidence reconciled in ORIONCORE #480. Fixed-roster private groups landed in CloudBank PR #1965 at 1ab2a957, verified on CloudBank main after required CI and container build passed. Authenticated relay provenance remains a separate design gap."
+    },
+    {
+      "id": "cloudbank-t1-current-candidates",
+      "status": "completed",
+      "completed_at": "2027-01-02T16:18:09Z",
+      "platform": "claude-code",
+      "detail": "CloudBank #1972 merged 2027-01-02 (c4c4562): adds Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.2 Sol and GPT-6.3 Astra to the catalog and the T1 candidates with routing off; fixes the ANTHROPIC_API_KEY read and Claude effort; FALLBACK_CHAINS and defaults unchanged. The t1_eval plan prices all eight candidates (worst case 2.89 USD per pass, 1.33 USD for the four new). No billed call was made; the paid run stays under #90 and needs an owner spend decision.",
+      "evidence_refs": [
+        "reports/analysis/aurora_llm/T1_EVAL_READINESS__2026-12-28.md"
+      ]
     }
   ],
-  "last_updated": "2027-01-02T16:02:49Z",
+  "last_updated": "2027-01-02T16:18:24Z",
   "last_platform": "claude-code",
   "last_session_summary": "Verified CanonRec #48 and CloudBank #1965 on their respective main branches and recorded completion of Tobias Qin admission and PAT private groups.",
   "tool_versions": {
