@@ -10,6 +10,10 @@ Use [ORIONCORE](https://github.com/AUo959/Aurora_ORIONCORE_Directory_Main/blob/m
 
 Run `python3 tools/orion.py orient --offline` for local guidance. See [shared claims and orientation](docs/research/ORION__GUIDE__SHARED_CLAIMS_AND_ORIENTATION__v1.0__2026-12-26.md) for the optional networked pilot. Existing local claims, review and permission rules still apply.
 
+## Continuity Workbench (design work and handoffs)
+
+Use the private [Aurora Continuity Workbench](https://aurora-orion-continuity.auo959.chatgpt.site) for scoped L1/L2/L3 design work at entry and handoff. Follow the [Workbench protocol](docs/AURORA__PROTOCOL__CONTINUITY_WORKBENCH__v1.0__2026-12-19.md) after the OCP orientation. Check live record revisions and conflicts. Access unavailable means pending sync, not fabricated clearance. Independently authorized nonconflicting work can continue under existing gates. Preserve the pending receipt. Do not expose private ledger data or credentials. The Workbench supplements the root queue, claims, repo evidence and canon review; it confers no execution authority.
+
 ## Orion research and crew cognition
 
 Before changing crew behavior, scientific workflows, simulation continuity or evaluation, read [How Orion Station can learn](docs/research/ORION__WHITE_PAPER__INDIVIDUAL_COGNITION_AND_INSTITUTIONAL_DISCOVERY__v1.0__2026-12-25.md) and the [research operations and development protocol](docs/research/ORION__PROTOCOL__RESEARCH_OPERATIONS_AND_DEVELOPMENT__v1.0__2026-12-25.md). Use protocol §§7–8 to check existing work, map changes to work IDs and record evidence. These documents guide development. They confer no operational authority or canon status.
@@ -519,6 +523,7 @@ choice actually remains.
 5. Check `tool_versions` for tools installed since you last worked here.
 6. Run `git log --oneline -5` to see what landed since `last_updated`.
 7. Check active project-focus announcements with `python3 tools/project_focus_announcement.py --summary` if the startup hook did not already print them. These announcements are advisory focus guidance; they do not authorize nested-repo mutation or canon promotion.
+8. Apply scoped Workbench preflight or record pending sync. Do not bypass existing gates.
 
 ### On session end (do this before closing, unless the session made no meaningful changes)
 
@@ -538,7 +543,8 @@ choice actually remains.
    queue decision. Do not record approval without concrete evidence.
 3. Run `set-summary`, `record-commits`, and `make session-state-check`.
 4. Update `tool_versions` if anything was installed.
-5. Push to origin so the other platform sees it immediately.
+5. Record the scoped Workbench handoff and observed new revision or pending-sync receipt.
+6. Push to origin so the other platform sees it immediately.
 
 ### Named workflows
 

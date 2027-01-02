@@ -29,6 +29,7 @@ artifacts map to current locations via
 4. Run `git log --oneline -5` to see what landed since `last_updated`.
 5. Then read: `AGENTS.md`, `catalog/workspace_manifest.yaml`,
    `catalog/repo_registry.yaml` as needed.
+6. Apply the [Workbench protocol](docs/AURORA__PROTOCOL__CONTINUITY_WORKBENCH__v1.0__2026-12-19.md) for scoped layer work. If the authorized connector is unavailable, retain a pending-sync receipt. Existing independent gates still govern nonconflicting work.
 
 > **Changed 2026-07-25 — read before debugging a blocked commit.** Generated
 > reports no longer rewrite when only timestamps moved, `session_state_freshness`
@@ -67,7 +68,8 @@ anything that fails the queue contract:
    (sets a one-shot flag so the hook won't overwrite it with commit subjects)
 3. Finished queue items:
    `python3 tools/session_state_io.py complete-item <id> [--detail "..."]`
-4. New work for later:
+4. Record the scoped Workbench handoff, current revision or pending-sync receipt.
+5. New work for later:
    `python3 tools/session_state_io.py add-pending <id> --description "..." [--priority ...] [--assigned-to ...]`
 
 For edits the CLI doesn't cover, import `session_state_io` and use its

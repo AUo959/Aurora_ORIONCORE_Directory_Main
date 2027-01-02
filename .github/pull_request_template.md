@@ -8,6 +8,17 @@ Describe what changed and why.
 - Affected layer or logical zone:
 - Related nested repository, if any:
 
+## Continuity Workbench
+
+- Scope: L1 / L2 / L3 / documented control-plane-only exception
+- Preflight record IDs/revisions and conflict-check result (sanitized):
+- Handoff record ID/revision or pending-sync blocker:
+- Evidence references and receipt shape check; live verification separate:
+- Current OCP claims and dependencies checked:
+
+Do not paste private record content, credentials, or unsupported approval claims.
+See the [Continuity Workbench protocol](../docs/AURORA__PROTOCOL__CONTINUITY_WORKBENCH__v1.0__2026-12-19.md).
+
 ## Authority and evidence
 
 List the committed sources, manifests, schemas, receipts, or owner decisions
