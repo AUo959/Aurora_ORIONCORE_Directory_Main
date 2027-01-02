@@ -55,9 +55,10 @@ def test_a_finished_cell_ends_in_a_linked_finding(watch):
     _check([r["previous"] for r in records[1:]] == [r["event_id"] for r in records[:-1]], "broken chain")
     _check(records[4]["data"]["run_end_ids"] == [records[3]["event_id"]], "finding does not cite its run")
     _check(records[4]["data"]["claim"] == found[0]["claim"], "claims differ")
-    assert records[2]["source_layer"] == "L1"
-    assert records[2]["data"]["input_refs"] == ["L2:gumas:test_watch:808/engine_telemetry.json"]
-    assert records[4]["data"]["replication_class"] == "not_replicated"
+    _check(records[2]["source_layer"] == "L1", "the record belongs to the station")
+    telemetry = "L2:gumas:test_watch:808/engine_telemetry.json"
+    _check(records[2]["data"]["input_refs"] == [telemetry], "galaxy data must be marked L2")
+    _check(records[4]["data"]["replication_class"] == "not_replicated", "wrong replication class")
 
 
 def test_an_unfinished_cell_files_nothing(watch):
