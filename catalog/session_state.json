@@ -856,27 +856,6 @@
       "next_action": "Address the Claude review of ORIONCORE #466 and CloudBank #1954 (changes-requested): reports/analysis/peer_reviews/pr-20261228-research-authority-and-records.md. Must-fix f1, f2, f4, f5, f6. Settle f8 and f9 before ORIONCORE #470 moves its records into the L1 ledger.",
       "definition_of_done": "The described work is completed and validated.",
       "approval_required": false
-    },
-    {
-      "id": "cloudbank-1863-cli-floors",
-      "status": "waiting",
-      "priority": "low",
-      "assigned_to": "either",
-      "kind": "watch",
-      "repo": "aurora-cloudbank-symbolic-main",
-      "description": "[GitHub aurora-cloudbank-symbolic#1863] Four ordinary CLI version floors (typer, pyyaml, mypy, ruff) archived when the PR was closed because it also pulled in an unrelated PyPI aurora-sdk. Archive: catalog/backlog_archive/cloudbank-1863.md.",
-      "created_at": "2027-01-02T16:12:54Z",
-      "updated_at": "2027-01-02T16:12:54Z",
-      "review_at": "2027-01-05T17:00:00Z",
-      "next_action": "After Dependabot's weekly /cli run, check that it proposes the floors again and leaves aurora-sdk alone.",
-      "definition_of_done": "The floors are merged or superseded on CloudBank main, and no Dependabot PR touches aurora-sdk.",
-      "approval_required": false,
-      "waiting_on": "external",
-      "trigger": "Dependabot's weekly /cli run opens a new cli-python PR.",
-      "evidence_refs": [
-        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1863",
-        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1973"
-      ]
     }
   ],
   "completed_tasks": [
@@ -2167,9 +2146,21 @@
       "evidence_refs": [
         "reports/analysis/aurora_llm/T1_EVAL_READINESS__2026-12-28.md"
       ]
+    },
+    {
+      "id": "cloudbank-1863-cli-floors",
+      "status": "completed",
+      "completed_at": "2027-01-02T16:43:18Z",
+      "platform": "claude-code",
+      "detail": "CloudBank #1976 merged 2027-01-02 with the typer, pyyaml, mypy and ruff floors; Dependabot left aurora-sdk alone.",
+      "evidence_refs": [
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1863",
+        "https://github.com/AUo959/aurora-cloudbank-symbolic/pull/1973"
+      ],
+      "trigger": "Dependabot's weekly /cli run opens a new cli-python PR."
     }
   ],
-  "last_updated": "2027-01-02T16:18:24Z",
+  "last_updated": "2027-01-02T16:43:18Z",
   "last_platform": "claude-code",
   "last_session_summary": "Verified CanonRec #48 and CloudBank #1965 on their respective main branches and recorded completion of Tobias Qin admission and PAT private groups.",
   "tool_versions": {
