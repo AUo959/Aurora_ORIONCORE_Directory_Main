@@ -202,8 +202,8 @@ def _close(book: Notebook, ids: Tuple[str, str], claim: str, verdict: str, measu
         "plan_id": ids[0], "claim": claim, "scope": "This galaxy, from this moment, in the plain engine only.",
         "run_end_ids": [end], "contrary_evidence": [claim] if verdict == "contradicted" else [],
         "limitations": ["One cause tested; the others stay open.", "Not reviewed or replicated on another galaxy."],
-        "replication_class": "not_replicated", "disposition": "unresolved" if verdict == "unresolved" else "provisional",
-        "review_refs": [],
+        "replication_class": "not_replicated", "review_refs": [],
+        "disposition": "unresolved" if verdict == "unresolved" else "provisional",
     })
 
 
