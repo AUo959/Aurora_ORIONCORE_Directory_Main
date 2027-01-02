@@ -185,7 +185,8 @@ def _open(book: Notebook, task: str, seen: str, cause: str, previous: Optional[s
     return plan, book.add("run_started", {
         "plan_id": plan, "environment_ref": "tools/watch_findings.py", "code_revision": "see run_meta.json",
         "model_revision": "GUMASAdvancedEngine", "tool_refs": ["tools/watch_findings.py"],
-        "input_refs": ["engine_telemetry.json"], "seed": None, "retry_of": None,
+        "input_refs": [f"L2:gumas:{book.shared['station_run_id']}/engine_telemetry.json"],
+        "seed": None, "retry_of": None,
     })
 
 
@@ -201,7 +202,7 @@ def _close(book: Notebook, ids: Tuple[str, str], claim: str, verdict: str, measu
         "plan_id": ids[0], "claim": claim, "scope": "This galaxy, from this moment, in the plain engine only.",
         "run_end_ids": [end], "contrary_evidence": [claim] if verdict == "contradicted" else [],
         "limitations": ["One cause tested; the others stay open.", "Not reviewed or replicated on another galaxy."],
-        "replication_class": "none", "disposition": "unresolved" if verdict == "unresolved" else "provisional",
+        "replication_class": "not_replicated", "disposition": "unresolved" if verdict == "unresolved" else "provisional",
         "review_refs": [],
     })
 
