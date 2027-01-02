@@ -159,6 +159,30 @@ def from_operations() -> list[dict]:
     return atoms
 
 
+FINDING_KEPT = ("watch", "event", "faction", "cause", "verdict", "claim")
+
+
+def filed_findings(run_dir: Path) -> list[dict]:
+    """Return every finding kept in a run's folder, including those of earlier watches on the same day."""
+    path = run_dir / "findings.json"
+    return json.loads(path.read_text()) if path.exists() else []
+
+
+def finding_atoms(stamp: str, src: str, findings: list[dict]) -> list[dict]:
+    """Return one STAGING atom for each finding filed on a watch."""
+    return [atom(stamp, "STAGING", "engine", "watch_finding", found["claim"], [found["found_by"]], src,
+                 found["measured"]) for found in findings]
+
+
+def crew_findings(findings_by_run: list[list[dict]]) -> dict[str, list[dict]]:
+    """Return what each person has found, oldest first, and only their own findings."""
+    held: dict[str, list[dict]] = defaultdict(list)
+    for findings in findings_by_run:
+        for found in findings:
+            held[found["found_by"]].append({key: found[key] for key in FINDING_KEPT})
+    return dict(sorted(held.items()))
+
+
 def from_simulation_runs() -> list[dict]:
     """Simulated hours aboard (STAGING tier — promotion-gated candidate canon)."""
     atoms = []
@@ -222,6 +246,7 @@ def from_simulation_runs() -> list[dict]:
                 atoms.append(atom(stamp, "STAGING", "engine",
                                   "live_advisory_response" if live else "engine_feedback_task",
                                   detail, ["Aurora"] if live else [], src, inj))
+            atoms.extend(finding_atoms(stamp, src, filed_findings(run_dir)))
     return atoms
 
 
@@ -288,11 +313,13 @@ def cmd_state() -> int:
             scenario = a["source"].split("/")[-2].split("__")[0] if "/" in a["source"] else run
             completed[scenario] = sorted(set(completed[scenario]))
     # co-work familiarity from raw sim records (hours shared per pair)
-    for run_dir in sorted(SIMULATION_RUNS.glob("*__*")):
+    found_by_run = []
+    for run_dir in sorted(SIMULATION_RUNS.glob("*__*"), key=lambda path: (path.name.split("__")[-1], path.name)):
         raw = run_dir / "sim_raw.json"
         if not raw.exists():
             continue
         sim = json.loads(raw.read_text())
+        found_by_run.append(filed_findings(run_dir))
         by_tick_task = defaultdict(set)
         for rec in sim.get("work_records", []):
             by_tick_task[(rec["tick"], rec["task"])].add(rec["agent"])
@@ -319,6 +346,7 @@ def cmd_state() -> int:
         "chronicle_head": _hash8([a["event_id"] for a in atoms]),
         "pair_familiarity": dict(sorted(familiarity.items(), key=lambda kv: -kv[1])),
         "crew_experience_completions": dict(sorted(experience.items(), key=lambda kv: -kv[1])),
+        "crew_findings": crew_findings(found_by_run),
         "scenario_completed_tasks": {k: sorted(v) for k, v in completed.items()},
     }
     STATE_PATH.write_text(json.dumps(state, indent=2) + "\n")
