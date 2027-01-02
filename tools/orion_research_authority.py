@@ -1,4 +1,5 @@
-"""ORI-R02: reference acceptance checks for L1 research decisions.
+"""
+ORI-R02: reference acceptance checks for L1 research decisions.
 
 Read-only, no runtime binding. Receipts are supplied by the relevant owner;
 this module checks scope and completeness, not identity authentication.
@@ -46,7 +47,8 @@ def relevant(receipt, study, role):
 
 
 def review_readiness(study, receipts):
-    """Check a confirmatory study; informal inquiry is not subject to this gate.
+    """
+    Check a confirmatory study; informal inquiry is not subject to this gate.
 
     An unavailable reviewer leaves a study pending. Experiment results and
     research approval cannot authorize a protected state change.
@@ -63,15 +65,19 @@ def review_readiness(study, receipts):
     }
     required.extend(role for role, needed in requirements.items() if needed)
     excluded = {study.investigator, *study.contributors}
-    covered = {
-        receipt.role for receipt in receipts
-        if relevant(receipt, study, receipt.role)
-        and (receipt.role != "independent_methods" or receipt.actor not in excluded)
-    }
+    covered = _covered_roles(study, receipts, excluded)
     missing = tuple(role for role in required if role not in covered)
     return {"status": "pending" if missing else "ready_for_authorized_process",
             "missing": missing, "execute_authorized": False,
             "canon_authorized": False, "inquiry_requires_this_review": False}
+
+
+def _covered_roles(study, receipts, excluded):
+    return {
+        receipt.role for receipt in receipts
+        if relevant(receipt, study, receipt.role)
+        and (receipt.role != "independent_methods" or receipt.actor not in excluded)
+    }
 
 
 @dataclass(frozen=True)

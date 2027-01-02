@@ -1,6 +1,6 @@
 # ORI-R02 — Institutional research authority and working procedure
 
-**Version 1.0 · 2026-12-27 · L1 development guidance, proposed for review**
+Version 1.0 · 2026-12-27 · L1 development guidance, proposed for review
 
 Companion to the [research operations protocol](ORION__PROTOCOL__RESEARCH_OPERATIONS_AND_DEVELOPMENT__v1.0__2026-12-25.md) (§§2–3, 7) and [How Orion Station can learn](ORION__WHITE_PAPER__INDIVIDUAL_COGNITION_AND_INSTITUTIONAL_DISCOVERY__v1.0__2026-12-25.md). This is the first institutional implementation work package after the final COG-011 preparatory study. It maps existing authority and provides an executable reference contract, not new offices, canon, a deployed workflow, or execution permission. No additional COG phase is implied.
 
